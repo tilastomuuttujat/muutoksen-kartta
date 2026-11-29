@@ -3762,3 +3762,44 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     lyhyemmäksi.
   - Kokonaisuutena tulos tukee osittain joustoturvaa toimivana mekanismina, mutta ei osoita sitä
     syyksi.
+
+## H47. Tanskan nopeampi työllistyminen johtuu toimialarakenteesta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H46:lle: Tanskassa työttömistä 34 % ja
+  Suomessa 27 % oli seuraavalla neljänneksellä töissä (2010–2019).
+- **Väite:** Tanskan työ painottuu aloille, joilla on paljon avoimia työpaikkoja (liikkumavaraa).
+  Siksi avoimia paikkoja on suhteessa enemmän, vaikka samoilla aloilla niitä ei olisi enempää kuin
+  Suomessa.
+- **Aineisto:** Eurostat.
+  - jvs_a_rate_r2: avointen työpaikkojen aste (%), vuosikeskiarvo (AVG_A), toimialaluokat
+    (B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q ja R_S).
+  - jvs_q_nace2: täytetyt työpaikat (JOBOCC, kausitasoittamaton), neljännesten keskiarvo, painoiksi.
+  - Yrityskokoluokka: TOTAL, jos se on saatavilla molemmista maista; muuten GE10 molemmille.
+  - Jakso: 2010–2019; vuodet, joilta molempien maiden tiedot ovat saatavilla.
+- **Hajotelma** (aloittain jakson keskiarvoin):
+  - V = Σ w_i · v_i; w = alan osuus täytetyistä työpaikoista.
+  - Ero Tanska − Suomi = Σ w_FI,i · (v_DK,i − v_FI,i) [alojen sisäinen] + Σ (w_DK,i − w_FI,i) ·
+    v_DK,i [rakenne].
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Rakenteen osuus erosta | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos ero ≤ 0 eli Tanskassa ei ole suhteessa enemmän avoimia paikkoja: ei ratkea, ja tulos kirjataan |
+
+## H47b. Tanskan nopeampi työllistyminen johtuu samojen alojen suuremmasta työvoiman kysynnästä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H47:lle.
+- **Aineisto ja hajotelma:** kuten H47; osa = alojen sisäinen.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Alojen sisäisen osan osuus erosta | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Alojen avointen paikkojen asteet ja painot molemmissa maissa.
+  - Sama hajotelma vuosille 2022–2024.
+  - Avointen paikkojen aste suhteessa työttömien määrään (työttömiä avointa paikkaa kohden) koko
+    taloudessa.
+- **Rajaus:**
+  - Avoimien paikkojen aste mittaa työvoiman kysyntää, ei sitä, kuka paikat täyttää.
+  - Maiden tilastointitavat avoimille paikoille eroavat jonkin verran.
+  - Tulos ei kerro instituutioiden (työvoimapalvelut, työttömyysturva) osuutta.
