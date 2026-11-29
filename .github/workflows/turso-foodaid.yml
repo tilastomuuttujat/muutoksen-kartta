@@ -59,9 +59,8 @@ jobs:
                      "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
           fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
           field_sql = ",".join(fields)
-          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?", "foodaid_hist_tvy_history_food_kg_13")
-          [(group,)] = read(f"SELECT DISTINCT group_key FROM {values} WHERE series_key=? AND value IS NOT NULL",
-                        "foodaid_hist_tvy_history_food_kg_13")
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          group = "FI"
           writes = []
           expected = []
           for kind, measures in specs.items():
