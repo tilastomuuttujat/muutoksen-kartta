@@ -750,6 +750,20 @@ describe("pilot results", () => {
     expect([Math.round(ph["ilmanBjaC19"]!.share), Math.round(ph["ilmanBC19H50"]!.share)]).toEqual([8, 7]);
     expect(statusOfHypothesis(hypothesis("h34")!)).toBe("ristiriita");
   });
+  it("H35 numbers quoted in the register", () => {
+    const [a, b, c] = NAYTTO.hypotheses.h35.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result, c!.result]).toEqual(["kumoaa", "ei-ratkea", "tukee"]);
+    expect(a!.detail).toMatchObject({ nFixed: 16, nFloat: 6, medFloat: -4.7, medFixed: -0.9, diff: -3.8, y2019: { diff: -15.4, medFloat: -19.9, medFixed: -4.4 } });
+    expect(Math.round((a!.detail["p"] as number) * 100) / 100).toBe(0.72);
+    expect(b!.detail).toMatchObject({ n: 21 }); expect(Math.round((b!.detail["rho"] as number) * 100) / 100).toBe(-0.1);
+    expect(c!.detail).toMatchObject({ medFloat: 30.4, medFixed: 6.8, diff: 23.5 }); expect(c!.detail["p"] as number).toBeLessThan(0.005);
+    const cs = a!.detail["countries"] as Record<string, { price: number | null; value: number | null; n: number }>;
+    expect([cs["UK"]!.price, cs["LU"]!.n, cs["MT"]!.n]).toEqual([null, 2, 1]);
+    expect([cs["FI"]!.price, cs["DK"]!.price, cs["SE"]!.price, cs["FI"]!.value, cs["DK"]!.value, cs["SE"]!.value]).toEqual([-7.1, -7.2, 7.2, -12.7, 10.0, 14.1]);
+    const v = Object.entries(cs).filter(([, x]) => x.value != null).sort((p, q) => p[1].value! - q[1].value!).map(([k]) => k);
+    expect([v.length, ...v.slice(0, 3)]).toEqual([25, "CY", "EL", "FI"]);
+    expect(statusOfHypothesis(hypothesis("h35")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

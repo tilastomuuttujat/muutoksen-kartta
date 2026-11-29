@@ -336,6 +336,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h34" && t.id === "lapimeno" && <LinesChart from={2000} to={2024} event={2008} eventLabel="2008" marks={[2015]} min={80}
         lines={Object.entries((t.detail as unknown as { neer: Record<string, [number, number][]> }).neer).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "SE" }))}
         caption="Nimellinen efektiivinen valuuttakurssi, 2015 = 100 (Eurostat ert_eff_ic_a, NEER_IC37). Lasku = valuutta heikkenee." />}
+      {h.id === "h35" && (t.id === "ryhmat" || t.id === "arvo") && <ContribBars
+        highlight={Object.entries((h.tests[0]!.detail as unknown as { countries: Record<string, { group: string }> }).countries).filter(([, v]) => v.group === "kelluva").map(([k]) => k)}
+        rows={Object.entries((h.tests[0]!.detail as unknown as { countries: Record<string, { group: string; price: number | null; value: number | null }> }).countries)
+          .filter(([, v]) => (t.id === "ryhmat" ? v.price : v.value) != null)
+          .map(([k, v]) => ({ id: k, label: `${COUNTRY_FI[k] ?? k}${v.group === "vertailu" ? " (ei testissä)" : ""}`, fi: 0, se: 0, diff: (t.id === "ryhmat" ? v.price : v.value)! }))
+          .sort((a, b) => a.diff - b.diff)}
+        caption={`vientialat 2007 → 2015, ${t.id === "ryhmat" ? "suhteellinen hinta" : "arvon tuottavuus"}, log-%-yks.; korostettu = kelluva kurssi`} />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
@@ -1113,8 +1120,8 @@ function Predictions({ list }: { list: Prediction[] }) {
 }
 
 function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi miinus Ruotsi, %-yks. (vaalea: Nokia ja paperi, H26)" }: { rows: { id: string; label: string; fi: number; se: number; diff: number }[]; highlight: string[]; caption?: string }) {
-  const W = 620, L = 230, R = 560, rh = 20, TOP = 6;
-  const lo = Math.min(-4, ...rows.map((r) => r.diff)) * 1.12, hi = Math.max(1, ...rows.map((r) => r.diff));
+  const W = 620, L = 230, R = 560, rh = rows.length > 15 ? 16 : 20, TOP = 6;
+  const lo = Math.min(-4, ...rows.map((r) => r.diff)) * 1.35, hi = Math.max(1, ...rows.map((r) => r.diff));
   const x = (v: number) => L + ((v - lo) / (hi - lo)) * (R - L);
   const H = TOP + rows.length * rh + 26;
   const fmt = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -1138,3 +1145,9 @@ function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi m
     </div>
   );
 }
+
+const COUNTRY_FI: Record<string, string> = {
+  AT: "Itävalta", BE: "Belgia", DE: "Saksa", EE: "Viro", EL: "Kreikka", ES: "Espanja", FR: "Ranska", IE: "Irlanti", IT: "Italia", LT: "Liettua",
+  LU: "Luxemburg", LV: "Latvia", MT: "Malta", NL: "Alankomaat", PT: "Portugali", SI: "Slovenia", CY: "Kypros", BG: "Bulgaria", UK: "Iso-Britannia",
+  PL: "Puola", CZ: "Tšekki", HU: "Unkari", RO: "Romania", NO: "Norja", IS: "Islanti", FI: "Suomi", SE: "Ruotsi", DK: "Tanska",
+};

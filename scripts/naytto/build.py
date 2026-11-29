@@ -3074,6 +3074,105 @@ def h34(h33res, codes=None, posthoc=True):
     return {"tests": tests, "predictions": []}
 
 
+def h35():
+    """H35: kiinteän ja kelluvan kurssin maat, vientialojen hinnat (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    rng = np.random.default_rng(1)
+    IND = ["A02", "C13-C15", "C16", "C22", "C24", "C25", "C27", "C28", "C29", "C30", "H51"]
+    FIXED = ["AT", "BE", "DE", "EE", "EL", "ES", "FR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "CY", "BG"]
+    FLOAT = ["UK", "PL", "CZ", "HU", "RO", "NO", "IS"]
+    REF = ["FI", "SE", "DK"]
+    ALL = FIXED + FLOAT + REF
+    q = "&".join(f"nace_r2={c}" for c in IND)
+    def fetch(ds, extra):
+        out = {}
+        for i in range(0, len(ALL), 10):
+            geos = "&".join(f"geo={g}" for g in ALL[i:i + 10])
+            try:
+                ids, t = eurostat_multi(ds, f"{geos}&{extra}")
+            except Exception as e:
+                print("H35: haku epäonnistui", ds, ALL[i:i + 10], e); continue
+            keys = [k for k in ids if k not in ("time", "freq")]
+            ig = keys.index("geo"); ic = keys.index("nace_r2") if "nace_r2" in keys else None
+            for k, v in t.items():
+                out[(k[ig], k[ic] if ic is not None else None)] = v
+        return out
+    V = fetch("nama_10_a64", f"{q}&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    C = fetch("nama_10_a64", f"{q}&na_item=B1G&unit=CP_MNAC&sinceTimePeriod=2007")
+    E = fetch("nama_10_a64_e", f"{q}&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    GD = {g: v for (g, _), v in fetch("nama_10_gdp", "na_item=B1GQ&unit=PD15_NAC&sinceTimePeriod=2007").items()}
+    neer = {}
+    for i in range(0, len(ALL), 10):
+        try:
+            neer.update(eurostat_annual("ert_eff_ic_a", "&".join(f"geo={g}" for g in ALL[i:i + 10]) + "&exch_rt=NEER_IC37&unit=I15"))
+        except Exception as e:
+            print("H35: NEER puuttuu", ALL[i:i + 10], e)
+    def full(g, c, end, need_emp=False):
+        def ok(d):
+            return (g, c) in d and all(y in d[(g, c)] and d[(g, c)][y] > 0 for y in range(2007, end + 1))
+        return ok(V) and ok(C) and (not need_emp or ok(E)) and g in GD and all(y in GD[g] for y in range(2007, end + 1))
+    def price(g, end):
+        inds = [c for c in IND if full(g, c, end)]
+        if len(inds) < 6:
+            return None, inds
+        lvl = 0.0
+        for t in range(2008, end + 1):
+            tot = sum(C[(g, c)][t - 1] for c in inds)
+            lvl += sum(C[(g, c)][t - 1] / tot * (math.log((C[(g, c)][t] / V[(g, c)][t]) / (C[(g, c)][t - 1] / V[(g, c)][t - 1])) - math.log(GD[g][t] / GD[g][t - 1])) for c in inds)
+        return lvl, inds
+    def value_prod(g, end):
+        inds = [c for c in IND if full(g, c, end, True)]
+        if len(inds) < 6:
+            return None
+        w = np.array([E[(g, c)][2007] for c in inds], float)
+        r = [math.log((C[(g, c)][end] / V[(g, c)][end]) / (C[(g, c)][2007] / V[(g, c)][2007])) - math.log(GD[g][end] / GD[g][2007]) for c in inds]
+        p = [math.log(V[(g, c)][end] / V[(g, c)][2007]) - math.log(E[(g, c)][end] / E[(g, c)][2007]) for c in inds]
+        return float(np.average(np.array(r) + np.array(p), weights=w))
+    res = {}
+    for end in (2015, 2019):
+        res[end] = {}
+        for g in ALL:
+            pr, inds = price(g, end)
+            res[end][g] = {"price": pr, "n": len(inds), "value": value_prod(g, end)}
+    def group_test(key, end):
+        fx = [res[end][g][key] for g in FIXED if res[end][g][key] is not None]
+        fl = [res[end][g][key] for g in FLOAT if res[end][g][key] is not None]
+        diff = float(np.median(fl) - np.median(fx))
+        pool = fx + fl; k = len(fx); draws = []
+        for _ in range(10000):
+            q_ = rng.permutation(pool); draws.append(np.median(q_[k:]) - np.median(q_[:k]))
+        p = float(np.mean(np.array(draws) >= diff))
+        return diff, p, len(fx), len(fl), float(np.median(fx)), float(np.median(fl))
+    pp = lambda v: None if v is None else round(v * 100, 1)
+    d1, p1, nfx, nfl, mfx, mfl = group_test("price", 2015)
+    r1 = "tukee" if d1 > 0 and p1 < 0.05 else "kumoaa" if d1 <= 0 else "ei-ratkea"
+    tg = [g for g in FIXED + FLOAT if res[2015][g]["price"] is not None and g in neer and 2007 in neer[g] and 2009 in neer[g]]
+    x = [math.log(neer[g][2009] / neer[g][2007]) for g in tg]; y = [res[2015][g]["price"] for g in tg]
+    def rk(v):
+        o = np.argsort(v, kind="stable"); r_ = np.empty(len(v)); r_[o] = np.arange(len(v)); return r_
+    rx, ry = rk(np.array(x)), rk(np.array(y)); rho = float(np.corrcoef(rx, ry)[0, 1])
+    p2 = float(np.mean(np.array([np.corrcoef(rx, rng.permutation(ry))[0, 1] for _ in range(10000)]) <= rho))
+    r2_ = "tukee" if rho < 0 and p2 < 0.05 else "kumoaa" if rho >= 0 else "ei-ratkea"
+    d3, p3, n3fx, n3fl, m3fx, m3fl = group_test("value", 2015)
+    r3 = "tukee" if d3 > 0 and p3 < 0.05 else "kumoaa" if d3 <= 0 else "ei-ratkea"
+    later = group_test("price", 2019)
+    countries = {g: {"group": "kiinteä" if g in FIXED else "kelluva" if g in FLOAT else "vertailu", "price": pp(res[2015][g]["price"]), "n": res[2015][g]["n"],
+                     "value": pp(res[2015][g]["value"]), "price2019": pp(res[2019][g]["price"]), "neer0709": pp(math.log(neer[g][2009] / neer[g][2007])) if g in neer and 2007 in neer[g] and 2009 in neer[g] else None} for g in ALL}
+    tests = [
+        {"id": "ryhmat", "design": "toisto", "result": r1, "date": today,
+         "summary": f"Vientialojen suhteellinen hinta 2007 → 2015: kelluvat ({nfl}) mediaani {pp(mfl):+.1f}, kiinteät ({nfx}) {pp(mfx):+.1f} log-%-yks.; ero {pp(d1):+.1f} (p = {p1:.4f})",
+         "detail": {"diff": pp(d1), "p": round(p1, 4), "nFixed": nfx, "nFloat": nfl, "medFixed": pp(mfx), "medFloat": pp(mfl), "countries": countries,
+                    "y2019": {"diff": pp(later[0]), "p": round(later[1], 4), "medFixed": pp(later[4]), "medFloat": pp(later[5])}}},
+        {"id": "annos", "design": "annos", "result": r2_, "date": today,
+         "summary": f"{len(tg)} maata: valuutan muutos 2007 → 2009 (NEER) vs. vientialojen suhteellinen hinta 2007 → 2015, rho = {rho:.2f} (permutaatio-p = {p2:.4f})",
+         "detail": {"rho": round(rho, 3), "p": round(p2, 4), "n": len(tg)}},
+        {"id": "arvo", "design": "tasmallisyys", "result": r3, "date": today,
+         "summary": f"Vientialojen arvon tuottavuus 2007 → 2015: kelluvat ({n3fl}) mediaani {pp(m3fl):+.1f}, kiinteät ({n3fx}) {pp(m3fx):+.1f} log-%-yks.; ero {pp(d3):+.1f} (p = {p3:.4f})",
+         "detail": {"diff": pp(d3), "p": round(p3, 4), "nFixed": n3fx, "nFloat": n3fl, "medFixed": pp(m3fx), "medFloat": pp(m3fl)}},
+    ]
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3111,6 +3210,7 @@ def main():
     out["hypotheses"]["h32"] = h32()
     out["hypotheses"]["h33"], out["hypotheses"]["h33b"] = h33(out["hypotheses"]["h32"])
     out["hypotheses"]["h34"] = h34(out["hypotheses"]["h33"])
+    out["hypotheses"]["h35"] = h35()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

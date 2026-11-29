@@ -2775,3 +2775,37 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     eroaa myös muista syistä (kiinniotto).
   - Ryhmät ovat pieniä (seitsemän kelluvaa).
   - Tulos kertoo kurssijärjestelmän ja hintojen yhteydestä, ei syy-yhteydestä.
+
+## H35: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h35()`).
+- **Aineistosääntö karsi:**
+  - Iso-Britannian (ei toimialatietoja Eurostatissa).
+  - Luxemburgin (2 alaa) ja Maltan (1 ala).
+  - Testissä on 16 kiinteän ja 6 kelluvan kurssin maata. Islannilta puuttuu NEER, joten T2:ssa maita
+    on 21.
+- **T1 Toisto: kumoaa.** Vientialojen suhteellinen hinta 2007 → 2015:
+  - Kelluvat mediaani −4,7, kiinteät −0,9 log-%-yks.; ero −3,8 (p = 0,72). Suunta on päinvastainen
+    kuin väitteessä.
+  - Vuoteen 2019 ero oli −15,4 (kelluvat −19,9, kiinteät −4,4).
+- **T2 Annos: ei ratkea.** Valuutan muutos 2007 → 2009 vs. hinta 2007 → 2015: rho = −0,10
+  (p = 0,35, 21 maata).
+- **T3 Täsmällisyys: tukee.** Vientialojen arvon tuottavuus 2007 → 2015:
+  - Kelluvat mediaani +30,4, kiinteät +6,8 log-%-yks.; ero +23,5 (p = 0,002).
+  - Ero syntyi volyymituottavuudesta (Puola, Romania, Unkari, Islanti, Tšekki), ei hinnoista. Se
+    sopii etukäteen kirjattuun rajaukseen: kelluvan kurssin maat ovat pääosin nousevia talouksia,
+    jotka ottivat tuottavuudessa kiinni.
+- **Tila:** ristiriitainen (keskitason kumoava ja heikko tukeva).
+- **Kuvaileva:**
+  - Vertailumaat 2007 → 2015, suhteellinen hinta: Suomi −7,1, Tanska −7,2, Ruotsi +7,2.
+  - Arvon tuottavuus: Suomi −12,7, Tanska +10,0, Ruotsi +14,1.
+  - Suomen vientialojen arvon tuottavuus heikkeni kolmanneksi eniten 25 maasta; vain Kypros (−16,4)
+    ja Kreikka (−16,1) jäivät heikommiksi.
+- **Tulkinta:**
+  - H34:n jälkikäteinen havainto ei yleistynyt. Kelluvan kurssin maissa vientialojen hinnat eivät
+    kehittyneet paremmin kuin kiinteän kurssin maissa, vaan pikemminkin heikommin.
+  - Ruotsin vientialojen hintojen nousu on Ruotsin oma piirre eikä kelluvan kurssin yleinen seuraus.
+  - Suomi ja Tanska kulkivat samaa hintapolkua, mutta Tanskan vientialojen arvon tuottavuus kasvoi.
+    Suomen ongelma oli siis volyymituottavuus eikä kiinteä kurssi sellaisenaan.
+  - Tämä palauttaa ketjun H31–H32:n kysymykseen: miksi Suomen vientialojen tuottavuus heikkeni,
+    kun samoilla aloilla ja samalla kurssijärjestelmällä Tanskassa näin ei käynyt.
