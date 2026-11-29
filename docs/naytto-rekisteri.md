@@ -1771,3 +1771,103 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     jäi kuitenkin tilastollisesti avoimeksi.
   - Suomen poikkeuksellisen heikkoa kehitystä ei selitä velkakriisi. Valuuttamekanismi ja Suomen omat
     rakenteelliset shokit (Nokia, metsäteollisuus, Venäjä) jäävät tällä aineistolla erottamatta.
+
+## H26. Nokia ja paperi selittävät suurimman osan Suomen kasvuerosta 2007–2015
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Uusi teema: mikä vei Suomelta kasvua ja mikä vaikeutti
+  sen palautumista. Teema jatkaa H25b:tä ja H25d:tä, joissa valuuttamekanismia ja Suomen omia
+  iskuja ei voitu erottaa.
+- **Periaate:** iskut ja sopeutumiskanava testataan erikseen. Eurolle ei anneta osuutta
+  kasvutappiosta, koska vertailu ei pysty sitä osoittamaan. Sen merkitys arvioidaan kanavana ja
+  viiveenä (H26e).
+- **Väite:** elektroniikkateollisuuden (Nokia, TOL C26) ja paperiteollisuuden (C17) arvonlisän
+  supistuminen selittää suoraan yli puolet Suomen kasvuerosta Ruotsiin.
+  - Ruotsi on vertailumaa, koska siellä oli samat alat (Ericsson ja metsäteollisuus) mutta oma valuutta.
+- **Aineisto:** Eurostat nama_10_a64, bruttoarvonlisä (B1G).
+  - Ketjutetut volyymit: CLV15_MEUR.
+  - Käyvät hinnat: CP_MEUR.
+  - Toimialat: TOTAL, C26 ja C17.
+- **Laskelma (kirjanpito):**
+  - Ammatillisen osuuden painot: s_i = toimialan i arvonlisän osuus kokonaisarvonlisästä
+    käyvin hinnoin vuonna 2007.
+  - Kasvut: g_i = V_i,loppu / V_i,2007 − 1 volyymeista; G = koko talouden vastaava.
+  - Muun talouden kasvu: R = (G − Σ s_i g_i) / (1 − Σ s_i).
+  - Kokonaisero = G_FI − G_vertailu; muun talouden ero = R_FI − R_vertailu.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Suomi vs. Ruotsi 2007 → 2015 | Tukee: kokonaisero < 0 ja \|muun talouden ero\| < 0,5 × \|kokonaisero\|. Kumoaa: muun talouden ero ≤ kokonaisero, eli ero ei pienene. Muuten: ei ratkea. Jos kokonaisero ≥ 0: ei ratkea |
+| T2 Toisto | Sama Suomi vs. ydineuromaiden (H25d:n sääntö: Itävalta, Saksa, Ranska, Luxemburg, Alankomaat) mediaani 2007 → 2015, mediaani lasketaan erikseen G:stä ja R:stä | Kuten T1 |
+
+- **Kuvaileva:** sama laskelma vuoteen 2019 ja Tanskaan; alojen osuudet ja kasvut maittain.
+- **Rajaus:**
+  - Kirjanpito kertoo suoran osuuden, ei kerrannaisvaikutuksia alihankintaan tai kysyntään. Niitä
+    testaa H26c.
+  - Nokian tutkimus- ja ohjelmistotyö kuuluu palvelutoimialoille, eikä sitä lasketa.
+  - Metsäteollisuudesta mukana on vain paperi (C17), ei sahat (C16).
+  - Ketjutetut volyymit eivät ole tarkasti summautuvia, ja C26:n hintaindeksi voi heilahtaa.
+    Tulokset on luettava suuruusluokkina.
+
+## H26b. Työpaikat vähenivät eniten seutukunnissa, joissa Nokia ja paperi olivat suuria
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Aineisto:** Tilastokeskus StatFin 115h, alueella työssäkäyvät (työpaikat) toimialan mukaan,
+  seutukunnat vuoden 2026 aluejaolla (PxWeb-aggregointi _Seutukunnat 2026, 69 seutukuntaa).
+- **Altistus:** toimialojen 17 ja 26 työpaikkojen osuus kaikista työpaikoista vuonna 2007.
+- **Menetelmä:** Spearmanin korrelaatio, yksisuuntainen permutaatio-p, 10 000 permutaatiota,
+  siemenluku 1.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Altistus vs. kaikkien työpaikkojen log-muutos 2007 → 2015 | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** kymmenen altistuneinta seutukuntaa ja niiden muutokset; työpaikkoja painottava
+  regressio herkkyystarkasteluna.
+
+## H26c. Isku levisi iskualueiden muihin työpaikkoihin
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** iskualueilla vähenivät myös muut kuin paperin ja elektroniikan työpaikat
+  (alihankinta, palvelut, kysyntä).
+- **Aineisto ja altistus:** kuten H26b.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Altistus vs. muiden kuin toimialojen 17 ja 26 työpaikkojen log-muutos 2007 → 2015 | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0, eli muut työt korvasivat menetystä vähintään yhtä paljon kuin muualla. Muuten: ei ratkea |
+
+## H26d. Palautuminen oli hitaampaa iskualueilla
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Aineisto ja altistus:** kuten H26b.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Altistus vs. kaikkien työpaikkojen log-muutos 2015 → 2019 | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** sama 2019 → 2024.
+- **Rajaus:** jos iskualueiden työpaikat vähenivät vielä 2015 jälkeen, hitaus voi olla iskun
+  jatkumista eikä vain palautumisen hitautta.
+
+## H26e. Suomi sopeutui määrien kautta, koska kustannustaso joustti vasta myöhään
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:**
+  - Omalla valuutalla kustannustaso suhteessa kauppakumppaneihin laskee nopeasti kurssin kautta.
+  - Euroalueella sama vaatii palkkamalttia ja kestää. Sillä välin joustavat vienti ja työllisyys.
+- **Aineisto:**
+  - Eurostat ert_eff_ic_a, yksikkötyökustannuksilla laskettu reaalinen efektiivinen
+    valuuttakurssi (REER_IC37_ULCT, I15). Lasku = kilpailukyvyn paraneminen.
+  - Eurostat nama_10_gdp, tavaroiden ja palvelujen vienti volyymina (P6, CLV15_MEUR).
+- **Maat:** Suomi, Ruotsi; kuvailevasti Tanska ja ydineuromaat (kuten H26).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kustannuskurssin log-muutos 2007 → 2009 | Tukee: Ruotsi < −5 % ja Suomi > 0. Kumoaa: Suomen muutos ≤ Ruotsin muutos. Muuten: ei ratkea |
+| T2 Ajoitus | Ensimmäinen vuosi, jona Suomen kustannuskurssi on vähintään 5 % alle vuosien 2008–2014 huippunsa (τc) | Tukee: τc ≥ 2015 tai ei koskaan vuoteen 2024 mennessä. Kumoaa: τc ≤ 2012. Muuten: ei ratkea |
+| T3 Ajoitus | Ensimmäinen vuosi, jona Suomen viennin volyymi ylittää vuoden 2008 tason (τx), verrattuna τc:hen | Tukee: τx ≥ τc. Kumoaa: τx ≤ τc − 2. Muuten: ei ratkea. Jos τc:tä ei ole tai vienti ei palaa vuoteen 2024 mennessä: ei ratkea |
+
+- **Kuvaileva:** kustannuskurssi ja viennin volyymi 2005–2024 kaikille maille.
+- **Rajaus:**
+  - Kaikki kolme ovat heikkoja asetelmia: ne kertovat sopeutumisen järjestyksen, eivät sitä,
+    kuinka paljon kasvua euro maksoi.
+  - Viennin palautumiseen vaikuttavat myös kysyntä, Venäjän pakotteet ja yksittäiset hankkeet.
