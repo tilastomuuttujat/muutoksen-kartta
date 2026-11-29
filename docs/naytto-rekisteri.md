@@ -3942,3 +3942,28 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     aloittain.
   - Indeksi mittaa vain sijaintia. Ammatin ja osaamisen kohtaanto jää siitä pois.
   - Tanskasta ei ole vertailukelpoista seututason aineistoa, joten testi tehdään Suomen sisällä.
+
+## H49: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h49()`). Ei poikkeamia kirjauksesta.
+  66 seutukuntaa, keskimäärin 287 600 työtöntä ja 37 700 avointa paikkaa kuukauden
+  laskentapäivänä 2010–2019.
+- **T1 täsmällisyys: ei ratkea.** Kohtaanto-indeksi 0,139 eli 14 % työttömistä pitäisi olla
+  toisella seudulla. Maakunnittain indeksi on 0,110 ja 2021–2025 seutukunnittain 0,140.
+- **T2 annos–vaste: ei ratkea.** Spearman ρ = −0,29 (permutaatio-p = 0,01); kirjattu raja −0,3
+  jäi saavuttamatta. 2021–2025 (kuvaileva) ρ = −0,41.
+- **Tila:** oletus.
+- **Kuvaileva:**
+  - Helsingin seutu: avoimia paikkoja oli työtöntä kohden 0,17 (sija 9/66) ja eniten koko maassa
+    lukumääränä (12 100).
+  - Silti pitkäaikaistyöttömiä oli 31,0 % työttömistä, enemmän kuin koko maassa (28,3 %).
+  - Tampereella osuus oli 31,9 % ja Seinäjoella, jossa paikkoja oli työtöntä kohden eniten
+    suurista seuduista (0,21), 19,7 %.
+- **Tulkinta:**
+  - Etäisyydellä on jonkin verran merkitystä: seuduilla, joilla paikkoja on enemmän, jäädään hieman
+    harvemmin pitkäaikaistyöttömäksi.
+  - Se ei kuitenkaan selitä pääosaa. Seutujen välinen epäsuhta koskee 14 % työttömistä; muilta osin
+    työttömät ja paikat jakautuvat seuduille samassa suhteessa. Helsingin seudulla pitkäaikaistyöttömyys oli paikkojen runsaudesta
+    huolimatta maan keskitasoa korkeampi.
+  - Tämä yhdessä H48:n kanssa viittaa siihen, että Suomen ja Tanskan ero ei synny välimatkoista,
+    vaan osaamisen, ammatin tai työvoimapolitiikan eroista. Niitä ei ole testattu.

@@ -403,6 +403,7 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h49" && t.id === "seutu-annos" && <SeutuDots rows={(t.detail as unknown as { rows: SeutuRow[] }).rows} />}
       {h.id === "h48" && t.id === "tihea-alue" && <DensityDots rows={(t.detail as unknown as { rows: DensRow[] }).rows} />}
       {h.id === "h47" && <ContribBars highlight={[]}
         rows={(t.detail as unknown as { rows: { id: string; vFI: number; vDK: number }[] }).rows.map((r) => ({ id: r.id, label: { C: "Teollisuus", F: "Rakentaminen", G: "Kauppa", H: "Kuljetus", I: "Majoitus ja ravitsemus", J: "Informaatio", M: "Asiantuntijapalvelut", N: "Hallinto- ja tukipalvelut" }[r.id] ?? r.id, fi: r.vFI, se: r.vDK, diff: Math.round((r.vDK - r.vFI) * 100) / 100 })).sort((a, b) => a.diff - b.diff)}
@@ -1179,6 +1180,32 @@ function Predictions({ list }: { list: Prediction[] }) {
         Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
         Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
+    </div>
+  );
+}
+
+type SeutuRow = { id: string; name: string; u: number; v: number; vu: number; ltu: number };
+function SeutuDots({ rows }: { rows: SeutuRow[] }) {
+  const W = 620, L = 46, R = 600, T = 12, B = 230, H = 270, lo = 0.03, hi = 0.6;
+  const lx = (v: number) => L + ((Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * (R - L);
+  const y = (v: number) => B - ((v - 10) / (40 - 10)) * (B - T);
+  const LABEL = new Set(["SK011", "SK064", "SK023", "SK171", "SK142"]);
+  const pct = (v: number) => v.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img"
+        aria-label={`Seutukunnat: avoimet paikat työtöntä kohden ja pitkäaikaistyöttömien osuus. ${rows.filter((r) => LABEL.has(r.id)).map((r) => `${r.name} ${r.vu.toLocaleString("fi-FI")} paikkaa, ${pct(r.ltu)} %`).join("; ")}`}>
+        {[10, 20, 30, 40].map((v) => <g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="var(--border)" /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">{v} %</text></g>)}
+        {[0.05, 0.1, 0.2, 0.5].map((v) => <text key={v} x={lx(v)} y={B + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">{v.toLocaleString("fi-FI")}</text>)}
+        {[...rows].sort((a, b) => b.u - a.u).map((r) => {
+          const hl = r.id === "SK011";
+          return <circle key={r.id} cx={lx(r.vu)} cy={y(r.ltu)} r={Math.max(2.5, Math.sqrt(r.u) / 18)} fill={hl ? "var(--primary)" : "var(--foreground)"} fillOpacity={hl ? 0.85 : 0.25} />;
+        })}
+        {rows.filter((r) => LABEL.has(r.id)).map((r) => (
+          <text key={r.id} x={lx(r.vu) + (r.id === "SK011" ? 18 : 8)} y={y(r.ltu) + (r.id === "SK064" ? -8 : r.id === "SK171" ? 12 : 4)} className={`text-[10px] ${r.id === "SK011" ? "fill-foreground font-semibold" : "fill-muted-foreground"}`}>{r.name} {pct(r.ltu)}</text>
+        ))}
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">avoimet paikat työtöntä kohden (log-asteikko) · pitkäaikaistyöttömät % työttömistä · 66 seutukuntaa 2010–2019, pallon koko = työttömät</text>
+      </svg>
     </div>
   );
 }

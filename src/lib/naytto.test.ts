@@ -960,6 +960,14 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H49 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h49.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ mm: 0.139, mmMk: 0.11, mmLate: 0.14, n: 66, ltuAll: 28.3 });
+    expect(b!.detail).toMatchObject({ rho: -0.29, rhoLate: -0.41, helRank: 9, helsinki: { vu: 0.174, ltu: 31 } });
+    expect(b!.detail["p"] as number).toBeLessThan(0.05);
+    expect(statusOfHypothesis(hypothesis("h49")!)).toBe("oletus");
+  });
   it("H48 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h48.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["kumoaa", "kumoaa"]);

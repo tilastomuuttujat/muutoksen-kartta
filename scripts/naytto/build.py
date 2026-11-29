@@ -3889,6 +3889,56 @@ def h48():
     return {"tests": tests, "predictions": []}
 
 
+def h49():
+    """H49: pitkät etäisyydet ja alueellinen kohtaanto seutukunnittain (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    meta = json.load(urllib.request.urlopen(PX + "tyonv/12r5.px", timeout=120))
+    alue = next(v for v in meta["variables"] if v["code"] == "Alue")
+    names = dict(zip(alue["values"], alue["valueTexts"]))
+    sk = [c for c in alue["values"] if c.startswith("SK") and c not in ("SK211", "SK212", "SK213", "SK902", "SKJOU")]
+    mk = [c for c in alue["values"] if c.startswith("MK") and c not in ("MK21", "MK91", "MKJO")]
+    months = [f"{y}M{m:02d}" for y in range(2010, 2026) for m in range(1, 13)]
+    tm = next(v for v in meta["variables"] if v["code"] == "timeperiod_m")["values"]
+    months = [m for m in months if m in tm]
+    _, d = px("tyonv/12r5.px", [("Alue", sk + mk), ("timeperiod_m", months), ("contentscode", ["TYOTTOMATLOPUSSA", "PITKAAIKAISTYOTTOMAT", "AVPAIKATLOPUSSA"])])
+    def mean(a, c, y0, y1):
+        xs = [d[(a, m, c)] for m in months if y0 <= int(m[:4]) <= y1 and (a, m, c) in d]
+        return float(np.mean(xs))
+    def block(areas, y0, y1):
+        u = {a: mean(a, "TYOTTOMATLOPUSSA", y0, y1) for a in areas}; v = {a: mean(a, "AVPAIKATLOPUSSA", y0, y1) for a in areas}
+        l = {a: mean(a, "PITKAAIKAISTYOTTOMAT", y0, y1) for a in areas}
+        U, V = sum(u.values()), sum(v.values())
+        mm = 0.5 * sum(abs(u[a] / U - v[a] / V) for a in areas)
+        return u, v, l, mm
+    def spearman(xv, yv):
+        rk = lambda z: np.argsort(np.argsort(z)).astype(float)
+        return float(np.corrcoef(rk(np.array(xv)), rk(np.array(yv)))[0, 1])
+    u, v, l, mm = block(sk, 2010, 2019)
+    rows = [{"id": a, "name": names[a].split(" ", 1)[1], "u": round(u[a]), "v": round(v[a]), "vu": round(v[a] / u[a], 3), "ltu": round(100 * l[a] / u[a], 1)} for a in sk if u[a] > 0 and v[a] > 0]
+    xv = [math.log(r["vu"]) for r in rows]; yv = [r["ltu"] for r in rows]
+    rho = spearman(xv, yv)
+    rng = np.random.default_rng(49); perms = [spearman(xv, list(rng.permutation(yv))) for _ in range(5000)]
+    p_ = float(np.mean([q <= rho for q in perms]))
+    r1 = "tukee" if mm >= 0.25 else "kumoaa" if mm < 0.10 else "ei-ratkea"
+    r2_ = "kumoaa" if rho >= 0 else "tukee" if (rho <= -0.3 and p_ < 0.05) else "ei-ratkea"
+    u2, v2, l2, mm2 = block(sk, 2021, 2025)
+    rho2 = spearman([math.log(v2[a] / u2[a]) for a in sk], [l2[a] / u2[a] for a in sk])
+    _, _, _, mmk = block(mk, 2010, 2019)
+    U, V, L_ = sum(u.values()), sum(v.values()), sum(l.values())
+    hel = next(r for r in rows if r["id"] == "SK011")
+    rank = sorted(rows, key=lambda r: -r["vu"]).index(hel) + 1
+    tests = [
+        {"id": "kohtaanto-indeksi", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Alueellinen kohtaanto-indeksi {len(rows)} seutukunnassa 2010–2019: {mm:.3f}. Vain {100*mm:.0f} % työttömistä pitäisi olla toisella seudulla, jotta työttömät jakautuisivat kuten avoimet paikat (maakunnittain {mmk:.3f}; 2021–2025 {mm2:.3f}).",
+         "detail": {"mm": round(mm, 3), "mmMk": round(mmk, 3), "mmLate": round(mm2, 3), "n": len(rows), "U": round(U), "V": round(V), "ltuAll": round(100 * L_ / U, 1)}},
+        {"id": "seutu-annos", "design": "annos", "result": r2_, "date": today,
+         "summary": f"Seuduilla, joilla on enemmän avoimia paikkoja työtöntä kohden, ei ole vähemmän pitkäaikaistyöttömyyttä: Spearman ρ = {rho:+.2f} (permutaatio-p = {p_:.2f}; 2021–2025 ρ = {rho2:+.2f}). Helsingin seudulla avoimia paikkoja oli työtöntä kohden {hel['vu']:.2f} (sija {rank}/{len(rows)}) ja pitkäaikaistyöttömiä {hel['ltu']:.1f} % työttömistä (koko maa {100*L_/U:.1f} %)." if rho >= 0 else
+                    f"Spearman ρ = {rho:+.2f} (permutaatio-p = {p_:.2f}; 2021–2025 ρ = {rho2:+.2f}). Helsingin seudulla avoimia paikkoja oli työtöntä kohden {hel['vu']:.2f} (sija {rank}/{len(rows)}) ja pitkäaikaistyöttömiä {hel['ltu']:.1f} % työttömistä (koko maa {100*L_/U:.1f} %).",
+         "detail": {"rho": round(rho, 2), "p": round(p_, 3), "rhoLate": round(rho2, 2), "helsinki": hel, "helRank": rank, "rows": rows}},
+    ]
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3940,6 +3990,7 @@ def main():
     out["hypotheses"]["h46"] = h46()
     out["hypotheses"]["h47"], out["hypotheses"]["h47b"] = h47(out["hypotheses"]["h46"])
     out["hypotheses"]["h48"] = h48()
+    out["hypotheses"]["h49"] = h49()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
