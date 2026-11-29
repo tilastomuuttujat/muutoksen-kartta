@@ -2574,3 +2574,57 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     kysyntäaltistuksen mukaisena. Siihen voivat vaikuttaa kustannuskilpailukyky (H26e),
     vientihinnat ja alakohtaiset iskut.
   - Altistus vaihtelee lähinnä vientisuuntautuneisuuden mukaan, joten testi on karkea.
+
+## H33. Vientihintojen lasku heikensi vientialojen tuottavuutta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H32:lle: ero Ruotsiin syntyi vientialoilla
+  (jälkikäteinen kuvaileva havainto).
+- **Väite:** alat, joiden hinnat laskivat suhteessa muuhun talouteen (esimerkiksi paperi, metallit
+  ja koneet), menettivät tuottavuutta. Syynä voi olla kapasiteetin sulkeminen, investointien
+  lykkääminen tai heikompi tuotevalikoima.
+- **Aineisto:**
+  - nama_10_a64: B1G käyvin hinnoin (CP_MNAC) ja volyymina (CLV15_MNAC).
+  - nama_10_a64_e: työlliset (EMP_DC).
+  - nama_10_gdp: BKT:n hintaindeksi (B1GQ, PD15_NAC).
+- **Mittarit:**
+  - Alan arvonlisän hintaindeksi = CP / CLV.
+  - Suhteellinen hinta r_i = Δln(alan hintaindeksi) − Δln(BKT:n hintaindeksi), 2007 → 2015.
+  - Tuottavuus ΔlnP_i kuten H32:ssa.
+- **Toimialat:** samat 49 kuin H32:ssa.
+- **Vientialat:** H32:n mukaan ne, joiden tuotoksesta vähintään 50 % palvelee vientiä Suomen
+  taulukossa.
+- **Menetelmä:** Spearman, yksisuuntainen permutaatio-p, 10 000 permutaatiota, siemenluku 1.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Suomen toimialat: r_i vs. ΔlnP_i | Tukee: rho > 0 ja p < 0,05. Kumoaa: rho ≤ 0. Muuten: ei ratkea |
+| T2 Annos | Erot toimialoittain: (r_i Suomi − r_i Ruotsi) vs. (ΔlnP_i Suomi − ΔlnP_i Ruotsi) | Kuten T1 |
+| T3 Täsmällisyys | Vientialat, Suomen työllisillä 2007 painotettu keskiarvo: r Suomi − r Ruotsi | Tukee: < 0, eli Suomen vientialojen suhteelliset hinnat laskivat enemmän. Kumoaa: ≥ 0 |
+
+## H33b. Kustannusten nousu siirtyi hintoihin ja vei vientimäärät
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H33:lle ja jatkoa H26e:lle:
+  Suomen kustannustaso nousi 2007–2009.
+- **Väite:** suomalaiset vientialat nostivat hintojaan kustannusten mukana, menettivät määriä ja
+  pitivät työvoimaa, joten volyymilla mitattu tuottavuus laski siellä, missä suhteellinen hinta
+  nousi.
+- **Aineisto ja mittarit:** kuten H33.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Suomen toimialat: r_i vs. ΔlnP_i | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+| T2 Annos | Erot toimialoittain, kuten H33:n T2 | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+| T3 Täsmällisyys | Vientialojen painotettu r Suomi − r Ruotsi | Tukee: > 0. Kumoaa: ≤ 0 |
+
+- **Kuvaileva:**
+  - Vientialoilla volyymituottavuuden ja suhteellisen hinnan erot sekä niiden summa (arvon
+    tuottavuus suhteessa BKT:n hintoihin).
+  - Sama vuoteen 2019.
+- **Rajaus:**
+  - Jakoharha: jos alan nimellinen arvonlisä mitataan oikein mutta hintaindeksi virheellisesti,
+    virhe painaa volyymia ja hintaa vastakkaisiin suuntiin. Se tuottaa negatiivista korrelaatiota
+    ja suosii H33b:tä. Tulosta luetaan sen tiedon kanssa.
+  - Arvonlisän hintaindeksi sisältää myös panosten hinnat (kaksoisdeflatointi), joten se ei ole
+    puhdas vientihinta.
+  - Ruotsin hinnat ovat kruunuissa. Suhteellinen hinta vertaa alaa oman maan BKT:n hintoihin, joten
+    valuutan muutos vaikuttaa vain alojen välisten erojen kautta.
