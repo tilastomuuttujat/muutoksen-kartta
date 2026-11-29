@@ -2809,3 +2809,61 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     Suomen ongelma oli siis volyymituottavuus eikä kiinteä kurssi sellaisenaan.
   - Tämä palauttaa ketjun H31–H32:n kysymykseen: miksi Suomen vientialojen tuottavuus heikkeni,
     kun samoilla aloilla ja samalla kurssijärjestelmällä Tanskassa näin ei käynyt.
+
+## H36. Suomen ja Tanskan vientialojen ero syntyi alarakenteesta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H35:lle: vientialojen arvon tuottavuus muuttui
+  2007–2015 Suomessa −12,7 ja Tanskassa +10,0 log-%-yks., vaikka hinnat kehittyivät samoin.
+- **Väite:** ero johtui siitä, että Suomen vientialat painottuivat aloille, joilla kaikkialla meni
+  huonosti (esimerkiksi metallit ja koneet). Samojen alojen sisällä Suomi ei jäänyt Tanskasta.
+- **Aineisto:**
+  - H35:n 11 vientialaa: A02, C13–C15, C16, C22, C24, C25, C27, C28, C29, C30 ja H51.
+  - nama_10_a64: arvonlisä käyvin hinnoin ja volyymina.
+  - nama_10_a64_e: työlliset.
+  - nama_10_gdp: BKT:n hintaindeksi.
+- **Mittarit alalle i, 2007 → loppuvuosi:**
+  - v_i = suhteellinen hinta + volyymituottavuus, kuten H33 ja H35.
+  - w_i = alan osuus maan näiden alojen työllisistä 2007.
+- **Hajotelma:**
+  - Ero = Σ w_i,FI · v_i,FI − Σ w_i,DK · v_i,DK.
+  - Ero = Σ w_i,FI · (v_i,FI − v_i,DK) [alojen sisäinen] + Σ (w_i,FI − w_i,DK) · v_i,DK
+    [rakenne].
+  - Mukana ovat alat, joilla on tiedot molemmista maista.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Rakenneosan osuus erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H36b. Suomen ja Tanskan vientialojen ero syntyi samojen alojen sisällä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H36:lle.
+- **Aineisto ja hajotelma:** kuten H36; osuus = alojen sisäinen osa / ero.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Alojen sisäisen osan osuus erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Kuinka monella alalla v_i,FI < v_i,DK 2007 → 2015 (merkkitesti) | Tukee: vähintään 9 alalla 11:stä (yksisuuntainen binomi-p < 0,05). Kumoaa: enintään 5. Muuten: ei ratkea. Jos aloja on alle 11, raja skaalataan binomi-p:llä |
+
+## H36c. Tanska sopeutui vähentämällä työvoimaa, Suomi pitämällä sen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** volyymituottavuuden ero samoilla aloilla johtui pääosin työllisyyden erilaisesta
+  sopeutumisesta (Tanskassa työpaikat vähenivät enemmän), ei tuotannon määrästä.
+- **Hajotelma:**
+  - Volyymituottavuuden ero alalla i: (Δln Y_FI − Δln Y_DK) − (Δln L_FI − Δln L_DK).
+  - Työllisyysosa = −(Δln L_FI − Δln L_DK).
+  - Painoina Suomen työllisosuudet 2007.
+  - Osuus = työllisyysosan painotettu summa / volyymituottavuuden eron painotettu summa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Työllisyysosan osuus volyymituottavuuden erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos volyymituottavuuden ero ≥ 0: ei ratkea |
+
+- **Kuvaileva:**
+  - Alakohtainen taulukko molemmista maista: suhteellinen hinta, volyymituottavuus, tuotos,
+    työlliset ja työllisosuus.
+  - Tunnit työllistä kohden, jos tiedot ovat saatavilla (nama_10_a64_e, THS_HW).
+- **Rajaus:**
+  - Tanskan vientialat ovat pieniä. Muutama yritys voi heiluttaa alan lukuja.
+  - Hajotelma ei kerro, miksi työllisyys tai tuotanto sopeutui eri tavoin.
