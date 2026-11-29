@@ -1,0 +1,122 @@
+name: Turso food aid import
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-foodaid.yml]
+permissions:
+  contents: read
+concurrency: turso-foodaid-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify food-aid observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          tree = ast.parse(pathlib.Path("scripts/selittamaton/build.py").read_text())
+          data = next(node.value for node in tree.body if isinstance(node, ast.Assign)
+                      and isinstance(node.value, ast.Dict)
+                      and {"fead", "survey"} <= {getattr(k, "value", None) for k in node.value.keys})
+          sources = eval(compile(ast.Expression(data), "<repo sources>", "eval"),
+                         {"__builtins__": {}, "RV": "https://www.ruokavirasto.fi/globalassets/"})
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          specs = {
+              "fead": {"persons":("Ilmoitetut avunsaajat","henkilöä"), "tonnes":("Jaettu ruoka","t"),
+                       "points":("Jakelupisteet","lukumäärä"), "share":("Arvioitu osuus kumppanien ruoka-avusta","%")},
+              "survey": {"respondents":("Vastanneet ruoka-aputoimijat","lukumäärä"),
+                         "grew":("Asiakasmäärän kasvusta kertoneet","%"),
+                         "same":("Asiakasmäärän ennallaan pysymisestä kertoneet","%"),
+                         "fell":("Asiakasmäärän laskusta kertoneet","%")}
+          }
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?", "foodaid_hist_tvy_history_food_kg_13")
+          [(group,)] = read(f"SELECT DISTINCT group_key FROM {values} WHERE series_key=? AND value IS NOT NULL",
+                        "foodaid_hist_tvy_history_food_kg_13")
+          writes = []
+          expected = []
+          for kind, measures in specs.items():
+              rows = sources[kind]["rows"]
+              note = sources[kind]["note"]
+              label = "FEAD" if kind == "fead" else "Ruoka-apu.fi"
+              for metric, (name, unit) in measures.items():
+                  key = f"foodaid.{kind}.{metric}"
+                  record = dict(zip(fields, template))
+                  record.update(series_key=key, title=f"{label}: {name}", unit=unit, frequency="annual",
+                                _migration_key=f"20261129:{key}", source_url=rows[0]["src"],
+                                source=label, source_name=label, description=note, notes=note,
+                                meta=json.dumps({"definition":note,"year_basis":"calendar"},ensure_ascii=False))
+                  writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                     *(record[f] for f in fields)))
+                  for row in rows:
+                      value = row.get(metric)
+                      if value is None:
+                          continue
+                      year, url = row["year"], row["src"]
+                      validation = " ".join(filter(None,[note,row.get("partial")]))
+                      expected.append((key,year,value,url))
+                      writes.append(stmt(f"""INSERT INTO {values}
+                          (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                          VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                          ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                          key,group,year,value,url,validation,f"20261129:{key}:{year}",'{"import_batch":"foodaid-20261129"}'))
+          
+          def check(require_all):
+              count = 0
+              for key,year,value,url in expected:
+                  rows = read(f"SELECT value,source_url FROM {values} WHERE series_key=? AND year=? AND group_key IS ?",key,year,group)
+                  if rows:
+                      if len(rows) != 1 or rows[0][0] is None or float(rows[0][0]) != value or rows[0][1] != url:
+                          raise RuntimeError(f"Existing observation differs: {key} {year}")
+                      count += 1
+                  elif require_all:
+                      raise RuntimeError(f"Missing observation: {key} {year}")
+              return count
+          
+          before = check(False)
+          steps = [{"stmt":stmt("BEGIN IMMEDIATE")}]
+          for write in writes:
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+          steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+          steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+          result = pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+          if result["type"] != "ok":
+              raise RuntimeError(result["error"]["message"])
+          batch = result["response"]["result"]
+          if not batch["step_results"][-2] or any(batch["step_errors"]):
+              raise RuntimeError(batch["step_errors"])
+          after = check(True)
+          message = f"Verified {after} food-aid observations ({after-before} added)."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              print(message,file=output)
+          PY
