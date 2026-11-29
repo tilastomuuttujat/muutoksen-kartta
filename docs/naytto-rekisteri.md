@@ -3270,3 +3270,33 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Viikkotunnit eivät sisällä kokonaisia poissaoloviikkoja. Tanskan vuositunteja työvoimatutkimuksesta
     ei ole tässä saatavilla.
   - Eurostatin viikkotunnit on julkaistu 0,1 tunnin tarkkuudella.
+
+## H41: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h41()`).
+- **Poikkeama kirjauksesta:** Eurostatin työvoimatutkimuksen toimialoittaiset tunnit (NACE Rev. 2)
+  alkavat vasta 2008. Vertailu tehtiin siksi vuosille 2008 → 2015 eikä 2007 → 2015. Tilinpidon
+  vertailuluvut lasketaan samalle jaksolle.
+- **T1 Täsmällisyys, todelliset viikkotunnit: tukee.**
+  - Suomi 38,4 → 37,7 (−1,8 log-%), Tanska 36,6 → 36,9 (+0,8); ero −2,7 log-%-yks.
+- **T2 Toisto, tavanomaiset viikkotunnit: ei ratkea.**
+  - Suomi 39,4 → 39,1 (−0,8), Tanska 36,1 → 36,1 (0,0); ero −0,8.
+- **Tila:** ehdokas.
+- **Kuvaileva:**
+  - Tilinpito, teollisuus (C), 2008 → 2015: Suomi −3,7 ja Tanska +3,0 log-% (ero −6,7).
+    Vuosille 2007 → 2015: −5,1 ja +2,3.
+  - Vuoteen 2019 työvoimatutkimuksen ero oli +0,1 sekä todellisissa että tavanomaisissa tunneissa.
+    Molemmat maat olivat 2019 lähes samassa suhteessa vuoteen 2008.
+  - Suomen työvoimatutkimuksen vuositunnit (13at) 2009 → 2015: +6,2 log-%. Vuosi 2009 oli kuitenkin
+    kriisin pohja eikä vertailukelpoinen lähtökohta.
+- **Tulkinta:**
+  - Työvoimatutkimus vahvistaa H36c:n kuvailevan havainnon suunnan kriisijaksolla: Suomen
+    teollisuuden työllisten viikkotunnit vähenivät 2008–2015 Tanskaan verrattuna.
+  - Ero on kuitenkin noin 40 % tilinpidon erosta, ja se hävisi vuoteen 2019 mennessä.
+  - Suomessa todelliset tunnit laskivat tavanomaisia enemmän (todellisten ja tavanomaisten erotus
+    kasvoi 1,0:sta 1,4 tuntiin). Se sopii lyhennettyyn työviikkoon ja osittaisiin lomautuksiin, mutta
+    sitä ei testattu.
+  - H36c:n päätulos ei muutu, koska se perustuu työllisten määrään.
+  - Kokonaisuutena: tuotannon supistuessa Suomen teollisuus piti työllisiä ja lyhensi hieman heidän
+    viikkotuntejaan. Tanska vähensi työllisiä. Tuntien pitkää, vuoteen 2019 jatkunutta laskua
+    työvoimatutkimus ei vahvista.

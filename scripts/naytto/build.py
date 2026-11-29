@@ -3457,6 +3457,43 @@ def h40():
     return {"tests": tests, "predictions": []}
 
 
+def h41():
+    """H41: Tanska-vertailun tunnit työvoimatutkimuksella (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    def lfs(ds):
+        ids, t = eurostat_multi(ds, "geo=FI&geo=DK&nace_r2=C&wstatus=EMP&worktime=TOTAL&age=Y_GE15&sex=T&unit=HR&sinceTimePeriod=2007")
+        return {k[-1]: v for k, v in t.items()}
+    A, U = lfs("lfsa_ewhan2"), lfs("lfsa_ewhun2")
+    ids, t = eurostat_multi("nama_10_a64_e", "geo=FI&geo=DK&nace_r2=C&na_item=EMP_DC&unit=THS_HW&sinceTimePeriod=2007")
+    HW = {k[-1]: v for k, v in t.items()}
+    ids, t = eurostat_multi("nama_10_a64_e", "geo=FI&geo=DK&nace_r2=C&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    PE = {k[-1]: v for k, v in t.items()}
+    meta = json.load(urllib.request.urlopen(PX + "tyti/13at.px", timeout=120))
+    yr, ind, sec, cont = [v["code"] for v in meta["variables"]]
+    _, lf = px("tyti/13at.px", [(yr, [str(y) for y in range(2009, 2020)]), (ind, ["C"]), (sec, ["*"]), (cont, ["vuosityoaika_tyol"])])
+    FIY = {int(dict(zip([yr, ind, sec, cont], k))[yr]): v for k, v in lf.items()}
+    B0 = 2008  # työvoimatutkimuksen NACE Rev. 2 -tunnit alkavat 2008 (kirjattu poikkeama)
+    ch = lambda d, g, y0, y1: math.log(d[g][y1] / d[g][y0])
+    pp = lambda v: round(v * 100, 1)
+    def gap(d, y1):
+        return ch(d, "FI", B0, y1) - ch(d, "DK", B0, y1)
+    def verdict(g):
+        return "tukee" if g < -0.01 else "kumoaa" if g >= 0 else "ei-ratkea"
+    NA = {g: {y: HW[g][y] / PE[g][y] for y in HW[g] if y in PE[g]} for g in ("FI", "DK")}
+    desc = {"y2019": {"actual": pp(gap(A, 2019)), "usual": pp(gap(U, 2019))},
+            "na": {"FI": pp(ch(NA, "FI", B0, 2015)), "DK": pp(ch(NA, "DK", B0, 2015))}, "na0715": {"FI": pp(ch(NA, "FI", 2007, 2015)), "DK": pp(ch(NA, "DK", 2007, 2015))},
+            "fiAnnual0915": pp(math.log(FIY[2015] / FIY[2009])), "fiAnnual": sorted([y, round(v)] for y, v in FIY.items())}
+    def test(d, label, tid, design):
+        g = gap(d, 2015)
+        return {"id": tid, "design": design, "result": verdict(g), "date": today,
+                "summary": f"Teollisuus 2008 → 2015, {label}: Suomi {d['FI'][B0]:.1f} → {d['FI'][2015]:.1f} ({pp(ch(d, 'FI', B0, 2015)):+.1f} log-%), Tanska {d['DK'][B0]:.1f} → {d['DK'][2015]:.1f} ({pp(ch(d, 'DK', B0, 2015)):+.1f}); ero {pp(g):+.1f} log-%-yks.",
+                "detail": {"fi": [d["FI"][B0], d["FI"][2015]], "dk": [d["DK"][B0], d["DK"][2015]], "gap": pp(g),
+                           "series": {g_: sorted([y, v] for y, v in d[g_].items() if 2008 <= y <= 2024) for g_ in ("FI", "DK")}}}
+    tests = [test(A, "todelliset viikkotunnit", "todelliset", "tasmallisyys"), test(U, "tavanomaiset viikkotunnit", "tavanomaiset", "toisto")]
+    tests[0]["detail"]["desc"] = desc
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3500,6 +3537,7 @@ def main():
     out["hypotheses"]["h38"], out["hypotheses"]["h38b"], out["hypotheses"]["h38c"] = h38()
     out["hypotheses"]["h39"], out["hypotheses"]["h39b"], out["hypotheses"]["h39c"] = h39()
     out["hypotheses"]["h40"] = h40()
+    out["hypotheses"]["h41"] = h41()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

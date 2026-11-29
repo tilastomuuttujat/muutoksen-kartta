@@ -846,6 +846,17 @@ describe("pilot results", () => {
     expect([Math.min(...gaps), Math.max(...gaps)]).toEqual([114, 218]);
     expect(statusOfHypothesis(hypothesis("h40")!)).toBe("ehdokas");
   });
+  it("H41 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h41.tests as unknown as { result: string; detail: { fi: number[]; dk: number[]; gap: number; desc?: { y2019: { actual: number; usual: number }; na: Record<string, number>; na0715: Record<string, number>; fiAnnual0915: number } } }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);
+    expect([a!.detail.fi, a!.detail.dk, a!.detail.gap]).toEqual([[38.4, 37.7], [36.6, 36.9], -2.7]);
+    expect([b!.detail.fi, b!.detail.dk, b!.detail.gap]).toEqual([[39.4, 39.1], [36.1, 36.1], -0.8]);
+    const d = a!.detail.desc!;
+    expect([d.na["FI"], d.na["DK"], d.na0715["FI"], d.na0715["DK"], d.y2019.actual, d.y2019.usual, d.fiAnnual0915]).toEqual([-3.7, 3.0, -5.1, 2.3, 0.1, 0.1, 6.2]);
+    expect(Math.round((a!.detail.gap / (d.na["FI"]! - d.na["DK"]!)) * 100)).toBe(40);
+    expect([Math.round((b!.detail.fi[0]! - a!.detail.fi[0]!) * 10) / 10, Math.round((b!.detail.fi[1]! - a!.detail.fi[1]!) * 10) / 10]).toEqual([1.0, 1.4]);
+    expect(statusOfHypothesis(hypothesis("h41")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
