@@ -1,0 +1,168 @@
+name: Turso naytto-statfin
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-naytto-statfin.yml]
+permissions:
+  contents: read
+concurrency: turso-naytto-statfin-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          from urllib.parse import urlencode
+          from collections import defaultdict
+          def eurostat(dataset, filters):
+              url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urlencode(filters,doseq=True)
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  d=json.load(response)
+              cats=[{v:k for k,v in d["dimension"][dim]["category"]["index"].items()} for dim in d["id"]]
+              for i,v in d.get("value",{}).items():
+                  p=int(i)
+                  coords=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      p,index=divmod(p,size)
+                      coords.append(cat[index])
+                  yield dict(zip(d["id"],reversed(coords))),v,url,d.get("status",{}).get(i)
+          import math
+          specs={}
+          PX="https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/"
+          def get(table):
+              with urllib.request.urlopen(PX+table,timeout=120) as response:
+                  return json.load(response)["variables"]
+          def statfin(table, selections):
+              body={"query":[{"code":d,"selection":{"filter":"item","values":v}} for d,v in selections],
+                    "response":{"format":"json-stat2"}}
+              request=urllib.request.Request(PX+table,json.dumps(body).encode(),{"Content-Type":"application/json"})
+              with urllib.request.urlopen(request,timeout=120) as response:
+                  d=json.load(response)
+              cats=[{v:k for k,v in d["dimension"][dim]["category"]["index"].items()} for dim in d["id"]]
+              for pos,value in enumerate(d["value"]):
+                  if value is None:
+                      continue
+                  coords=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      pos,i=divmod(pos,size)
+                      coords.append(cat[i])
+                  yield dict(zip(d["id"],reversed(coords))),value
+          def link(domain,table):
+              return f"https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__{domain}/statfin_{domain}_pxt_{table}.px/"
+          table="tyti/13at.px"
+          variables=get(table)
+          yr,ind,sex,item=[v["code"] for v in variables]
+          periods=[y for y in variables[0]["values"] if y.isdigit() and 2009<=int(y)<=2025]
+          for row,v in statfin(table,[(yr,periods),(ind,["SSS","C"]),(sex,variables[2]["values"]),(item,["vuosityoaika_tyol"])]):
+              code=row[ind].lower()
+              sex_values=variables[2]["values"]
+              sex_label=variables[2]["valueTexts"][sex_values.index(row[sex])]
+              key=f"statfin.tyti.13at.vuosityoaika_tyol.{code}.{row[sex].lower()}"
+              title=f"Työllisten tehty vuosityöaika, työvoimatutkimus · {row[ind]} · {sex_label}"
+              specs.setdefault(key,(title,"tuntia työllistä kohden",[],"annual"))[2].append(("FI",int(row[yr]),v,link("tyti","13at"),None))
+          table="tyonv/12tj.px"
+          area,occ,kind,month,item=[v["code"] for v in get(table)]
+          meta={v["code"]:v for v in get(table)}
+          occs=[c for c in meta[occ]["values"] if c[:2] in ("72","73","74","75","81","82") and len(c)==4]
+          months=[m for m in meta[month]["values"] if "2009"<=m[:4]<="2019"]
+          for i in range(0,len(occs),40):
+              for row,v in statfin(table,[(area,["SSS"]),(occ,occs[i:i+40]),(kind,["03","04"]),(month,months),(item,["HAKIJALOPUSSA"])]):
+                  month_code=row[month]
+                  category=row[kind]
+                  key=f"statfin.tyonv.12tj.hakijalopussa.{category}"
+                  label=meta[kind]["valueTexts"][meta[kind]["values"].index(category)]
+                  title=f"{label} kuukauden lopussa · ammatit 72–75 ja 81–82"
+                  specs.setdefault(key,(title,"henkilöä",[],"monthly"))[2].append(
+                      (f"FI:{month_code[4:]}:{row[occ]}",int(month_code[:4]),v,link("tyonv","12tj"),None))
+          assert any(s[3]=="monthly" for s in specs.values()) and any(s[3]=="annual" for s in specs.values())
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          writes,expected=[],[]
+          for key,(title,unit,rows,frequency) in specs.items():
+              identities={(g,y) for g,y,*_ in rows}
+              if len(identities)!=len(rows):
+                  raise RuntimeError(f'Duplicate source dimensions: {key}')
+              url=rows[0][3]
+              note="Havainnon ryhmätunniste sisältää maan ja tarvittaessa neljänneksen tai kuukauden ja ammattikoodin."
+              record=dict(zip(fields,template))
+              record.update(series_key=key,title=title,unit=unit,geography="Finland",frequency=frequency,
+                            _migration_key=f"20261129:{key}",source_url=url,source="StatFin",source_name="StatFin",
+                            description=note,notes=note,meta=json.dumps({"definition":note,"year_basis":"calendar"}))
+              writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                 *(record[f] for f in fields)))
+              existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
+              for group,year,value,url,flag in rows:
+                  if (group,year) in existing:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
+                      continue
+                  validation=note+(f" Eurostat: {flag}." if flag else "")
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,url,validation,f"20261129:{key}:{group}:{year}",'{"import_batch":"naytto-statfin-20261129"}'))
+          
+          def check():
+              verified=0
+              for key in specs:
+                  actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
+                  for k,group,year,value,url in expected:
+                      if k!=key:
+                          continue
+                      v,u=actual[group,year]
+                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or u!=url:
+                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
+                      verified+=1
+              return verified
+          
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          message=f"Verified {check()} new observations across {len(specs)} source series."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
+              print(message,file=output)
+          PY
