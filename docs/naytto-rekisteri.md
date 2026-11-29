@@ -2255,3 +2255,58 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Verotus ja tulonsiirrot pikemminkin tasoittivat eroa kuin kasvattivat sitä.
   - Omaisuustulojen ero on toiseksi suurin. Se liittyy osin Ruotsin asuntovarallisuuteen ja
     korkoihin, eikä sitä ole tutkittu.
+
+## H30. Reaalipalkat polkivat paikallaan, koska tuottavuus ei kasvanut
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H29c:lle: reaalipalkka palkansaajaa kohden nousi
+  2007–2015 Suomessa 1,5 % ja Ruotsissa 12 %.
+- **Väite:** ero johtui pääosin työn tuottavuuden hitaasta kasvusta.
+- **Aineisto:** Eurostat, molemmat maat kansallisessa valuutassa.
+  - nama_10_gdp: BKT volyymina (B1GQ, CLV15_MNAC), BKT:n hintaindeksi (B1GQ, PD15_NAC),
+    palkansaajakorvaukset (D1, CP_MNAC), BKT käyvin hinnoin (B1GQ, CP_MNAC) ja kotitalouksien
+    kulutuksen hintaindeksi (P31_S14, PD15_NAC).
+  - nama_10_pe: työlliset (EMP_DC) ja palkansaajat (SAL_DC), henkilöitä.
+- **Identiteetti** (palkka palkansaajaa kohden kulutushinnoin):
+  - ln(W / Pc) = ln(Y / E) + ln(D1 / (Py·Y)) + ln(Py / Pc) + ln(E / S).
+  - W = D1 / S; Y = BKT:n volyymi; Py = BKT:n hintaindeksi; Pc = kulutuksen hintaindeksi;
+    E = työlliset; S = palkansaajat.
+  - Osat: tuottavuus, palkkojen osuus BKT:sta, hintakiila ja työllisten rakenne.
+  - Muutokset 2007 → loppuvuosi log-eroina; ero = Suomi − Ruotsi. Osan osuus = osan ero /
+    reaalipalkan ero.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Tuottavuuden osuus reaalipalkan erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos reaalipalkan ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H30b. Reaalipalkat jäivät jälkeen tuottavuudesta (palkkamaltti)
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys: kustannuskilpailukyvyn
+  palauttaminen pakotti palkat jäämään tuottavuuden kehityksestä, jolloin palkkojen osuus BKT:sta
+  laski Suomessa suhteessa Ruotsiin.
+- **Aineisto ja identiteetti:** kuten H30; osa = palkkojen osuus BKT:sta.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Palkkaosuuden osuus reaalipalkan erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %, mukaan lukien negatiivinen osuus eli palkkaosuus nousi Suomessa suhteessa Ruotsiin. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H30c. Kuluttajahinnat nousivat tuottajahintoja nopeammin (hintakiila)
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys: sama palkka osti Suomessa
+  vähemmän, koska kulutuksen hinnat nousivat BKT:n hintoja nopeammin. Syynä voi olla
+  vaihtosuhteen heikkeneminen (Nokian ja paperin vientihinnat) tai kulutusverojen korotukset.
+- **Aineisto ja identiteetti:** kuten H30; osa = ln(Py / Pc).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Hintakiilan osuus reaalipalkan erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+- **Kuvaileva:**
+  - Vaihtosuhde eli viennin ja tuonnin hintaindeksien suhde (P6 ja P7, PD15_NAC).
+  - Tehdyt työtunnit työllistä kohden (nama_10_a10_e, EMP_DC, THS_HW, TOTAL).
+  - Tuottavuuden muutos ilman elektroniikkaa ja paperia H26:n kirjanpidolla.
+- **Rajaus:**
+  - Identiteetti kertoo, mistä osista ero koostuu, ei syy-yhteyttä.
+  - Tuottavuuden hidas kasvu voi itsekin seurata kysynnän heikkoutta (vajaakäyttö).
