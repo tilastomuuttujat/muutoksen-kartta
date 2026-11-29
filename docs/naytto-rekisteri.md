@@ -3241,3 +3241,32 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - **H30, H31 ja H32:** tuottavuus laskettiin työllistä kohden eikä tuntia kohden, joten niihin
     tämä ei vaikuta. H30:n kuvaileva huomio lyhentyneistä työtunneista (−3,2 %) perustuu
     tilinpitoon ja on epävarma.
+
+## H41. Suomen teollisuuden työtunnit vähenivät Tanskaa enemmän myös työvoimatutkimuksessa
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. H36c:n kuvaileva osa toistetaan työvoimatutkimuksen
+  tunneilla, koska H40:n mukaan tilinpidon teollisuuden tunnit eivät vastaa työvoimatutkimusta.
+  - H36c:n kuvailevan osan luvut (tilinpito, 11 vientialaa, 2007 → 2015): tunnit työllistä kohden
+    Suomi −4,2 % ja Tanska +2,0 %.
+- **Väite:** Suomen teollisuuden työllisten tunnit vähenivät 2007–2015 Tanskaa enemmän myös
+  työvoimatutkimuksessa.
+- **Aineistorajoite:** Eurostatin työvoimatutkimuksen tuntitaulut ovat vertailukelpoisina molemmista
+  maista vain toimialaluokan tasolla. Siksi vertailu koskee koko teollisuutta (C) eikä 11 vientialaa.
+- **Aineisto:** Eurostat lfsa_ewhan2 (todelliset viikkotunnit töissä olleilla) ja lfsa_ewhun2
+  (tavanomaiset viikkotunnit). Kaikki työlliset (EMP), kaikki työaikamuodot (TOTAL), ikä 15+,
+  molemmat sukupuolet, teollisuus C.
+- **Mittari:** Δln viikkotunnit 2007 → 2015, Suomi − Tanska.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Todelliset viikkotunnit | Tukee: ero < −1 log-%-yks. Kumoaa: ero ≥ 0. Muuten: ei ratkea |
+| T2 Toisto | Tavanomaiset viikkotunnit | Kuten T1 |
+
+- **Kuvaileva:**
+  - Sama vuosille 2007 → 2019.
+  - Suomen työvoimatutkimuksen vuositunnit teollisuudessa (StatFin 13at, 2009 → 2015).
+  - Tilinpidon teollisuuden (C) tunnit työllistä kohden molemmissa maissa samalle jaksolle.
+- **Rajaus:**
+  - Viikkotunnit eivät sisällä kokonaisia poissaoloviikkoja. Tanskan vuositunteja työvoimatutkimuksesta
+    ei ole tässä saatavilla.
+  - Eurostatin viikkotunnit on julkaistu 0,1 tunnin tarkkuudella.
