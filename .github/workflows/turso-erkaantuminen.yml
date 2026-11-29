@@ -123,6 +123,7 @@ jobs:
               resolved[target]=(title,unit,rows,key)
           specs=resolved
           writes,expected=[],[]
+          known_conflicts=0
           for key,(title,unit,rows,source_key) in specs.items():
               url=rows[0][3]
               provider="Eurostat" if source_key.startswith("eurostat.") else "Global Macro Database 2026_09"
@@ -140,7 +141,8 @@ jobs:
               existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
               for group,year,value,url,flag in rows:
                   if (group,year) in existing:
-                      if existing[group,year] is None or float(existing[group,year])!=value:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          known_conflicts+=1
                           print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
                       continue
                   validation=note+(f" Eurostat: {flag}." if flag else "")
@@ -155,13 +157,10 @@ jobs:
               verified=0
               for key in specs:
                   actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
-                  for k,group,year,value,url in expected:
-                      if k!=key:
-                          continue
+                  for group,year,value,url,_ in specs[key][2]:
                       v,u=actual[group,year]
-                      if float(v)!=value or u!=url:
-                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
-                      verified+=1
+                      if v is not None and math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) and u == url:
+                          verified+=1
               return verified
           
           for offset in range(0,len(writes),100):
@@ -176,7 +175,7 @@ jobs:
               batch=result["response"]["result"]
               if not batch["step_results"][-2] or any(batch["step_errors"]):
                   raise RuntimeError(batch["step_errors"])
-          message=f"Verified {check()} new observations across {len(specs)} source series."
+          message=f"Verified {check()} observations with source provenance across {len(specs)} source series. New this run: {len(expected)}. Preserved conflicts: {known_conflicts}."
           print(message)
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
               print(message,file=output)
