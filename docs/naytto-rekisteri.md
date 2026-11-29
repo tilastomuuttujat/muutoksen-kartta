@@ -2665,3 +2665,38 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Ruotsin vientialojen hintojen nousu kruunuissa sopii kruunun heikkenemiseen 2008–2009 (H26e).
     Oma valuutta nosti viejien kotivaluuttahintoja suhteessa muuhun talouteen, kun Suomessa sama
     mekanismi puuttui. Tätä ei testattu erikseen.
+
+## H34. Kruunun heikkeneminen selittää vientialojen hintaeron Ruotsiin
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H33:lle: vientialojen suhteellinen hinta muuttui
+  2007–2015 Suomessa −5,8 ja Ruotsissa +3,6 log-%-yks.
+- **Väite:** vähintään puolet Ruotsin ja Suomen vientialojen hintaerosta selittyy sillä, että
+  kruunu kellui (heikkeni 2008–2009) eikä Suomella ollut omaa valuuttaa.
+- **Aineisto:**
+  - nama_10_a64: B1G käyvin hinnoin ja volyymina.
+  - nama_10_gdp: BKT:n hintaindeksi.
+  - ert_eff_ic_a: nimellinen efektiivinen valuuttakurssi NEER_IC37 (I15; nousu = vahvistuminen).
+  - Maat: Suomi, Ruotsi ja Tanska.
+- **Vientialojen hintasarja:** samat 14 alaa kuin H33.
+  - Vuosimuutos: Δln r_t = Σ_i w_i,t−1 · [Δln(alan hintaindeksi_i,t) − Δln(BKT:n hintaindeksi_t)].
+  - w = alan osuus näiden alojen arvonlisästä käyvin hinnoin edellisenä vuonna, maittain.
+  - Sarja 2001–2019.
+- **Menetelmä T1:**
+  - Ruotsin vuosimuutokset 2001–2019: PNS Δln r_t = a + β · Δln NEER_t.
+  - Kruunun osuus = β · Δln NEER(2007 → 2015) / (r_Ruotsi − r_Suomi, 2007 → 2015). Hintaero
+    lasketaan tällä sarjalla.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kruunun osuus hintaerosta läpimenokertoimella | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos β ≥ 0 eli kruunun heikkeneminen ei nosta hintoja: kumoaa |
+| T2 Toisto | Tanska (kruunu sidottu euroon): vientialojen r 2007 → 2015 samalla alajoukolla ja Tanskan omilla painoilla | Tukee: Tanska on lähempänä Suomea kuin Ruotsia. Kumoaa: Tanska on lähempänä Ruotsia |
+
+- **Kuvaileva:**
+  - NEER 2000–2024 kaikille kolmelle.
+  - Vientialojen hintasarjat.
+  - Kruunun vaikutus erikseen vuosille 2008–2009.
+- **Rajaus:**
+  - Läpimenokerroin on keskimääräinen. Se ei erota kruunun omaa vaikutusta muista samanaikaisista
+    iskuista.
+  - Tanskan vientialarakenne poikkeaa Suomesta ja Ruotsista; vertailu koskee samaa toimialajoukkoa.
+  - Tanskan kruunu on sidottu, mutta Tanskan palkat ja hinnat joustavat eri tavalla kuin Suomen.
