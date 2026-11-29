@@ -2033,3 +2033,61 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     tutkimustyötä (rajaus).
   - Kaupassa ja kuljetuksessa ero voi osin seurata viennin ja teollisuuden heikkoutta.
   - Kirjanpito ei erota kysynnän heikkoutta ja vientialojen kerrannaisvaikutusta.
+
+## H28. Palvelujen kasvuero Ruotsiin seurasi viennin heikkoutta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H27b:lle: palvelujen ero Ruotsiin näkyi sekä
+  kotimarkkina-aloilla että informaatio- ja asiantuntijapalveluissa. Oliko se viennin
+  kerrannaisvaikutusta vai kotimaisen kysynnän heikkoutta?
+- **Väite:** palvelujen kasvuero Ruotsiin syntyi pääosin siitä, että vienti, joka käyttää
+  palveluja välituotteina, kasvoi Suomessa heikosti.
+- **Aineisto:**
+  - Panos–tuotostaulukot vuodelta 2015 kotimaisille virroille (DOM), kansallisessa valuutassa:
+    Suomi naio_10_cp1750 (toimiala × toimiala), Ruotsi naio_10_cp1700 (tuote × tuote). Ruotsin
+    taulukot alkavat vasta 2015, joten aikasarjaa ei voi käyttää.
+  - Loppukäytön volyymit: nama_10_gdp, CLV15_MNAC. Erät: vienti P6, kotitaloudet ja
+    voittoa tavoittelemattomat yhteisöt P31_S14 ja P31_S15, julkinen kulutus P3_S13,
+    kiinteät investoinnit P51G sekä varastot P52 ja P53.
+- **Menetelmä (kysyntäpuolen hajotelma):**
+  - Leontief: A = välituotekäyttö / tuotos; L = (I − A)⁻¹; arvonlisäkerroin v_j = B1G_j / P1_j.
+  - Palvelujen arvonlisäkerroin erälle k: m_k = palvelutoimialojen (G–T) v'·L·f_k / f_k:n
+    kokonaismäärä vuonna 2015. Tässä f_k on erän kotimainen toimitus tuotteittain tai
+    toimialoittain.
+  - Palvelujen arvonlisän muutos, jonka erä k synnyttää: m_k × (f_k,loppu − f_k,2007), vuoden 2015
+    hinnoin. Tulos suhteutetaan koko arvonlisään 2007 (CLV15), jolloin yksikkö on sama kuin
+    H27:ssä (%-yks.).
+  - Ero = Suomi − Ruotsi erittäin. Viennin osuus = viennin ero / kaikkien erien erojen summa.
+  - Malli olettaa vuoden 2015 rakenteen koko jaksolle.
+  - Ennustettua palvelujen eroa verrataan H27:n toteutuneeseen palvelujen eroon (G–T), ja
+    sovite raportoidaan.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Viennin osuus ennustetusta palvelujen erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos ennustettu ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H28b. Palvelujen kasvuero Ruotsiin seurasi kotimaisen kysynnän heikkoutta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H28:lle.
+- **Väite:** palvelujen ero syntyi pääosin kotimaisesta kysynnästä, eli kotitalouksien ja
+  julkisesta kulutuksesta, investoinneista ja varastoista.
+- **Aineisto ja menetelmä:** kuten H28; osuus = kotimaisten erien erojen summa / kaikkien erien
+  erojen summa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kotimaisen kysynnän osuus 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+- **Kuvaileva:**
+  - Erät erikseen: kotitaloudet, julkinen kulutus, investoinnit.
+  - Herkkyys: Suomen kertoimet vuoden 2010 taulukosta.
+  - Nokia-tarkistus: H27:n J- ja M–N-erojen jako A64-tason toimialoihin (J58–J63, M69–M75, N77–N82)
+    nama_10_a64:stä. Siitä näkyy, osuuko ero tutkimukseen ja kehitykseen (M72) ja ohjelmointiin
+    (J62–J63).
+- **Rajaus:**
+  - Kiinteät kertoimet eivät huomioi rakenteen muutosta.
+  - Suomen ja Ruotsin taulukot ovat eri tyyppiä (toimiala- ja tuotepohjainen). Herkkyystarkastelu
+    ja sovite kertovat, kuinka paljon tämä vaikuttaa.
+  - Kotimainen kysyntä voi itsekin heiketä viennin takia (tulot ja työllisyys). Hajotelma kertoo
+    välittömän kanavan, ei koko kerrannaisketjua.
