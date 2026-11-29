@@ -3511,3 +3511,56 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
       palkkatuloihin enemmän kuin etuuksiin (ei testattu).
     - 2015–2024 pienituloisimman kymmenyksen reaalitulo ei kasvanut lainkaan (−0,1), kun mediaani
       kasvoi 3,6 %. Ajoitus sopii etuuksien jäädytyksiin ja leikkauksiin, mutta sitä ei testattu.
+
+## H44. Pienituloisimpien tulojen pysähtyminen 2015–2024 seurasi perusturvan tasoa
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H43b:lle: pienituloisimman kymmenyksen (P10)
+  reaalitulo ei kasvanut vuosina 2015–2024 (−0,1 %), kun mediaani kasvoi 3,6 %.
+- **Väite:** pysähtyminen seurasi perusturvaetuuksien tasosta (indeksijäädytykset 2016–2019,
+  leikkaukset 2024). Kokonaan perusturvan varassa olevien tulot jäivät 2015–2024 muista enemmän
+  jälkeen kuin 2010–2015.
+- **Aineisto:** StatFin 15bu: käytettävissä oleva rahatulo kulutusyksikköä kohden, keskiarvo
+  (tjt-ekvikturaha_mean).
+  - Ryhmät: "Kokonaan perusturvan varassa" ja koko asuntoväestö.
+  - Vertailu koko asuntoväestön mediaaniin (tjt-ekvikturaha_med).
+  - Kaikki iät, molemmat sukupuolet, kaikki tulolähteet.
+- **Hintataso:** taulukot oletetaan kiinteähintaisiksi, kuten 11x3 (H43).
+  - Tarkistus: koko asuntoväestön mediaanin muutos 2015 → 2024 15bu:ssa ja 11x3:ssa saa erota
+    enintään 1 log-%-yks.
+  - Jos ero on suurempi, kuvailevat tasoluvut merkitään epävarmoiksi. Testit perustuvat
+    suhteisiin.
+- **Mittari:** e = Δln(perusturvan varassa olevien keskitulo) − Δln(koko väestön mediaani).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | e 2015 → 2024 | Tukee: ≤ −5 log-%-yks. Kumoaa: ≥ 0. Muuten: ei ratkea |
+| T2 Ajoitus | e:n vuosikeskiarvo 2015–2024 miinus 2010–2015 | Tukee: < −0,3 %-yks. vuodessa. Kumoaa: ≥ 0. Muuten: ei ratkea |
+
+## H44b. Pienituloisimman kymmenyksen tulojen pysähtyminen johtui tulonsiirroista
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** pienituloisimman kymmenyksen käytettävissä olevien tulojen pysähtyminen 2015–2024
+  johtui saaduista tulonsiirroista eikä palkka- tai yrittäjätuloista.
+- **Aineisto:** StatFin 128c, tulokymmenys I.
+  - Asuntokuntaa kohden: tuotannontekijätulot (tuotektu), saadut tulonsiirrot (saatusi),
+    maksetut tulonsiirrot (makstu) ja käytettävissä oleva rahatulo (kturaha).
+  - Jaetaan kulutusyksiköillä (modoecd_mean).
+  - Vertailukymmenys: V.
+- **Hajotelma:** erän kontribuutio = Δ(erä / kulutusyksikkö) / (käytettävissä oleva rahatulo /
+  kulutusyksikkö, 2015). Maksetut tulonsiirrot miinusmerkkisinä.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kymmenys I, 2015 → 2024 | Tukee: tulonsiirtojen kontribuutio ≤ 0 ja pienempi kuin tuotannontekijätulojen. Kumoaa: tulonsiirtojen kontribuutio > 0 ja vähintään yhtä suuri kuin tuotannontekijätulojen. Muuten: ei ratkea |
+| T2 Toisto | Ero kymmeneen V: (I:n tulonsiirtokontribuutio − V:n) vs. (I:n tuotannontekijätulokontribuutio − V:n) | Tukee: tulonsiirtojen ero on negatiivisempi. Kumoaa: tuotannontekijätulojen ero on negatiivisempi. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Tulonsiirrot lajeittain kymmenyksessä I: työttömyysturva, asumisen tuet, lapsiperheiden
+    etuudet, vanhuuden turva ja muu toimeentuloturva.
+  - Jakso 2010–2015 vertailuna.
+- **Rajaus:**
+  - Kymmenykset muodostetaan joka vuosi uudelleen, joten kymmenyksen I kokoonpano muuttuu
+    (esimerkiksi opiskelijat, eläkeläiset ja maahanmuuttajat).
+  - Väite koskee keskiarvoja eikä yksittäisiä kotitalouksia.
+  - Etuuspäätöksiä (jäädytykset ja leikkaukset) ei mitata suoraan. Testi kertoo, mistä tuloerästä
+    pysähtyminen syntyi.
