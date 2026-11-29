@@ -1,0 +1,165 @@
+name: Turso naytto-eurostat
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-naytto-eurostat.yml]
+permissions:
+  contents: read
+concurrency: turso-naytto-eurostat-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          from urllib.parse import urlencode
+          from collections import defaultdict
+          def eurostat(dataset, filters):
+              url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urlencode(filters,doseq=True)
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  d=json.load(response)
+              cats=[{v:k for k,v in d["dimension"][dim]["category"]["index"].items()} for dim in d["id"]]
+              for i,v in d.get("value",{}).items():
+                  p=int(i)
+                  coords=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      p,index=divmod(p,size)
+                      coords.append(cat[index])
+                  yield dict(zip(d["id"],reversed(coords))),v,url,d.get("status",{}).get(i)
+          import math
+          specs={}
+          nordics=["FI","SE","DK"]
+          wide="AT BE DE EE EL ES FR IE IT LT LU LV MT NL PT SI CY BG UK PL CZ HU RO NO IS FI SE DK".split()
+          branches="A02 C13-C15 C16 C22 C24 C25 C27 C28 C29 C30 H51".split()
+          def add(dataset, filters, title, unit, dimensions=(), key_prefix=None):
+              code=key_prefix or dataset
+              count=0
+              for coords,value,url,flag in eurostat(dataset,filters):
+                  time=coords["time"]
+                  if not 1850<=int(time[:4])<=2025:
+                      continue
+                  suffix=".".join(coords[dim].lower() for dim in dimensions)
+                  key=f"eurostat.{code}"+("."+suffix if suffix else "")
+                  period=time.replace("-","")[4:]
+                  group=coords["geo"]+(":"+period if period else "")
+                  freq="quarterly" if "Q" in period else "annual"
+                  label=title+(" · "+"/".join(coords[dim] for dim in dimensions) if dimensions else "")
+                  item=specs.setdefault(key,(label,unit,[],freq))
+                  item[2].append((group,int(time[:4]),value,url,flag))
+                  count+=1
+              print(f"{dataset}: {count} source observations")
+          for ds,title in [("lfsa_ewhan2","Toteutuneet viikkotyötunnit"),("lfsa_ewhun2","Tavanomaiset viikkotyötunnit")]:
+              add(ds,{"geo":nordics,"nace_r2":["C","TOTAL"],"wstatus":"EMP","age":"Y_GE15","sex":"T","unit":"HR","sinceTimePeriod":2007},title,"tuntia viikossa",("nace_r2","worktime"))
+          add("lfsq_epgan2",{"geo":nordics,"nace_r2":"C","age":"Y_GE15","sex":"T","unit":"THS_PER","sinceTimePeriod":2007},"Teollisuuden työlliset, työvoimatutkimus","1 000 henkilöä",("nace_r2",))
+          add("lfsq_egan",{"geo":nordics,"age":"Y20-64","sex":"T","citizen":"TOTAL","unit":"THS_PER","sinceTimePeriod":2007},"Työlliset 20–64, työvoimatutkimus","1 000 henkilöä",key_prefix="lfsq_egan.y20_64")
+          add("lfsi_abs_q_h",{"geo":nordics,"age":"Y20-64","sex":"T","s_adj":"NSA","unit":"THS","sinceTimePeriod":2007},"Työstä koko viikon poissa olleet, 20–64","1 000 henkilöä",("reason",),"lfsi_abs_q_h.y20_64")
+          for ds in ["nama_10_a64_e","nama_10_a10_e"]:
+              add(ds,{"geo":nordics,"nace_r2":["TOTAL","C"],"na_item":"EMP_DC","unit":"THS_HW","sinceTimePeriod":2007},"Tehdyt työtunnit, kansantalouden tilinpito","1 000 tuntia",("nace_r2",),ds+".ths_hw")
+          add("nama_10_a10_e",{"geo":nordics,"nace_r2":["TOTAL","C"],"na_item":"EMP_DC","unit":"THS_PER","sinceTimePeriod":2007},"Työlliset, kansantalouden tilinpito","1 000 henkilöä",("nace_r2",),"nama_10_a10_e.ths_per")
+          for unit,title in [("PD15_NAC","Hintaindeksi"),("CLV15_MNAC","Reaalinen BKT"),("CP_MNAC","Nimellinen BKT")]:
+              add("nama_10_gdp",{"geo":nordics,"na_item":["P31_S14","P6","P7"] if unit=="PD15_NAC" else "B1GQ","unit":unit,"sinceTimePeriod":2007},title,"2015=100" if unit=="PD15_NAC" else "milj. kansallista valuuttaa",("na_item",),"nama_10_gdp."+unit.lower())
+          add("nama_10_pe",{"geo":nordics,"na_item":["EMP_DC","SAL_DC","POP_NC"],"unit":"THS_PER","sinceTimePeriod":2007},"Työllisyys ja väestö, kansantalouden tilinpito","1 000 henkilöä",("na_item",),"nama_10_pe.ths_per")
+          add("nasa_10_nf_tr",{"geo":nordics[:2],"sector":"S14_S15","unit":"CP_MNAC","na_item":"P3 B8G B6G D1 B2A3G D4 D62 D61 D5 D7".split(),"sinceTimePeriod":2007},"Kotitalouksien ja niitä palvelevien yhteisöjen tulotilin erä","milj. kansallista valuuttaa",("na_item","direct"),"nasa_10_nf_tr.s14_s15.cp_mnac")
+          add("nasa_10_f_bs",{"geo":nordics[:2],"sector":"S14_S15","finpos":"LIAB","na_item":"F4","unit":"MIO_NAC","co_nco":"NCO","sinceTimePeriod":2005},"Kotitalouksien ja niitä palvelevien yhteisöjen lainavelat, sulauttamaton","milj. kansallista valuuttaa",key_prefix="nasa_10_f_bs.s14_s15.f4.liab.nco")
+          for i in range(0,len(wide),10):
+              countries=wide[i:i+10]
+              for ds,unit,item,title in [
+                  ("nama_10_a64","CLV15_MNAC","B1G","Reaalinen bruttoarvonlisä"),
+                  ("nama_10_a64","CP_MNAC","B1G","Bruttoarvonlisä käyvin hinnoin"),
+                  ("nama_10_a64_e","THS_PER","EMP_DC","Työlliset, kotimainen käsite")]:
+                  add(ds,{"geo":countries,"nace_r2":branches+(["C","TOTAL"] if "DK" in countries and unit=="THS_PER" else []),"na_item":item,"unit":unit,"sinceTimePeriod":2007},title,
+                      "1 000 henkilöä" if unit=="THS_PER" else "milj. kansallista valuuttaa"+(", 2015" if unit=="CLV15_MNAC" else ""),("nace_r2",),ds+"."+unit.lower())
+              add("nama_10_gdp",{"geo":countries,"na_item":"B1GQ","unit":"PD15_NAC","sinceTimePeriod":2007},"BKT:n hintaindeksi","2015=100",key_prefix="nama_10_gdp.pd15_nac.b1gq")
+              add("ert_eff_ic_a",{"geo":countries,"exch_rt":"NEER_IC37","unit":"I15","sinceTimePeriod":2007},"Nimellinen efektiivinen valuuttakurssi","2015=100",key_prefix="ert_eff_ic_a.neer_ic37")
+          assert len(specs)>40
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          writes,expected=[],[]
+          for key,(title,unit,rows,frequency) in specs.items():
+              identities={(g,y) for g,y,*_ in rows}
+              if len(identities)!=len(rows):
+                  raise RuntimeError(f'Duplicate source dimensions: {key}')
+              url=rows[0][3]
+              note="Havainnon ryhmätunniste sisältää maan ja tarvittaessa neljänneksen tai kuukauden ja ammattikoodin."
+              record=dict(zip(fields,template))
+              record.update(series_key=key,title=title,unit=unit,geography="Europe",frequency=frequency,
+                            _migration_key=f"20261129:{key}",source_url=url,source="Eurostat",source_name="Eurostat",
+                            description=note,notes=note,meta=json.dumps({"definition":note,"year_basis":"calendar"}))
+              writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                 *(record[f] for f in fields)))
+              existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
+              for group,year,value,url,flag in rows:
+                  if (group,year) in existing:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
+                      continue
+                  validation=note+(f" Eurostat: {flag}." if flag else "")
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,url,validation,f"20261129:{key}:{group}:{year}",'{"import_batch":"naytto-eurostat-20261129"}'))
+          
+          def check():
+              verified=0
+              for key in specs:
+                  actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
+                  for k,group,year,value,url in expected:
+                      if k!=key:
+                          continue
+                      v,u=actual[group,year]
+                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or u!=url:
+                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
+                      verified+=1
+              return verified
+          
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          message=f"Verified {check()} new observations across {len(specs)} source series."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
+              print(message,file=output)
+          PY
