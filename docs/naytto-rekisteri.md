@@ -3612,3 +3612,49 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     toimeentulotuen kasvu sopii siihen, että viimesijainen tuki paikkasi muiden etuuksien
     heikkenemistä.
   - Testi ei mittaa etuuspäätöksiä suoraan.
+
+## H45. Perusturvan varassa olevien jälkeen jääminen 2020–2024 johtui pääosin inflaatiosta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H44:lle: kokonaan perusturvan varassa olevien
+  reaalitulot laskivat 2020–2024 11,3 log-%.
+- **Aineistorajoite:** Kelan etuuksien nimellistasoja ja indeksejä ei saatu, koska Kelan
+  palvelimet eivät ole tavoitettavissa tästä ympäristöstä. Osuudet erotetaan vastinlaskelmalla.
+- **Aineisto:**
+  - StatFin 15bu: kokonaan perusturvan varassa olevien käytettävissä oleva rahatulo kulutusyksikköä
+    kohden, keskiarvo, kiinteähintainen.
+  - StatFin 11xc: kuluttajahintaindeksi 2015 = 100, vuosikeskiarvo.
+- **Menetelmä:**
+  - Nimellistulo N_t = reaalitulo_t × KHI_t / KHI_2024. Tilastokeskuksen tulonjakotilaston
+    kiinteät hinnat oletetaan muunnetuiksi kuluttajahintaindeksillä.
+  - Vastine B_t = täysimääräinen indeksointi vuoden viiveellä:
+    B_t = B_{t−1} × KHI_{t−1} / KHI_{t−2}, alkaen jakson alkuvuoden toteutuneesta tasosta.
+    Kansaneläkeindeksi tarkistetaan tammikuussa edellisen vuoden hintakehityksen mukaan.
+  - Reaalimuutos = [Δln B − Δln KHI] (inflaation ja indeksiviiveen osa) + [Δln N − Δln B]
+    (päätösten ja kokoonpanon osa).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Inflaation osan osuus reaalimuutoksesta 2020 → 2024 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos reaalimuutos ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2015 → 2024 | Kuten T1 |
+
+## H45b. Perusturvan varassa olevien jälkeen jääminen johtui pääosin etuuspäätöksistä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H45:lle.
+- **Aineisto ja menetelmä:** kuten H45; osa = päätösten ja kokoonpanon osa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Päätösten ja kokoonpanon osuus 2020 → 2024 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2015 → 2024 | Kuten T1 |
+
+- **Kuvaileva:**
+  - Vuosittaiset osat 2015–2024.
+  - Koko väestön mediaanin reaalimuutos samoilla jaksoilla.
+- **Rajaus:**
+  - Päätösten osaan sisältyvät myös ryhmän kokoonpanon muutos ja etuudet, joita ei tarkisteta
+    kansaneläkeindeksillä. Asumistuki seuraa vuokria, ja toimeentulotuen perusosa on erikseen
+    indeksoitu.
+  - Vuoden 2020 lähtötasoon sisältyvät koronavuoden väliaikaiset ratkaisut, jotka ovat itsekin
+    päätöksiä.
+  - Viiveen yksinkertaistus: todellinen indeksi lasketaan edellisen vuoden kolmannen
+    neljänneksen hinnoista.
