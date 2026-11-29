@@ -358,6 +358,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {(h.id === "h38" || h.id === "h38b" || h.id === "h38c") && <ContribBars highlight={[{ h38: "osa-aikaistuminen", h38b: "poissaoloviikot", h38c: "kokoaikaisten sopimustunnit" }[h.id]!]}
         rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
         caption="Suomen teollisuuden vuositunnit työllistä kohden, muutos osiin jaettuna, log-%-yks." />}
+      {h.id === "h39" && t.id === "lomat" && <LinesChart from={2006} to={2020} event={2011} eventLabel="2011" marks={[2019]} min={0}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, Record<string, [number, number][]>> }).series["FI"]!).filter(([k]) => k !== "yhteensä").map(([k, s]) => ({ label: k, s, main: k === "lomat" }))}
+        caption="Koko viikon poissa olleet syyn mukaan, % 20–64-vuotiaista työllisistä, Suomi (Eurostat lfsi_abs_q_h, neljännesvuosien keskiarvo). Yhteensä 14,8 % (2011) ja 13,6 % (2019)." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

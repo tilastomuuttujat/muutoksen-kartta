@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h31: { tests: Test[]; predictions: Prediction[] }; h31b: { tests: Test[]; predictions: Prediction[] }; h31c: { tests: Test[]; predictions: Prediction[] }; h32: { tests: Test[]; predictions: Prediction[] }; h33: { tests: Test[]; predictions: Prediction[] }; h33b: { tests: Test[]; predictions: Prediction[] }; h34: { tests: Test[]; predictions: Prediction[] }; h35: { tests: Test[]; predictions: Prediction[] }; h36: { tests: Test[]; predictions: Prediction[] }; h36b: { tests: Test[]; predictions: Prediction[] }; h36c: { tests: Test[]; predictions: Prediction[] }; h37: { tests: Test[]; predictions: Prediction[] }; h37b: { tests: Test[]; predictions: Prediction[] }; h38: { tests: Test[]; predictions: Prediction[] }; h38b: { tests: Test[]; predictions: Prediction[] }; h38c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h31: { tests: Test[]; predictions: Prediction[] }; h31b: { tests: Test[]; predictions: Prediction[] }; h31c: { tests: Test[]; predictions: Prediction[] }; h32: { tests: Test[]; predictions: Prediction[] }; h33: { tests: Test[]; predictions: Prediction[] }; h33b: { tests: Test[]; predictions: Prediction[] }; h34: { tests: Test[]; predictions: Prediction[] }; h35: { tests: Test[]; predictions: Prediction[] }; h36: { tests: Test[]; predictions: Prediction[] }; h36b: { tests: Test[]; predictions: Prediction[] }; h36c: { tests: Test[]; predictions: Prediction[] }; h37: { tests: Test[]; predictions: Prediction[] }; h37b: { tests: Test[]; predictions: Prediction[] }; h38: { tests: Test[]; predictions: Prediction[] }; h38b: { tests: Test[]; predictions: Prediction[] }; h38c: { tests: Test[]; predictions: Prediction[] }; h39: { tests: Test[]; predictions: Prediction[] }; h39b: { tests: Test[]; predictions: Prediction[] }; h39c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -996,6 +996,45 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Kumottu. Kokoaikaisten tavanomaiset viikkotunnit pysyivät lähes ennallaan (40,4 → 40,3), ja ne selittävät vain 7–9 % tuntien laskusta. Kilpailukykysopimus lisäsi työaikaa 2017, mutta vaikutus ei näy tavanomaisissa tunneissa.",
     next: "Katso H38b.",
+  },
+  {
+    id: "h39",
+    title: "Poissaoloviikot lisääntyivät, koska lomat pitenivät",
+    claim: "Koko viikon poissaolot lisääntyivät 2011–2019 pääosin lomien vuoksi.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Poissaolon syy on saatavilla vain kaikille työllisille (20–64-vuotiaat), ei toimialoittain. Kilpailevat selitykset ovat H39b (sairaus) ja H39c (lomautukset).",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h39.tests,
+    predictions: [],
+    reading:
+      "Ei ratkea, koska lähtöoletus ei pitänyt: koko viikon poissa olleiden osuus työllisistä laski 14,8 prosentista 13,6 prosenttiin vuosina 2011–2019. Lomia (−0,7 %-yks.) ja sairauspoissaoloja (−0,4) oli vähemmän. Jälkikäteen tarkistettuna johdettu viikkomittari pysyi koko taloudessa vakaana (44,9 viikkoa), mutta laski teollisuudessa (41,8 → 41,0). H38b:n havainto rajoittuu siis teollisuuteen, eikä sen syy selviä koko talouden poissaolotilastosta. Se voi olla teollisuuden omia poissaoloja tai tuntien laskentatavan muutos.",
+    next: "Teollisuuden poissaolot erikseen: työvoimatutkimuksen mikroaineisto tai Tilastokeskuksen erillistaulukko. Tarkista myös, muuttuiko kansantalouden tilinpidon teollisuuden tuntien laskentatapa.",
+  },
+  {
+    id: "h39b",
+    title: "Poissaoloviikot lisääntyivät, koska sairauspoissaolot lisääntyivät",
+    claim: "Koko viikon poissaolot lisääntyivät 2011–2019 pääosin oman sairauden tai vamman vuoksi.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Poissaolon syy on saatavilla vain kaikille työllisille (20–64-vuotiaat), ei toimialoittain.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h39b.tests,
+    predictions: [],
+    reading:
+      "Ei ratkea: poissaolot eivät lisääntyneet. Sairauden vuoksi koko viikon poissa olleiden osuus laski 2,7 prosentista 2,3 prosenttiin vuosina 2011–2019.",
+    next: "Katso H39.",
+  },
+  {
+    id: "h39c",
+    title: "Poissaoloviikot lisääntyivät, koska kokoaikaiset lomautukset lisääntyivät",
+    claim: "Koko viikon poissaolot lisääntyivät 2011–2019 pääosin kokoaikaisten lomautusten vuoksi.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Poissaolon syy on saatavilla vain kaikille työllisille (20–64-vuotiaat), ei toimialoittain.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h39c.tests,
+    predictions: [],
+    reading:
+      "Ei ratkea: poissaolot eivät lisääntyneet. Lomautusten vuoksi koko viikon poissa olleiden osuus pysyi vuosina 2011–2019 lähes ennallaan (0,46 → 0,54 %). Huippu oli 2009 (1,2 %). Teollisuuden osuutta ei voi erottaa tästä aineistosta.",
+    next: "Katso H39.",
   },
   {
     id: "h2",

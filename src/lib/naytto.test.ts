@@ -817,6 +817,24 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h38b")!)).toBe("ehdokas");
     expect(statusOfHypothesis(hypothesis("h38c")!)).toBe("kumottu");
   });
+  it("H39–H39c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: { total: number; rows: { id: string; diff: number }[]; series?: Record<string, Record<string, [number, number][]>>; comparison?: Record<string, { total: number; parts: Record<string, number> }> } };
+    const all = [...(H.h39.tests as unknown as T[]), ...(H.h39b.tests as unknown as T[]), ...(H.h39c.tests as unknown as T[])];
+    expect(all.map((t) => t.result)).toEqual(Array(6).fill("ei-ratkea"));
+    const d = (H.h39.tests[0] as unknown as T).detail;
+    const tot = d.series!["FI"]!["yhteensä"]!; const at = (s: [number, number][], y: number) => s.find((x) => x[0] === y)![1];
+    expect([at(tot, 2011), at(tot, 2019), at(tot, 2008), at(tot, 2015)]).toEqual([14.82, 13.59, 14.55, 13.97]);
+    expect(d.comparison!["FI_2011_2019"]!.parts).toEqual({ lomat: -0.7, sairaus: -0.42, lomautukset: 0.08, "muut syyt": -0.2 });
+    expect(d.comparison!["FI_2008_2015"]!.parts).toEqual({ lomat: 0.27, sairaus: -0.67, lomautukset: 0.13, "muut syyt": -0.3 });
+    expect([d.comparison!["DK_2011_2019"]!.total, d.comparison!["DK_2011_2019"]!.parts["lomat"], d.comparison!["SE_2011_2019"]!.total, d.comparison!["SE_2011_2019"]!.parts["lomat"]]).toEqual([-1.66, -1.11, 0.85, 0.45]);
+    const ill = d.series!["FI"]!["sairaus"]!, lay = d.series!["FI"]!["lomautukset"]!;
+    expect([at(ill, 2011), at(ill, 2019), at(lay, 2011), at(lay, 2019), at(lay, 2009)]).toEqual([2.68, 2.26, 0.46, 0.54, 1.19]);
+    const wk = (d as unknown as { weeks: Record<string, [number, number][]> }).weeks;
+    expect(wk["TOTAL"]!.map((x) => x[1])).toEqual([45.06, 44.91, 44.95, 44.92]);
+    expect(wk["C"]!.map((x) => x[1])).toEqual([41.74, 41.76, 40.95, 41.02]);
+    for (const k of ["h39", "h39b", "h39c"]) expect(statusOfHypothesis(hypothesis(k)!)).toBe("oletus");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

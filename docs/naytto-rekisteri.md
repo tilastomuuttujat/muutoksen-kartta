@@ -3137,3 +3137,31 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Koko talous eikä teollisuus.
   - Mittari laskee vain koko viikon poissaolot.
   - Kausitasoittamattomien neljännesten keskiarvo tasoittaa lomakauden.
+
+## H39, H39b ja H39c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h39()`).
+- **Lähtöehto ei täyttynyt.** Koko viikon poissa olleiden osuus kaikista 20–64-vuotiaista
+  työllisistä ei kasvanut vaan laski:
+  - 14,82 → 13,59 % (2011 → 2019).
+  - 14,55 → 13,97 % (2008 → 2015).
+- **Kaikki kuusi testiä: ei ratkea** (kirjauksen mukaan, kun poissaoloaste ei kasvanut).
+  **Tilat:** oletus.
+- **Syiden muutokset Suomessa 2011 → 2019** (%-yks.): lomat −0,70, sairaus −0,42,
+  lomautukset +0,08 ja muut −0,20.
+- **2008 → 2015:** lomat +0,27, sairaus −0,67, lomautukset +0,13 ja muut −0,30.
+- **Vertailu 2011 → 2019:** Tanska −1,66 (lomat −1,11) ja Ruotsi +0,85 (lomat +0,45).
+- **Jälkikäteinen kuvaileva tarkistus, ei testi:** H38:n johdettu viikkomittari (kansantalouden
+  tilinpidon vuositunnit / työvoimatutkimuksen todelliset viikkotunnit) Suomessa:
+  - Koko talous: 45,1 (2008), 44,9 (2011), 45,0 (2015) ja 44,9 (2019) eli vakaa.
+  - Teollisuus: 41,7, 41,8, 41,0 ja 41,0 eli lasku.
+- **Tulkinta:**
+  - Koko taloudessa kokonaisia poissaoloviikkoja ei tullut lisää, vaan niitä tuli vähemmän: lomia
+    ja sairauspoissaoloja oli vähemmän.
+  - H38b:n havaitsema työssä vietettyjen viikkojen väheneminen rajoittuu teollisuuteen. Sen syy ei
+    selviä koko talouden poissaolotilastosta.
+  - Mahdollisia selityksiä:
+    - teollisuuden omat poissaolot, kuten lomautukset, joita lfsi_abs_q_h ei erittele toimialoittain
+    - kansantalouden tilinpidon teollisuuden tuntien laskentatavan muutos.
+  - H38b:n tulkinta poissaoloviikkoina on siksi epävarma. Se on kirjattu H38:n rajaukseen johdettuna
+    suureena.

@@ -3369,6 +3369,59 @@ def h38():
     return tuple(out)
 
 
+def h39():
+    """H39–H39c: koko viikon poissaolojen syyt (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE")
+    def quarterly(ds, extra):
+        url = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{ds}?{'&'.join(f'geo={g}' for g in G)}&{extra}&format=JSON&lang=en"
+        d = json.load(urllib.request.urlopen(url, timeout=120))
+        ids, size = d["id"], d["size"]
+        cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+        out = {}
+        for pos, v in d["value"].items():
+            p_, idx = int(pos), []
+            for s_ in reversed(size):
+                idx.append(p_ % s_); p_ //= s_
+            idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+            out.setdefault((k["geo"], k.get("reason"), int(k["time"][:4])), []).append(float(v))
+        return out
+    AB = quarterly("lfsi_abs_q_h", "age=Y20-64&sex=T&s_adj=NSA&unit=THS")
+    EM = quarterly("lfsq_egan", "age=Y20-64&sex=T&citizen=TOTAL&unit=THS_PER")
+    REASONS = {"HOL": "lomat", "ILL_DIS_OWN": "sairaus", "LAYOFF": "lomautukset", "OTH": "muut syyt"}
+    def rate(g, r, y):
+        a, e = AB.get((g, r, y)), EM.get((g, None, y))
+        return float(np.mean(a)) / float(np.mean(e)) * 100 if a and e and len(a) == 4 and len(e) == 4 else None
+    series = {g: {REASONS.get(r, "yhteensä"): sorted([y, round(rate(g, r, y), 2)] for y in range(2006, 2021) if rate(g, r, y) is not None) for r in list(REASONS) + ["TOTAL"]} for g in G}
+    def dec(g, y0, y1):
+        tot = rate(g, "TOTAL", y1) - rate(g, "TOTAL", y0)
+        parts = {REASONS[r]: rate(g, r, y1) - rate(g, r, y0) for r in REASONS}
+        return tot, parts
+    R = {(g, y0, y1): dec(g, y0, y1) for g in G for (y0, y1) in ((2011, 2019), (2008, 2015))}
+    def test(reason, y0, y1, tid, design):
+        tot, parts = R[("FI", y0, y1)]
+        sh = parts[reason] / tot if tot > 0 else None
+        res = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        rows = [{"id": k, "label": k[0].upper() + k[1:], "fi": 0, "se": 0, "diff": round(v, 2)} for k, v in sorted(parts.items(), key=lambda kv: kv[1])]
+        return {"id": tid, "design": design, "result": res, "date": today,
+                "summary": f"Kaikki työlliset 20–64 v., {y0} → {y1}: koko viikon poissa olleiden osuus {rate('FI', 'TOTAL', y0):.2f} → {rate('FI', 'TOTAL', y1):.2f} % ({tot:+.2f} %-yks.); {reason} {parts[reason]:+.2f} ({round(sh * 100) if sh is not None else '–'} %)",
+                "detail": {"total": round(tot, 2), "share": round(sh * 100, 1) if sh is not None else None, "rows": rows}}
+    out = []
+    for reason, tid in (("lomat", "lomat"), ("sairaus", "sairaus"), ("lomautukset", "lomautukset")):
+        out.append({"tests": [test(reason, 2011, 2019, tid, "tasmallisyys"), test(reason, 2008, 2015, "toisto", "toisto")], "predictions": []})
+    out[0]["tests"][0]["detail"]["series"] = series
+    # Jälkikäteinen kuvaileva tarkistus (ei testi): H38:n johdettu viikkomittari koko taloudessa ja teollisuudessa
+    def bynace(ds, q):
+        ids, t = eurostat_multi(ds, q); keys = [k for k in ids if k not in ("time", "freq")]; i = keys.index("nace_r2")
+        return {k[i]: v for k, v in t.items()}
+    hw = bynace("nama_10_a10_e", "geo=FI&nace_r2=TOTAL&nace_r2=C&na_item=EMP_DC&unit=THS_HW&sinceTimePeriod=2008")
+    pe = bynace("nama_10_a10_e", "geo=FI&nace_r2=TOTAL&nace_r2=C&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2008")
+    aw = bynace("lfsa_ewhan2", "geo=FI&nace_r2=TOTAL&nace_r2=C&wstatus=EMP&worktime=TOTAL&age=Y_GE15&sex=T&unit=HR&sinceTimePeriod=2008")
+    out[0]["tests"][0]["detail"]["weeks"] = {c: [[y, round(hw[c][y] / pe[c][y] / aw[c][y], 2)] for y in (2008, 2011, 2015, 2019)] for c in ("TOTAL", "C")}
+    out[0]["tests"][0]["detail"]["comparison"] = {f"{g}_{y0}_{y1}": {"total": round(t, 2), "parts": {k: round(v, 2) for k, v in p.items()}} for (g, y0, y1), (t, p) in R.items()}
+    return tuple(out)
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3410,6 +3463,7 @@ def main():
     out["hypotheses"]["h36"], out["hypotheses"]["h36b"], out["hypotheses"]["h36c"] = h36()
     out["hypotheses"]["h37"], out["hypotheses"]["h37b"] = h37()
     out["hypotheses"]["h38"], out["hypotheses"]["h38b"], out["hypotheses"]["h38c"] = h38()
+    out["hypotheses"]["h39"], out["hypotheses"]["h39b"], out["hypotheses"]["h39c"] = h39()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
