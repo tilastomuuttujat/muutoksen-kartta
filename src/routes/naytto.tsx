@@ -403,6 +403,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h47" && <ContribBars highlight={[]}
+        rows={(t.detail as unknown as { rows: { id: string; vFI: number; vDK: number }[] }).rows.map((r) => ({ id: r.id, label: { C: "Teollisuus", F: "Rakentaminen", G: "Kauppa", H: "Kuljetus", I: "Majoitus ja ravitsemus", J: "Informaatio", M: "Asiantuntijapalvelut", N: "Hallinto- ja tukipalvelut" }[r.id] ?? r.id, fi: r.vFI, se: r.vDK, diff: Math.round((r.vDK - r.vFI) * 100) / 100 })).sort((a, b) => a.diff - b.diff)}
+        caption="avointen työpaikkojen aste 2010–2019, Tanska miinus Suomi, %-yks. (negatiivinen = Tanskassa vähemmän avoimia paikkoja)" />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

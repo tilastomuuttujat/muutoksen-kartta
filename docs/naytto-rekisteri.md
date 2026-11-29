@@ -3803,3 +3803,38 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Avoimien paikkojen aste mittaa työvoiman kysyntää, ei sitä, kuka paikat täyttää.
   - Maiden tilastointitavat avoimille paikoille eroavat jonkin verran.
   - Tulos ei kerro instituutioiden (työvoimapalvelut, työttömyysturva) osuutta.
+
+## H47 ja H47b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h47()`).
+- **Poikkeama kirjauksesta:** toimialoja ei ole saatavilla molemmista maista kirjatussa laajuudessa.
+  - Tanska julkaisee avoimet työpaikat vain yksityisiltä aloilta B–N.
+  - Suomelta puuttuvat B kokonaan sekä D, E, K ja L vuoden 2012 jälkeen.
+  - Vertailu rajattiin aloihin, joilta molempien maiden tiedot ovat saatavilla: C, F, G, H, I, J, M ja N.
+  - Vuodelta 2014 tieto puuttuu ainakin yhdeltä alalta, joten jakson vuodet ovat 2010–2013 ja
+    2015–2019. Yrityskokoluokka TOTAL.
+- **Tulos:** avointen työpaikkojen aste kahdeksalla alalla:
+  - Tanska 1,60 % ja Suomi 2,05 %; ero −0,45 %-yks.
+  - Alojen sisäinen −0,41 ja rakenne −0,04.
+  - Tanskassa oli siis vähemmän avoimia työpaikkoja suhteessa täytettyihin kuin Suomessa.
+- **H47 ja H47b: ei ratkea** (kirjauksen mukaan, kun ero ≤ 0). **Tilat:** oletus.
+- **Kuvaileva, avointen työpaikkojen aste 2010–2019** (Suomi / Tanska, %):
+  - teollisuus 1,47 / 1,20
+  - rakentaminen 1,87 / 1,59
+  - kauppa 1,93 / 1,30
+  - kuljetus 2,01 / 1,24
+  - majoitus ja ravitsemus 2,60 / 1,62
+  - informaatio 2,66 / 2,79
+  - asiantuntijapalvelut 2,06 / 2,04
+  - hallinto- ja tukipalvelut 3,04 / 2,42.
+  - Rakenteet ovat lähes samat; Tanskassa kaupan osuus on suurempi (28,8 % vs. 20,8 %).
+- **Vuodet 2022–2024:** Tanska 2,92 % ja Suomi 2,50 %; alojen sisäinen +0,46 ja rakenne −0,04.
+- **Tulkinta:**
+  - Tanskan nopeampi työllistyminen 2010–2019 ei johtunut siitä, että työtä olisi ollut enemmän
+    tarjolla. Avoimia paikkoja oli suhteessa vähemmän, ja toimialarakenne oli lähes sama.
+  - Suomessa työpaikkoja oli auki suhteessa enemmän, mutta työttömät työllistyivät hitaammin.
+    Tämä viittaa kohtaanto-ongelmaan: työttömät ja avoimet paikat eivät kohdanneet osaamisen,
+    sijainnin, kannustimien tai palvelujen takia.
+  - Kohtaannon osien erittely jää testaamatta.
+  - Maiden tilastointitavat avoimille paikoille eroavat jonkin verran, joten tasoeroon on
+    suhtauduttava varoen. Alojen sisäinen ero oli kuitenkin samansuuntainen lähes kaikilla aloilla.

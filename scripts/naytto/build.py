@@ -3783,6 +3783,71 @@ def h46():
     return {"tests": tests, "predictions": []}
 
 
+def h47(h46res):
+    """H47 ja H47b: avointen työpaikkojen ero Tanska–Suomi, rakenne vai alojen sisäinen (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    # Molemmista maista 2010–2019 saatavilla olevat alat (kirjattu poikkeama): Tanska julkaisee vain B–N,
+    # Suomelta puuttuvat D, E, K ja L vuoden 2012 jälkeen ja B kokonaan.
+    SEC = ["C", "F", "G", "H", "I", "J", "M", "N"]
+    E_ = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+    def get(ds, q):
+        d = json.load(urllib.request.urlopen(f"{E_}/{ds}?geo=FI&geo=DK&{q}&format=JSON&lang=en", timeout=180))
+        ids, size = d["id"], d["size"]
+        cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+        out = {}
+        for pos, v in d["value"].items():
+            p_, idx = int(pos), []
+            for s_ in reversed(size):
+                idx.append(p_ % s_); p_ //= s_
+            idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+            out[(k["geo"], k["nace_r2"], k.get("sizeclas"), k["time"])] = float(v)
+        return out
+    q = "&".join(f"nace_r2={x}" for x in SEC + ["B-S"])
+    VR = get("jvs_a_rate_r2", f"{q}&unit=AVG_A")
+    OC = get("jvs_q_nace2", f"{q}&indic_em=JOBOCC&s_adj=NSA")
+    def cover(size):
+        yrs = []
+        for y in range(2010, 2020):
+            if all((g, c, size, str(y)) in VR for g in ("FI", "DK") for c in SEC) and all(all((g, c, size, f"{y}-Q{k}") in OC for k in range(1, 5)) for g in ("FI", "DK") for c in SEC):
+                yrs.append(y)
+        return yrs
+    size = "TOTAL" if cover("TOTAL") else "GE10"
+    yrs = cover(size)
+    def comp(yrs_):
+        v = {g: {c: float(np.mean([VR[(g, c, size, str(y))] for y in yrs_])) for c in SEC} for g in ("FI", "DK")}
+        occ = {g: {c: float(np.mean([OC[(g, c, size, f"{y}-Q{k}")] for y in yrs_ for k in range(1, 5)])) for c in SEC} for g in ("FI", "DK")}
+        w = {g: {c: occ[g][c] / sum(occ[g].values()) for c in SEC} for g in ("FI", "DK")}
+        V = {g: sum(w[g][c] * v[g][c] for c in SEC) for g in ("FI", "DK")}
+        within = sum(w["FI"][c] * (v["DK"][c] - v["FI"][c]) for c in SEC)
+        struct = sum((w["DK"][c] - w["FI"][c]) * v["DK"][c] for c in SEC)
+        return v, w, V, within, struct
+    v, w, V, within, struct = comp(yrs)
+    gap = V["DK"] - V["FI"]
+    def verdict(part):
+        if gap <= 0:
+            return "ei-ratkea", None
+        sh = part / gap
+        return ("tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"), sh
+    r1, s1 = verdict(struct); r2, s2 = verdict(within)
+    late = [y for y in range(2022, 2025) if all((g, c, size, str(y)) in VR for g in ("FI", "DK") for c in SEC) and all(all((g, c, size, f"{y}-Q{k}") in OC for k in range(1, 5)) for g in ("FI", "DK") for c in SEC)]
+    late_res = None
+    if late:
+        v2, w2, V2, wi2, st2 = comp(late)
+        late_res = {"years": late, "FI": round(V2["FI"], 2), "DK": round(V2["DK"], 2), "within": round(wi2, 2), "struct": round(st2, 2)}
+    rows = [{"id": c, "vFI": round(v["FI"][c], 2), "vDK": round(v["DK"][c], 2), "wFI": round(w["FI"][c] * 100, 1), "wDK": round(w["DK"][c] * 100, 1)} for c in SEC]
+    det = {"size": size, "years": yrs, "V": {g: round(x, 2) for g, x in V.items()}, "gap": round(gap, 2), "within": round(within, 2), "struct": round(struct, 2),
+           "resid": round(gap - within - struct, 3), "rows": rows, "late": late_res, "ue": h46res["tests"][0]["detail"]["ue"]}
+    h = {"tests": [{"id": "rakenne", "design": "tasmallisyys", "result": r1, "date": today,
+                    "summary": f"Avointen työpaikkojen aste {yrs[0]}–{yrs[-1]} ({size}): Tanska {V['DK']:.2f} %, Suomi {V['FI']:.2f} % (ero {gap:+.2f} %-yks.); rakenne {struct:+.2f} ({round(s1 * 100) if s1 is not None else '–'} %), alojen sisäinen {within:+.2f}",
+                    "detail": det}], "predictions": []}
+    hb = {"tests": [{"id": "sisainen", "design": "tasmallisyys", "result": r2, "date": today,
+                     "summary": f"Avointen työpaikkojen asteen ero Tanska − Suomi {gap:+.2f} %-yks.; alojen sisäinen {within:+.2f} ({round(s2 * 100) if s2 is not None else '–'} %), rakenne {struct:+.2f}",
+                     "detail": {"share": round(s2 * 100, 1) if s2 is not None else None}}], "predictions": []}
+    if s1 is not None:
+        h["tests"][0]["detail"]["share"] = round(s1 * 100, 1)
+    return h, hb
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3832,6 +3897,7 @@ def main():
     out["hypotheses"]["h44"], out["hypotheses"]["h44b"] = h44(out["hypotheses"]["h43"])
     out["hypotheses"]["h45"], out["hypotheses"]["h45b"] = h45(out["hypotheses"]["h44"])
     out["hypotheses"]["h46"] = h46()
+    out["hypotheses"]["h47"], out["hypotheses"]["h47b"] = h47(out["hypotheses"]["h46"])
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

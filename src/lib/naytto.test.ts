@@ -949,6 +949,17 @@ describe("pilot results", () => {
     expect([e("DK", 2012), e("DK", 2013), e("FI", 2015)]).toEqual([74.3, 74.3, 72.9]);
     expect(statusOfHypothesis(hypothesis("h46")!)).toBe("ristiriita");
   });
+  it("H47 and H47b numbers quoted in the register", () => {
+    const [a] = NAYTTO.hypotheses.h47.tests as unknown as { result: string; detail: { size: string; years: number[]; V: Record<string, number>; gap: number; within: number; struct: number; rows: { id: string; vFI: number; vDK: number; wFI: number; wDK: number }[]; late: { FI: number; DK: number; within: number; struct: number } } }[];
+    const [b] = NAYTTO.hypotheses.h47b.tests as unknown as { result: string }[];
+    expect([a!.result, b!.result]).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ size: "TOTAL", years: [2010, 2011, 2012, 2013, 2015, 2016, 2017, 2018, 2019], V: { FI: 2.05, DK: 1.6 }, gap: -0.45, within: -0.41, struct: -0.04 });
+    expect(Object.fromEntries(a!.detail.rows.map((r) => [r.id, [r.vFI, r.vDK]]))).toEqual({ C: [1.47, 1.2], F: [1.87, 1.59], G: [1.93, 1.3], H: [2.01, 1.24], I: [2.6, 1.62], J: [2.66, 2.79], M: [2.06, 2.04], N: [3.04, 2.42] });
+    expect(a!.detail.rows.find((r) => r.id === "G")).toMatchObject({ wFI: 20.8, wDK: 28.8 });
+    expect(a!.detail.late).toMatchObject({ FI: 2.5, DK: 2.92, within: 0.46, struct: -0.04 });
+    expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
