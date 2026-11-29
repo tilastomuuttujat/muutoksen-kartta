@@ -3907,3 +3907,38 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     yhtä kauas Tanskasta kuin Suomi keskimäärin.
   - Selitystä on etsittävä koko maata koskevista tekijöistä: työttömyysturvan ja aktivoinnin
     säännöistä, työvoimapalveluista ja työttömien osaamisesta. Niitä ei ole testattu.
+
+## H49. Suomen hitaampi työllistyminen johtuu pitkistä etäisyyksistä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H48:lle. Käyttäjän kysymys: jos työtön on
+  Helsingissä ja työpaikka Oulussa, eihän Tanskassa ole koko maassa yhtä pitkiä välimatkoja?
+- **Väite:** Suomessa työttömät ja avoimet paikat ovat eri seuduilla, eikä työttömän ole
+  mahdollista muuttaa tai käydä töissä satojen kilometrien päässä. Tanskassa välimatkat ovat lyhyitä,
+  joten sama este puuttuu.
+- **Ennuste:** jos väite pitää, merkittävä osa työttömistä on seuduilla, joilla avoimia paikkoja on
+  vähän. Lisäksi seuduilla, joilla avoimia paikkoja on paljon työttömiin nähden, pitkäaikaistyöttömyys
+  on vähäistä.
+- **Aineisto:** Tilastokeskus StatFin 12r5 (työnvälitystilasto, kuukauden laskentapäivä).
+  - Työttömät työnhakijat (TYOTTOMATLOPUSSA), pitkäaikaistyöttömät (PITKAAIKAISTYOTTOMAT) ja avoimet
+    työpaikat (AVPAIKATLOPUSSA).
+  - Seutukunnat (SK-koodit); pois Ahvenanmaa (SK211–SK213), Tuntematon ja Joustava.
+  - Kuukausien keskiarvo 2010–2019.
+- **Kohtaanto-indeksi** (Jackman–Roper): MM = ½ Σ |u_i/U − v_i/V|. Se kertoo, kuinka suuren osan
+  työttömistä pitäisi olla toisella seudulla, jotta työttömät jakautuisivat seuduille kuten avoimet
+  paikat.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kohtaanto-indeksi seutukunnittain | Tukee: MM ≥ 0,25. Kumoaa: MM < 0,10. Muuten: ei ratkea |
+| T2 Annos–vaste | Seutukunnat: pitkäaikaistyöttömien osuus työttömistä vs. ln(avoimet paikat / työtön), Spearman | Tukee: ρ ≤ −0,3 ja permutaatio-p < 0,05. Kumoaa: ρ ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Sama 2021–2025.
+  - Helsingin seutukunnan avoimet paikat työtöntä kohden ja pitkäaikaistyöttömien osuus.
+  - Kohtaanto-indeksi maakunnittain.
+  - Suomen pinta-ala on noin kahdeksankertainen Tanskaan nähden (338 000 vs. 43 000 km²).
+- **Rajaus:**
+  - TE-toimistoon ilmoitetaan vain osa avoimista työpaikoista. Osuus vaihtelee alueittain ja
+    aloittain.
+  - Indeksi mittaa vain sijaintia. Ammatin ja osaamisen kohtaanto jää siitä pois.
+  - Tanskasta ei ole vertailukelpoista seututason aineistoa, joten testi tehdään Suomen sisällä.
