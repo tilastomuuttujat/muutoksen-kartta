@@ -2733,3 +2733,45 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     kurssitason kautta. Mahdollisia kanavia ovat rahapolitiikka, hinnoittelu ja kruunun vahvistumisen
     hidas vaikutus. Tätä ei ole testattu.
   - Tanska-vertailun tulos lepää jälkikäteisellä rajauksella, joten se on uusi hypoteesi eikä tulos.
+
+## H35. Vientialojen hinnat kehittyivät kiinteän kurssin maissa heikommin kuin kelluvan kurssin maissa
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa ja ennen kuin yhdenkään testimaan lukuja on katsottu.
+  Hypoteesi syntyi H34:n jälkikäteisestä havainnosta: Suomi ja Tanska, molemmat kiinteän kurssin
+  maita, kulkivat samoilla vientialoilla samaa polkua, ja Ruotsi erkani niistä.
+- **Väite:** samoilla vientialoilla suhteelliset hinnat kehittyivät 2007–2015 heikommin maissa,
+  joiden valuutta oli kiinteä euroon, kuin maissa, joiden valuutta kellui.
+- **Toimialat:** H34:n jälkikäteisen rajauksen 11 alaa: A02, C13–C15, C16, C22, C24, C25, C27,
+  C28, C29, C30 ja H51.
+- **Maat** (Suomi, Ruotsi ja Tanska jätetään pois, koska hypoteesi syntyi niistä):
+  - Kiinteä euroon koko jakson 2007–2015: Itävalta, Belgia, Saksa, Viro, Kreikka, Espanja,
+    Ranska, Irlanti, Italia, Liettua, Luxemburg, Latvia, Malta, Alankomaat, Portugali, Slovenia,
+    Kypros ja Bulgaria (valuuttakatekäytäntö).
+  - Kelluva: Iso-Britannia, Puola, Tšekki, Unkari, Romania, Norja ja Islanti.
+  - Pois jätetään:
+    - Slovakia (keskikurssin revalvaatiot 2007–2008)
+    - Kroatia (ohjattu kellunta)
+    - Sveitsi (minimikurssi 2011–2015).
+  - Maa on mukana, jos sillä on tiedot vähintään kuudesta alasta koko jaksolta 2007–2015.
+- **Mittari:** vientialojen suhteellisen hinnan muutos 2007 → 2015, laskettuna kuten H34.
+  - Vuosittain ketjutettu, painoina edellisen vuoden arvonlisäosuudet niiden alojen kesken, joilla
+    tiedot ovat koko jaksolta.
+  - Suhteellinen hinta = alan arvonlisän hintaindeksi miinus BKT:n hintaindeksi (log).
+- **Menetelmä:** ryhmämediaanien ero, yksisuuntainen permutaatiotesti ryhmämerkinnöillä,
+  10 000 permutaatiota, siemenluku 1.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toisto | Kelluvien mediaani − kiinteiden mediaani, suhteellinen hinta 2007 → 2015 | Tukee: > 0 ja p < 0,05. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Annos | Kaikki testimaat: NEER_IC37:n log-muutos 2007 → 2009 vs. suhteellinen hinta 2007 → 2015, Spearman, yksisuuntainen permutaatio-p | Tukee: rho < 0 ja p < 0,05 (heikentynyt valuutta, korkeampi hinta). Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+| T3 Täsmällisyys | Arvon tuottavuus (suhteellinen hinta + volyymituottavuus, työllisillä 2007 painotettu kuten H33) vientialoilla: kelluvien mediaani − kiinteiden mediaani 2007 → 2015 | Tukee: > 0 ja p < 0,05. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Maittain lukuina; Suomi, Ruotsi ja Tanska näytetään vertailuna.
+  - Sama 2007 → 2019. Liettua, Latvia ja Viro liittyivät euroon 2011–2015, mutta olivat sidottuja
+    jo ennen.
+- **Rajaus:**
+  - Kelluvat maat ovat pääosin Keski- ja Itä-Euroopan nousevia talouksia, joiden hintakehitys
+    eroaa myös muista syistä (kiinniotto).
+  - Ryhmät ovat pieniä (seitsemän kelluvaa).
+  - Tulos kertoo kurssijärjestelmän ja hintojen yhteydestä, ei syy-yhteydestä.
