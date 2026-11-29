@@ -1,0 +1,143 @@
+name: Turso H50–H52 source data
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h50-h52.yml]
+permissions:
+  contents: read
+concurrency: turso-h50-h52-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          from urllib.parse import urlencode
+          from collections import defaultdict
+          def eurostat(dataset, filters):
+              url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urlencode(filters,doseq=True)
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  d=json.load(response)
+              cats=[{v:k for k,v in d["dimension"][dim]["category"]["index"].items()} for dim in d["id"]]
+              for i,v in d.get("value",{}).items():
+                  p=int(i)
+                  coords=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      p,index=divmod(p,size)
+                      coords.append(cat[index])
+                  yield dict(zip(d["id"],reversed(coords))),v,url,d.get("status",{}).get(i)
+          import math
+          specs={}
+          geo=["FI","DK"]
+          for ds,filters,label,unit in [
+              ("lfst_r_lfu2ltu",dict(sex="T",age="Y15-74",unit="PC_UNE",sinceTimePeriod=2021,untilTimePeriod=2025),"Pitkäaikaistyöttömien osuus koulutusasteittain","%"),
+              ("nama_10_lp_ulc",dict(na_item="D1_SAL_PER",unit="NAC",sinceTimePeriod=1995,untilTimePeriod=2019),"Palkansaajakorvaukset palkansaajaa kohden","kansallista valuuttaa"),
+              ("prc_hicp_aind",dict(coicop="CP00",unit="INX_A_AVG",sinceTimePeriod=1995,untilTimePeriod=2019),"Yhdenmukaistettu kuluttajahintaindeksi","Eurostat INX_A_AVG"),
+              ("lfsa_urgan",dict(age="Y15-74",sex="T",citizen="TOTAL",unit="PC",sinceTimePeriod=1996,untilTimePeriod=2019),"Työttömyysaste, 15–74","%"),
+              ("earn_ses_pub1s",dict(sex="T",sizeclas="GE10",unit="PC"),"Matalapalkkaisten osuus","%"),
+              ("prc_ppp_ind",dict(na_item="PLI_EU27_2020",ppp_cat=["A010703","A01"],sinceTimePeriod=2010,untilTimePeriod=2019),"Hintatasoindeksi","EU27_2020=100"),
+              ("lfso_19plwk28",dict(deg_urb="TOTAL",isced11="TOTAL",age="Y15-74",sex="T",unit="THS_PER",time=2019),"Työlliset työmatkan keston mukaan","1 000 henkilöä"),
+          ]:
+              count=0
+              for row,value,url,flag in eurostat(ds,dict(geo=geo,**filters)):
+                  dims=[(k,v) for k,v in sorted(row.items()) if k not in {"geo","time","freq"}]
+                  suffix=".".join(v.lower() for _,v in dims)
+                  detail=", ".join(v for _,v in dims)
+                  key="eurostat."+ds+"."+suffix
+                  if ds=="lfst_r_lfu2ltu" and row.get("isced11")=="TOTAL":
+                      key="eurostat.lfst_r_lfu2ltu.y15_74.pc_une"
+                  specs.setdefault(key,(label+" · "+detail,unit,[],"annual"))[2].append((row["geo"],int(row["time"]),value,url,flag))
+                  count+=1
+              assert count, ds
+          assert len(specs)>7
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          writes,expected=[],[]
+          for key,(title,unit,rows,frequency) in specs.items():
+              identities={(g,y) for g,y,*_ in rows}
+              if len(identities)!=len(rows):
+                  raise RuntimeError(f'Duplicate source dimensions: {key}')
+              url=rows[0][3]
+              note="Havainnon ryhmätunniste sisältää maan ja tarvittaessa neljänneksen tai kuukauden ja ammattikoodin."
+              record=dict(zip(fields,template))
+              record.update(series_key=key,title=title,unit=unit,geography="Europe",frequency=frequency,
+                            _migration_key=f"20261129:{key}",source_url=url,source="Eurostat",source_name="Eurostat",
+                            description=note,notes=note,meta=json.dumps({"definition":note,"year_basis":"calendar"}))
+              writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                 *(record[f] for f in fields)))
+              existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
+              for group,year,value,url,flag in rows:
+                  if (group,year) in existing:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
+                      continue
+                  validation=note+(f" Eurostat: {flag}." if flag else "")
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,url,validation,f"20261129:{key}:{group}:{year}",'{"import_batch":"h50-h52-20261129"}'))
+          
+          def check():
+              verified=0
+              for key in specs:
+                  actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
+                  for k,group,year,value,url in expected:
+                      if k!=key:
+                          continue
+                      v,u=actual[group,year]
+                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or u!=url:
+                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
+                      verified+=1
+              return verified
+          
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          message=f"Verified {check()} new observations across {len(specs)} source series."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
+              print(message,file=output)
+          PY
