@@ -4062,3 +4062,72 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     mukaan koski 14 % työttömistä.
   - Sivuhavainto: korkeasti koulutettujen pitkäaikaistyöttömyys on Suomessa lähes kaksinkertainen
     Tanskaan nähden. Tätä ei ole kirjattu hypoteesiksi.
+
+## H53. Tanskan nopeampi työllistyminen johtuu suuremmasta panostuksesta työttömien palveluihin ja koulutukseen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Käyttäjän pyyntö: testataan artikkelin testaamattomat
+  osat. Eurostatin työvoimapolitiikan tietokanta (LMP) ei ole saatavilla tästä ympäristöstä, joten
+  menot otetaan sosiaalimenotilastosta (ESSPROS), jonka työttömyysmenoihin sisältyvät myös
+  työnvälitys ja koulutus.
+- **Aineisto:**
+  - spr_exp_fun, työttömyysmenot (MIO_PPS):
+    - aktiiviset: työnvälitys ja työnhaun tuki (KND_PSJOB), koulutus (KND_VT), koulutustuki
+      (CASH_P_VT_ALL, CASH_LUMP_VT_ALL)
+    - passiiviset: täysi ja osittainen työttömyysturva (CASH_P_UNE_FULL, CASH_P_UNE_PART)
+  - Menot jaetaan työttömien määrällä (lfsa_ugad, 15–74, TOTAL); keskiarvo 2010–2019.
+  - Siirtymät: lfsi_long_q UNE_EMP (H46:n tapaan), keskiarvo 2010–2019.
+  - BKT asukasta kohden ostovoimakorjattuna: nama_10_pc (CP_PPS_EU27_2020_HAB), keskiarvo
+    2010–2019.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Aktiiviset menot työtöntä kohden, Tanska / Suomi | Tukee: ≥ 1,5. Kumoaa: ≤ 1,0. Muuten: ei ratkea |
+| T2 Toisto | EU- ja ETA-maat, joista on molemmat tiedot: ln(aktiiviset menot / työtön) vs. siirtymä työttömyydestä työhön, osittainen Spearman (BKT/asukas vakioitu: järjestysluvut residualisoidaan), permutaatio-p | Tukee: ρ ≥ 0,3 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Passiiviset menot työtöntä kohden.
+  - Aktiivisten osuus työttömyysmenoista.
+  - Työttömyysmenot % BKT:sta Suomessa ja Tanskassa.
+
+## H54. Tanskan työttömyysturvan keston lyhentäminen (2010) nopeutti työllistymistä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Luonnollinen koe. Tanska lyhensi ansiosidonnaisen
+  työttömyysturvan enimmäiskeston neljästä vuodesta kahteen; muutos koski 1.7.2010 alkaneita
+  jaksoja, joten ensimmäiset päättyivät 2012.
+  - *Tarkistettava:* uudistuksen ajoitus perustuu kirjoittajan tietoon, ei tässä haettuun lähteeseen.
+- **Vertailu:** Ruotsi ja Suomi erikseen. Suomen taantuma 2012–2015 vääristäisi vertailua Tanskan
+  hyväksi, joten tukeminen edellyttää eroa kumpaankin.
+- **Jaksot:** ennen 2010–2011 (siirtymät 2010Q2–2011Q4), jälkeen 2013–2016.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Vähintään 24 kk työttömänä olleiden osuus työttömistä (lfsa_ugad M24-47 + M_GE48), muutos jälkeen − ennen; Tanska miinus vertailumaa | Tukee: ≤ −2 %-yks. molempiin. Kumoaa: ≥ 0 Ruotsiin. Muuten: ei ratkea |
+| T2 Luonnollinen koe | Siirtymä työttömyydestä työhön (lfsi_long_q UNE_EMP), muutos jälkeen − ennen; Tanska miinus vertailumaa | Tukee: ≥ +2 %-yks. molempiin. Kumoaa: ≤ 0 Ruotsiin. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Siirtymä työttömyydestä työvoiman ulkopuolelle (UNE_INAC), sama vertailu. Kertoo, poistuivatko
+    työttömät töihin vai työmarkkinoilta.
+  - Etuutta saavien osuus vähintään 24 kk työttömänä olleista (lfsa_ugadra).
+
+## H55. Suomen aktiivimalli (2018–2019) nopeutti työllistymistä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Luonnollinen koe. Aktiivimalli oli voimassa
+  1.1.2018–31.12.2019; sen jälkeistä aikaa ei käytetä koronan takia.
+- **Vertailu:** Tanska ja Ruotsi.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Luonnollinen koe | Siirtymä työttömyydestä työhön (lfsi_long_q UNE_EMP), 2018–2019 vs. 2016–2017; Suomi miinus vertailumaiden keskiarvo | Tukee: ≥ +2 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** sama vertailu siirtymälle työvoiman ulkopuolelle.
+- **Rajaus:** Suomen suhdanne oli 2017–2018 vahva, joten vertailumaat eivät poista kaikkea
+  suhdannevaikutusta.
+
+## Huomautus testaamattomista (29.11.2026)
+
+- **H51 (paikallinen sopiminen):** ICTWSS-aineistoa ei saatu myöskään AIAS:n arkistosta (pääsy
+  estetty), eikä luotettavaa avointa kopiota löytynyt. Ei edelleenkään testattu.
+- **Uudelleen työllistyneiden palkkataso:** vaatii rekisteriaineiston, jossa sama henkilö
+  seurataan ennen ja jälkeen työttömyyden. Avoimissa tilastoissa sitä ei ole. Ei testattavissa.
+- **Tyhjäkäynnin seurauksia korjaavat menot:** käsitellään H53:n kuvailevana osana
+  (työttömyysmenot ja niiden jakautuminen).
