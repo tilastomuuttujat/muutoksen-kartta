@@ -3165,3 +3165,32 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     - kansantalouden tilinpidon teollisuuden tuntien laskentatavan muutos.
   - H38b:n tulkinta poissaoloviikkoina on siksi epävarma. Se on kirjattu H38:n rajaukseen johdettuna
     suureena.
+
+## H40. Teollisuuden tuntien lasku 2011–2019 on kansantalouden tilinpidon laskentatavan tulos
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H38b:lle ja H39:lle: johdettu viikkomittari laski
+  teollisuudessa mutta ei koko taloudessa, eikä koko talouden poissaolotilasto selittänyt laskua.
+- **Väite:** teollisuuden vuositunnit työllistä kohden laskivat kansantalouden tilinpidossa
+  (Eurostat nama_10_a64_e, joka vastaa Tilastokeskuksen tilinpitoa) enemmän kuin Tilastokeskuksen
+  työvoimatutkimuksessa. Ero johtuu laskentatavasta eikä työajasta.
+- **Aineisto:**
+  - Kansantalouden tilinpito: nama_10_a64_e, C ja TOTAL, EMP_DC, THS_HW / THS_PER.
+  - Työvoimatutkimus: StatFin 13at, tehty vuosityöaika työllistä kohti (vuosityoaika_tyol),
+    toimiala C ja Yhteensä, kaikki sektorit. Mittari sisältää poissaolot ja on tilinpidosta
+    riippumaton vertailukohta.
+- **Mittari:** Δln(tunnit työllistä kohden) 2011 → 2019 kummastakin lähteestä.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Teollisuus: työvoimatutkimuksen muutos suhteessa tilinpidon muutokseen | Tukee: työvoimatutkimuksen muutos on alle puolet tilinpidon muutoksesta (tai eri suuntaan). Kumoaa: vähintään 75 %. Muuten: ei ratkea |
+| T2 Täsmällisyys | Koko talous: lähteiden ero, kontrolli | Tukee: lähteiden muutokset eroavat alle 1 %-yks., eli ero rajoittuu teollisuuteen. Kumoaa: ero on vähintään yhtä suuri kuin teollisuudessa. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Molempien lähteiden vuosisarjat 2009–2024.
+  - Tilastokeskuksen julkiset menetelmäkuvaukset ja revisiotiedotteet tuntien laskennasta. Ne
+    haetaan ja raportoidaan lähteineen, mutta niitä ei pisteytetä testiksi.
+- **Rajaus:**
+  - Tilinpidon tunnit perustuvat Suomessa pääosin työvoimatutkimukseen, mutta niitä oikaistaan
+    muilla lähteillä.
+  - Ero voi johtua myös otantavaihtelusta, koska teollisuus on työvoimatutkimuksessa pienempi
+    joukko kuin koko talous.
