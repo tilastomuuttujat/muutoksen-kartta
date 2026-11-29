@@ -3838,3 +3838,48 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kohtaannon osien erittely jää testaamatta.
   - Maiden tilastointitavat avoimille paikoille eroavat jonkin verran, joten tasoeroon on
     suhtauduttava varoen. Alojen sisäinen ero oli kuitenkin samansuuntainen lähes kaikilla aloilla.
+
+## Huomautus H46:een: kaksi pitkäaikaistyöttömyyden taulua (29.11.2026)
+
+- H46:n testi T2 käytti taulua une_ltu_a. Siinä Suomen luvut ennen vuotta 2021 on korjattu
+  vuoden 2021 työvoimatutkimusuudistuksen menetelmään.
+- Taulut lfsa_ugad ja lfst_r_lfu2ltu (alueet) käyttävät Suomelle vuosina 2010–2020 vanhaa
+  menetelmää. Niissä Suomen pitkäaikaistyöttömiä on noin 20 % vähemmän; esimerkiksi vuonna 2010
+  53 900 vs. 67 000. Tanskan luvut ovat samat molemmissa.
+- Vuodesta 2021 taulut täsmäävät myös Suomelle.
+- H46:n tulos ei muutu, koska une_ltu_a on maiden kesken vertailukelpoinen sarja. Vanhalla
+  menetelmällä ero 2010–2019 olisi vain 22,6 vs. 22,2 %. Suomen ja Tanskan alueita voi siksi
+  verrata keskenään vasta vuodesta 2021.
+
+## H48. Tanskan nopeampi työllistyminen johtuu tiheämmästä asutuksesta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H46:lle ja H47:lle. Käyttäjän kysymys:
+  Tanska on Suomea tiheämmin asuttu (138 vs. 18 asukasta/km² vuonna 2019); selittääkö se
+  liikkuvuuden?
+- **Avoimuus:** alueittaiset pitkäaikaistyöttömyyden sarjat katsottiin saatavuutta ja edellä
+  kuvattua menetelmäeroa tarkistettaessa ennen tätä kirjausta. Säännöt on kirjoitettu niin, ettei
+  niitä viritetä havaintoihin: rajat ovat samat kuin H46:ssa (3 %-yks.).
+- **Väite:** työttömät ja avoimet paikat kohtaavat tiheällä alueella helpommin (lyhyemmät
+  työmatkat, enemmän paikkoja lähellä). Siksi Tanskassa jäädään harvemmin pitkäaikaistyöttömäksi.
+- **Ennuste:** jos tiheys selittää eron, tiheällä suomalaisella alueella pitkäaikaistyöttömyys on
+  Tanskan tasolla, ja maan sisällä tiheämmillä alueilla sitä on vähemmän.
+- **Aineisto:** Eurostat.
+  - lfst_r_lfu2ltu: pitkäaikaistyöttömien osuus työttömistä (PC_UNE), NUTS2, 15–74-vuotiaat,
+    koulutus TOTAL.
+  - demo_r_d3dens: väestötiheys, vuosi 2019.
+  - Jakso 2021–2025 (sama menetelmä molemmissa maissa). Alueen keskiarvo lasketaan saatavilla
+    olevista vuosista, kun niitä on vähintään kolme.
+  - Alueet: Manner-Suomen neljä NUTS2-aluetta (Ahvenanmaa puuttuu) ja Tanskan viisi aluetta.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toisto | Helsinki-Uusimaa (FI1B, 185 as./km²) vs. Tanskan neljän harvemman alueen (DK02–DK05, 76–118 as./km²) keskiarvo | Tukee: FI1B ≤ Tanskan alueet. Kumoaa: FI1B ≥ Tanskan alueet + 3 %-yks. Muuten: ei ratkea |
+| T2 Annos–vaste | 9 aluetta, maakohtaiset vakiot: pitkäaikaistyöttömien osuus ln(tiheys):n funktiona | Tukee: kulmakerroin < 0 ja kulmakerroin × (ln 138 − ln 18) kattaa ≥ 50 % maiden erosta. Kumoaa: kulmakerroin ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Alueiden työttömyysasteet 2021–2025 (lfst_r_lfu3rt).
+  - Sama Suomen alueiden vertailu vanhalla menetelmällä 2010–2019 (vain Suomen sisällä).
+- **Rajaus:**
+  - 9 alueen aineisto on pieni.
+  - NUTS2-alueet ovat suuria, eikä niiden tiheys kerro työmatka-alueista tarkasti.
+  - Tulos ei kerro, mikä muu kohtaannon osa (osaaminen, kannustimet, palvelut) eron selittää.
