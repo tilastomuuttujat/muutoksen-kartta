@@ -3883,3 +3883,27 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - 9 alueen aineisto on pieni.
   - NUTS2-alueet ovat suuria, eikä niiden tiheys kerro työmatka-alueista tarkasti.
   - Tulos ei kerro, mikä muu kohtaannon osa (osaaminen, kannustimet, palvelut) eron selittää.
+
+## H48: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h48()`). Ei poikkeamia kirjauksesta.
+  Nordjyllandilta (DK05) on vuodet 2021, 2024 ja 2025; muilta kaikki viisi.
+- **Pitkäaikaistyöttömien osuus työttömistä 2021–2025** (tiheys 2019, as./km²):
+  - Suomi: Länsi-Suomi 22,1 % (24), Helsinki-Uusimaa 24,6 % (185), Etelä-Suomi 25,9 % (37),
+    Pohjois- ja Itä-Suomi 17,8 % (6); koko maa 22,9 % (18).
+  - Tanska: Hovedstaden 14,6 % (756), Sjælland 14,1 % (118), Syddanmark 12,7 % (102),
+    Midtjylland 12,1 % (104), Nordjylland 18,7 % (76); koko maa 13,7 % (138).
+- **T1 toisto: kumoaa.** Helsinki-Uusimaa 24,6 % vs. Tanskan harvemmat alueet 14,4 %; ero
+  +10,3 %-yks.
+- **T2 annos–vaste: kumoaa.** Kulmakerroin +1,2 %-yks. ln(tiheys)-yksikköä kohden; maiden ero
+  9,2 %-yks. Suomessa harvimmin asutulla alueella on vähiten pitkäaikaistyöttömyyttä.
+- **Tila:** kumottu.
+- **Kuvaileva:**
+  - Työttömyysaste 2021–2025: Helsinki-Uusimaa 8,3 %, Tanskan alueet 4,9–5,8 %.
+  - Vanhalla menetelmällä 2010–2019 Suomen alueet olivat lähellä toisiaan (20,8–23,9 %), ja
+    harvimmin asuttu alue oli silloinkin matalin.
+- **Tulkinta:**
+  - Tiheys ei selitä eroa. Ero kulkee maiden rajan eikä asutuksen mukaan: Suomen tihein alue jää
+    yhtä kauas Tanskasta kuin Suomi keskimäärin.
+  - Selitystä on etsittävä koko maata koskevista tekijöistä: työttömyysturvan ja aktivoinnin
+    säännöistä, työvoimapalveluista ja työttömien osaamisesta. Niitä ei ole testattu.

@@ -403,6 +403,7 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h48" && t.id === "tihea-alue" && <DensityDots rows={(t.detail as unknown as { rows: DensRow[] }).rows} />}
       {h.id === "h47" && <ContribBars highlight={[]}
         rows={(t.detail as unknown as { rows: { id: string; vFI: number; vDK: number }[] }).rows.map((r) => ({ id: r.id, label: { C: "Teollisuus", F: "Rakentaminen", G: "Kauppa", H: "Kuljetus", I: "Majoitus ja ravitsemus", J: "Informaatio", M: "Asiantuntijapalvelut", N: "Hallinto- ja tukipalvelut" }[r.id] ?? r.id, fi: r.vFI, se: r.vDK, diff: Math.round((r.vDK - r.vFI) * 100) / 100 })).sort((a, b) => a.diff - b.diff)}
         caption="avointen työpaikkojen aste 2010–2019, Tanska − Suomi, %-yks. (− = Tanskassa vähemmän)" />}
@@ -1178,6 +1179,34 @@ function Predictions({ list }: { list: Prediction[] }) {
         Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
         Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
+    </div>
+  );
+}
+
+type DensRow = { geo: string; name: string; c: string; dens: number; ltu: number };
+function DensityDots({ rows }: { rows: DensRow[] }) {
+  const W = 620, L = 46, R = 600, T = 12, B = 230, H = 270;
+  const lx = (d: number) => L + ((Math.log10(d) - Math.log10(4)) / (Math.log10(1000) - Math.log10(4))) * (R - L);
+  const y = (v: number) => B - ((v - 10) / (28 - 10)) * (B - T);
+  const pct = (v: number) => v.toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img"
+        aria-label={`Väestötiheys ja pitkäaikaistyöttömyys alueittain: ${rows.map((r) => `${r.name} ${r.dens} as./km², ${pct(r.ltu)} %`).join("; ")}`}>
+        {[10, 15, 20, 25].map((v) => <g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="var(--border)" /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">{v} %</text></g>)}
+        {[5, 10, 20, 50, 100, 200, 500].map((d) => <text key={d} x={lx(d)} y={B + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">{d}</text>)}
+        {rows.map((r) => {
+          const fi = r.c === "FI", left = r.geo === "DK01" || r.geo === "DK02" || r.geo === "DK03";
+          return (
+            <g key={r.geo}>
+              <circle cx={lx(r.dens)} cy={y(r.ltu)} r={6} fill={fi ? "var(--primary)" : "var(--foreground)"} fillOpacity={fi ? 0.9 : 0.45} />
+              <text x={lx(r.dens) + (left ? -9 : 9)} y={y(r.ltu) + (r.geo === "DK04" ? 14 : r.geo === "DK03" ? 8 : r.geo === "DK02" ? 0 : 4)} textAnchor={left ? "end" : "start"}
+                className={`text-[10px] ${fi ? "fill-foreground font-semibold" : "fill-muted-foreground"}`}>{r.name} {pct(r.ltu)}</text>
+            </g>
+          );
+        })}
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">väestötiheys, as./km² (log-asteikko) · tumma = Suomi, vaalea = Tanska · pitkäaikaistyöttömät % työttömistä 2021–2025</text>
+      </svg>
     </div>
   );
 }

@@ -960,6 +960,16 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H48 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h48.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["kumoaa", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ fi1b: 24.6, dk: 14.4, diff: 10.3, national: { FI: 22.9, DK: 13.7 }, dens: { FI: 18.2, DK: 138.5 } });
+    const rows = a!.detail["rows"] as { geo: string; dens: number; ltu: number; ur: number }[];
+    expect(Object.fromEntries(rows.map((r) => [r.geo, r.ltu]))).toEqual({ FI19: 22.1, FI1B: 24.6, FI1C: 25.9, FI1D: 17.8, DK01: 14.6, DK02: 14.1, DK03: 12.7, DK04: 12.1, DK05: 18.7 });
+    expect(rows.find((r) => r.geo === "FI1B")).toMatchObject({ dens: 184.7, ur: 8.3 });
+    expect(b!.detail).toMatchObject({ slope: 1.19, gap: 9.2 });
+    expect(statusOfHypothesis(hypothesis("h48")!)).toBe("kumottu");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

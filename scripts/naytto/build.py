@@ -3848,6 +3848,47 @@ def h47(h46res):
     return h, hb
 
 
+def h48():
+    """H48: selittääkö väestötiheys Tanskan nopeamman työllistymisen (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    REG = {"FI19": ("Länsi-Suomi", "FI"), "FI1B": ("Helsinki-Uusimaa", "FI"), "FI1C": ("Etelä-Suomi", "FI"), "FI1D": ("Pohjois- ja Itä-Suomi", "FI"),
+           "DK01": ("Hovedstaden", "DK"), "DK02": ("Sjælland", "DK"), "DK03": ("Syddanmark", "DK"), "DK04": ("Midtjylland", "DK"), "DK05": ("Nordjylland", "DK")}
+    geos = "&".join(f"geo={g}" for g in list(REG) + ["FI", "DK"])
+    _, ltu = eurostat_multi("lfst_r_lfu2ltu", f"{geos}&isced11=TOTAL&sex=T&age=Y15-74&unit=PC_UNE&sinceTimePeriod=2010")
+    _, den = eurostat_multi("demo_r_d3dens", f"{geos}&sinceTimePeriod=2019&untilTimePeriod=2019")
+    _, ur = eurostat_multi("lfst_r_lfu3rt", f"{geos}&isced11=TOTAL&sex=T&age=Y15-74&sinceTimePeriod=2021")
+    L = {k[-1]: v for k, v in ltu.items()}; Dn = {k[-1]: v[2019] for k, v in den.items()}; U = {k[-1]: v for k, v in ur.items()}
+    def avg(d, y0, y1):
+        xs = [d[y] for y in range(y0, y1 + 1) if y in d]
+        return float(np.mean(xs)) if len(xs) >= 3 else None
+    m = {g: avg(L[g], 2021, 2025) for g in list(REG) + ["FI", "DK"]}
+    rows = [{"geo": g, "name": n, "c": c, "dens": round(Dn[g], 1), "ltu": round(m[g], 1), "ur": round(avg(U[g], 2021, 2025), 1),
+             "ltuOld": round(avg(L[g], 2010, 2019), 1) if c == "FI" else None} for g, (n, c) in REG.items() if m[g] is not None]
+    dk = [m[g] for g in ("DK02", "DK03", "DK04", "DK05") if m[g] is not None]
+    dkm = float(np.mean(dk)); t1 = m["FI1B"] - dkm
+    r1 = "tukee" if t1 <= 0 else "kumoaa" if t1 >= 3 else "ei-ratkea"
+    # Maakohtaiset vakiot: keskistetään maittain ja sovitetaan yhteinen kulmakerroin.
+    xs, ys = [], []
+    for c in ("FI", "DK"):
+        rr = [r for r in rows if r["c"] == c]
+        mx = np.mean([math.log(Dn[r["geo"]]) for r in rr]); my = np.mean([m[r["geo"]] for r in rr])
+        xs += [math.log(Dn[r["geo"]]) - mx for r in rr]; ys += [m[r["geo"]] - my for r in rr]
+    xs, ys = np.array(xs), np.array(ys); b = float((xs @ ys) / (xs @ xs))
+    gap = m["FI"] - m["DK"]; dl = math.log(Dn["DK"]) - math.log(Dn["FI"]); cover = -b * dl / gap if gap > 0 else None
+    r2_ = "kumoaa" if b >= 0 else "tukee" if (cover is not None and cover >= 0.5) else "ei-ratkea"
+    tests = [
+        {"id": "tihea-alue", "design": "toisto", "result": r1, "date": today,
+         "summary": f"Pitkäaikaistyöttömien osuus työttömistä 2021–2025: Helsinki-Uusimaa ({Dn['FI1B']:.0f} as./km²) {m['FI1B']:.1f} %, Tanskan harvemmat alueet ({min(Dn[g] for g in ('DK02','DK03','DK04','DK05')):.0f}–{max(Dn[g] for g in ('DK02','DK03','DK04','DK05')):.0f} as./km²) {dkm:.1f} %; ero {t1:+.1f} %-yks.",
+         "detail": {"fi1b": round(m["FI1B"], 1), "dk": round(dkm, 1), "diff": round(t1, 1), "national": {"FI": round(m["FI"], 1), "DK": round(m["DK"], 1)},
+                    "dens": {"FI": round(Dn["FI"], 1), "DK": round(Dn["DK"], 1)}, "rows": rows}},
+        {"id": "tiheys-annos", "design": "annos", "result": r2_, "date": today,
+         "summary": f"Maan sisällä tiheämmillä alueilla ei ole vähemmän pitkäaikaistyöttömyyttä: kulmakerroin {b:+.1f} %-yks. ln(tiheys)-yksikköä kohden (9 aluetta, maakohtaiset vakiot); maiden ero {gap:.1f} %-yks." if b >= 0 else
+                    f"Kulmakerroin {b:+.1f} %-yks. ln(tiheys)-yksikköä kohden (9 aluetta); tiheysero kattaisi {cover*100:.0f} % maiden {gap:.1f} %-yks. erosta.",
+         "detail": {"slope": round(b, 2), "gap": round(gap, 1), "dlog": round(dl, 2), "cover": None if cover is None else round(cover, 2)}},
+    ]
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3898,6 +3939,7 @@ def main():
     out["hypotheses"]["h45"], out["hypotheses"]["h45b"] = h45(out["hypotheses"]["h44"])
     out["hypotheses"]["h46"] = h46()
     out["hypotheses"]["h47"], out["hypotheses"]["h47b"] = h47(out["hypotheses"]["h46"])
+    out["hypotheses"]["h48"] = h48()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
