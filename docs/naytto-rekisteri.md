@@ -2900,3 +2900,56 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     tuotannon pudotus jaettiin useammalle työlliselle.
   - Tämä ei kerro, kumpi tapa oli parempi työntekijöille tai taloudelle. Työllisyyden
     säilyttäminen on myös hyöty, eikä kumpaakaan arvioida tässä.
+
+## H37. Suomen teollisuus piti työvoimansa lomautusten avulla
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H36c:lle: Suomen vientialoilla tunnit työllistä
+  kohden vähenivät ja työllisiä väheni vähemmän kuin Tanskassa.
+- **Aineistorajoite:** institutionaalisia vertailutietoja (OECD:n irtisanomissuojaindeksi,
+  Eurostatin LMP-menot lyhennetystä työajasta) ei saatu tästä ympäristöstä. Siksi testataan
+  mekanismia Suomen aineistolla (H37) ja eron pysyvyyttä (H37b).
+- **Väite:** teollisuuden työtuntien vaihtelu työllistä kohden kulki lomautusten kautta.
+- **Aineisto:**
+  - StatFin 12tj: lomautetut ja lyhennetyllä työviikolla olevat työnhakijat kuukauden lopussa
+    ammattiryhmittäin, koko maa.
+  - Teollisuuden ammattiryhmät: AML 2010 -koodit, jotka alkavat 72, 73, 74, 75, 81 tai 82
+    (rakennus 71 ja kuljetus 83 eivät ole mukana).
+  - Kokoaikaisvastine = lomautetut + 0,5 × lyhennetyllä työviikolla olevat; vuosikeskiarvo
+    kuukausista.
+  - nama_10_a64_e: teollisuuden (C) työlliset ja tehdyt tunnit.
+- **Mittarit vuosittain 2009–2019:**
+  - Lomautusaste = kokoaikaisvastine / teollisuuden työlliset.
+  - Tunnit työllistä kohden = tunnit / työlliset.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Ajoitus | Spearman, lomautusaste vs. tunnit työllistä kohden, 11 vuotta, yksisuuntainen permutaatio-p | Tukee: rho < 0 ja p < 0,05. Kumoaa: rho ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** lomautusasteen ja tuntien vuosisarjat; kokoaikaisvastineen osuus työtuntien
+  vähenemästä 2008 → 2009 ei ole laskettavissa, koska sarja alkaa 2009.
+
+## H37b. Ero oli pysyvä piirre eikä vain kriisin aikainen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** jos ero syntyi instituutioista (irtisanomisen ja lomauttamisen säännöt,
+  työttömyysturva), se näkyy myös tavallisina vuosina. Jos se syntyi yritysten odotuksista
+  finanssikriisissä, se rajoittuu kriisivuosiin.
+- **Aineisto:** nama_10_a64 ja nama_10_a64_e, teollisuus (C): arvonlisän volyymi (CLV15_MNAC),
+  työlliset (EMP_DC) ja tunnit (THS_HW); Suomi, Tanska ja Ruotsi, vuosimuutokset 2001–2019.
+- **Menetelmä:**
+  - PNS maittain: Δln työlliset_t = a + β · Δln tuotos_t, ja Δln tunnit työllistä kohden_t =
+    c + γ · Δln tuotos_t.
+  - Sama ilman vuosia 2009 ja 2010 (tavalliset vuodet).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Työllisyyden jousto ilman vuosia 2009–2010 | Tukee: β_Tanska > β_Suomi ja β_Ruotsi > β_Suomi. Kumoaa: β_Tanska ≤ β_Suomi. Muuten: ei ratkea |
+| T2 Toisto | Tuntien jousto ilman vuosia 2009–2010 | Tukee: γ_Suomi > γ_Tanska ja γ_Suomi > γ_Ruotsi. Kumoaa: γ_Suomi ≤ γ_Tanska. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Joustot kaikilta vuosilta 2001–2019 keskivirheineen.
+  - Ruotsi otti lyhennetyn työajan tuen käyttöön vasta 2014. Tämä on taustatieto, jota ei ole
+    testattu.
+- **Rajaus:**
+  - Joustot eivät kerro, mikä instituutio eron aiheutti.
+  - 17–19 vuosihavaintoa antavat epätarkkoja estimaatteja, joten eroja luetaan suuntina.
