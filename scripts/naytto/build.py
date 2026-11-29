@@ -3638,6 +3638,68 @@ def h43():
     return h, hb, hc
 
 
+def h44(h43res):
+    """H44 ja H44b: pienituloiset ja perusturva (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    L = math.log
+    meta = json.load(urllib.request.urlopen(PX + "tjt/15bu.px", timeout=120))
+    c = [x["code"] for x in meta["variables"]]
+    yrs = [str(y) for y in range(2010, 2025)]
+    _, t = px("tjt/15bu.px", [(c[0], ["SSS"]), (c[1], ["SSS"]), (c[2], ["SS"]), (c[3], ["SS", "1"]), (c[4], ["tjt-ekvikturaha_mean", "tjt-ekvikturaha_med"]), (c[5], yrs)])
+    B = {}
+    for k, v in t.items():
+        kk = dict(zip(c, k)); B[(kk[c[3]], kk[c[4]], int(kk[c[5]]))] = v
+    pt = lambda y: B[("1", "tjt-ekvikturaha_mean", y)]; md = lambda y: B[("SS", "tjt-ekvikturaha_med", y)]
+    e = lambda a, b: L(pt(b) / pt(a)) - L(md(b) / md(a))
+    e1 = e(2015, 2024); t2 = e(2015, 2024) / 9 - e(2010, 2015) / 5
+    r1 = "tukee" if e1 <= -0.05 else "kumoaa" if e1 >= 0 else "ei-ratkea"
+    r2 = "tukee" if t2 < -0.003 else "kumoaa" if t2 >= 0 else "ei-ratkea"
+    p50_11x3 = h43res["tests"][0]["detail"]["real"]["2015_2024"]["P50"]
+    check = round(L(md(2024) / md(2015)) * 100 - p50_11x3, 1)
+    pp = lambda x: round(x * 100, 1)
+    series = {"perusturva": [[y, round(pt(y))] for y in range(2010, 2025)], "mediaani": [[y, round(md(y))] for y in range(2010, 2025)]}
+    h = {"tests": [
+        {"id": "perusturva", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Kokonaan perusturvan varassa olevien keskitulo (kulutusyksikköä kohden) {pt(2015):.0f} → {pt(2024):.0f} ({pp(L(pt(2024) / pt(2015))):+.1f} log-%), koko väestön mediaani {md(2015):.0f} → {md(2024):.0f} ({pp(L(md(2024) / md(2015))):+.1f}); ero {pp(e1):+.1f} log-%-yks. 2015 → 2024",
+         "detail": {"e1524": pp(e1), "e1015": pp(e(2010, 2015)), "pt": [round(pt(2010)), round(pt(2015)), round(pt(2024))], "md": [round(md(2010)), round(md(2015)), round(md(2024))],
+                    "check11x3": check, "series": series}},
+        {"id": "ajoitus", "design": "ajoitus", "result": r2, "date": today,
+         "summary": f"Ero vuodessa: 2010–2015 {pp(e(2010, 2015) / 5):+.2f}, 2015–2024 {pp(e(2015, 2024) / 9):+.2f} %-yks. (muutos {pp(t2):+.2f})",
+         "detail": {"early": pp(e(2010, 2015) / 5), "late": pp(e(2015, 2024) / 9), "diff": pp(t2)}}], "predictions": []}
+    # H44b
+    meta = json.load(urllib.request.urlopen(PX + "tjt/128c.px", timeout=120))
+    c = [x["code"] for x in meta["variables"]]
+    items = ["modoecd_mean", "tuotektu", "saatusi", "makstu", "kturaha", "tjt-tyoel", "tjt-asutu", "tjt-perav", "tjt-vanel", "tjt-muutuki", "tjt-optuki", "tjt-saira", "tjt-vamtyoky", "tjt-pelake"]
+    _, t = px("tjt/128c.px", [(c[0], items), (c[1], ["2010", "2015", "2024"]), (c[2], ["1", "5"])])
+    D = {}
+    for k, v in t.items():
+        kk = dict(zip(c, k)); D[(kk[c[2]], kk[c[0]], int(kk[c[1]]))] = v
+    def contrib(dec, a, b):
+        cu = lambda it, y: D[(dec, it, y)] / D[(dec, "modoecd_mean", y)]
+        base = cu("kturaha", a)
+        out = {"tuotannontekijätulot": (cu("tuotektu", b) - cu("tuotektu", a)) / base, "saadut tulonsiirrot": (cu("saatusi", b) - cu("saatusi", a)) / base,
+               "maksetut tulonsiirrot": -(cu("makstu", b) - cu("makstu", a)) / base, "yhteensä": (cu("kturaha", b) - cu("kturaha", a)) / base}
+        sub = {it: (cu(it, b) - cu(it, a)) / base for it in items[5:]}
+        return out, sub
+    I15, sub15 = contrib("1", 2015, 2024); V15, _ = contrib("5", 2015, 2024); I10, sub10 = contrib("1", 2010, 2015)
+    tr, fa = I15["saadut tulonsiirrot"], I15["tuotannontekijätulot"]
+    rb1 = "tukee" if tr <= 0 and tr < fa else "kumoaa" if tr > 0 and tr >= fa else "ei-ratkea"
+    dtr, dfa = tr - V15["saadut tulonsiirrot"], fa - V15["tuotannontekijätulot"]
+    rb2 = "tukee" if dtr < dfa else "kumoaa" if dfa < dtr else "ei-ratkea"
+    LBL = {"tjt-tyoel": "työttömyysturva", "tjt-asutu": "asumisen tuet", "tjt-perav": "lapsiperheiden etuudet", "tjt-vanel": "vanhuuden turva", "tjt-muutuki": "muu toimeentuloturva",
+           "tjt-optuki": "opintoetuudet", "tjt-saira": "sairausajan turva", "tjt-vamtyoky": "toimintarajoitteisuuden tuet", "tjt-pelake": "lesken ja omaisten tuet"}
+    rows = [{"id": k, "label": k[0].upper() + k[1:], "fi": 0, "se": 0, "diff": pp(v)} for k, v in I15.items() if k != "yhteensä"]
+    hb = {"tests": [
+        {"id": "kymmenys1", "design": "tasmallisyys", "result": rb1, "date": today,
+         "summary": f"Kymmenys I, 2015 → 2024, kontribuutiot käytettävissä olevaan rahatuloon kulutusyksikköä kohden: tuotannontekijätulot {pp(fa):+.1f}, saadut tulonsiirrot {pp(tr):+.1f}, maksetut tulonsiirrot {pp(I15['maksetut tulonsiirrot']):+.1f}; yhteensä {pp(I15['yhteensä']):+.1f} %",
+         "detail": {"I": {k: pp(v) for k, v in I15.items()}, "V": {k: pp(v) for k, v in V15.items()}, "I_2010_2015": {k: pp(v) for k, v in I10.items()},
+                    "transfers": {LBL[k]: pp(v) for k, v in sub15.items()}, "transfers_2010_2015": {LBL[k]: pp(v) for k, v in sub10.items()}, "rows": rows}},
+        {"id": "ero-v", "design": "toisto", "result": rb2, "date": today,
+         "summary": f"Ero kymmenykseen V (2015 → 2024): tulonsiirrot {pp(dtr):+.1f}, tuotannontekijätulot {pp(dfa):+.1f} %-yks.",
+         "detail": {"transfers": pp(dtr), "factor": pp(dfa)}}], "predictions": []}
+    return h, hb
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3684,6 +3746,7 @@ def main():
     out["hypotheses"]["h41"] = h41()
     out["hypotheses"]["h42"], out["hypotheses"]["h42b"], out["hypotheses"]["h42c"] = h42()
     out["hypotheses"]["h43"], out["hypotheses"]["h43b"], out["hypotheses"]["h43c"] = h43()
+    out["hypotheses"]["h44"], out["hypotheses"]["h44b"] = h44(out["hypotheses"]["h43"])
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

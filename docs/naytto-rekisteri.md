@@ -3564,3 +3564,51 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Väite koskee keskiarvoja eikä yksittäisiä kotitalouksia.
   - Etuuspäätöksiä (jäädytykset ja leikkaukset) ei mitata suoraan. Testi kertoo, mistä tuloerästä
     pysähtyminen syntyi.
+
+## H44 ja H44b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h44()`).
+- **Hintatason tarkistus:** koko asuntoväestön mediaanin muutos 2015 → 2024 oli 15bu:ssa sama kuin
+  11x3:ssa (ero 0,0 log-%-yks.). Taulukot ovat siis kiinteähintaisia.
+- **H44 T1: tukee.** Käytettävissä oleva rahatulo kulutusyksikköä kohden, 2015 → 2024:
+  - Kokonaan perusturvan varassa olevat: 14 633 → 13 799 € (−5,9 log-%).
+  - Koko väestön mediaani: 29 445 → 30 523 € (+3,6).
+  - Ero −9,5 log-%-yks.
+- **H44 T2: tukee.** Ero vuodessa oli +1,70 %-yks. vuosina 2010–2015 ja −1,10 vuosina 2015–2024.
+- **H44: ehdokas** (asetelmat heikkoja).
+- **Kuvaileva, vuosisarja:**
+  - Perusturvan varassa olevien tulot olivat 14 909 € (2019) ja 15 445 € (2020), ja ne laskivat
+    vuoteen 2024 mennessä 13 799 euroon.
+  - 2015 → 2019: perusturva +1,9 ja mediaani +4,9 log-%.
+  - 2020 → 2024: perusturva −11,3 ja mediaani −1,5.
+  - Suurin osa jälkeen jäämisestä tapahtui siis 2021–2024, jolloin inflaatio ja vuoden 2024
+    leikkaukset osuivat samaan aikaan. Indeksijäädytysten vuodet 2016–2019 näkyvät pienempänä
+    erona.
+- **H44b T1: tukee.** Kymmenys I, 2015 → 2024, kontribuutiot käytettävissä olevaan rahatuloon
+  kulutusyksikköä kohden:
+  - tuotannontekijätulot +0,6 %
+  - saadut tulonsiirrot −5,9 %
+  - maksetut tulonsiirrot +2,3 %
+  - yhteensä −3,0 %.
+  - Mittari on kymmenyksen keskiarvo, kun H43b:ssä P10 oli kymmenyksen raja (−0,1).
+- **H44b T2: tukee.** Ero kymmenykseen V: tulonsiirrot −6,2 ja tuotannontekijätulot −2,8 %-yks.
+- **H44b: ehdokas.**
+- **Kuvaileva, tulonsiirrot lajeittain kymmenyksessä I, 2015 → 2024:**
+  - työttömyysturva −4,4
+  - vanhuuden turva −3,1
+  - lapsiperheiden etuudet −1,7
+  - lesken ja omaisten tuet −1,1
+  - asumisen tuet +2,9
+  - muu toimeentuloturva +2,4.
+  - Vuosina 2010–2015 tulonsiirrot lisäsivät kymmenyksen I tuloja +5,7 %, josta työttömyysturva
+    +5,5.
+- **Tulkinta:**
+  - Pienituloisimpien tulojen pysähtyminen 2015–2024 seurasi tulonsiirroista, ei palkoista.
+    Perusturvan varassa olevien reaalitulot laskivat noin 6 %, kun mediaani nousi lähes 4 %.
+  - Ajoitus painottuu vuosiin 2021–2024. Inflaatio söi etuuksien ostovoimaa ennen
+    indeksitarkistuksia, ja vuoden 2024 leikkaukset tulivat päälle. Näiden osuuksia ei eroteltu.
+  - Kymmenyksen I kokoonpano muuttuu. Työttömyysturvan pieneneminen voi osin johtua siitä, että
+    työttömiä oli kymmenyksessä vähemmän, eikä vain etuuksien tasosta. Asumistuen ja
+    toimeentulotuen kasvu sopii siihen, että viimesijainen tuki paikkasi muiden etuuksien
+    heikkenemistä.
+  - Testi ei mittaa etuuspäätöksiä suoraan.

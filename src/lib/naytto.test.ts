@@ -904,6 +904,25 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h43b")!)).toBe("ristiriita");
     expect(statusOfHypothesis(hypothesis("h43c")!)).toBe("ristiriita");
   });
+  it("H44 and H44b numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: Record<string, unknown> };
+    const [a1, a2] = H.h44.tests as unknown as T[]; const [b1, b2] = H.h44b.tests as unknown as T[];
+    expect([a1, a2, b1, b2].map((t) => t!.result)).toEqual(["tukee", "tukee", "tukee", "tukee"]);
+    expect(a1!.detail).toMatchObject({ e1524: -9.5, e1015: 8.7, pt: [13369, 14633, 13799], md: [29350, 29445, 30523] });
+    expect(Math.abs(a1!.detail["check11x3"] as number)).toBeLessThanOrEqual(1);
+    expect(a2!.detail).toMatchObject({ early: 1.7, late: -1.1 });
+    const S = a1!.detail["series"] as Record<string, [number, number][]>; const at = (k: string, y: number) => S[k]!.find((x) => x[0] === y)![1];
+    const lg = (k: string, a: number, b: number) => Math.round(Math.log(at(k, b) / at(k, a)) * 1000) / 10;
+    expect([at("perusturva", 2019), at("perusturva", 2020), lg("perusturva", 2015, 2019), lg("mediaani", 2015, 2019), lg("perusturva", 2020, 2024), lg("mediaani", 2020, 2024)]).toEqual([14909, 15445, 1.9, 4.9, -11.3, -1.5]);
+    expect(b1!.detail["I"]).toEqual({ "tuotannontekijätulot": 0.6, "saadut tulonsiirrot": -5.9, "maksetut tulonsiirrot": 2.3, "yhteensä": -3.0 });
+    expect(b1!.detail["transfers"]).toMatchObject({ "työttömyysturva": -4.4, "vanhuuden turva": -3.1, "lapsiperheiden etuudet": -1.7, "lesken ja omaisten tuet": -1.1, "asumisen tuet": 2.9, "muu toimeentuloturva": 2.4 });
+    expect((b1!.detail["I_2010_2015"] as Record<string, number>)["saadut tulonsiirrot"]).toBe(5.7);
+    expect((b1!.detail["transfers_2010_2015"] as Record<string, number>)["työttömyysturva"]).toBe(5.5);
+    expect(b2!.detail).toEqual({ transfers: -6.2, factor: -2.8 });
+    expect(statusOfHypothesis(hypothesis("h44")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h44b")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
