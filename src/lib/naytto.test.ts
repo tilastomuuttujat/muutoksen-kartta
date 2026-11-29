@@ -564,6 +564,35 @@ describe("pilot results", () => {
     expect(d1!.detail["p"] as number).toBeCloseTo(0.15, 2);
     expect(statusOfHypothesis(hypothesis("h25d")!)).toBe("oletus");
   });
+  it("H26–H26e numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    const [a1, a2] = H.h26.tests as { result: string; detail: Record<string, unknown> }[];
+    expect([a1!.result, a2!.result]).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(a1!.detail).toMatchObject({ total: -17.9, rest: -14.5 });
+    expect(a2!.detail).toMatchObject({ total: -12.3, rest: -7.9 });
+    const acc = (a1!.detail["accounts"] as Record<string, Record<string, { G: number; R: number; parts: Record<string, { share: number; g: number }> }>>);
+    expect(acc["2015"]!["Suomi"]).toMatchObject({ G: -6.4, R: -2.1, parts: { C26: { share: 6.8, g: -57.2 }, C17: { share: 2.4, g: -24.4 } } });
+    expect(acc["2015"]!["Ruotsi"]).toMatchObject({ G: 11.5, R: 12.4, parts: { C26: { share: 1.4, g: -34.4 } } });
+    expect(Math.round((acc["2019"]!["Suomi"]!.G - acc["2019"]!["Ruotsi"]!.G) * 10) / 10).toBe(-19.4);
+    expect(Math.round((acc["2019"]!["Suomi"]!.R - acc["2019"]!["Ruotsi"]!.R) * 10) / 10).toBe(-15.3);
+    const d = (k: "h26b" | "h26c" | "h26d") => (H[k].tests[0] as { result: string; detail: Record<string, unknown> });
+    expect(d("h26b").detail).toMatchObject({ rho: -0.197, n: 69, slope10: -7.4 });
+    expect(d("h26b").detail["p"] as number).toBeCloseTo(0.054, 3);
+    expect((d("h26b").detail["top"] as { name: string; exposure: number; d0715: number }[]).slice(0, 3).map((r) => [r.name, Math.round(r.exposure), Math.round(r.d0715)])).toEqual([["Salo", 19, -27], ["Jämsä", 16, -16], ["Imatra", 12, -14]]);
+    expect(Math.abs((d("h26c").detail["rho"] as number) + 0.06)).toBeLessThanOrEqual(0.005);
+    expect(Math.abs((d("h26d").detail["rho"] as number) + 0.01)).toBeLessThanOrEqual(0.005);
+    expect((d("h26d").detail["later"] as { rho: number }).rho).toBeCloseTo(0.01, 2);
+    for (const k of ["h26b", "h26c", "h26d"] as const) expect(d(k).result).toBe("ei-ratkea");
+    const [e1, e2, e3] = H.h26e.tests as { result: string; detail: Record<string, unknown> }[];
+    expect(e1!.detail).toMatchObject({ fin: 10.6, swe: -7.7 });
+    expect([e1!.result, e2!.result, e3!.result]).toEqual(["tukee", "tukee", "tukee"]);
+    expect(e3!.detail).toMatchObject({ tauX: 2019, tauC: 2017 });
+    const c = e3!.detail["countries"] as Record<string, { tauX: number; exports: [number, number][] }>;
+    expect(c["Ruotsi"]!.tauX).toBe(2011);
+    expect([c["Ruotsi"]!.exports.at(-1)![1], c["Suomi"]!.exports.at(-1)![1]]).toEqual([156.7, 107.7]);
+    for (const k of ["h26", "h26b", "h26c", "h26d"]) expect(statusOfHypothesis(hypothesis(k)!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h26e")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

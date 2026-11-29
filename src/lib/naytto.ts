@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -593,6 +593,71 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Ydineuromaat (Itävalta, Saksa, Ranska, Luxemburg, Alankomaat) kasvoivat 2007–2015 hitaammin kuin omavaluuttaiset maat (mediaani +0,9 % vs. +3,6 %), mikä sopii valuuttamekanismiin, mutta viidellä maalla ero jää tilastollisesti avoimeksi. Suomi olisi koronsa puolesta kuulunut ydinmaihin, mutta sen BKT asukasta kohden jäi jopa velkakriisimaiden mediaanin alle (−7,9 % vs. −4,5 %). Velkakriisi ei siis selitä Suomen heikkoutta; valuuttaa ja Suomen omia rakenteellisia shokkeja (Nokia, metsäteollisuus, Venäjä) tämä aineisto ei erota.",
     next: "Erottaa rakenneshokki valuutasta: vertaa Suomen alueita tai toimialoja, joihin Nokia ja metsäteollisuus eivät osuneet, Ruotsin vastaaviin.",
+  },
+  {
+    id: "h26",
+    title: "Nokia ja paperi selittävät suurimman osan Suomen kasvuerosta 2007–2015",
+    claim: "Elektroniikka- (Nokia) ja paperiteollisuuden arvonlisän supistuminen selittää suoraan yli puolet Suomen kasvuerosta Ruotsiin, jossa oli samat alat mutta oma valuutta.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Uusi teema: mikä vei kasvua ja mikä vaikeutti sen palautumista. Iskut ja sopeutumiskanava testataan erikseen; eurolle ei anneta osuutta kasvutappiosta.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h26.tests,
+    predictions: [],
+    reading:
+      "Isku oli suuri: elektroniikka oli 2007 lähes 7 % Suomen arvonlisästä, ja sen volyymi supistui vuoteen 2015 mennessä 57 %. Nokian ja paperin suora menetys oli noin 4,5 % koko arvonlisästä. Silti se selittää vain noin viidenneksen Suomen 18 prosenttiyksikön kasvuerosta Ruotsiin ja noin kolmanneksen erosta ydineuromaihin. Suurin osa erosta syntyi muualla taloudessa. Kirjanpito ei sisällä kerrannaisvaikutuksia; niitä testaa H26c.",
+    next: "Missä muualla ero syntyi? Erittele muun talouden kasvuero toimialoittain (teollisuus, rakentaminen, palvelut) Suomen ja Ruotsin välillä.",
+  },
+  {
+    id: "h26b",
+    title: "Työpaikat vähenivät eniten seutukunnissa, joissa Nokia ja paperi olivat suuria",
+    claim: "Mitä suurempi elektroniikan ja paperin osuus seutukunnan työpaikoista oli 2007, sitä enemmän työpaikkoja hävisi 2007–2015.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. 69 seutukuntaa (StatFin 115h, vuoden 2026 aluejako).",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h26b.tests,
+    predictions: [],
+    reading:
+      "Suunta oli ennustettu, mutta kirjattu raja jäi niukasti saavuttamatta (p = 0,054). Isku näkyy selvästi muutamassa seutukunnassa: Salossa työpaikoista hävisi 27 %, Jämsässä ja Imatralla noin 15 %, kun seutukuntien mediaani oli −10 %. Oulu on poikkeus: siellä työpaikat lisääntyivät. Koko maassa työpaikkoja katosi laajasti myös seutukunnissa, joissa Nokiaa tai paperia ei juuri ollut.",
+    next: "Alue-erot eivät palaudu toimialarakenteeseen. Kokeile kysyntää: julkisen sektorin ja rakentamisen työpaikkojen muutos seutukunnittain.",
+  },
+  {
+    id: "h26c",
+    title: "Isku levisi iskualueiden muihin työpaikkoihin",
+    claim: "Iskualueilla vähenivät myös muut kuin paperin ja elektroniikan työpaikat (alihankinta, palvelut, paikallinen kysyntä).",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Sama altistus kuin H26b:ssä.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h26c.tests,
+    predictions: [],
+    reading:
+      "Leviämistä ei voitu osoittaa: muiden työpaikkojen muutos ei riippunut altistuksesta (rho = −0,06). Altistuneimmissa seutukunnissa (Oulua lukuun ottamatta) muutkin työpaikat vähenivät 11–18 %, mutta seutukuntien mediaani oli jo −10,5 %, joten ero on pieni.",
+    next: "Pendelöinti voi levittää iskun naapuriseutukuntiin. Testaa työssäkäyntialueilla tai asuinpaikan mukaan (115i).",
+  },
+  {
+    id: "h26d",
+    title: "Palautuminen oli hitaampaa iskualueilla",
+    claim: "Työpaikkojen palautuminen 2015–2019 oli hitaampaa seutukunnissa, joissa Nokian ja paperin osuus oli 2007 suuri.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Sama altistus kuin H26b:ssä.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h26d.tests,
+    predictions: [],
+    reading:
+      "Ei yhteyttä: palautuminen 2015–2019 ei riippunut altistuksesta (rho = −0,01), eikä myöskään kehitys 2019–2024 (rho = +0,01). Palautumisen hitaus oli koko maan ilmiö, ei vain iskualueiden.",
+    next: "Palautumisen hitaus koko maassa ohjaa katsomaan kansallisia tekijöitä, kuten kustannustasoa (H26e) ja kysyntää.",
+  },
+  {
+    id: "h26e",
+    title: "Suomi sopeutui määrien kautta, koska kustannustaso jousti vasta myöhään",
+    claim: "Omalla valuutalla kustannustaso suhteessa kauppakumppaneihin laskee nopeasti kurssin kautta; euroalueella se vaatii palkkamalttia ja kestää, ja sillä välin joustavat vienti ja työllisyys.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. T2:n käännevuosi luettiin huipun jälkeen; kirjaimellisesti luettuna T2 kumoaisi ja tila olisi ristiriitainen (selitetty rekisterissä).",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h26e.tests,
+    predictions: [],
+    reading:
+      "Sopeutumisen järjestys sopii väitteeseen. Vuosina 2007–2009 Suomen yksikkötyökustannuksilla laskettu reaalikurssi vahvistui 11 %, kun Ruotsin heikkeni 8 %. Suomen kustannustaso pysyi korkealla vuoteen 2014 ja laski selvästi vasta 2017, kilpailukykysopimuksen vuosina. Vienti palasi vuoden 2008 tasolle vasta 2019, Ruotsissa jo 2011. Asetelmat ovat heikkoja: ne kertovat järjestyksen, eivät sitä, kuinka paljon kasvua euro maksoi.",
+    next: "Toistuuko sama järjestys muissa euromaissa, joihin osui vientisektorin isku, ja omavaluuttaisissa maissa, joihin osui vastaava isku?",
   },
   {
     id: "h2",

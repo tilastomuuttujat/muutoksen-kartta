@@ -2305,6 +2305,143 @@ def h2():
     return {"tests": tests, "predictions": []}
 
 
+def h26():
+    """H26–H26e kasvun menetys ja palautuminen (docs/naytto-rekisteri.md, kirjattu 29.11.2026)."""
+    rng = np.random.default_rng(1)
+    today = str(date.today())
+    NM = {"FI": "Suomi", "SE": "Ruotsi", "DK": "Tanska", "AT": "Itävalta", "DE": "Saksa", "FR": "Ranska", "LU": "Luxemburg", "NL": "Alankomaat"}
+    CORE = ["AT", "DE", "FR", "LU", "NL"]
+    geos = "&".join(f"geo={c}" for c in NM)
+    # ——— H26: kirjanpito ———
+    _, vol = eurostat_multi("nama_10_a64", f"{geos}&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CLV15_MEUR&sinceTimePeriod=2007")
+    _, cur = eurostat_multi("nama_10_a64", f"{geos}&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CP_MEUR&sinceTimePeriod=2007&untilTimePeriod=2007")
+    def series(d, c, ind):
+        return next((v for k, v in d.items() if c in k and ind in k), {})
+    def account(c, end):
+        G = series(vol, c, "TOTAL")[end] / series(vol, c, "TOTAL")[2007] - 1
+        parts = {}
+        for ind in ("C26", "C17"):
+            v, n = series(vol, c, ind), series(cur, c, ind)
+            if 2007 in v and end in v and 2007 in n:
+                parts[ind] = {"share": n[2007] / series(cur, c, "TOTAL")[2007], "g": v[end] / v[2007] - 1}
+        S = sum(p["share"] for p in parts.values())
+        R = (G - sum(p["share"] * p["g"] for p in parts.values())) / (1 - S)
+        return {"G": G, "R": R, "parts": parts}
+    acc = {end: {c: account(c, end) for c in NM} for end in (2015, 2019)}
+    def verdict(tot, rest):
+        if tot >= 0:
+            return "ei-ratkea"
+        if abs(rest) < 0.5 * abs(tot):
+            return "tukee"
+        return "kumoaa" if rest <= tot else "ei-ratkea"
+    a15 = acc[2015]
+    tot_se, rest_se = a15["FI"]["G"] - a15["SE"]["G"], a15["FI"]["R"] - a15["SE"]["R"]
+    core_G = float(np.median([a15[c]["G"] for c in CORE])); core_R = float(np.median([a15[c]["R"] for c in CORE]))
+    tot_co, rest_co = a15["FI"]["G"] - core_G, a15["FI"]["R"] - core_R
+    pp = lambda x: round(x * 100, 1)
+    acc_out = {str(end): {NM[c]: {"G": pp(a["G"]), "R": pp(a["R"]), "parts": {k: {"share": pp(v["share"]), "g": pp(v["g"])} for k, v in a["parts"].items()}} for c, a in A.items()} for end, A in acc.items()}
+    t26 = [
+        {"id": "ruotsi", "design": "tasmallisyys", "result": verdict(tot_se, rest_se), "date": today,
+         "summary": f"Arvonlisän kasvu 2007 → 2015: Suomi {pp(a15['FI']['G']):+.1f} %, Ruotsi {pp(a15['SE']['G']):+.1f} % (ero {pp(tot_se):+.1f} %-yks.); ilman elektroniikkaa ja paperia Suomi {pp(a15['FI']['R']):+.1f} %, Ruotsi {pp(a15['SE']['R']):+.1f} % (ero {pp(rest_se):+.1f})",
+         "detail": {"total": pp(tot_se), "rest": pp(rest_se), "accounts": acc_out}},
+        {"id": "ydinmaat", "design": "toisto", "result": verdict(tot_co, rest_co), "date": today,
+         "summary": f"Suomi vs. ydineuromaiden mediaani 2007 → 2015: kokonaisero {pp(tot_co):+.1f} %-yks., ilman elektroniikkaa ja paperia {pp(rest_co):+.1f}",
+         "detail": {"total": pp(tot_co), "rest": pp(rest_co), "coreG": pp(core_G), "coreR": pp(core_R)}},
+    ]
+    # ——— H26b–d: seutukunnat ———
+    meta = json.load(urllib.request.urlopen(PX.replace("/StatFin/", "/StatFin/") + "vaerak/11ra.px", timeout=120))
+    sks = [x for x in meta["variables"][0]["values"] if x.startswith("SK")]
+    names = dict(zip(meta["variables"][0]["values"], meta["variables"][0]["valueTexts"]))
+    meta2 = json.load(urllib.request.urlopen(PX + "tyokay/115h.px", timeout=120))
+    codes = [v["code"] for v in meta2["variables"]]
+    area, ind, yr, sex = codes[0], codes[1], codes[2], codes[3]
+    years = ["2007", "2015", "2019", "2024"]
+    body = json.dumps({"query": [
+        {"code": area, "selection": {"filter": "agg:_Seutukunnat 2026.agg", "values": sks}},
+        {"code": ind, "selection": {"filter": "item", "values": ["SSS", "17", "26"]}},
+        {"code": yr, "selection": {"filter": "item", "values": years}},
+        {"code": sex, "selection": {"filter": "item", "values": ["SSS"]}}], "response": {"format": "json-stat2"}}).encode()
+    d = json.load(urllib.request.urlopen(urllib.request.Request(PX + "tyokay/115h.px", data=body, headers={"Content-Type": "application/json"}), timeout=180))
+    ids, size = d["id"], d["size"]
+    cats = [sorted(d["dimension"][i]["category"]["index"], key=d["dimension"][i]["category"]["index"].get) for i in ids]
+    J = {}
+    for pos, v in enumerate(d["value"]):
+        idx, p = [], pos
+        for s_ in reversed(size):
+            idx.append(p % s_); p //= s_
+        idx.reverse()
+        k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        J[(k[area], k[ind], k[yr])] = v or 0
+    regs = sorted({k[0] for k in J})
+    rows = []
+    for r in regs:
+        tot = {y: J[(r, "SSS", y)] for y in years}
+        ex = {y: J[(r, "17", y)] + J[(r, "26", y)] for y in years}
+        if tot["2007"] <= 0:
+            continue
+        rows.append({"code": r, "name": names.get(r, r).replace(r + " ", ""), "jobs2007": tot["2007"], "exposure": ex["2007"] / tot["2007"],
+                     "d0715": math.log(tot["2015"] / tot["2007"]), "other0715": math.log((tot["2015"] - ex["2015"]) / (tot["2007"] - ex["2007"])),
+                     "d1519": math.log(tot["2019"] / tot["2015"]), "d1924": math.log(tot["2024"] / tot["2019"])})
+    def rk(v):
+        o = np.argsort(v, kind="stable"); r_ = np.empty(len(v)); r_[o] = np.arange(len(v)); return r_
+    def spear(key):
+        x, y = rk(np.array([r["exposure"] for r in rows])), rk(np.array([r[key] for r in rows]))
+        rho = float(np.corrcoef(x, y)[0, 1])
+        p = float(np.mean(np.array([np.corrcoef(x, rng.permutation(y))[0, 1] for _ in range(10000)]) <= rho))
+        return rho, p
+    def wls(key):
+        x = np.array([r["exposure"] for r in rows]); y = np.array([r[key] for r in rows]); w = np.array([r["jobs2007"] for r in rows], float)
+        X = np.column_stack([np.ones_like(x), x]); W = np.diag(w)
+        b = np.linalg.solve(X.T @ W @ X, X.T @ W @ y)
+        return float(b[1])
+    pcl = lambda v: round((math.exp(v) - 1) * 100, 1)
+    def dose(tid, key, label):
+        rho, p = spear(key)
+        res = "tukee" if rho < 0 and p < 0.05 else "kumoaa" if rho >= 0 else "ei-ratkea"
+        slope = wls(key)
+        return {"id": tid, "design": "annos", "result": res, "date": today,
+                "summary": f"{len(rows)} seutukuntaa: elektroniikan ja paperin työpaikkaosuus 2007 vs. {label}, rho = {rho:.2f} (permutaatio-p = {p:.4f}); painotettu kulmakerroin: 10 %-yks. suurempi osuus ≈ {pcl(slope * 0.1):+.1f} %",
+                "detail": {"rho": round(rho, 3), "p": round(p, 4), "n": len(rows), "slope10": pcl(slope * 0.1),
+                           "points": [{"name": r["name"], "exposure": round(r["exposure"] * 100, 2), "change": pcl(r[key]), "jobs": r["jobs2007"]} for r in rows]}}
+    t26b = dose("annos", "d0715", "työpaikkojen muutos 2007 → 2015")
+    t26c = dose("annos", "other0715", "muiden työpaikkojen muutos 2007 → 2015")
+    t26d = dose("annos", "d1519", "työpaikkojen muutos 2015 → 2019")
+    later = spear("d1924")
+    top = sorted(rows, key=lambda r: -r["exposure"])[:10]
+    t26b["detail"]["top"] = [{"name": r["name"], "exposure": round(r["exposure"] * 100, 1), "d0715": pcl(r["d0715"]), "other0715": pcl(r["other0715"]), "d1519": pcl(r["d1519"]), "d1924": pcl(r["d1924"])} for r in top]
+    t26d["detail"]["later"] = {"rho": round(later[0], 3), "p": round(later[1], 4)}
+    # ——— H26e: kanava ———
+    reer = eurostat_annual("ert_eff_ic_a", f"{geos}&exch_rt=REER_IC37_ULCT&unit=I15")
+    exp_ = {k[-1]: v for k, v in eurostat_multi("nama_10_gdp", f"{geos}&na_item=P6&unit=CLV15_MEUR&sinceTimePeriod=2005")[1].items()}
+    lc = lambda c: math.log(reer[c][2009] / reer[c][2007])
+    fi_c, se_c = lc("FI"), lc("SE")
+    e1 = "tukee" if se_c < math.log(0.95) and fi_c > 0 else "kumoaa" if fi_c <= se_c else "ei-ratkea"
+    def tau_c(c):
+        peak = max(reer[c][y] for y in range(2008, 2015))
+        return next((y for y in range(2008, 2025) if y in reer[c] and reer[c][y] <= 0.95 * peak and y > max(range(2008, 2015), key=lambda q: reer[c][q])), None)
+    tc = tau_c("FI")
+    e2 = "tukee" if tc is None or tc >= 2015 else "kumoaa" if tc <= 2012 else "ei-ratkea"
+    tx = next((y for y in range(2009, 2025) if exp_["FI"].get(y, 0) > exp_["FI"][2008]), None)
+    e3 = "ei-ratkea" if tc is None or tx is None else "tukee" if tx >= tc else "kumoaa" if tx <= tc - 2 else "ei-ratkea"
+    pct = lambda v: round((math.exp(v) - 1) * 100, 1)
+    desc = {NM[c]: {"reer": sorted((y, round(v, 1)) for y, v in reer[c].items() if 2005 <= y <= 2024),
+                    "exports": sorted((y, round(v / exp_[c][2008] * 100, 1)) for y, v in exp_[c].items() if 2005 <= y <= 2024),
+                    "tauC": tau_c(c), "tauX": next((y for y in range(2009, 2025) if exp_[c].get(y, 0) > exp_[c][2008]), None)} for c in NM}
+    t26e = [
+        {"id": "kurssi", "design": "tasmallisyys", "result": e1, "date": today,
+         "summary": f"Kustannuskurssi (yksikkötyökustannuksin) 2007 → 2009: Suomi {pct(fi_c):+.1f} %, Ruotsi {pct(se_c):+.1f} %",
+         "detail": {"fin": pct(fi_c), "swe": pct(se_c)}},
+        {"id": "viive", "design": "ajoitus", "result": e2, "date": today,
+         "summary": f"Suomen kustannuskurssi oli ensimmäisen kerran 5 % alle vuosien 2008–2014 huippunsa vuonna {tc if tc else 'ei vuoteen 2024 mennessä'}",
+         "detail": {"tauC": tc}},
+        {"id": "vienti", "design": "ajoitus", "result": e3, "date": today,
+         "summary": f"Viennin volyymi ylitti vuoden 2008 tason ensimmäisen kerran {tx if tx else 'ei vuoteen 2024 mennessä'}; kustannuskurssin käänne {tc if tc else '–'}",
+         "detail": {"tauX": tx, "tauC": tc, "countries": desc}},
+    ]
+    return ({"tests": t26, "predictions": []}, {"tests": [t26b], "predictions": []}, {"tests": [t26c], "predictions": []},
+            {"tests": [t26d], "predictions": []}, {"tests": t26e, "predictions": []})
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2332,6 +2469,8 @@ def main():
     out["hypotheses"]["h24f"] = h24f()
     out["hypotheses"]["h25"], out["hypotheses"]["h25b"] = h25()
     out["hypotheses"]["h25c"], out["hypotheses"]["h25d"] = h25cd()
+    (out["hypotheses"]["h26"], out["hypotheses"]["h26b"], out["hypotheses"]["h26c"],
+     out["hypotheses"]["h26d"], out["hypotheses"]["h26e"]) = h26()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

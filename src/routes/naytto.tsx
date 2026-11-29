@@ -280,6 +280,16 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h25c" && t.id === "annos" && <PointScatter
         pts={(t.detail as unknown as { points: { iso: string; name: string; rr: number; hp: number }[] }).points.map((p) => ({ label: p.name, x: p.rr, y: p.hp }))}
         xr={[-0.5, 2]} xLabel="reaalikorko 1999–2007, % (lyhyt korko − inflaatio)" yLabel="asuntojen reaalihinnat 1998 → 2007, %" />}
+      {(h.id === "h26b" || h.id === "h26c" || h.id === "h26d") && t.id === "annos" && <PointScatter dots
+        pts={(t.detail as unknown as { points: { name: string; exposure: number; change: number }[] }).points.map((p) => ({ label: p.name, x: p.exposure, y: p.change, show: ["Salo", "Jämsä", "Imatra", "Oulu", "Helsinki"].includes(p.name) }))}
+        xr={[0, 20]} xLabel="elektroniikan ja paperin osuus seutukunnan työpaikoista 2007, %"
+        yLabel={h.id === "h26c" ? "muut työpaikat 2007 → 2015, %" : h.id === "h26d" ? "työpaikat 2015 → 2019, %" : "työpaikat 2007 → 2015, %"} />}
+      {h.id === "h26e" && t.id === "kurssi" && <LinesChart from={2005} to={2024} event={2008} eventLabel="finanssikriisi" marks={[2016]} min={80}
+        lines={["Suomi", "Ruotsi", "Tanska"].map((c) => ({ label: c, s: (h.tests[2]!.detail as unknown as { countries: Record<string, { reer: [number, number][] }> }).countries[c]!.reer, main: c === "Suomi" }))}
+        caption="Reaalinen efektiivinen valuuttakurssi yksikkötyökustannuksin, 2015 = 100 (Eurostat ert_eff_ic_a). Nousu = kustannustaso kauppakumppaneihin nähden nousi. Katkoviiva 2016: kilpailukykysopimus." />}
+      {h.id === "h26e" && t.id === "vienti" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008 = 100" min={60}
+        lines={["Suomi", "Ruotsi", "Tanska"].map((c) => ({ label: c, s: (t.detail as unknown as { countries: Record<string, { exports: [number, number][] }> }).countries[c]!.exports, main: c === "Suomi" }))}
+        caption="Tavaroiden ja palvelujen vienti volyymina, 2008 = 100 (Eurostat nama_10_gdp)." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

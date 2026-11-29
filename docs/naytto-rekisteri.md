@@ -1871,3 +1871,73 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kaikki kolme ovat heikkoja asetelmia: ne kertovat sopeutumisen järjestyksen, eivät sitä,
     kuinka paljon kasvua euro maksoi.
   - Viennin palautumiseen vaikuttavat myös kysyntä, Venäjän pakotteet ja yksittäiset hankkeet.
+
+## H26–H26e: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h26()`).
+- **Kirjoitusvirheet kirjauksessa** (sääntöihin ei muutosta):
+  - H26:n "Ammatillisen osuuden painot" tarkoittaa toimialojen painoja.
+  - H26e:n otsikossa "joustti" tarkoittaa "jousti".
+- **Tulkinta H26e:n T2:ssa, tehty laskennan yhteydessä:**
+  - Kirjauksessa τc on ensimmäinen vuosi, jona kurssi on vähintään 5 % alle vuosien 2008–2014
+    huippunsa.
+  - Laskennassa vuosi haettiin huipun jälkeen, koska testi koskee kustannustason joustamista
+    huipusta. Suomen huippu oli 2014 (103,2).
+  - Kirjaimellisesti luettuna myös huippua edeltävä vuosi kelpaa. Silloin τc = 2008 (96,4), T2
+    kumoaa ja H26e:n tila olisi ristiriitainen. Molemmat luennat näytetään.
+
+## H26: tulos
+
+- **T1 Ruotsi: ei ratkea.** Arvonlisän kasvu 2007 → 2015:
+  - Suomi −6,4 %, Ruotsi +11,5 %; ero −17,9 %-yks.
+  - Ilman elektroniikkaa ja paperia: Suomi −2,1 %, Ruotsi +12,4 %; ero −14,5 %-yks.
+  - Alat selittävät suoraan noin viidenneksen erosta. Raja oli puolet.
+- **T2 Ydinmaat: ei ratkea.** Kokonaisero −12,3 %-yks., ilman aloja −7,9 %-yks. Alat selittävät
+  noin kolmanneksen.
+- **Kuvaileva:**
+  - Elektroniikan osuus Suomen arvonlisästä oli 2007 6,8 %, ja sen volyymi supistui vuoteen 2015
+    mennessä 57 %. Ruotsissa osuus oli 1,4 % ja supistuminen 34 %.
+  - Paperin osuus oli Suomessa 2,4 % (−24 %) ja Ruotsissa 1,3 % (−9 %).
+  - Vuoteen 2019: kokonaisero Ruotsiin −19,4 %-yks., ilman aloja −15,3 %-yks.
+- **Tila:** oletus.
+- **Tulkinta:**
+  - Nokian ja paperin suora menetys oli suuri, noin 4,5 % Suomen arvonlisästä.
+  - Silti suurin osa erosta Ruotsiin syntyi muualla taloudessa.
+
+## H26b, H26c ja H26d: tulokset
+
+- **H26b T1 Annos: ei ratkea.** 69 seutukuntaa, työpaikkojen muutos 2007 → 2015:
+  rho = −0,20 (p = 0,054).
+  - Suunta oli ennustettu, mutta raja jäi niukasti saavuttamatta.
+  - Työpaikoilla painotettuna 10 %-yks. suurempi altistus vastasi noin 7 % suurempaa menetystä.
+  - Altistuneimmat: Salo 19 % (työpaikat −27 %), Jämsä 16 % (−16 %), Imatra 12 % (−14 %).
+  - Oulu (8 %) on poikkeus: työpaikat lisääntyivät (+2 %).
+  - Seutukuntien mediaani oli −10,4 %.
+- **H26c T1 Annos: ei ratkea.** Muut työpaikat 2007 → 2015: rho = −0,06 (p = 0,31).
+  - Kymmenestä altistuneimmasta seutukunnasta yhdeksässä (kaikissa paitsi Oulussa) muutkin
+    työpaikat vähenivät 11–18 %. Seutukuntien mediaani oli −10,5 %, joten ero on pieni, eikä
+    yhteys näy kaikkien seutukuntien joukossa.
+- **H26d T1 Annos: ei ratkea.** Työpaikat 2015 → 2019: rho = −0,01 (p = 0,45). Kuvaileva
+  2019 → 2024: rho = +0,01.
+- **Tila:** kaikki kolme oletuksia.
+- **Tulkinta:**
+  - Isku näkyy selvästi muutamassa seutukunnassa, mutta toimialarakenne ei selitä alue-eroja
+    koko maassa.
+  - Myöskään palautuminen 2015 jälkeen ei riippunut altistuksesta.
+  - Tämä on samaa kuin 1990-luvun lamassa (H2): heikkous oli laajaa eikä vain iskualueiden.
+
+## H26e: tulos
+
+- **T1 Täsmällisyys: tukee.** Kustannuskurssi 2007 → 2009: Suomi +10,6 %, Ruotsi −7,7 %.
+- **T2 Ajoitus: tukee** huipun jälkeen luettuna: τc = 2017. Kirjaimellisesti luettuna kumoaa
+  (τc = 2008).
+- **T3 Ajoitus: tukee.** Suomen viennin volyymi ylitti vuoden 2008 tason vasta 2019, kaksi vuotta
+  kustannuskäänteen jälkeen.
+- **Kuvaileva:**
+  - Ruotsin vienti palasi vuoden 2008 tasolle jo 2011.
+  - Vuonna 2024 Ruotsin vienti oli 57 % ja Suomen 8 % vuoden 2008 yläpuolella.
+- **Tila:** ehdokas (kaikki asetelmat heikkoja). Kirjaimellisella luennalla: ristiriitainen.
+- **Tulkinta:**
+  - Sopeutumisen järjestys sopii väitteeseen: Suomen kustannustaso nousi kriisissä, kun Ruotsin
+    laski, ja kääntyi vasta kilpailukykysopimuksen vuosina. Vienti palasi sen jälkeen.
+  - Järjestys ei kerro, kuinka paljon kasvua euro maksoi.
