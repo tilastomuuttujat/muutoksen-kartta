@@ -2500,7 +2500,7 @@ def io_matrix(dataset, geo, year):
         cell[(k[ia], k[iu])] = v[year]  # (tarjonta, käyttö)
     strip = lambda c: c[4:] if c.startswith("CPA_") else c
     cols = {c for (_, c) in cell}; rows = {r for (r, _) in cell}
-    codes = sorted(c for c in cols if c in rows and c not in ("TOTAL", "CPA_TOTAL") and strip(c)[:1].isalpha() and strip(c)[:1] in "ABCDEFGHIJKLMNOPQRSTU" and len(strip(c)) > 1)
+    codes = sorted(c for c in cols if c in rows and c not in ("TOTAL", "CPA_TOTAL") and strip(c)[:1].isalpha() and strip(c)[:1] in "ABCDEFGHIJKLMNOPQRSTU")
     leaf = [c for c in codes if not any(o != c and strip(o).startswith(strip(c)) for o in codes)]
     n = len(leaf)
     Z = np.array([[cell.get((r, c), 0.0) for c in leaf] for r in leaf])

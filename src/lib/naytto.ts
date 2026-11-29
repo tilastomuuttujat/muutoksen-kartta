@@ -690,12 +690,12 @@ export const HYPOTHESES: Hypothesis[] = [
     title: "Palvelujen kasvuero Ruotsiin seurasi viennin heikkoutta",
     claim: "Palvelujen kasvuero Ruotsiin 2007–2015 syntyi pääosin siitä, että vienti, joka käyttää palveluja välituotteina, kasvoi Suomessa heikosti.",
     registered: "2026-11-29",
-    preregistered: "Kirjattu ennen laskentaa. Kysyntäpuolen hajotelma vuoden 2015 panos–tuotostaulukoilla; kilpaileva selitys on H28b. Varastot jäivät pois, koska niistä ei ole volyymisarjaa.",
+    preregistered: "Kirjattu ennen laskentaa. Kysyntäpuolen hajotelma vuoden 2015 panos–tuotostaulukoilla; kilpaileva selitys on H28b. Varastot jäivät pois, koska niistä ei ole volyymisarjaa. Korjattu 29.11.2026: seitsemän toimialaa (B, D, F, I, O, P, T) oli pudonnut laskennasta.",
     map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
     tests: NAYTTO.hypotheses.h28.tests,
     predictions: [],
     reading:
-      "Vienti selittää noin 40 % ennustetusta palvelujen erosta (38 % vuoteen 2015, 41 % vuoteen 2019), eli vähemmän kuin kirjattu puolet. Suomen vienti supistui 2007–2015 8 %, kun Ruotsin kasvoi 13 %, mutta Suomen viennissä palvelujen osuus on pienempi (0,23 vs. 0,33 euroa vientieuroa kohden). Viennin kerrannaisvaikutus on merkittävä, mutta se ei ole ensisijainen kanava.",
+      "Vienti selittää noin kolmanneksen ennustetusta palvelujen erosta (32 % vuoteen 2015, 36 % vuoteen 2019), eli vähemmän kuin kirjattu puolet. Suomen vienti supistui 2007–2015 8 %, kun Ruotsin kasvoi 13 %, mutta Suomen viennissä palvelujen osuus on pienempi (0,26 vs. 0,35 euroa vientieuroa kohden). Viennin kerrannaisvaikutus on merkittävä, mutta se ei ole ensisijainen kanava. Luvut korjattiin 29.11.2026, kun laskennasta oli pudonnut seitsemän toimialaa (rekisterissä); tila ei muuttunut.",
     next: "Testaa koko ketju: kuinka suuri osa kotitalouksien kulutuksen heikkoudesta seurasi viennin romahduksen tulo- ja työllisyysvaikutuksista?",
   },
   {
@@ -708,7 +708,7 @@ export const HYPOTHESES: Hypothesis[] = [
     tests: NAYTTO.hypotheses.h28b.tests,
     predictions: [],
     reading:
-      "Kotimainen kysyntä selittää noin 60 % ennustetusta palvelujen erosta, eniten kotitalouksien kulutus: se kasvoi 2007–2015 Suomessa 7 % ja Ruotsissa 19 %. Malli tavoittaa noin kaksi kolmasosaa toteutuneesta palvelujen erosta. Informaatioalan ero ei näy Nokian tutkimuksessa vaan ohjelmisto- ja IT-palveluissa, jotka kasvoivat Ruotsissa voimakkaasti ja Suomessa eivät. Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta, joten tulos kertoo välittömän kanavan, ei koko ketjua.",
+      "Kotimainen kysyntä selittää noin kaksi kolmasosaa ennustetusta palvelujen erosta (68 % vuoteen 2015, 64 % vuoteen 2019), eniten kotitalouksien kulutus: se kasvoi 2007–2015 Suomessa 7 % ja Ruotsissa 19 %. Myös julkinen kulutus ja investoinnit kasvoivat Ruotsissa nopeammin. Malli tavoittaa noin neljä viidesosaa toteutuneesta palvelujen erosta. Informaatioalan ero ei näy Nokian tutkimuksessa vaan ohjelmisto- ja IT-palveluissa, jotka kasvoivat Ruotsissa voimakkaasti ja Suomessa eivät. Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta, joten tulos kertoo välittömän kanavan, ei koko ketjua.",
     next: "Miksi kotitalouksien kulutus kasvoi Suomessa niin hitaasti: tulot, työllisyys, velkaantuminen vai säästäminen? Ja miksi Ruotsin IT-palvelut kasvoivat ja Suomen eivät?",
   },
   {

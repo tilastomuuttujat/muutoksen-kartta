@@ -2471,3 +2471,35 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     on epävarma.
   - Kokonaistuottavuus on jäännös: se kertoo, mitä työ ja pääoma eivät selitä, ei sitä, mikä sen
     aiheutti.
+
+## Korjaus H28:aan ja H28b:hen (29.11.2026)
+
+- **Virhe:** panos–tuotostaulukon lukufunktio (`io_matrix`) hylkäsi yksikirjaimiset
+  toimialakoodit. Laskennasta jäivät pois kaivostoiminta (B), energia (D), rakentaminen (F),
+  majoitus ja ravitsemus (I), julkinen hallinto (O), koulutus (P) ja kotitaloudet työnantajina (T).
+  - Ne puuttuivat sekä Leontief-matriisista että palvelujen (G–T) summasta, vaikka kirjauksen
+    mukaan mukana piti olla kaikki palvelutoimialat.
+  - Virhe löytyi H32:n valmistelussa, kun koodeja verrattiin A64-luokitukseen.
+- **Korjattu laskenta**, samat säännöt:
+
+  | Erä | Suomi | Ruotsi |
+  |---|---|---|
+  | Vienti | 0,26 | 0,35 |
+  | Kotitaloudet | 0,50 | 0,51 |
+  | Julkinen kulutus | 0,78 | 0,81 |
+  | Investoinnit | 0,22 | 0,33 |
+
+  (Palvelujen arvonlisäkertoimet 2015.)
+  - 2007 → 2015: ennustettu palvelujen ero −9,5 %-yks. Vienti −3,1 (32 %); kotimainen kysyntä
+    −6,4 (68 %): kotitaloudet −3,1, julkinen −1,8, investoinnit −1,6.
+  - 2007 → 2019: ero −12,0. Vienti −4,4 (36 %); kotimainen −7,7 (64 %): kotitaloudet −4,2,
+    julkinen −1,8, investoinnit −1,6.
+  - Sovite toteutuneeseen palvelujen eroon (−12,1 ja −15,4): 79 % ja 78 % (aiemmin 61 % ja 66 %).
+  - Herkkyys, Suomen vuoden 2010 kertoimet: viennin osuus 31 % ja 37 %.
+- **Testitulokset ja tilat eivät muutu:**
+  - H28 T1 ja T2: ei ratkea (32 % ja 36 %); oletus.
+  - H28b T1 ja T2: tukee (68 % ja 64 %); ehdokas.
+- **Tulkinta korjattuna:** kotimaisen kysynnän osuus on suurempi kuin ensimmäisessä laskennassa
+  (noin kaksi kolmasosaa), ja julkisen kulutuksen ja investointien osuudet kasvoivat, kun
+  rakentaminen ja julkiset palvelut ovat mukana.
+- Nokia-tarkistus (A64-tilinpito) ei käyttänyt taulukkoa, joten se ei muutu.
