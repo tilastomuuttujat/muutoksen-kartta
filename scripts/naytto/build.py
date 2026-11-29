@@ -3422,6 +3422,41 @@ def h39():
     return tuple(out)
 
 
+def h40():
+    """H40: teollisuuden tunnit tilinpidossa vs. työvoimatutkimuksessa (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    ids, t = eurostat_multi("nama_10_a64_e", "geo=FI&nace_r2=TOTAL&nace_r2=C&na_item=EMP_DC&unit=THS_HW&sinceTimePeriod=2009")
+    keys = [k for k in ids if k not in ("time", "freq")]; i = keys.index("nace_r2")
+    HW = {k[i]: v for k, v in t.items()}
+    ids, t = eurostat_multi("nama_10_a64_e", "geo=FI&nace_r2=TOTAL&nace_r2=C&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2009")
+    PE = {k[i]: v for k, v in t.items()}
+    meta = json.load(urllib.request.urlopen(PX + "tyti/13at.px", timeout=120))
+    cv = {v["code"]: v for v in meta["variables"]}
+    yr, ind, sec, cont = [v["code"] for v in meta["variables"]]
+    _, lf = px("tyti/13at.px", [(yr, cv[yr]["values"]), (ind, ["SSS", "C"]), (sec, ["*"]), (cont, ["vuosityoaika_tyol"])])
+    LFS = {}
+    for k, v in lf.items():
+        kk = dict(zip([yr, ind, sec, cont], k)); LFS.setdefault("TOTAL" if kk[ind] == "SSS" else "C", {})[int(kk[yr])] = v
+    NA = {c: {y: HW[c][y] / PE[c][y] for y in HW[c] if y in PE[c] and PE[c][y]} for c in ("TOTAL", "C")}
+    ch = lambda d, c: math.log(d[c][2019] / d[c][2011])
+    naC, lfC, naT, lfT = ch(NA, "C"), ch(LFS, "C"), ch(NA, "TOTAL"), ch(LFS, "TOTAL")
+    ratio = lfC / naC if naC != 0 else None
+    r1 = "tukee" if ratio is not None and ratio < 0.5 else "kumoaa" if ratio is not None and ratio >= 0.75 else "ei-ratkea"
+    gapT, gapC = abs(lfT - naT), abs(lfC - naC)
+    r2 = "tukee" if gapT < 0.01 else "kumoaa" if gapT >= gapC else "ei-ratkea"
+    pp = lambda v: round(v * 100, 1)
+    ser = {f"{src}_{c}": sorted([y, round(v)] for y, v in d[c].items() if 2009 <= y <= 2024) for src, d in (("NA", NA), ("LFS", LFS)) for c in ("C", "TOTAL")}
+    tests = [
+        {"id": "teollisuus", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Teollisuus 2011 → 2019, vuositunnit työllistä kohden: tilinpito {NA['C'][2011]:.0f} → {NA['C'][2019]:.0f} ({pp(naC):+.1f} log-%), työvoimatutkimus {LFS['C'][2011]:.0f} → {LFS['C'][2019]:.0f} ({pp(lfC):+.1f} log-%); suhde {ratio:.2f}",
+         "detail": {"na": pp(naC), "lfs": pp(lfC), "ratio": round(ratio, 2) if ratio is not None else None, "series": ser}},
+        {"id": "kontrolli", "design": "tasmallisyys", "result": r2, "date": today,
+         "summary": f"Koko talous 2011 → 2019: tilinpito {NA['TOTAL'][2011]:.0f} → {NA['TOTAL'][2019]:.0f} ({pp(naT):+.1f} log-%), työvoimatutkimus {LFS['TOTAL'][2011]:.0f} → {LFS['TOTAL'][2019]:.0f} ({pp(lfT):+.1f} log-%); lähteiden ero {pp(gapT):.1f} (teollisuudessa {pp(gapC):.1f}) %-yks.",
+         "detail": {"na": pp(naT), "lfs": pp(lfT), "gap": pp(gapT), "gapC": pp(gapC)}},
+    ]
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3464,6 +3499,7 @@ def main():
     out["hypotheses"]["h37"], out["hypotheses"]["h37b"] = h37()
     out["hypotheses"]["h38"], out["hypotheses"]["h38b"], out["hypotheses"]["h38c"] = h38()
     out["hypotheses"]["h39"], out["hypotheses"]["h39b"], out["hypotheses"]["h39c"] = h39()
+    out["hypotheses"]["h40"] = h40()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

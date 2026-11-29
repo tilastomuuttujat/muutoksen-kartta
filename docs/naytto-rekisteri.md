@@ -3194,3 +3194,50 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     muilla lähteillä.
   - Ero voi johtua myös otantavaihtelusta, koska teollisuus on työvoimatutkimuksessa pienempi
     joukko kuin koko talous.
+
+## H40: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h40()`).
+- **T1 Teollisuus: tukee.** Vuositunnit työllistä kohden 2011 → 2019:
+  - Kansantalouden tilinpito: 1 587 → 1 542 (−2,9 log-%).
+  - Työvoimatutkimus (StatFin 13at): 1 701 → 1 734 (+1,9 log-%).
+  - Lähteet liikkuivat eri suuntiin (suhde −0,67). Tasoero oli 114–218 tuntia vuodessa (2011–2019).
+- **T2 Koko talous, kontrolli: ei ratkea.**
+  - Tilinpito: 1 630 → 1 586 (−2,8 log-%).
+  - Työvoimatutkimus: 1 635 → 1 624 (−0,7 log-%).
+  - Lähteiden ero 2,1 %-yks. (teollisuudessa 4,8). Lähteet eroavat myös koko taloudessa, mutta
+    vähemmän, ja niiden tasot ovat lähellä toisiaan.
+- **Tila:** ehdokas.
+- **Kuvaileva, asiakirjat:**
+  - Tilastokeskuksen menetelmäkuvauksia ei voitu lukea tästä ympäristöstä, koska stat.fi ei ole
+    sallittu osoite.
+  - Hakukoneen tiivistelmän mukaan tilinpidon työtuntien keskeinen lähde on työvoimatutkimus.
+    Teollisuuden tunnit ja työlliset tulevat kuitenkin teollisuuden rakennetilastosta
+    (yrityskysely), ja kaikilla toimialoilla huomioidaan palkkasumman ja ansiotason kehitys.
+  - Tätä ei ole tarkistettu alkuperäisestä asiakirjasta (Suomen kansantalouden tilinpito,
+    menetelmäkuvaus 2022). Se on siksi ehdokasselitys eroille, ei todettu tosiasia.
+- **Tulkinta:**
+  - Teollisuuden tuntien lasku 2011–2019 näkyy vain kansantalouden tilinpidossa.
+    Työvoimatutkimuksessa teollisuuden työlliset tekivät vuonna 2019 enemmän tunteja kuin 2011.
+  - Ero on suurempi kuin koko taloudessa. Se sopii siihen, että teollisuuden tilinpitotunnit
+    lasketaan eri lähteestä, mutta tämä on vahvistettava menetelmäkuvauksesta.
+
+## Huomautus H36c:hen, H37:ään ja H38–H38c:hen (29.11.2026, H40:n perusteella)
+
+- Nämä käyttivät teollisuuden tunteja kansantalouden tilinpidosta (nama_10_a64_e):
+  - H36c:n kuvaileva osa: tunnit työllistä kohden, Suomi −4,2 ja Tanska +2,0.
+  - H37: tunnit työllistä kohden vs. lomautukset.
+  - H38–H38c: hajotelma.
+- H40:n mukaan Suomen teollisuuden tuntien lasku 2011–2019 ei näy työvoimatutkimuksessa. Kirjatut
+  testitulokset ja tilat säilyvät, koska ne laskettiin kirjatulla aineistolla. Niiden tulkinta
+  muuttuu:
+  - **H38b:** "kokonaisia poissaoloviikkoja tuli lisää" on todennäköisemmin tilinpidon ja
+    työvoimatutkimuksen erilaisten lähteiden ero kuin todellinen muutos poissaoloissa. Tätä tukee
+    myös H39: koko talouden poissaolot vähenivät.
+  - **H37:** tunnit, joiden pitkää laskua lomautukset eivät selittäneet, eivät välttämättä
+    laskeneet lainkaan.
+  - **H36c:** päätulos (työllisten erilainen sopeutuminen, 75 %) perustuu työllisiin eikä tunteihin,
+    joten se ei muutu. Vain kuvaileva tuntiero on epävarma.
+  - **H30, H31 ja H32:** tuottavuus laskettiin työllistä kohden eikä tuntia kohden, joten niihin
+    tämä ei vaikuta. H30:n kuvaileva huomio lyhentyneistä työtunneista (−3,2 %) perustuu
+    tilinpitoon ja on epävarma.

@@ -835,6 +835,17 @@ describe("pilot results", () => {
     expect(wk["C"]!.map((x) => x[1])).toEqual([41.74, 41.76, 40.95, 41.02]);
     for (const k of ["h39", "h39b", "h39c"]) expect(statusOfHypothesis(hypothesis(k)!)).toBe("oletus");
   });
+  it("H40 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h40.tests as unknown as { result: string; detail: { na: number; lfs: number; ratio?: number; gap?: number; gapC?: number; series?: Record<string, [number, number][]> } }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);
+    expect([a!.detail.na, a!.detail.lfs, a!.detail.ratio]).toEqual([-2.9, 1.9, -0.67]);
+    expect([b!.detail.na, b!.detail.lfs, b!.detail.gap, b!.detail.gapC]).toEqual([-2.8, -0.7, 2.1, 4.8]);
+    const S = a!.detail.series!; const at = (k: string, y: number) => S[k]!.find((x) => x[0] === y)![1];
+    expect([at("NA_C", 2011), at("NA_C", 2019), at("LFS_C", 2011), at("LFS_C", 2019), at("NA_TOTAL", 2011), at("NA_TOTAL", 2019), at("LFS_TOTAL", 2011), at("LFS_TOTAL", 2019)]).toEqual([1587, 1542, 1701, 1734, 1630, 1586, 1635, 1624]);
+    const gaps = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019].map((y) => at("LFS_C", y) - at("NA_C", y));
+    expect([Math.min(...gaps), Math.max(...gaps)]).toEqual([114, 218]);
+    expect(statusOfHypothesis(hypothesis("h40")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

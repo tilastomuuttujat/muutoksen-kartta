@@ -361,6 +361,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h39" && t.id === "lomat" && <LinesChart from={2006} to={2020} event={2011} eventLabel="2011" marks={[2019]} min={0}
         lines={Object.entries((t.detail as unknown as { series: Record<string, Record<string, [number, number][]>> }).series["FI"]!).filter(([k]) => k !== "yhteensä").map(([k, s]) => ({ label: k, s, main: k === "lomat" }))}
         caption="Koko viikon poissa olleet syyn mukaan, % 20–64-vuotiaista työllisistä, Suomi (Eurostat lfsi_abs_q_h, neljännesvuosien keskiarvo). Yhteensä 14,8 % (2011) ja 13,6 % (2019)." />}
+      {h.id === "h40" && t.id === "teollisuus" && <LinesChart from={2009} to={2024} event={2011} eventLabel="2011" marks={[2019]} min={1400}
+        lines={[["NA_C", "teoll. KT"], ["LFS_C", "teoll. TVT"], ["NA_TOTAL", "kaikki KT"], ["LFS_TOTAL", "kaikki TVT"]].map(([k, l]) => ({ label: l!, s: (t.detail as unknown as { series: Record<string, [number, number][]> }).series[k!]!, main: k!.endsWith("_C") }))}
+        caption="Tehdyt vuositunnit työllistä kohden. KT = kansantalouden tilinpito (Eurostat nama_10_a64_e), TVT = työvoimatutkimus (StatFin 13at); teoll. = teollisuus, kaikki = koko talous." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
