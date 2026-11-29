@@ -3300,3 +3300,74 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kokonaisuutena: tuotannon supistuessa Suomen teollisuus piti työllisiä ja lyhensi hieman heidän
     viikkotuntejaan. Tanska vähensi työllisiä. Tuntien pitkää, vuoteen 2019 jatkunutta laskua
     työvoimatutkimus ei vahvista.
+
+## H42. Tuottavuuden kasvu ei enää välity palkkoihin kuten ennen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Uusi teema "Kasvun harha": tekstiaihion väitteiden
+  testaus.
+- **Väite:** Suomessa tuottavuuden ja reaalipalkkojen ero on kasvanut vuoden 2000 jälkeen
+  nopeammin kuin sitä ennen, ja palkkojen osuus taloudesta on laskenut.
+- **Aineisto:**
+  - nama_10_gdp: D1 (CP_MNAC), B1GQ (CLV15_MNAC ja CP_MNAC), BKT:n hintaindeksi (B1GQ, PD15_NAC)
+    ja kulutuksen hintaindeksi (P31_S14, PD15_NAC).
+  - nama_10_pe: EMP_DC ja SAL_DC.
+  - Suomi 1980–2024; Ruotsi ja Tanska 2000–2024.
+- **Mittarit:**
+  - Tuottavuus P = BKT:n volyymi / työlliset.
+  - Reaalipalkka W = D1 / palkansaajat / kulutuksen hintaindeksi.
+  - Ero g = ln P − ln W.
+  - Oikaistu palkkaosuus = D1 / BKT (käyvin hinnoin) × työlliset / palkansaajat.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Suomi: g:n keskimääräinen vuosimuutos 2000–2024 miinus 1980–2000 | Tukee: > +0,25 %-yks. vuodessa. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Täsmällisyys | Suomi: oikaistun palkkaosuuden muutos 2000 → 2024 | Tukee: ≤ −2 %-yks. Kumoaa: ≥ 0. Muuten: ei ratkea |
+| T3 Toisto | Ruotsi ja Tanska: g:n keskimääräinen vuosimuutos 2000–2024 | Tukee: > 0 molemmissa. Kumoaa: ≤ 0 molemmissa. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - g jaettuna H30:n osiin (palkkaosuus, hintakiila ja työllisten rakenne) jaksoittain.
+  - Palkkaosuus vuosittain.
+  - Jaksot 2000–2007, 2007–2015 ja 2015–2024.
+
+## H42b. BKT:n kasvu välittyy kotitalouksien tuloihin heikommin kuin ennen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** kotitalouksien reaalitulot asukasta kohden kasvavat vuoden 2000 jälkeen BKT:ta
+  asukasta kohden hitaammin, ja ero on suurempi kuin ennen vuotta 2000.
+- **Aineisto:**
+  - nasa_10_nf_tr: B6G (S14_S15, saadut, CP_MNAC).
+  - nama_10_gdp: kulutuksen hintaindeksi ja BKT:n volyymi.
+  - nama_10_pe: väkiluku (POP_NC).
+- **Mittari:** d = Δln(kotitalouksien reaalitulot / asukas) − Δln(reaalinen BKT / asukas), vuosittain.
+  Kotitalouksien tulot deflatoidaan kulutuksen hintaindeksillä.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Suomi: d:n keskiarvo 2000–2024 miinus 1980–2000 | Tukee: < −0,25 %-yks. vuodessa. Kumoaa: ≥ 0. Muuten: ei ratkea |
+| T2 Toisto | Ruotsi ja Tanska: d:n keskiarvo 2000–2024 | Tukee: < 0 molemmissa. Kumoaa: ≥ 0 molemmissa. Muuten: ei ratkea |
+
+- **Kuvaileva:** kertymät jaksoittain; Suomen 2007–2015, jolloin BKT supistui.
+
+## H42c. Paperi- ja selluteollisuudessa tuotos työllistä kohden on moninkertaistunut, ja rahoitusala tarvitsee vähemmän työntekijöitä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Aihion väite: "vastaavan kokoluokan sellutehtaat
+  työllistivät aikanaan moninkertaisesti enemmän", ja palveluissa automaatio muuttaa sen,
+  tarvitaanko työntekijää.
+- **Aineisto:** nama_10_a64 (B1G, CLV15_MNAC) ja nama_10_a64_e (EMP_DC), Suomi 1980–2024.
+  - Paperi (C17, sisältää sellun).
+  - Rahoituspalvelut (K64).
+- **Mittari:** arvonlisän volyymi työllistä kohden. Tämä ei ole tonnimäärä; tonnit eivät ole
+  avoimessa aineistossa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | C17: tuotos työllistä kohden 2024 / 1980 | Tukee: ≥ 3. Kumoaa: < 2. Muuten: ei ratkea |
+| T2 Toisto | K64: tuotos työllistä kohden 2024 / 1980 ja työlliset 2024 / 1980 | Tukee: suhde ≥ 2 ja työlliset ≤ 0,8. Kumoaa: työlliset ≥ 1,0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Koko talouden tuotos työllistä kohden samalla jaksolla.
+  - Työlliset ja tuotos vuosikymmenittäin.
+- **Rajaus:**
+  - Kansantalouden tilinpidon toimialaluvut 1980-luvulta ovat takautuvasti laskettuja (TOL 2008).
+  - Volyymin muutos sisältää myös tuotevalikoiman muutokset.
+  - Testit eivät kerro, minne työntekijät siirtyivät.
