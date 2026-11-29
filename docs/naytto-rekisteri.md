@@ -2503,3 +2503,44 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   (noin kaksi kolmasosaa), ja julkisen kulutuksen ja investointien osuudet kasvoivat, kun
   rakentaminen ja julkiset palvelut ovat mukana.
 - Nokia-tarkistus (A64-tilinpito) ei käyttänyt taulukkoa, joten se ei muutu.
+
+## H32. Toimialojen tuottavuus seurasi niiden kysyntää
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H31:lle: tuottavuus laski toimialojen sisällä
+  lähes kaikilla aloilla. Väite: se laski eniten siellä, missä kysyntä heikkeni eniten
+  (vajaakäyttö, työvoiman pitäminen).
+- **Ongelma ja ratkaisu:**
+  - Toimialan oma tuotos ei kelpaa kysynnän mittariksi, koska tuottavuus = tuotos / työ.
+  - Kysyntä mitataan altistuksena: D_i = Σ_k e_ik · g_k.
+  - e_ik = toimialan i tuotoksen osuus, joka (suoraan ja välillisesti) palvelee loppukäytön erää k
+    vuoden 2015 kotimaisessa panos–tuotostaulukossa: (L·f_k)_i / Σ_k (L·f_k)_i.
+  - Erät: vienti, kotitaloudet (S14 ja S15), julkinen kulutus ja kiinteät investoinnit.
+  - g_k = erän koko maan volyymin kasvu 2007 → loppuvuosi (nama_10_gdp, CLV15_MNAC).
+  - Taulukot kuten H28:ssa (korjattu `io_matrix`).
+- **Tuottavuus:** ΔlnP_i = Δln B1G (nama_10_a64, CLV15_MNAC) − Δln työlliset (nama_10_a64_e,
+  EMP_DC, henkilöt).
+- **Toimialat:**
+  - Panos–tuotostaulukon toimialat yhdistettyinä A64-koodeihin.
+  - Pois jätetään elektroniikka (C26) ja paperi (C17), koska ne ovat itse isku.
+  - Pois jätetään myös kiinteistöala (L68A ja L68B, laskennallinen vuokra) sekä julkinen hallinto,
+    koulutus ja terveys- ja sosiaalipalvelut (O84, P85, Q86 ja Q87–Q88), joiden tuotos mitataan
+    osin panoksilla.
+  - Pois jätetään lisäksi kotitaloudet työnantajina (T, U) ja alat, joilta puuttuu tieto.
+- **Menetelmä:** Spearman, yksisuuntainen permutaatio-p, 10 000 permutaatiota, siemenluku 1.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Suomen toimialat: D_i vs. ΔlnP_i 2007 → 2015 | Tukee: rho > 0 ja p < 0,05. Kumoaa: rho ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Ruotsin toimialat: sama | Kuten T1 |
+| T3 Annos | Erot toimialoittain: (D_i Suomi − D_i Ruotsi) vs. (ΔlnP_i Suomi − ΔlnP_i Ruotsi) | Kuten T1 |
+
+- **Kuvaileva:**
+  - Sama vuoteen 2019.
+  - T3:n painotettu (Suomen työlliset 2007) PNS-kulmakerroin.
+  - Laskelma siitä, kuinka suuren osan työllisillä painotetusta toimialojen tuottavuuserosta
+    kysyntäaltistuksen ero ennustaa.
+- **Rajaus:**
+  - Altistus vaihtelee lähinnä vientisuuntautuneisuuden mukaan. Vientialojen tuottavuuteen
+    vaikuttavat myös muut vientiä koskevat tekijät (hinnat, kustannuskilpailukyky, kilpailu), joita
+    altistus ei erota kysynnästä.
+  - Vuoden 2015 rakenne oletetaan koko jaksolle.
