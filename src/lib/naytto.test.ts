@@ -960,6 +960,25 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H53–H55 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h53.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ fi: { act: 2069, pas: 14156, ue: 26.6 }, dk: { act: 6994, pas: 8443, ue: 33.9 }, ratio: 3.38, actShare: { FI: 12.8, DK: 45.3 }, pcGdp: { FI: 2.2, DK: 1.66 } });
+    expect(b!.detail).toMatchObject({ rho: 0.24, rhoRaw: 0.51, n: 25 });
+    const [c, d] = NAYTTO.hypotheses.h54.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([c!.result, d!.result]).toEqual(["kumoaa", "kumoaa"]);
+    expect(c!.detail).toMatchObject({ levels: { DK: [5.4, 10.2], SE: [6.8, 8], FI: [10.1, 11.2] }, diff: { SE: 3.5, FI: 3.7 } });
+    expect(d!.detail).toMatchObject({ levelsUE: { DK: [33.2, 32.9] }, diff: { FI: 2.8 }, diffInac: { SE: 2.2, FI: 2.8 } });
+    expect(Math.abs((d!.detail["diff"] as Record<string, number>)["SE"]!)).toBe(0);
+    const ben = d!.detail["benefit"] as Record<string, Record<string, number>>;
+    expect([ben["DK|M_GE24"]!["2012"], ben["DK|M_GE24"]!["2015"]]).toEqual([62.2, 31.8]);
+    const [e] = NAYTTO.hypotheses.h55.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect(e!.result).toBe("tukee");
+    expect(e!.detail).toMatchObject({ levels: { FI: [25.8, 30.7], DK: [36.2, 35.8], SE: [26.6, 27.3] }, diff: 4.7, diffInac: -1.4 });
+    expect(statusOfHypothesis(hypothesis("h53")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h54")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h55")!)).toBe("ehdokas");
+  });
   it("H50–H52 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h50.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["kumoaa", "tukee"]);

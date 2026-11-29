@@ -403,6 +403,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h53" && t.id === "menot" && <SpendBars rows={((h.tests[1]!.detail as unknown as { rows: { geo: string; act: number; ue: number }[] }).rows).filter((r) => r.act >= 300)} />}
+      {h.id === "h54" && t.id === "siirtyma" && <LinesChart from={2008} to={2019} event={2012} eventLabel="ensimmäiset päättyvät" min={0}
+        lines={Object.entries((t.detail as unknown as { benefit: Record<string, Record<string, number>> }).benefit).filter(([k]) => k.endsWith("M_GE24")).map(([k, v]) => ({ label: { DK: "Tanska", FI: "Suomi", SE: "Ruotsi" }[k.split("|")[0]!] ?? k, s: Object.entries(v).map(([y, x]) => [Number(y), x] as [number, number]), main: k.startsWith("DK") }))}
+        caption="Etuutta saavien osuus vähintään 24 kk työttömänä olleista, % (Eurostat lfsa_ugadra)." />}
+      {h.id === "h55" && <LinesChart from={2011} to={2024} event={2018} eventLabel="aktiivimalli" min={20}
+        lines={Object.entries((t.detail as unknown as { annual: Record<string, [number, number][]> }).annual).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Työttömistä seuraavalla neljänneksellä töissä, % (lfsi_long_q, vuosikeskiarvo). Vuodesta 2021 uusi menetelmä." />}
       {h.id === "h50" && t.id === "koulutus" && <ContribBars highlight={[]}
         rows={Object.entries((t.detail as unknown as { edu: Record<string, { FI: number; DK: number }> }).edu).filter(([e]) => e !== "TOTAL").map(([e, v]) => ({ id: e, label: { "ED0-2": "Perusaste", ED3_4: "Keskiaste", "ED5-8": "Korkea-aste" }[e] ?? e, fi: v.FI, se: v.DK, diff: Math.round((v.FI - v.DK) * 10) / 10 }))}
         caption="pitkäaikaistyöttömien osuus työttömistä 2021–2025, Suomi − Tanska, %-yks." />}
@@ -1188,6 +1195,30 @@ function Predictions({ list }: { list: Prediction[] }) {
   );
 }
 
+function SpendBars({ rows }: { rows: { geo: string; act: number; ue: number }[] }) {
+  const sorted = [...rows].sort((a, b) => b.act - a.act);
+  const W = 620, L = 110, R = 520, rh = 18, TOP = 6, max = Math.max(...sorted.map((r) => r.act));
+  const H = TOP + sorted.length * rh + 26, x = (v: number) => L + (v / max) * (R - L);
+  const n = (v: number) => v.toLocaleString("fi-FI");
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img" aria-label={`Aktiiviset työttömyysmenot työtöntä kohden: ${sorted.map((r) => `${COUNTRY_FI[r.geo] ?? r.geo} ${n(r.act)}`).join("; ")}`}>
+        {sorted.map((r, i) => {
+          const hl = r.geo === "FI" || r.geo === "DK", y = TOP + i * rh;
+          return (
+            <g key={r.geo}>
+              <text x={L - 8} y={y + 13} textAnchor="end" className={`text-[11px] ${hl ? "fill-foreground font-semibold" : "fill-muted-foreground"}`}>{COUNTRY_FI[r.geo] ?? r.geo}</text>
+              <rect x={L} y={y + 3} width={x(r.act) - L} height={13} rx={2} fill={r.geo === "FI" ? "var(--primary)" : "var(--foreground)"} fillOpacity={hl ? 0.85 : 0.3} />
+              <text x={x(r.act) + 4} y={y + 13} className="fill-muted-foreground text-[10px]">{n(r.act)} · {r.ue.toLocaleString("fi-FI")} %</text>
+            </g>
+          );
+        })}
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">aktiiviset työttömyysmenot työtöntä kohden, PPS/v · työllistyneet neljänneksessä, % (2010–2019; maat ≥ 300)</text>
+      </svg>
+    </div>
+  );
+}
+
 function WageCurve({ fit }: { fit: Record<string, { b: number; pts: [number, number, number][] }> }) {
   const W = 620, L = 46, R = 600, T = 12, B = 230, H = 270;
   const x = (u: number) => L + ((u - 2) / (16 - 2)) * (R - L), y = (g: number) => B - ((g + 2) / (4 + 2)) * (B - T);
@@ -1300,5 +1331,5 @@ function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi m
 const COUNTRY_FI: Record<string, string> = {
   AT: "Itävalta", BE: "Belgia", DE: "Saksa", EE: "Viro", EL: "Kreikka", ES: "Espanja", FR: "Ranska", IE: "Irlanti", IT: "Italia", LT: "Liettua",
   LU: "Luxemburg", LV: "Latvia", MT: "Malta", NL: "Alankomaat", PT: "Portugali", SI: "Slovenia", CY: "Kypros", BG: "Bulgaria", UK: "Iso-Britannia",
-  PL: "Puola", CZ: "Tšekki", HU: "Unkari", RO: "Romania", NO: "Norja", IS: "Islanti", FI: "Suomi", SE: "Ruotsi", DK: "Tanska",
+  PL: "Puola", CZ: "Tšekki", HR: "Kroatia", SK: "Slovakia", HU: "Unkari", RO: "Romania", NO: "Norja", IS: "Islanti", FI: "Suomi", SE: "Ruotsi", DK: "Tanska",
 };

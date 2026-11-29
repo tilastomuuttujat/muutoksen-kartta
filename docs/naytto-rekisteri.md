@@ -4131,3 +4131,44 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   seurataan ennen ja jälkeen työttömyyden. Avoimissa tilastoissa sitä ei ole. Ei testattavissa.
 - **Tyhjäkäynnin seurauksia korjaavat menot:** käsitellään H53:n kuvailevana osana
   (työttömyysmenot ja niiden jakautuminen).
+
+## H53–H55: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h53_55()`). Ei poikkeamia kirjauksesta.
+  H53 T2:ssa mukana 25 maata. Islannin aktiiviset menot olivat ESSPROS:ssa lähes nolla, mutta se
+  on mukana kirjauksen mukaisesti.
+- **H53 T1 täsmällisyys: tukee.** Aktiiviset työttömyysmenot työtöntä kohden 2010–2019: Tanska
+  6 994 ja Suomi 2 069 PPS-euroa vuodessa; suhde 3,38.
+  - Passiiviset menot: Tanska 8 443 ja Suomi 14 156.
+  - Aktiivisten osuus työttömyysmenoista: Tanska 45,3 % ja Suomi 12,8 %.
+  - Työttömyysmenot % BKT:sta: Suomi 2,20 ja Tanska 1,66.
+- **H53 T2 toisto: ei ratkea.** Osittainen ρ = +0,24 (p = 0,13); ilman vakiointia ρ = +0,51.
+- **H53 tila:** ehdokas.
+- **H54 T1 täsmällisyys: kumoaa.** Vähintään 24 kk työttömänä olleiden osuus 2010–2011 →
+  2013–2016: Tanska 5,4 → 10,2 %, Ruotsi 6,8 → 8,0 % ja Suomi 10,1 → 11,2 %. Ero Ruotsiin +3,5 ja
+  Suomeen +3,7 %-yks.
+- **H54 T2 luonnollinen koe: kumoaa.** Siirtymä työhön: Tanska 33,2 → 32,9 %, Ruotsi 26,6 → 26,3 %
+  ja Suomi 27,4 → 24,3 %.
+  - Ero Ruotsiin −0,04 eli käytännössä nolla, mikä on kirjauksen mukaan kumoava (≤ 0). Ero Suomeen
+    +2,8.
+  - Siirtymä työvoiman ulkopuolelle kasvoi Tanskassa enemmän: ero Ruotsiin +2,2 ja Suomeen +2,8.
+  - Kuvaileva: etuutta saavien osuus vähintään 24 kk työttömistä Tanskassa 62,2 % (2012) → 31,8 %
+    (2015).
+- **H54 tila:** kumottu.
+- **H55 T1 luonnollinen koe: tukee.** Siirtymä työhön 2016–2017 → 2018–2019: Suomi 25,8 → 30,7 %,
+  Tanska 36,2 → 35,8 % ja Ruotsi 26,6 → 27,3 %. Ero +4,7 %-yks.; siirtymä työvoiman ulkopuolelle
+  −1,4.
+- **H55 kuvaileva:**
+  - Ennakkotrendi 2014–2015 → 2016–2017 vertailumaihin nähden 0,0, mutta Suomen vuosisarja nousi
+    jo 2016 → 2017 (24,4 → 27,2 %). Tanskan oma hyppy vuonna 2017 kumoaa ennakkotrendin
+    vertailussa.
+  - 2021–2022 Suomen taso (32,5–32,6 %) oli korkeampi kuin mallin aikana. Vuoden 2021
+    menetelmämuutos heikentää vertailua.
+- **H55 tila:** ehdokas.
+- **Tulkinta:**
+  - Tanska panostaa työttömän palveluihin ja koulutukseen moninkertaisesti Suomeen nähden, ja Suomi
+    käyttää työttömyyteen kaikkiaan enemmän mutta lähes kokonaan turvaan.
+  - Lyhyt työttömyysturva ei ole Tanskan etu: uudistus vähensi etuuksia mutta ei nopeuttanut
+    työllistymistä.
+  - Suomen aktiivimallin aikana työllistyminen nopeutui, mutta suhdanne voi selittää suuren osan.
+  - Maavertailu ei erota toimien vaikutusta tulotasosta, joten H53 on ehdokas eikä tuettu.

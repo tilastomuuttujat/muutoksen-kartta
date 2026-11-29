@@ -3994,6 +3994,123 @@ def h50_52():
     return h50, h51, h52
 
 
+def lfs_flows(ws, geos=None):
+    """lfsi_long_q: {geo: {"2010-Q2": arvo}} (NSA, % lähtötilasta)."""
+    unit = "PC_UNE" if ws.startswith("UNE") else "PC_EMP"
+    g = "".join(f"&geo={x}" for x in geos) if geos else ""
+    d = json.load(urllib.request.urlopen(f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_long_q?wstatus={ws}&unit={unit}&s_adj=NSA&sex=T{g}&format=JSON&lang=en", timeout=180))
+    ids, size = d["id"], d["size"]
+    cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    out = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        out.setdefault(k["geo"], {})[k["time"]] = float(v)
+    return out
+
+
+def h53_55():
+    """H53–H55: aktiiviset menot, Tanskan 2010 työttömyysturvauudistus, Suomen aktiivimalli (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    qmean = lambda d, a, b: float(np.mean([v for q, v in d.items() if a <= q <= b])) if any(a <= q <= b for q in d) else None
+    UE, UI = lfs_flows("UNE_EMP"), lfs_flows("UNE_INAC")
+    # ——— H53 ———
+    ACT = ["KND_PSJOB", "KND_VT", "CASH_P_VT_ALL", "CASH_LUMP_VT_ALL"]; PAS = ["CASH_P_UNE_FULL", "CASH_P_UNE_PART"]
+    q = "&".join(f"spdep={x}" for x in ACT + PAS + ["SPR"])
+    _, ex = eurostat_multi("spr_exp_fun", f"{q}&spscheme=TOTAL&spdepm=TOTAL&unit=MIO_PPS&sinceTimePeriod=2010&untilTimePeriod=2019")
+    _, exg = eurostat_multi("spr_exp_fun", "geo=FI&geo=DK&spdep=SPR&spscheme=TOTAL&spdepm=TOTAL&unit=PC_GDP&sinceTimePeriod=2010&untilTimePeriod=2019")
+    _, un = eurostat_multi("lfsa_ugad", "age=Y15-74&sex=T&duration=TOTAL&unit=THS_PER&sinceTimePeriod=2010&untilTimePeriod=2019")
+    _, gp = eurostat_multi("nama_10_pc", "na_item=B1GQ&unit=CP_PPS_EU27_2020_HAB&sinceTimePeriod=2010&untilTimePeriod=2019")
+    E = {}
+    for k, v in ex.items():
+        E.setdefault(k[-1], {}).setdefault(k[1], v)
+    U = {k[-1]: v for k, v in un.items()}; GP = {k[-1]: v for k, v in gp.items()}
+    def per_unemp(g, items):
+        ys = [y for y in range(2010, 2020) if y in U.get(g, {}) and all(y in E[g].get(i, {}) for i in items if i in E[g]) and any(y in E[g].get(i, {}) for i in items)]
+        if len(ys) < 6:
+            return None
+        return float(np.mean([sum(E[g].get(i, {}).get(y, 0.0) for i in items) * 1e6 / (U[g][y] * 1e3) for y in ys]))
+    EU = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "NO", "IS", "CH"]
+    rows = []
+    for g in EU:
+        if g not in E or g not in UE:
+            continue
+        a, pz = per_unemp(g, ACT), per_unemp(g, PAS); t = qmean(UE[g], "2010-Q1", "2019-Q4")
+        gpc = float(np.mean([GP[g][y] for y in range(2010, 2020) if y in GP.get(g, {})])) if g in GP else None
+        if a and a > 0 and pz and t is not None and gpc:
+            rows.append({"geo": g, "act": round(a), "actRaw": a, "pas": round(pz), "ue": round(t, 1), "gdp": round(gpc)})
+    fi = next(r for r in rows if r["geo"] == "FI"); dk = next(r for r in rows if r["geo"] == "DK")
+    ratio = dk["actRaw"] / fi["actRaw"]
+    r1 = "tukee" if ratio >= 1.5 else "kumoaa" if ratio <= 1.0 else "ei-ratkea"
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    def partial(xv, yv, zv):
+        X, Y, Z = rk(xv), rk(yv), rk(zv)
+        A = np.column_stack([np.ones(len(Z)), Z])
+        rx = X - A @ np.linalg.lstsq(A, X, rcond=None)[0]; ry = Y - A @ np.linalg.lstsq(A, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+    xa = [math.log(r["actRaw"]) for r in rows]; ya = [r["ue"] for r in rows]; za = [math.log(r["gdp"]) for r in rows]
+    rho = partial(xa, ya, za); rho_raw = float(np.corrcoef(rk(xa), rk(ya))[0, 1])
+    rng = np.random.default_rng(53); perm = [partial(xa, list(rng.permutation(ya)), za) for _ in range(5000)]
+    pval = float(np.mean([p_ >= rho for p_ in perm]))
+    r2_ = "tukee" if (rho >= 0.3 and pval < 0.05) else "kumoaa" if rho <= 0 else "ei-ratkea"
+    gdp_share = {k[-1]: round(float(np.mean(list(v.values()))), 2) for k, v in exg.items()}
+    actshare = {g: round(100 * r["act"] / (r["act"] + r["pas"]), 1) for g, r in (("FI", fi), ("DK", dk))}
+    h53 = {"tests": [
+        {"id": "menot", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Aktiiviset työttömyysmenot (työnvälitys, koulutus, koulutustuki) työtöntä kohden 2010–2019: Tanska {dk['act']:_} ja Suomi {fi['act']:_} PPS-euroa vuodessa; suhde {ratio:.2f}. Passiiviset menot: Tanska {dk['pas']:_}, Suomi {fi['pas']:_}.".replace("_", " "),
+         "detail": {"fi": {k: v for k, v in fi.items() if k != "actRaw"}, "dk": {k: v for k, v in dk.items() if k != "actRaw"}, "ratio": round(ratio, 2), "actShare": actshare, "pcGdp": gdp_share}},
+        {"id": "maat", "design": "toisto", "result": r2_, "date": today,
+         "summary": f"{len(rows)} Euroopan maata: aktiiviset menot työtöntä kohden ja siirtymä työttömyydestä työhön, osittainen Spearman (BKT/asukas vakioitu) ρ = {rho:+.2f} (permutaatio-p = {pval:.2f}); ilman vakiointia ρ = {rho_raw:+.2f}.",
+         "detail": {"rho": round(rho, 2), "p": round(pval, 3), "rhoRaw": round(rho_raw, 2), "n": len(rows), "rows": [{k: v for k, v in r.items() if k != "actRaw"} for r in rows]}},
+    ], "predictions": []}
+    # ——— H54 ———
+    _, du = eurostat_multi("lfsa_ugad", "geo=DK&geo=SE&geo=FI&age=Y15-74&sex=T&unit=THS_PER&duration=TOTAL&duration=M24-47&duration=M_GE48&sinceTimePeriod=2010&untilTimePeriod=2016")
+    D = {}
+    for k, v in du.items():
+        D.setdefault(k[-1], {})[k[3]] = v
+    def sh24(g, ys):
+        return float(np.mean([100 * (D[g]["M24-47"][y] + D[g]["M_GE48"].get(y, 0)) / D[g]["TOTAL"][y] for y in ys]))
+    pre, post = [2010, 2011], [2013, 2014, 2015, 2016]
+    ch = {g: sh24(g, post) - sh24(g, pre) for g in ("DK", "SE", "FI")}
+    lv = {g: [round(sh24(g, pre), 1), round(sh24(g, post), 1)] for g in ("DK", "SE", "FI")}
+    d1 = {c: ch["DK"] - ch[c] for c in ("SE", "FI")}
+    t1 = "tukee" if all(v <= -2 for v in d1.values()) else "kumoaa" if d1["SE"] >= 0 else "ei-ratkea"
+    fl = lambda d, g: (qmean(d[g], "2013-Q1", "2016-Q4") - qmean(d[g], "2010-Q2", "2011-Q4"))
+    che = {g: fl(UE, g) for g in ("DK", "SE", "FI")}; chi = {g: fl(UI, g) for g in ("DK", "SE", "FI")}
+    lve = {g: [round(qmean(UE[g], "2010-Q2", "2011-Q4"), 1), round(qmean(UE[g], "2013-Q1", "2016-Q4"), 1)] for g in ("DK", "SE", "FI")}
+    lvi = {g: [round(qmean(UI[g], "2010-Q2", "2011-Q4"), 1), round(qmean(UI[g], "2013-Q1", "2016-Q4"), 1)] for g in ("DK", "SE", "FI")}
+    d2 = {c: che["DK"] - che[c] for c in ("SE", "FI")}; d2i = {c: chi["DK"] - chi[c] for c in ("SE", "FI")}
+    t2 = "tukee" if all(v >= 2 for v in d2.values()) else "kumoaa" if d2["SE"] <= 0 else "ei-ratkea"
+    _, br = eurostat_multi("lfsa_ugadra", "geo=DK&geo=FI&geo=SE&age=Y15-74&sex=T&unit=PC&regis_es=UNE_BEN&duration=M_GE24&duration=M_LT12&sinceTimePeriod=2008&untilTimePeriod=2019")
+    ben = {f"{k[-1]}|{k[4]}": {y: v for y, v in sorted(vv.items())} for k, vv in br.items()}
+    f1 = lambda v: "0.0" if round(v, 1) == 0 else f"{v:+.1f}"
+    h54 = {"tests": [
+        {"id": "kesto24", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Vähintään 24 kk työttömänä olleiden osuus työttömistä, 2010–2011 → 2013–2016: Tanska {lv['DK'][0]:.1f} → {lv['DK'][1]:.1f} %, Ruotsi {lv['SE'][0]:.1f} → {lv['SE'][1]:.1f} %, Suomi {lv['FI'][0]:.1f} → {lv['FI'][1]:.1f} %. Tanskan muutos miinus vertailumaan: Ruotsiin {f1(d1['SE'])}, Suomeen {f1(d1['FI'])} %-yks.",
+         "detail": {"levels": lv, "diff": {c: round(v, 1) for c, v in d1.items()}}},
+        {"id": "siirtyma", "design": "luonnollinen", "result": t2, "date": today,
+         "summary": f"Työttömistä seuraavalla neljänneksellä töissä, 2010–2011 → 2013–2016: Tanska {lve['DK'][0]:.1f} → {lve['DK'][1]:.1f} %, Ruotsi {lve['SE'][0]:.1f} → {lve['SE'][1]:.1f} %, Suomi {lve['FI'][0]:.1f} → {lve['FI'][1]:.1f} %. Tanskan muutos miinus vertailumaan: Ruotsiin {f1(d2['SE'])}, Suomeen {f1(d2['FI'])} %-yks. Työvoiman ulkopuolelle siirtyneet: Tanskan ero Ruotsiin {f1(d2i['SE'])}, Suomeen {f1(d2i['FI'])} %-yks.",
+         "detail": {"levelsUE": lve, "levelsUI": lvi, "diff": {c: round(v, 1) for c, v in d2.items()}, "diffInac": {c: round(v, 1) for c, v in d2i.items()}, "benefit": ben}},
+    ], "predictions": []}
+    # ——— H55 ———
+    fe = lambda g, d: qmean(d[g], "2018-Q1", "2019-Q4") - qmean(d[g], "2016-Q1", "2017-Q4")
+    lv5 = {g: [round(qmean(UE[g], "2016-Q1", "2017-Q4"), 1), round(qmean(UE[g], "2018-Q1", "2019-Q4"), 1)] for g in ("FI", "DK", "SE")}
+    dd = fe("FI", UE) - (fe("DK", UE) + fe("SE", UE)) / 2; ddi = fe("FI", UI) - (fe("DK", UI) + fe("SE", UI)) / 2
+    t5 = "tukee" if dd >= 2 else "kumoaa" if dd <= 0 else "ei-ratkea"
+    # Kuvaileva: ennakkotrendi 2014–2015 → 2016–2017 ja vuosisarjat (ei vaikuta tulokseen).
+    pt = lambda g: qmean(UE[g], "2016-Q1", "2017-Q4") - qmean(UE[g], "2014-Q1", "2015-Q4")
+    pre5 = pt("FI") - (pt("DK") + pt("SE")) / 2
+    annual = {g: [[y, round(float(np.mean([UE[g][f"{y}-Q{k}"] for k in range(1, 5)])), 1)] for y in range(2011, 2025) if all(f"{y}-Q{k}" in UE[g] for k in range(1, 5))] for g in ("FI", "DK", "SE")}
+    h55 = {"tests": [
+        {"id": "aktiivimalli", "design": "luonnollinen", "result": t5, "date": today,
+         "summary": f"Työttömistä seuraavalla neljänneksellä töissä, 2016–2017 → 2018–2019: Suomi {lv5['FI'][0]:.1f} → {lv5['FI'][1]:.1f} %, Tanska {lv5['DK'][0]:.1f} → {lv5['DK'][1]:.1f} %, Ruotsi {lv5['SE'][0]:.1f} → {lv5['SE'][1]:.1f} %. Suomen muutos miinus vertailumaiden {f1(dd)} %-yks.; työvoiman ulkopuolelle siirtyneissä {f1(ddi)} %-yks.",
+         "detail": {"levels": lv5, "diff": round(dd, 1), "diffInac": round(ddi, 1), "preTrend": round(pre5, 1), "annual": annual}},
+    ], "predictions": []}
+    return h53, h54, h55
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4047,6 +4164,7 @@ def main():
     out["hypotheses"]["h48"] = h48()
     out["hypotheses"]["h49"] = h49()
     out["hypotheses"]["h50"], out["hypotheses"]["h51"], out["hypotheses"]["h52"] = h50_52()
+    out["hypotheses"]["h53"], out["hypotheses"]["h54"], out["hypotheses"]["h55"] = h53_55()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
