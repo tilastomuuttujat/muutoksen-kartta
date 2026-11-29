@@ -738,6 +738,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h33")!)).toBe("kumottu");
     expect(statusOfHypothesis(hypothesis("h33b")!)).toBe("ristiriita");
   });
+  it("H34 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h34.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["kumoaa", "tukee"]);
+    expect(a!.detail).toMatchObject({ beta: -0.336, se: 0.15, dneer: -2.3, dneer0709: -10.5, contrib: 0.8, contrib0809: 3.5, gap: 14.0, change: { FI: -7.2, SE: 6.8, DK: -21.7 } });
+    expect(Math.round(a!.detail["share"] as number)).toBe(6);
+    expect(b!.detail).toEqual({ fi: -7.2, dk: -21.7, se: 6.8 });
+    const ph = a!.detail["posthoc"] as Record<string, { change: Record<string, number>; share: number }>;
+    expect(ph["ilmanBjaC19"]!.change).toEqual({ FI: -6.9, SE: 6.2, DK: -23.6 });
+    expect(ph["ilmanBC19H50"]!.change).toEqual({ FI: -7.1, SE: 7.2, DK: -7.2 });
+    expect([Math.round(ph["ilmanBjaC19"]!.share), Math.round(ph["ilmanBC19H50"]!.share)]).toEqual([8, 7]);
+    expect(statusOfHypothesis(hypothesis("h34")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

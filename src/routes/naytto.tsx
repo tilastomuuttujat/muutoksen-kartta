@@ -330,6 +330,12 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
             { id: "prod", label: "Volyymituottavuus", fi: a["prodFI"]!, se: a["prodSE"]!, diff: Math.round((a["prodFI"]! - a["prodSE"]!) * 10) / 10 },
             { id: "value", label: "Arvon tuottavuus (yhteensä)", fi: a["valueFI"]!, se: a["valueSE"]!, diff: Math.round((a["valueFI"]! - a["valueSE"]!) * 10) / 10 }]; })()}
         caption="vientialat 2007 → 2015, Suomi miinus Ruotsi, log-%-yks. (painotettu Suomen työllisillä)" />}
+      {h.id === "h34" && t.id === "lapimeno" && <LinesChart from={2000} to={2019} event={2008} eventLabel="kruunu heikkenee" marks={[2015]} min={-35}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Vientialojen arvonlisän hinta suhteessa BKT:n hintoihin, kertynyt log-muutos vuodesta 2000, %-yks. (14 alaa, arvonlisäpainot). Tanskan sarjaa hallitsevat öljy, kaasu ja merenkulku." />}
+      {h.id === "h34" && t.id === "lapimeno" && <LinesChart from={2000} to={2024} event={2008} eventLabel="2008" marks={[2015]} min={80}
+        lines={Object.entries((t.detail as unknown as { neer: Record<string, [number, number][]> }).neer).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "SE" }))}
+        caption="Nimellinen efektiivinen valuuttakurssi, 2015 = 100 (Eurostat ert_eff_ic_a, NEER_IC37). Lasku = valuutta heikkenee." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

@@ -3012,6 +3012,68 @@ def h33(h32res):
     return build(True), build(False)
 
 
+def h34(h33res, codes=None, posthoc=True):
+    """H34: kruunun osuus vientialojen hintaerosta (docs/naytto-rekisteri.md, 29.11.2026). Vientialat H33:sta."""
+    today = str(date.today())
+    codes = codes or h33res["tests"][2]["detail"]["exportCodes"]
+    G = ("FI", "SE", "DK")
+    geos = "&".join(f"geo={g}" for g in G)
+    q = "&".join(f"nace_r2={c}" for c in codes)
+    _, vol = eurostat_multi("nama_10_a64", f"{geos}&{q}&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2000")
+    _, cur = eurostat_multi("nama_10_a64", f"{geos}&{q}&na_item=B1G&unit=CP_MNAC&sinceTimePeriod=2000")
+    _, gd = eurostat_multi("nama_10_gdp", f"{geos}&na_item=B1GQ&unit=PD15_NAC&sinceTimePeriod=2000")
+    GD = {k[-1]: v for k, v in gd.items()}
+    neer = eurostat_annual("ert_eff_ic_a", f"{geos}&exch_rt=NEER_IC37&unit=I15")
+    def bykey(d):
+        return {(k[-1], [x for x in k if x not in G + ("B1G", "CLV15_MNAC", "CP_MNAC")][0]): v for k, v in d.items()}
+    V, C = bykey(vol), bykey(cur)
+    def series(g):
+        out = {2000: 0.0}; lvl = 0.0
+        for t in range(2001, 2020):
+            ok = [c for c in codes if (g, c) in V and (g, c) in C and all(y in V[(g, c)] and y in C[(g, c)] and V[(g, c)][y] > 0 for y in (t - 1, t))]
+            tot = sum(C[(g, c)][t - 1] for c in ok)
+            if not ok or tot <= 0:
+                return None
+            d = sum(C[(g, c)][t - 1] / tot * (math.log((C[(g, c)][t] / V[(g, c)][t]) / (C[(g, c)][t - 1] / V[(g, c)][t - 1])) - math.log(GD[g][t] / GD[g][t - 1])) for c in ok)
+            lvl += d; out[t] = lvl
+        return out
+    S = {g: series(g) for g in G}
+    yrs = list(range(2001, 2020))
+    x = np.array([math.log(neer["SE"][t] / neer["SE"][t - 1]) for t in yrs]); y = np.array([S["SE"][t] - S["SE"][t - 1] for t in yrs])
+    X = np.column_stack([np.ones_like(x), x]); b, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y - X @ b; se_b = float(np.sqrt(resid @ resid / (len(y) - 2) / np.sum((x - x.mean()) ** 2)))
+    beta = float(b[1])
+    ch = lambda g: S[g][2015] - S[g][2007]
+    gap = ch("SE") - ch("FI")
+    dneer = math.log(neer["SE"][2015] / neer["SE"][2007])
+    contrib = beta * dneer
+    share = contrib / gap if gap > 0 else None
+    t1 = "kumoaa" if beta >= 0 else ("ei-ratkea" if share is None else "tukee" if share >= 0.5 else "kumoaa" if share < 0.25 else "ei-ratkea")
+    c0809 = beta * math.log(neer["SE"][2009] / neer["SE"][2007])
+    dk = ch("DK") if S["DK"] else None
+    t2 = "ei-ratkea" if dk is None else ("tukee" if abs(dk - ch("FI")) < abs(dk - ch("SE")) else "kumoaa")
+    pp = lambda v: round(v * 100, 1)
+    lines = {g: [[t, round(v * 100, 1)] for t, v in sorted(S[g].items())] for g in G if S[g]}
+    nlines = {g: sorted((yy, round(v, 1)) for yy, v in neer[g].items() if 2000 <= yy <= 2024) for g in G}
+    tests = [
+        {"id": "lapimeno", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Läpimenokerroin (Ruotsi 2001–2019): β = {beta:.2f} (keskivirhe {se_b:.2f}); NEER 2007 → 2015 {pp(dneer):+.1f} %, 2007 → 2009 {pp(math.log(neer['SE'][2009] / neer['SE'][2007])):+.1f} %; kruunun osuus hintaerosta ({pp(gap):.1f} log-%-yks.) {round(share * 100) if share is not None else '–'} %",
+         "detail": {"beta": round(beta, 3), "se": round(se_b, 3), "dneer": pp(dneer), "dneer0709": pp(math.log(neer["SE"][2009] / neer["SE"][2007])), "contrib": pp(contrib), "contrib0809": pp(c0809),
+                    "gap": pp(gap), "share": round(share * 100, 1) if share is not None else None, "change": {g: pp(ch(g)) for g in G if S[g]}, "series": lines, "neer": nlines}},
+        {"id": "tanska", "design": "toisto", "result": t2, "date": today,
+         "summary": f"Vientialojen suhteellinen hinta 2007 → 2015: Suomi {pp(ch('FI')):+.1f}, Tanska {pp(dk) if dk is not None else '–':+}, Ruotsi {pp(ch('SE')):+.1f} log-%-yks.",
+         "detail": {"fi": pp(ch("FI")), "dk": pp(dk) if dk is not None else None, "se": pp(ch("SE"))}},
+    ]
+    if posthoc:
+        # Jälkikäteinen kuvaileva tarkistus (ei testi): ilman raaka-aine- ja merenkulkualoja
+        ph = {}
+        for name, drop in (("ilmanBjaC19", ("B", "C19")), ("ilmanBC19H50", ("B", "C19", "H50"))):
+            sub = h34(None, [c for c in codes if c not in drop], posthoc=False)["tests"][0]["detail"]
+            ph[name] = {"change": sub["change"], "share": sub["share"]}
+        tests[0]["detail"]["posthoc"] = ph
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3048,6 +3110,7 @@ def main():
     out["hypotheses"]["h31"], out["hypotheses"]["h31b"], out["hypotheses"]["h31c"] = h31()
     out["hypotheses"]["h32"] = h32()
     out["hypotheses"]["h33"], out["hypotheses"]["h33b"] = h33(out["hypotheses"]["h32"])
+    out["hypotheses"]["h34"] = h34(out["hypotheses"]["h33"])
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

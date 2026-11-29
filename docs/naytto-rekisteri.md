@@ -2700,3 +2700,36 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     iskuista.
   - Tanskan vientialarakenne poikkeaa Suomesta ja Ruotsista; vertailu koskee samaa toimialajoukkoa.
   - Tanskan kruunu on sidottu, mutta Tanskan palkat ja hinnat joustavat eri tavalla kuin Suomen.
+
+## H34: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h34()`).
+- **Vientialojen hintasarja** (arvonlisäpainot, maittain), muutos 2007 → 2015:
+  - Suomi −7,2, Ruotsi +6,8 ja Tanska −21,7 log-%-yks.
+  - Hintaero Ruotsi − Suomi 14,0 log-%-yks.
+  - Tämä sarja eroaa H33:n Suomen työllisillä painotetusta keskiarvosta (−5,8 ja +3,6), koska
+    painot ovat kunkin maan omia ja vuosittain päivittyviä.
+- **T1 Täsmällisyys: kumoaa.** Läpimenokerroin:
+  - β = −0,34 (keskivirhe 0,15), eli 1 %:n kruunun heikkeneminen nosti Ruotsin vientialojen
+    suhteellista hintaa noin 0,34 %-yks.
+  - NEER muuttui 2007 → 2015 vain −2,3 %. Kruunu heikkeni 2007 → 2009 10,5 %, mutta vahvistui taas
+    2010–2013.
+  - Kruunun vaikutus 2007 → 2015 oli +0,8 %-yks. eli 6 % hintaerosta. Vuosina 2007–2009 vaikutus oli
+    +3,5 %-yks.
+- **T2 Toisto: tukee.** Tanska (−21,7) on lähempänä Suomea (−7,2) kuin Ruotsia (+6,8).
+- **Tila:** ristiriitainen (keskitason tuki ja heikko kumoava).
+- **Jälkikäteinen kuvaileva tarkistus, ei testi:**
+  - Tanskan vientialoihin kuuluvat Pohjanmeren öljy ja kaasu (B), öljynjalostus (C19) ja vesiliikenne
+    (H50, Maersk), joiden hinnat heilahtelivat voimakkaasti.
+  - Ilman B:tä ja C19:ää muutokset olivat Suomi −6,9, Ruotsi +6,2 ja Tanska −23,6; kruunun osuus 8 %.
+  - Kun myös H50 jätetään pois: Suomi −7,1, Ruotsi +7,2 ja Tanska −7,2; kruunun osuus 7 %.
+- **Tulkinta:**
+  - Kruunun kurssin muutos selittää vain pienen osan hintaerosta, koska kruunu palasi vuoteen 2015
+    mennessä lähes vuoden 2007 tasolle. Heikkeneminen 2008–2009 nosti Ruotsin vientialojen hintoja
+    hetkellisesti noin 3,5 %-yks.
+  - Silti euroon sidottu Tanska kulki samoilla toimialoilla täsmälleen kuten Suomi, kun öljy, kaasu,
+    jalostus ja merenkulku jätetään pois. Ruotsi erkani kummastakin.
+  - Ero näyttää siis liittyvän Ruotsiin itseensä tai sen kelluvaan valuuttaan laajemmin kuin
+    kurssitason kautta. Mahdollisia kanavia ovat rahapolitiikka, hinnoittelu ja kruunun vahvistumisen
+    hidas vaikutus. Tätä ei ole testattu.
+  - Tanska-vertailun tulos lepää jälkikäteisellä rajauksella, joten se on uusi hypoteesi eikä tulos.
