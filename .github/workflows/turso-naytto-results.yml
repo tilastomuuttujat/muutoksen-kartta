@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: de4845ea
+          ref: de4845eae600014bc1f27112d7f388a6e25d5b16
       - name: Import and verify Eurostat observations
         run: |
           python3 - <<'PY'
@@ -45,7 +45,7 @@ jobs:
           values = "public__indicator_values"
           from pathlib import Path
           import hashlib
-          commit="de4845ea"
+          commit="de4845eae600014bc1f27112d7f388a6e25d5b16"
           doc=json.loads(Path("src/data/naytto.json").read_text())
           keys=[k for k in doc["hypotheses"] if k[1:3].isdigit() and 42<=int(k[1:3])<=49]
           assert "h49" in keys
