@@ -2953,3 +2953,33 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Joustot eivät kerro, mikä instituutio eron aiheutti.
   - 17–19 vuosihavaintoa antavat epätarkkoja estimaatteja, joten eroja luetaan suuntina.
+
+## H37 ja H37b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h37()`).
+- **H37 T1 Ajoitus: kumoaa.** rho = +0,08 (p = 0,61, 11 vuotta).
+  - Teollisuuden ammattiryhmien lomautusaste (kokoaikaisvastine / teollisuuden työlliset):
+    3,1 % (2009), 1,3 % (2011–2012), 2,6 % (2015) ja 1,0–1,1 % (2018–2019).
+  - Kokoaikaisvastine: 12 100 (2009), 4 600 (2011), 8 800 (2015) ja 3 800 (2019).
+  - Tunnit työllistä kohden: 1 552 (2009), 1 587 (2011), 1 544 (2015) ja 1 542 (2019).
+  - **Tila:** oletus (yksi heikko kumoava).
+  - Kuvaileva: vuosina 2009–2011 tunnit nousivat lomautusten vähentyessä, mikä sopii
+    mekanismiin. Sen jälkeen tunnit pysyivät matalina, vaikka lomautukset vähenivät 2016–2019.
+    Tuntien pitkä lasku ei siis seurannut lomautuksia vuosi vuodelta.
+- **H37b T1 Täsmällisyys: tukee.** Teollisuuden työllisyyden jousto tuotokseen tavallisina vuosina
+  (2001–2019 ilman 2009–2010, 17 vuotta):
+  - Suomi 0,01 (keskivirhe 0,08), Tanska 0,28 (0,14), Ruotsi 0,03 (0,13).
+  - Kaikki vuodet: Suomi 0,20, Tanska 0,59, Ruotsi 0,17.
+- **H37b T2 Toisto: kumoaa.** Tuntien jousto tavallisina vuosina: Suomi 0,05, Tanska 0,17,
+  Ruotsi 0,07.
+- **Tila:** ristiriitainen (heikko tuki ja keskitason kumoava).
+- **Tulkinta:**
+  - Tanskan teollisuuden työpanos reagoi tuotannon muutoksiin enemmän kuin Suomen myös tavallisina
+    vuosina, sekä työllisinä että tunteina.
+  - Suomi ei siis korvannut työllisyyden joustoa tuntien joustolla. Suomen teollisuuden työpanos
+    yksinkertaisesti reagoi tuotantoon vähän.
+  - Ruotsi oli tavallisina vuosina lähellä Suomea. Ero Tanskaan on Tanskan piirre, joka sopii
+    joustoturvaan (helppo irtisanoa, kattava työttömyysturva). Instituutiota ei kuitenkaan
+    testattu.
+  - Lomautukset selittävät tuntien vaihtelun kriisin alussa, mutta eivät tuntien pitkää laskua.
+  - Estimaatit ovat epätarkkoja (keskivirheet 0,08–0,14), joten erot ovat suuntia.

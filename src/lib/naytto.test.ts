@@ -784,6 +784,23 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h36b")!)).toBe("ehdokas");
     expect(statusOfHypothesis(hypothesis("h36c")!)).toBe("ehdokas");
   });
+  it("H37 and H37b numbers quoted in the register", () => {
+    const [a] = NAYTTO.hypotheses.h37.tests as unknown as { result: string; detail: { rho: number; p: number; n: number; rate: [number, number][]; hours: [number, number][]; fte: [number, number][] } }[];
+    expect([a!.result, a!.detail.n, Math.round(a!.detail.rho * 100) / 100, Math.round(a!.detail.p * 100) / 100]).toEqual(["kumoaa", 11, 0.08, 0.61]);
+    const at = (s: [number, number][], y: number) => s.find((x) => x[0] === y)![1];
+    expect([2009, 2011, 2012, 2015, 2018, 2019].map((y) => at(a!.detail.rate, y))).toEqual([3.15, 1.25, 1.26, 2.59, 0.96, 1.1]);
+    expect([2009, 2011, 2015, 2019].map((y) => Math.round(at(a!.detail.fte, y) / 100) * 100)).toEqual([12100, 4600, 8800, 3800]);
+    expect([2009, 2011, 2015, 2019].map((y) => Math.round(at(a!.detail.hours, y)))).toEqual([1552, 1587, 1544, 1542]);
+    const [b1, b2] = NAYTTO.hypotheses.h37b.tests as unknown as { result: string; detail: { elasticities?: Record<string, Record<string, { emp: [number, number]; hours: [number, number] }>> } }[];
+    expect([b1!.result, b2!.result]).toEqual(["tukee", "kumoaa"]);
+    const E = b1!.detail.elasticities!; const r2 = (v: number) => Math.round(v * 100) / 100;
+    expect((["FI", "DK", "SE"] as const).map((g) => r2(E[g]!["normal"]!.emp[0]))).toEqual([0.01, 0.28, 0.03]);
+    expect((["FI", "DK", "SE"] as const).map((g) => r2(E[g]!["normal"]!.emp[1]))).toEqual([0.08, 0.14, 0.13]);
+    expect((["FI", "DK", "SE"] as const).map((g) => r2(E[g]!["all"]!.emp[0]))).toEqual([0.2, 0.59, 0.17]);
+    expect((["FI", "DK", "SE"] as const).map((g) => r2(E[g]!["normal"]!.hours[0]))).toEqual([0.05, 0.17, 0.07]);
+    expect(statusOfHypothesis(hypothesis("h37")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h37b")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

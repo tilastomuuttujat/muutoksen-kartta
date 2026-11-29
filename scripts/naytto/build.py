@@ -3242,6 +3242,70 @@ def h36():
     return h36, h36b, h36c
 
 
+def h37():
+    """H37 ja H37b: lomautukset ja työvoiman sopeutumisen pysyvyys (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    rng = np.random.default_rng(1)
+    meta = json.load(urllib.request.urlopen(PX + "tyonv/12tj.px", timeout=120))
+    var = {v["code"]: v for v in meta["variables"]}
+    codes = [v["code"] for v in meta["variables"]]
+    area, occ, kind, month, cont = codes
+    occs = [c for c in var[occ]["values"] if c[:2] in ("72", "73", "74", "75", "81", "82") and len(c) == 4]
+    months = [m for m in var[month]["values"] if "2009" <= m[:4] <= "2019"]
+    tot = {}
+    for i in range(0, len(occs), 40):
+        _, t = px("tyonv/12tj.px", [(area, ["SSS"]), (occ, occs[i:i + 40]), (kind, ["03", "04"]), (month, months), (cont, ["HAKIJALOPUSSA"])])
+        for k, v in t.items():
+            kk = dict(zip([area, occ, kind, month, cont], k))
+            y = int(kk[month][:4]); w = 1.0 if kk[kind] == "03" else 0.5
+            tot.setdefault(y, {}).setdefault(kk[month], 0.0)
+            tot[y][kk[month]] += w * v
+    fte = {y: float(np.mean(list(m.values()))) for y, m in tot.items() if len(m) == 12}
+    def a64(geo, item, unit, code="C"):
+        ids, t = eurostat_multi("nama_10_a64_e" if item == "EMP_DC" else "nama_10_a64", f"geo={geo}&nace_r2={code}&na_item={item}&unit={unit}&sinceTimePeriod=2000")
+        return next(iter(t.values()))
+    EMP = {g: a64(g, "EMP_DC", "THS_PER") for g in ("FI", "SE", "DK")}
+    HRS = {g: a64(g, "EMP_DC", "THS_HW") for g in ("FI", "SE", "DK")}
+    OUT = {g: a64(g, "B1G", "CLV15_MNAC") for g in ("FI", "SE", "DK")}
+    yrs = [y for y in range(2009, 2020) if y in fte]
+    rate = [fte[y] / (EMP["FI"][y] * 1000) * 100 for y in yrs]
+    hpw = [HRS["FI"][y] / EMP["FI"][y] for y in yrs]
+    def rk(v):
+        o = np.argsort(v, kind="stable"); r_ = np.empty(len(v)); r_[o] = np.arange(len(v)); return r_
+    rx, ry = rk(np.array(rate)), rk(np.array(hpw)); rho = float(np.corrcoef(rx, ry)[0, 1])
+    p = float(np.mean(np.array([np.corrcoef(rx, rng.permutation(ry))[0, 1] for _ in range(10000)]) <= rho))
+    r1 = "tukee" if rho < 0 and p < 0.05 else "kumoaa" if rho >= 0 else "ei-ratkea"
+    h = {"tests": [{"id": "lomautukset", "design": "ajoitus", "result": r1, "date": today,
+                    "summary": f"{len(yrs)} vuotta (2009–2019): teollisuuden ammattiryhmien lomautusaste vs. teollisuuden tunnit työllistä kohden, rho = {rho:.2f} (permutaatio-p = {p:.4f}); lomautusaste {min(rate):.1f}–{max(rate):.1f} % työllisistä",
+                    "detail": {"rho": round(rho, 3), "p": round(p, 4), "n": len(yrs), "rate": [[y, round(r, 2)] for y, r in zip(yrs, rate)],
+                               "hours": [[y, round(v, 1)] for y, v in zip(yrs, hpw)], "fte": [[y, round(fte[y])] for y in yrs]}}], "predictions": []}
+    def elastic(g, drop):
+        ys = [y for y in range(2001, 2020) if y not in drop]
+        x = np.array([math.log(OUT[g][y] / OUT[g][y - 1]) for y in ys])
+        e = np.array([math.log(EMP[g][y] / EMP[g][y - 1]) for y in ys])
+        hh = np.array([math.log((HRS[g][y] / EMP[g][y]) / (HRS[g][y - 1] / EMP[g][y - 1])) for y in ys])
+        X = np.column_stack([np.ones_like(x), x])
+        def fit(yv):
+            b, *_ = np.linalg.lstsq(X, yv, rcond=None); r_ = yv - X @ b
+            se = float(np.sqrt(r_ @ r_ / (len(yv) - 2) / np.sum((x - x.mean()) ** 2)))
+            return round(float(b[1]), 3), round(se, 3)
+        return {"emp": fit(e), "hours": fit(hh), "n": len(ys)}
+    EL = {g: {"normal": elastic(g, (2009, 2010)), "all": elastic(g, ())} for g in ("FI", "SE", "DK")}
+    bF, bS, bD = (EL[g]["normal"]["emp"][0] for g in ("FI", "SE", "DK"))
+    gF, gS, gD = (EL[g]["normal"]["hours"][0] for g in ("FI", "SE", "DK"))
+    t1 = "tukee" if bD > bF and bS > bF else "kumoaa" if bD <= bF else "ei-ratkea"
+    t2 = "tukee" if gF > gD and gF > gS else "kumoaa" if gF <= gD else "ei-ratkea"
+    fmt = lambda g, k: f"{EL[g]['normal'][k][0]:.2f}"
+    hb = {"tests": [
+        {"id": "tyollisyysjousto", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Teollisuus 2001–2019 ilman vuosia 2009–2010: työllisyyden jousto tuotokseen Suomi {fmt('FI', 'emp')}, Tanska {fmt('DK', 'emp')}, Ruotsi {fmt('SE', 'emp')}",
+         "detail": {"elasticities": EL}},
+        {"id": "tuntijousto", "design": "toisto", "result": t2, "date": today,
+         "summary": f"Teollisuus 2001–2019 ilman vuosia 2009–2010: tuntien (työllistä kohden) jousto tuotokseen Suomi {fmt('FI', 'hours')}, Tanska {fmt('DK', 'hours')}, Ruotsi {fmt('SE', 'hours')}",
+         "detail": {}}], "predictions": []}
+    return h, hb
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3281,6 +3345,7 @@ def main():
     out["hypotheses"]["h34"] = h34(out["hypotheses"]["h33"])
     out["hypotheses"]["h35"] = h35()
     out["hypotheses"]["h36"], out["hypotheses"]["h36b"], out["hypotheses"]["h36c"] = h36()
+    out["hypotheses"]["h37"], out["hypotheses"]["h37b"] = h37()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

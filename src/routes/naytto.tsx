@@ -348,6 +348,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
           .map((r) => ({ id: r.code, label: r.name, fi: 0, se: 0, diff: h.id === "h36c" ? Math.round(-(r.dlFI - r.dlDK) * 10) / 10 : Math.round((r.vFI - r.vDK) * 10) / 10 }))
           .sort((a, b) => a.diff - b.diff)}
         caption={h.id === "h36c" ? "työllisyysosa 2007 → 2015, log-%-yks.; negatiivinen = Tanska vähensi työllisiä enemmän" : "vientialojen arvon tuottavuus 2007 → 2015, Suomi miinus Tanska, log-%-yks."} />}
+      {h.id === "h37" && <LinesChart from={2009} to={2019} event={2009} eventLabel="2009" marks={[2015]} min={0}
+        lines={[{ label: "lomautusaste, %", s: (t.detail as unknown as { rate: [number, number][] }).rate, main: true }]}
+        caption="Teollisuuden ammattiryhmien lomautetut ja puolella painolla lyhennetyllä työviikolla olevat, % teollisuuden työllisistä (StatFin 12tj, nama_10_a64_e). Tunnit työllistä kohden: 1 552 (2009), 1 587 (2011), 1 544 (2015), 1 542 (2019)." />}
+      {h.id === "h37b" && <ContribBars highlight={["DK"]}
+        rows={(["FI", "SE", "DK"] as const).map((g) => ({ id: g, label: `${{ FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[g]}: ${t.id === "tuntijousto" ? "tunnit" : "työlliset"}`, fi: 0, se: 0,
+          diff: Math.round(((h.tests[0]!.detail as unknown as { elasticities: Record<string, { normal: { emp: [number, number]; hours: [number, number] } }> }).elasticities[g]!.normal[t.id === "tuntijousto" ? "hours" : "emp"][0]) * 1000) / 10 }))}
+        caption="jousto tuotokseen × 100 (eli muutos %, kun tuotos muuttuu 100 %), teollisuus 2001–2019 ilman vuosia 2009–2010; keskivirheet 3–14" />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
