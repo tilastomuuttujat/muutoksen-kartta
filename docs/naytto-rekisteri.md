@@ -2141,3 +2141,71 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     kotitalouksien kulutuksesta, ja noin neljä kymmenestä viennistä.
   - Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta (tulot ja
     työllisyys). Hajotelma kertoo välittömän kanavan, ei koko ketjua.
+
+## H29. Kulutus kasvoi hitaasti, koska käytettävissä olevat tulot kasvoivat hitaasti
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H28b:lle: kotitalouksien kulutus kasvoi
+  2007–2015 Suomessa noin 7 % ja Ruotsissa noin 19 %. Miksi?
+- **Väite:** ero johtui pääosin reaalisten käytettävissä olevien tulojen hitaasta kasvusta, ei
+  säästämisasteen noususta.
+- **Aineisto:**
+  - Eurostat nasa_10_nf_tr, kotitaloudet ja voittoa tavoittelemattomat yhteisöt (S14_S15),
+    käyvin hinnoin kansallisessa valuutassa: P3 (kulutus) ja B8G (säästö).
+  - Deflaattori: kotitalouksien kulutuksen hintaindeksi nama_10_gdp (P31_S14, PD15_NAC).
+- **Määritelmät:**
+  - Tulot Y = P3 + B8G, eli käytettävissä olevat tulot oikaistuna eläkeoikeuksien muutoksella, jotta
+    C/Y ja säästämisaste ovat yhteensopivat.
+  - Hajotelma: Δln C = Δln(Y / P) + Δln(C / Y). Kulutus deflatoidaan samalla indeksillä.
+  - Ero = Suomi − Ruotsi.
+  - Tulojen osuus = tulojen ero / kulutuksen ero; säästämisen osuus = Δln(C/Y):n ero / kulutuksen
+    ero.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Tulojen osuus kulutuksen erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos kulutuksen ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H29b. Kulutus kasvoi hitaasti, koska kotitaloudet säästivät enemmän
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H29:lle (varovaisuus,
+  velkaantuminen).
+- **Aineisto ja hajotelma:** kuten H29; osuus = Δln(C/Y):n ero / kulutuksen ero.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Säästämisen osuus kulutuksen erosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H29c. Tulot kasvoivat hitaasti, koska palkkasumma kasvoi hitaasti
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** reaalisten käytettävissä olevien tulojen ero Ruotsiin johtui pääosin palkkasummasta,
+  ei verotuksesta, tulonsiirroista tai omaisuustuloista.
+- **Aineisto:** nasa_10_nf_tr, S14_S15, erät:
+  - palkat (D1, saadut)
+  - toimintaylijäämä ja sekatulo (B2A3G)
+  - omaisuustulot netto (D4 saadut − maksetut)
+  - sosiaalietuudet netto (D62)
+  - sosiaaliturvamaksut netto (D61)
+  - tuloverot (D5, maksetut, miinusmerkkisenä)
+  - muut tulonsiirrot netto (D7).
+- **Menetelmä:**
+  - Erän i kontribuutio = (X_i,loppu / P_loppu − X_i,2007 / P_2007) / (B6G_2007 / P_2007).
+  - Ero = Suomi − Ruotsi; palkkojen osuus = palkkojen ero / kaikkien erien erojen summa.
+  - Jäännös (B6G:n muutos − erien summa) raportoidaan erikseen.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Palkkasumman osuus tuloerosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos tuloero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+- **Kuvaileva:**
+  - Palkkasumman jako palkansaajien määrään (nama_10_pe, SAL_DC) ja reaalipalkkaan palkansaajaa
+    kohden.
+  - Säästämisaste.
+  - Kotitalouksien velka suhteessa tuloihin (nasa_10_f_bs, F4, velat).
+- **Rajaus:**
+  - Kirjanpito kertoo, mistä tuloerä koostui, ei miksi.
+  - Palkkasumman heikkous voi seurata vientiä ja kustannustasoa (H26e) tai julkisen sektorin
+    työllisyyttä.
+  - Asuntojen hintojen varallisuusvaikutusta ei testata.
