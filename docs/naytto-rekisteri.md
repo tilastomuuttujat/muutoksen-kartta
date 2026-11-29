@@ -3702,3 +3702,32 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     laskuna, koska päätösten osa oli niinä vuosina positiivinen. Kuva koskee kuitenkin ryhmän
     keskiarvoa eikä yksittäisiä etuuksia.
   - Varmempi erottelu vaatii Kelan etuuksien nimellistasot, joita ei saatu.
+
+## H46. Tanskassa työttömät löysivät uuden työn nopeammin kuin Suomessa
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H36c:lle ja H37b:lle: Tanska vähensi työllisiä
+  tuotannon supistuessa enemmän kuin Suomi, ja ero on pysyvä. Jos joustoturva toimi, irtisanotut
+  löysivät Tanskassa uuden työn nopeasti, eikä tuottavuusetua ostettu pitkällä työttömyydellä.
+- **Aineistorajoite:** irtisanottuja ei voi seurata erikseen. Mittarit koskevat kaikkia työttömiä.
+- **Aineisto** (Eurostat, Suomi, Tanska ja kuvailevasti Ruotsi):
+  - lfsi_long_q: siirtymät työttömyydestä työhön (UNE_EMP, % työttömistä, kausitasoittamaton),
+    neljännesvuodet.
+  - une_ltu_a: pitkäaikaistyöttömät eli vähintään 12 kuukautta työttömänä olleet (LTU, 15–74,
+    % työttömistä).
+  - lfsi_emp_a: työllisyysaste 20–64 (EMP_LFS, % väestöstä).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Siirtymä työttömyydestä työhön, keskiarvo 2010Q2–2019Q4, Tanska − Suomi | Tukee: ≥ +5 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Pitkäaikaistyöttömien osuus työttömistä, keskiarvo 2010–2019, Suomi − Tanska | Tukee: ≥ +3 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T3 Ajoitus | Ensimmäinen vuosi 2009 jälkeen, jona työllisyysaste (20–64) on vähintään vuoden 2008 tasolla | Tukee: Tanska aiemmin kuin Suomi. Kumoaa: Tanska myöhemmin. Muuten (sama vuosi tai kumpikaan ei vuoteen 2024 mennessä): ei ratkea |
+
+- **Kuvaileva:**
+  - Siirtymä työstä työttömyyteen (EMP_UNE, % työllisistä).
+  - Vuosisarjat.
+  - Ruotsi kolmantena maana.
+- **Rajaus:**
+  - Siirtymä mittaa, löytyikö työtä, ei työn laatua tai palkkaa.
+  - Työvoimatutkimuksen siirtymät perustuvat pieniin otoksiin, joten neljännesvuosiarvot
+    heiluvat. Testit käyttävät keskiarvoja.
+  - Tulos ei osoita, että joustoturva olisi syy.
