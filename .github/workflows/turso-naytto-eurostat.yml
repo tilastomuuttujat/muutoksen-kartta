@@ -79,7 +79,7 @@ jobs:
               print(f"{dataset}: {count} source observations")
           for ds,title in [("lfsa_ewhan2","Toteutuneet viikkotyötunnit"),("lfsa_ewhun2","Tavanomaiset viikkotyötunnit")]:
               add(ds,{"geo":nordics,"nace_r2":["C","TOTAL"],"wstatus":"EMP","age":"Y_GE15","sex":"T","unit":"HR","sinceTimePeriod":2007},title,"tuntia viikossa",("nace_r2","worktime"))
-          add("lfsq_epgan2",{"geo":nordics,"nace_r2":"C","age":"Y_GE15","sex":"T","unit":"THS_PER","sinceTimePeriod":2007},"Teollisuuden työlliset, työvoimatutkimus","1 000 henkilöä",("nace_r2",))
+          add("lfsq_epgan2",{"geo":nordics,"nace_r2":"C","age":"Y_GE15","sex":"T","unit":"THS_PER","sinceTimePeriod":2007},"Teollisuuden työlliset, työvoimatutkimus","1 000 henkilöä",("nace_r2","worktime"))
           add("lfsq_egan",{"geo":nordics,"age":"Y20-64","sex":"T","citizen":"TOTAL","unit":"THS_PER","sinceTimePeriod":2007},"Työlliset 20–64, työvoimatutkimus","1 000 henkilöä",key_prefix="lfsq_egan.y20_64")
           add("lfsi_abs_q_h",{"geo":nordics,"age":"Y20-64","sex":"T","s_adj":"NSA","unit":"THS","sinceTimePeriod":2007},"Työstä koko viikon poissa olleet, 20–64","1 000 henkilöä",("reason",),"lfsi_abs_q_h.y20_64")
           for ds in ["nama_10_a64_e","nama_10_a10_e"]:
