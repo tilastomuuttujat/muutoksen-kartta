@@ -3371,3 +3371,54 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kansantalouden tilinpidon toimialaluvut 1980-luvulta ovat takautuvasti laskettuja (TOL 2008).
   - Volyymin muutos sisältää myös tuotevalikoiman muutokset.
   - Testit eivät kerro, minne työntekijät siirtyivät.
+
+## H42, H42b ja H42c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h42()`).
+- **H42 T1: kumoaa.** Tuottavuuden ja reaalipalkan ero kasvoi Suomessa keskimäärin +0,67 %-yks.
+  vuodessa 1980–2000 ja −0,07 vuodessa 2000–2024. Muutos −0,73; ero ei siis kasvanut vuoden 2000
+  jälkeen.
+- **H42 T2: kumoaa.** Oikaistu palkkaosuus:
+  - 63,1 % (1980), 65,5 % (1991, lamahuippu), 52,9 % (2000) ja 53,8 % (2024).
+  - Muutos 2000 → 2024 +0,9 %-yks.
+- **H42 T3: kumoaa.** Vuodet 2000–2024: Ruotsi −0,46 ja Tanska −0,25 %-yks. vuodessa. Kummassakaan
+  ero ei kasvanut.
+- **H42: kumottu.**
+- **Jaksot Suomessa** (g:n vuosimuutos, %-yks.):
+
+  | Jakso | g yhteensä | Palkkaosuuden osuus |
+  |---|---|---|
+  | 1980–2000 | +0,67 | +0,58 |
+  | 2000–2007 | +0,34 | +0,15 |
+  | 2007–2015 | −0,78 | −0,76 |
+  | 2015–2024 | +0,24 | +0,08 |
+
+- **H42b T1: kumoaa.** Kotitalouksien reaalitulojen ja BKT:n (asukasta kohden) kasvuero oli −0,21
+  %-yks. vuodessa 1980–2000 ja +0,47 vuodessa 2000–2024.
+  - Kertymät 2000 → 2024: kotitaloudet +29,3 ja BKT +17,9 log-%.
+  - 1980 → 2000: +41,6 ja +45,9.
+  - 2007 → 2015: +4,1 ja −8,3.
+- **H42b T2: kumoaa.** Vuodet 2000–2024: Ruotsi +0,79 ja Tanska +0,56 %-yks. vuodessa.
+- **H42b: kumottu.**
+- **H42c T1: tukee.** Paperi ja sellu (C17) 1980 → 2024:
+  - Tuotos työllistä kohden 3,8-kertainen.
+  - Tuotos 1,15-kertainen ja työlliset 57 000 → 18 000 (0,31-kertaiset).
+  - Huippu oli 2007: tuotos 2,36-kertainen vuoteen 1980 nähden. Sen jälkeen tuotos ja työlliset
+    vähenivät molemmat.
+  - Koko talous: 1,9-kertainen.
+- **H42c T2: tukee.** Rahoituspalvelut (K64): tuotos työllistä kohden 4,0-kertainen ja työlliset
+  45 000 → 27 000 (0,60-kertaiset). Suurin pudotus oli 1990–2000 (54 000 → 28 000).
+- **H42c: ehdokas.**
+- **Tulkinta:**
+  - Aihion yleinen väite, että tuottavuuden kasvu ei enää välity palkkoihin ja kotitalouksiin, ei
+    pidä Suomessa vuoden 2000 jälkeen, eikä Ruotsissa tai Tanskassa.
+  - Irtautuminen tapahtui 1980- ja 1990-luvuilla: palkkaosuus laski noin kymmenen
+    prosenttiyksikköä, pääosin laman jälkeen 1993–2000. Sen jälkeen se on pysynyt noin 53 %:ssa.
+  - Vuoden 2000 jälkeen kotitalouksien reaalitulot ovat kasvaneet BKT:ta nopeammin kaikissa
+    kolmessa maassa. Suomessa ne kasvoivat 2007–2015, vaikka BKT supistui, osin tulonsiirtojen
+    ja verotuksen ansiosta (H29c).
+  - Yksittäisillä aloilla aihion kuva pitää: paperi- ja selluteollisuus ja rahoitusala tuottavat
+    saman tai suuremman tuotoksen murto-osalla työntekijöistä.
+  - Koko taloudessa työlliset kuitenkin lisääntyivät (1980–2024 +16 %), joten alojen menetykset
+    korvautuivat muualla. Tämä ei kerro, kuka korvaavat työt sai.
+  - Kotitalouksien tulot ovat keskiarvoja. Jakaumaa (mediaani, pienituloiset) ei testattu.

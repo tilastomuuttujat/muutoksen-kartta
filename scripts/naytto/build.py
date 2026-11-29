@@ -3494,6 +3494,91 @@ def h41():
     return {"tests": tests, "predictions": []}
 
 
+def h42():
+    """H42–H42c: kasvun harha (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "SE", "DK")
+    geos = "&".join(f"geo={g}" for g in G)
+    def ser(ds, q):
+        ids, t = eurostat_multi(ds, f"{geos}&{q}")
+        return {k[-1]: v for k, v in t.items()}
+    Yv = ser("nama_10_gdp", "na_item=B1GQ&unit=CLV15_MNAC"); Yn = ser("nama_10_gdp", "na_item=B1GQ&unit=CP_MNAC")
+    D1 = ser("nama_10_gdp", "na_item=D1&unit=CP_MNAC"); Py = ser("nama_10_gdp", "na_item=B1GQ&unit=PD15_NAC")
+    Pc = ser("nama_10_gdp", "na_item=P31_S14&unit=PD15_NAC")
+    E = ser("nama_10_pe", "na_item=EMP_DC&unit=THS_PER"); S = ser("nama_10_pe", "na_item=SAL_DC&unit=THS_PER")
+    POP = ser("nama_10_pe", "na_item=POP_NC&unit=THS_PER")
+    ids, t = eurostat_multi("nasa_10_nf_tr", f"{geos}&sector=S14_S15&na_item=B6G&direct=RECV&unit=CP_MNAC")
+    B6 = {k[-1]: v for k, v in t.items()}
+    def g(c, y):
+        return math.log(Yv[c][y] / E[c][y]) - math.log(D1[c][y] / S[c][y] / Pc[c][y])
+    def share(c, y):
+        return D1[c][y] / Yn[c][y] * E[c][y] / S[c][y]
+    def d_(c, y):
+        hh = lambda yy: B6[c][yy] / Pc[c][yy] / POP[c][yy]; gd = lambda yy: Yv[c][yy] / POP[c][yy]
+        return math.log(hh(y) / hh(y - 1)) - math.log(gd(y) / gd(y - 1))
+    avg_g = lambda c, y0, y1: (g(c, y1) - g(c, y0)) / (y1 - y0)
+    avg_d = lambda c, y0, y1: float(np.mean([d_(c, y) for y in range(y0 + 1, y1 + 1)]))
+    pp = lambda v: round(v * 100, 2)
+    # H42
+    a1 = avg_g("FI", 2000, 2024) - avg_g("FI", 1980, 2000)
+    r1 = "tukee" if a1 > 0.0025 else "kumoaa" if a1 <= 0 else "ei-ratkea"
+    ls0, ls1 = share("FI", 2000), share("FI", 2024)
+    r2 = "tukee" if ls1 - ls0 <= -0.02 else "kumoaa" if ls1 - ls0 >= 0 else "ei-ratkea"
+    gs, gd_ = avg_g("SE", 2000, 2024), avg_g("DK", 2000, 2024)
+    r3 = "tukee" if gs > 0 and gd_ > 0 else "kumoaa" if gs <= 0 and gd_ <= 0 else "ei-ratkea"
+    def parts(c, y0, y1):
+        ch = lambda f: (f(y1) - f(y0)) / (y1 - y0)
+        return {"g": pp(ch(lambda y: g(c, y))), "palkkaosuus": pp(-ch(lambda y: math.log(D1[c][y] / Yn[c][y]))),
+                "hintakiila": pp(-ch(lambda y: math.log(Py[c][y] / Pc[c][y]))), "rakenne": pp(-ch(lambda y: math.log(E[c][y] / S[c][y])))}
+    per = {f"{c}_{a}_{b}": parts(c, a, b) for c in G for (a, b) in ((1980, 2000), (2000, 2024), (2000, 2007), (2007, 2015), (2015, 2024)) if a >= (1980 if c == "FI" else 2000)}
+    lsser = {c: [[y, round(share(c, y) * 100, 1)] for y in range(1980 if c == "FI" else 2000, 2025) if y in D1[c] and y in S[c]] for c in G}
+    h = {"tests": [
+        {"id": "irtautuminen", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Suomi: tuottavuuden ja reaalipalkan ero kasvoi keskimäärin {pp(avg_g('FI', 1980, 2000)):+.2f} %-yks./v 1980–2000 ja {pp(avg_g('FI', 2000, 2024)):+.2f} %-yks./v 2000–2024 (muutos {pp(a1):+.2f})",
+         "detail": {"early": pp(avg_g("FI", 1980, 2000)), "late": pp(avg_g("FI", 2000, 2024)), "diff": pp(a1), "parts": per}},
+        {"id": "palkkaosuus", "design": "tasmallisyys", "result": r2, "date": today,
+         "summary": f"Suomi: oikaistu palkkaosuus {ls0 * 100:.1f} % (2000) → {ls1 * 100:.1f} % (2024), muutos {(ls1 - ls0) * 100:+.1f} %-yks.; 1980 {share('FI', 1980) * 100:.1f} %",
+         "detail": {"y1980": round(share("FI", 1980) * 100, 1), "y2000": round(ls0 * 100, 1), "y2024": round(ls1 * 100, 1), "series": lsser}},
+        {"id": "toisto", "design": "toisto", "result": r3, "date": today,
+         "summary": f"2000–2024: tuottavuuden ja reaalipalkan eron vuosimuutos Ruotsi {pp(gs):+.2f}, Tanska {pp(gd_):+.2f}, Suomi {pp(avg_g('FI', 2000, 2024)):+.2f} %-yks./v",
+         "detail": {"SE": pp(gs), "DK": pp(gd_), "FI": pp(avg_g("FI", 2000, 2024))}}], "predictions": []}
+    # H42b
+    b1 = avg_d("FI", 2000, 2024) - avg_d("FI", 1980, 2000)
+    rb1 = "tukee" if b1 < -0.0025 else "kumoaa" if b1 >= 0 else "ei-ratkea"
+    ds_, dd_ = avg_d("SE", 2000, 2024), avg_d("DK", 2000, 2024)
+    rb2 = "tukee" if ds_ < 0 and dd_ < 0 else "kumoaa" if ds_ >= 0 and dd_ >= 0 else "ei-ratkea"
+    cum = {f"{c}_{a}_{b}": {"hh": pp(math.log((B6[c][b] / Pc[c][b] / POP[c][b]) / (B6[c][a] / Pc[c][a] / POP[c][a]))), "gdp": pp(math.log((Yv[c][b] / POP[c][b]) / (Yv[c][a] / POP[c][a])))}
+           for c in G for (a, b) in ((1980, 2000), (2000, 2024), (2000, 2007), (2007, 2015), (2015, 2024)) if a >= (1980 if c == "FI" else 2000)}
+    idx = {c: [[y, round((B6[c][y] / Pc[c][y] / POP[c][y]) / (B6[c][2000] / Pc[c][2000] / POP[c][2000]) * 100, 1), round((Yv[c][y] / POP[c][y]) / (Yv[c][2000] / POP[c][2000]) * 100, 1)] for y in range(1980 if c == "FI" else 2000, 2025)] for c in G}
+    hb = {"tests": [
+        {"id": "kotitaloudet", "design": "tasmallisyys", "result": rb1, "date": today,
+         "summary": f"Suomi: kotitalouksien reaalitulojen ja BKT:n (asukasta kohden) kasvuero keskimäärin {pp(avg_d('FI', 1980, 2000)):+.2f} %-yks./v 1980–2000 ja {pp(avg_d('FI', 2000, 2024)):+.2f} %-yks./v 2000–2024 (muutos {pp(b1):+.2f})",
+         "detail": {"early": pp(avg_d("FI", 1980, 2000)), "late": pp(avg_d("FI", 2000, 2024)), "diff": pp(b1), "cum": cum, "index": idx}},
+        {"id": "toisto", "design": "toisto", "result": rb2, "date": today,
+         "summary": f"2000–2024: kotitalouksien reaalitulojen ja BKT:n kasvuero Ruotsi {pp(ds_):+.2f}, Tanska {pp(dd_):+.2f}, Suomi {pp(avg_d('FI', 2000, 2024)):+.2f} %-yks./v",
+         "detail": {"SE": pp(ds_), "DK": pp(dd_), "FI": pp(avg_d("FI", 2000, 2024))}}], "predictions": []}
+    # H42c
+    def ind(code, item, unit):
+        ids, t = eurostat_multi("nama_10_a64" if item == "B1G" else "nama_10_a64_e", f"geo=FI&nace_r2={code}&na_item={item}&unit={unit}")
+        return next(iter(t.values()))
+    out = {}
+    for code in ("C17", "K64", "TOTAL"):
+        V = ind(code, "B1G", "CLV15_MNAC"); L = ind(code, "EMP_DC", "THS_PER")
+        out[code] = {"ratio": (V[2024] / L[2024]) / (V[1980] / L[1980]), "emp": L[2024] / L[1980], "out": V[2024] / V[1980],
+                     "decades": [[y, round(V[y] / V[1980] * 100), round(L[y], 1)] for y in (1980, 1990, 2000, 2007, 2010, 2015, 2020, 2024)]}
+    c = out["C17"]; k = out["K64"]
+    rc1 = "tukee" if c["ratio"] >= 3 else "kumoaa" if c["ratio"] < 2 else "ei-ratkea"
+    rc2 = "tukee" if k["ratio"] >= 2 and k["emp"] <= 0.8 else "kumoaa" if k["emp"] >= 1.0 else "ei-ratkea"
+    hc = {"tests": [
+        {"id": "paperi", "design": "tasmallisyys", "result": rc1, "date": today,
+         "summary": f"Paperi ja sellu (C17) 1980 → 2024: tuotos työllistä kohden {c['ratio']:.1f}-kertainen; tuotos {c['out']:.2f}-kertainen, työlliset {c['emp']:.2f}-kertaiset ({c['decades'][0][2]:.0f} → {c['decades'][-1][2]:.0f} tuhatta). Koko talous: {out['TOTAL']['ratio']:.1f}-kertainen",
+         "detail": {k_: {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k_, v in out.items()}},
+        {"id": "rahoitus", "design": "toisto", "result": rc2, "date": today,
+         "summary": f"Rahoituspalvelut (K64) 1980 → 2024: tuotos työllistä kohden {k['ratio']:.1f}-kertainen; työlliset {k['emp']:.2f}-kertaiset ({k['decades'][0][2]:.0f} → {k['decades'][-1][2]:.0f} tuhatta)",
+         "detail": {}}], "predictions": []}
+    return h, hb, hc
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3538,6 +3623,7 @@ def main():
     out["hypotheses"]["h39"], out["hypotheses"]["h39b"], out["hypotheses"]["h39c"] = h39()
     out["hypotheses"]["h40"] = h40()
     out["hypotheses"]["h41"] = h41()
+    out["hypotheses"]["h42"], out["hypotheses"]["h42b"], out["hypotheses"]["h42c"] = h42()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

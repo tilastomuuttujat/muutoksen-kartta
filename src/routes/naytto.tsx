@@ -367,6 +367,16 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h41" && <LinesChart from={2008} to={2024} event={2008} eventLabel="2008" marks={[2015, 2019]} min={30}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: c === "FI" ? "Suomi" : "Tanska", s, main: c === "FI" }))}
         caption={`Teollisuuden työllisten ${t.id === "todelliset" ? "todelliset" : "tavanomaiset"} viikkotunnit (Eurostat ${t.id === "todelliset" ? "lfsa_ewhan2" : "lfsa_ewhun2"}).`} />}
+      {h.id === "h42" && t.id === "palkkaosuus" && <LinesChart from={1980} to={2024} event={1993} eventLabel="lama" marks={[2000]} min={45}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Oikaistu palkkaosuus, % BKT:sta (palkansaajakorvaukset / BKT × työlliset / palkansaajat; Eurostat nama_10_gdp, nama_10_pe). Ruotsi ja Tanska vuodesta 2000." />}
+      {h.id === "h42b" && t.id === "kotitaloudet" && <LinesChart from={1980} to={2024} event={2000} eventLabel="2000 = 100" marks={[2007, 2015]} min={40}
+        lines={[{ label: "kotitalouksien reaalitulot / asukas", s: (t.detail as unknown as { index: Record<string, [number, number, number][]> }).index["FI"]!.map((r) => [r[0], r[1]] as [number, number]), main: true },
+          { label: "reaalinen BKT / asukas", s: (t.detail as unknown as { index: Record<string, [number, number, number][]> }).index["FI"]!.map((r) => [r[0], r[2]] as [number, number]), main: false }]}
+        caption="Suomi, indeksi 2000 = 100. Kotitalouksien käytettävissä olevat tulot (S14_S15, B6G) deflatoitu kulutuksen hintaindeksillä." />}
+      {h.id === "h42c" && t.id === "paperi" && <LinesChart from={1980} to={2024} event={2007} eventLabel="2007" min={0}
+        lines={(["C17", "K64"] as const).map((k) => ({ label: k === "C17" ? "paperi ja sellu, tuhatta työllistä" : "rahoituspalvelut, tuhatta työllistä", s: (t.detail as unknown as Record<string, { decades: [number, number, number][] }>)[k]!.decades.map((r) => [r[0], r[2]] as [number, number]), main: k === "C17" }))}
+        caption="Työlliset, tuhatta (Eurostat nama_10_a64_e). Tuotos 1980 → 2024: paperi ja sellu 1,15-kertainen, rahoituspalvelut 2,4-kertainen." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

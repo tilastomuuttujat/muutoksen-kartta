@@ -857,6 +857,30 @@ describe("pilot results", () => {
     expect([Math.round((b!.detail.fi[0]! - a!.detail.fi[0]!) * 10) / 10, Math.round((b!.detail.fi[1]! - a!.detail.fi[1]!) * 10) / 10]).toEqual([1.0, 1.4]);
     expect(statusOfHypothesis(hypothesis("h41")!)).toBe("ehdokas");
   });
+  it("H42–H42c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: Record<string, unknown> };
+    const [a1, a2, a3] = H.h42.tests as unknown as T[]; const [b1, b2] = H.h42b.tests as unknown as T[]; const [c1, c2] = H.h42c.tests as unknown as T[];
+    expect([a1, a2, a3, b1, b2, c1, c2].map((t) => t!.result)).toEqual(["kumoaa", "kumoaa", "kumoaa", "kumoaa", "kumoaa", "tukee", "tukee"]);
+    expect(a1!.detail).toMatchObject({ early: 0.67, late: -0.07 });
+    const parts = a1!.detail["parts"] as Record<string, Record<string, number>>;
+    expect([["FI_1980_2000", 0.67, 0.58], ["FI_2000_2007", 0.34, 0.15], ["FI_2007_2015", -0.78, -0.76], ["FI_2015_2024", 0.24, 0.08]].map(([k]) => [k, parts[k as string]!["g"], parts[k as string]!["palkkaosuus"]])).toEqual([["FI_1980_2000", 0.67, 0.58], ["FI_2000_2007", 0.34, 0.15], ["FI_2007_2015", -0.78, -0.76], ["FI_2015_2024", 0.24, 0.08]]);
+    expect(a2!.detail).toMatchObject({ y1980: 63.1, y2000: 52.9, y2024: 53.8 });
+    const ls = (a2!.detail["series"] as Record<string, [number, number][]>)["FI"]!;
+    expect(ls.find((x) => x[0] === 1991)![1]).toBe(65.5);
+    expect(a3!.detail).toMatchObject({ SE: -0.46, DK: -0.25 });
+    expect(b1!.detail).toMatchObject({ early: -0.21, late: 0.47 });
+    const cum = b1!.detail["cum"] as Record<string, { hh: number; gdp: number }>;
+    expect([cum["FI_2000_2024"], cum["FI_1980_2000"], cum["FI_2007_2015"]]).toEqual([{ hh: 29.25, gdp: 17.89 }, { hh: 41.57, gdp: 45.85 }, { hh: 4.05, gdp: -8.25 }]);
+    expect(b2!.detail).toMatchObject({ SE: 0.79, DK: 0.56 });
+    const C = c1!.detail as Record<string, { ratio: number; emp: number; out: number; decades: [number, number, number][] }>;
+    expect([C["C17"]!.ratio, C["C17"]!.out, C["C17"]!.emp, C["K64"]!.ratio, C["K64"]!.emp, C["TOTAL"]!.ratio, C["TOTAL"]!.emp]).toEqual([3.76, 1.15, 0.31, 4.02, 0.6, 1.92, 1.16]);
+    const dec = (k: string, y: number) => C[k]!.decades.find((r) => r[0] === y)!;
+    expect([Math.round(dec("C17", 1980)[2]), Math.round(dec("C17", 2024)[2]), dec("C17", 2007)[1], Math.round(dec("K64", 1980)[2]), Math.round(dec("K64", 2024)[2]), Math.round(dec("K64", 1990)[2]), Math.round(dec("K64", 2000)[2])]).toEqual([57, 18, 236, 45, 27, 54, 28]);
+    expect(statusOfHypothesis(hypothesis("h42")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h42b")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h42c")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
