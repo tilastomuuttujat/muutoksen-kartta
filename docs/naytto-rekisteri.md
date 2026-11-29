@@ -3467,3 +3467,47 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Myyntivoitot heiluttavat ylimpiä tuloja ja Giniä vuodesta toiseen; vertailuvuodet ovat kiinteät.
   - Rahatuloihin ei sisälly julkisten palvelujen arvoa.
+
+## H43, H43b ja H43c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h43()`).
+- **Poikkeamat ja tulkinnat kirjauksesta:**
+  - Kokonaisaineiston (SL1TJKT) keskiarvo, mediaani ja kymmenykset alkavat vasta 1995, joten H43:n
+    jaksovertailu laskettiin samasta tulokäsitteestä otosaineistosta (SL1). Se päättyy 2023, joten
+    jaksot ovat 1987–2000 ja 2000–2023. H43b ja H43c laskettiin kirjatusti kokonaisaineistosta.
+  - Taulukko 11x3 on jo kiinteähintainen. Ensimmäinen ajo deflatoi sen kulutuksen hintaindeksillä
+    toiseen kertaan, jolloin kaikkien kymmenysten reaalitulot näyttivät laskevan vuosina 2000–2024
+    (mediaani −16 %). Kuvailevat reaaliluvut ovat siksi taulukon omia log-muutoksia. Kaksoisdeflatoitu
+    luku on näkyvissä datassa vertailuna. Testit perustuvat suhteisiin, joten tämä ei vaikuta niihin.
+- **H43 T1: kumoaa.** Mediaanin ja keskiarvon kasvuero:
+  - −0,72 %-yks. vuodessa 1987–2000 ja +0,05 vuodessa 2000–2023.
+  - Mediaanin suhde keskiarvoon: 0,961 (1987), 0,875 (2000) ja 0,885 (2023).
+  - **Tila:** oletus (yksi heikko kumoava).
+- **H43b T1: tukee.** P10/P50: 0,574 (2000) → 0,544 (2024), eli −5,4 log-%-yks.
+- **H43b T2: kumoaa.** 2007 → 2024: +1,6. P10/P50 oli 0,535 (2007) ja 0,565 (2015).
+  - **Tila:** ristiriitainen.
+- **H43c T1: kumoaa.** Gini 28,4 (2000) → 28,4 (2024); 20,3 (1987) ja 22,2 (1995).
+- **H43c T2: tukee.** S80/S20 4,00 → 4,20 (+0,20, tasan rajalla).
+  - **Tila:** ristiriitainen.
+- **Kuvaileva, reaalituloja kulutusyksikköä kohden** (log-muutos, %):
+
+  | Jakso | P10 | Mediaani | Keskiarvo | P90 |
+  |---|---|---|---|---|
+  | 1987–2000 (otos) | +8,6 | +11,0 | +20,4 | +22,2 |
+  | 1995–2000 | +1,6 | +11,0 | +17,0 | +18,2 |
+  | 2000–2007 | +12,6 | +19,6 | +19,3 | +22,2 |
+  | 2007–2015 | +10,5 | +5,1 | +3,4 | +3,5 |
+  | 2015–2024 | −0,1 | +3,6 | +4,0 | +4,7 |
+  | 2000–2024 | +23,0 | +28,3 | +26,7 | +30,4 |
+
+- **Tulkinta:**
+  - Tavallisen kotitalouden asema suhteessa keskiarvoon heikkeni 1987–2000, kun Gini nousi 20:sta
+    28:aan. Vuoden 2000 jälkeen mediaanitulo on kasvanut yhtä nopeasti kuin keskitulo, eikä Gini ole
+    muuttunut.
+  - Aihion huoli tavallisen kotitalouden osuudesta kasvusta koskee siis 1990-lukua, ei 2000-lukua.
+  - Pienituloisimpien asema vaihteli politiikan ja suhdanteiden mukaan:
+    - 2000–2007 se jäi jälkeen.
+    - 2007–2015 se parani: P10 kasvoi mediaania nopeammin. Se sopii siihen, että kriisi osui
+      palkkatuloihin enemmän kuin etuuksiin (ei testattu).
+    - 2015–2024 pienituloisimman kymmenyksen reaalitulo ei kasvanut lainkaan (−0,1), kun mediaani
+      kasvoi 3,6 %. Ajoitus sopii etuuksien jäädytyksiin ja leikkauksiin, mutta sitä ei testattu.

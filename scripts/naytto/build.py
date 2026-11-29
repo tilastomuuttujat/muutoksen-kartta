@@ -3579,6 +3579,65 @@ def h42():
     return h, hb, hc
 
 
+def h43():
+    """H43–H43c: tulonjako, StatFin 11x3 (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    meta = json.load(urllib.request.urlopen(PX + "tjt/11x3.px", timeout=120))
+    v = {x["code"]: x for x in meta["variables"]}
+    tl, cc, yr = [x["code"] for x in meta["variables"]]
+    _, t = px("tjt/11x3.px", [(tl, ["SL1TJKT"]), (cc, ["Gini", "S80S20", "tjt-Keskiarvo", "P10", "P50", "tjt-p90"]), (yr, v[yr]["values"])])
+    D = {}
+    for k, val in t.items():
+        kk = dict(zip([tl, cc, yr], k)); D.setdefault(kk[cc], {})[int(kk[yr])] = val
+    # Kokonaisaineiston keskiarvo/mediaani/kymmenykset alkavat 1995; H43:n jaksovertailu otosaineistosta SL1 (kirjattu poikkeama)
+    _, t2 = px("tjt/11x3.px", [(tl, ["SL1"]), (cc, ["tjt-Keskiarvo", "P10", "P50", "tjt-p90"]), (yr, v[yr]["values"])])
+    O = {}
+    for k, val in t2.items():
+        kk = dict(zip([tl, cc, yr], k)); O.setdefault(kk[cc], {})[int(kk[yr])] = val
+    unit_note = meta.get("title", "")
+    _, pc = eurostat_multi("nama_10_gdp", "geo=FI&na_item=P31_S14&unit=PD15_NAC&sinceTimePeriod=1980")
+    PC = next(iter(pc.values()))
+    L = math.log
+    m = lambda y: L(O["P50"][y] / O["P50"][y - 1]) - L(O["tjt-Keskiarvo"][y] / O["tjt-Keskiarvo"][y - 1])
+    avg = lambda a, b: float(np.mean([m(y) for y in range(a + 1, b + 1) if y in O["P50"] and y - 1 in O["P50"]]))
+    END = max(O["P50"])
+    a1 = avg(2000, END) - avg(1987, 2000)
+    r1 = "tukee" if a1 < -0.001 else "kumoaa" if a1 >= 0 else "ei-ratkea"
+    rel = lambda a, b: L(D["P10"][b] / D["P10"][a]) - L(D["P50"][b] / D["P50"][a])
+    b1, b2 = rel(2000, 2024), rel(2007, 2024)
+    vb = lambda x: "tukee" if x <= -0.05 else "kumoaa" if x >= 0 else "ei-ratkea"
+    g = D["Gini"][2024] - D["Gini"][2000]; s8 = D["S80S20"][2024] - D["S80S20"][2000]
+    rc1 = "tukee" if g >= 1 else "kumoaa" if g <= 0 else "ei-ratkea"
+    rc2 = "tukee" if s8 >= 0.2 else "kumoaa" if s8 <= 0 else "ei-ratkea"
+    # kuvaileva: reaalikasvu jaksoittain (taulukko käyvin hinnoin → deflatoidaan kulutuksen hintaindeksillä)
+    # Taulukko 11x3 on jo kiinteähintainen (viimeisimmän vuoden rahassa): kulutuksen hintaindeksillä deflatointi
+    # tuotti kaikille kymmenyksille epäuskottavan reaalilaskun 2000–2024, joten log-muutokset ovat sellaisenaan reaalisia.
+    real = lambda key, a, b: round(L(D[key][b] / D[key][a]) * 100, 1)
+    periods = [(1995, 2000), (2000, 2007), (2007, 2015), (2015, 2024), (2000, 2024)]
+    desc = {f"{a}_{b}": {k: real(k, a, b) for k in ("P10", "P50", "tjt-Keskiarvo", "tjt-p90")} for a, b in periods}
+    desc["otos_1987_2000"] = {k: round(L(O[k][2000] / O[k][1987]) * 100, 1) for k in ("P10", "P50", "tjt-Keskiarvo", "tjt-p90")}
+    desc["deflatoituNaytteeksi_2000_2024"] = {k: round((L(D[k][2024] / D[k][2000]) - L(PC[2024] / PC[2000])) * 100, 1) for k in ("P10", "P50")}
+    pp = lambda x: round(x * 100, 2)
+    h = {"tests": [{"id": "mediaani", "design": "tasmallisyys", "result": r1, "date": today,
+                    "summary": f"Otosaineisto: mediaanitulon ja keskitulon kasvuero keskimäärin {pp(avg(1987, 2000)):+.2f} %-yks./v 1987–2000 ja {pp(avg(2000, END)):+.2f} %-yks./v 2000–{END} (muutos {pp(a1):+.2f})",
+                    "detail": {"early": pp(avg(1987, 2000)), "late": pp(avg(2000, END)), "diff": pp(a1), "end": END, "real": desc,
+                               "medMean": {str(y): round(O["P50"][y] / O["tjt-Keskiarvo"][y], 3) for y in (1987, 1990, 1995, 2000, 2007, 2015, END)}}}], "predictions": []}
+    hb = {"tests": [
+        {"id": "p10", "design": "tasmallisyys", "result": vb(b1), "date": today,
+         "summary": f"Pienituloisin kymmenys (P10) suhteessa mediaaniin 2000 → 2024: {pp(b1):+.1f} log-%-yks. (P10/P50 {D['P10'][2000] / D['P50'][2000]:.3f} → {D['P10'][2024] / D['P50'][2024]:.3f})",
+         "detail": {"change": pp(b1), "ratio": {str(y): round(D["P10"][y] / D["P50"][y], 3) for y in (1995, 2000, 2007, 2015, 2024)}}},
+        {"id": "toisto", "design": "toisto", "result": vb(b2), "date": today,
+         "summary": f"P10 suhteessa mediaaniin 2007 → 2024: {pp(b2):+.1f} log-%-yks.", "detail": {"change": pp(b2)}}], "predictions": []}
+    hc = {"tests": [
+        {"id": "gini", "design": "tasmallisyys", "result": rc1, "date": today,
+         "summary": f"Gini {D['Gini'][2000]:.1f} (2000) → {D['Gini'][2024]:.1f} (2024), muutos {g:+.1f} %-yks.; 1987 {D['Gini'][1987]:.1f}, 1995 {D['Gini'][1995]:.1f}",
+         "detail": {"series": sorted([y, round(x, 1)] for y, x in D["Gini"].items()), "change": round(g, 1)}},
+        {"id": "s80s20", "design": "toisto", "result": rc2, "date": today,
+         "summary": f"S80/S20 {D['S80S20'][2000]:.2f} (2000) → {D['S80S20'][2024]:.2f} (2024), muutos {s8:+.2f}",
+         "detail": {"change": round(s8, 2), "series": sorted([y, round(x, 2)] for y, x in D["S80S20"].items())}}], "predictions": []}
+    return h, hb, hc
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3624,6 +3683,7 @@ def main():
     out["hypotheses"]["h40"] = h40()
     out["hypotheses"]["h41"] = h41()
     out["hypotheses"]["h42"], out["hypotheses"]["h42b"], out["hypotheses"]["h42c"] = h42()
+    out["hypotheses"]["h43"], out["hypotheses"]["h43b"], out["hypotheses"]["h43c"] = h43()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

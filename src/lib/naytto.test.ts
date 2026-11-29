@@ -881,6 +881,29 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h42b")!)).toBe("kumottu");
     expect(statusOfHypothesis(hypothesis("h42c")!)).toBe("ehdokas");
   });
+  it("H43–H43c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: Record<string, unknown> };
+    const [a] = H.h43.tests as unknown as T[]; const [b1, b2] = H.h43b.tests as unknown as T[]; const [c1, c2] = H.h43c.tests as unknown as T[];
+    expect([a, b1, b2, c1, c2].map((t) => t!.result)).toEqual(["kumoaa", "tukee", "kumoaa", "kumoaa", "tukee"]);
+    expect(a!.detail).toMatchObject({ early: -0.72, late: 0.05, end: 2023, medMean: { "1987": 0.961, "2000": 0.875, "2023": 0.885 } });
+    const R = a!.detail["real"] as Record<string, Record<string, number>>;
+    expect(R["otos_1987_2000"]).toEqual({ P10: 8.6, P50: 11.0, "tjt-Keskiarvo": 20.4, "tjt-p90": 22.2 });
+    expect(R["1995_2000"]).toEqual({ P10: 1.6, P50: 11.0, "tjt-Keskiarvo": 17.0, "tjt-p90": 18.2 });
+    expect(R["2000_2007"]).toEqual({ P10: 12.6, P50: 19.6, "tjt-Keskiarvo": 19.3, "tjt-p90": 22.2 });
+    expect(R["2007_2015"]).toEqual({ P10: 10.5, P50: 5.1, "tjt-Keskiarvo": 3.4, "tjt-p90": 3.5 });
+    expect(R["2015_2024"]).toEqual({ P10: -0.1, P50: 3.6, "tjt-Keskiarvo": 4.0, "tjt-p90": 4.7 });
+    expect(R["2000_2024"]).toEqual({ P10: 23.0, P50: 28.3, "tjt-Keskiarvo": 26.7, "tjt-p90": 30.4 });
+    expect(R["deflatoituNaytteeksi_2000_2024"]!["P50"]).toBe(-16.0);
+    expect(b1!.detail).toMatchObject({ change: -5.36, ratio: { "2000": 0.574, "2007": 0.535, "2015": 0.565, "2024": 0.544 } });
+    expect(b2!.detail).toMatchObject({ change: 1.65 });
+    const g = (c1!.detail["series"] as [number, number][]); const at = (y: number) => g.find((x) => x[0] === y)![1];
+    expect([at(1987), at(1995), at(2000), at(2024), c1!.detail["change"]]).toEqual([20.3, 22.2, 28.4, 28.4, 0]);
+    expect(c2!.detail["change"]).toBe(0.2);
+    expect(statusOfHypothesis(hypothesis("h43")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h43b")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h43c")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

@@ -377,6 +377,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h42c" && t.id === "paperi" && <LinesChart from={1980} to={2024} event={2007} eventLabel="2007" min={0}
         lines={(["C17", "K64"] as const).map((k) => ({ label: k === "C17" ? "paperi ja sellu, tuhatta työllistä" : "rahoituspalvelut, tuhatta työllistä", s: (t.detail as unknown as Record<string, { decades: [number, number, number][] }>)[k]!.decades.map((r) => [r[0], r[2]] as [number, number]), main: k === "C17" }))}
         caption="Työlliset, tuhatta (Eurostat nama_10_a64_e). Tuotos 1980 → 2024: paperi ja sellu 1,15-kertainen, rahoituspalvelut 2,4-kertainen." />}
+      {h.id === "h43c" && t.id === "gini" && <LinesChart from={1966} to={2024} event={1993} eventLabel="lama" marks={[2000]} min={15}
+        lines={[{ label: "Gini", s: (t.detail as unknown as { series: [number, number][] }).series, main: true }]}
+        caption="Gini-kerroin, käytettävissä olevat rahatulot (Tilastokeskus 11x3, kokonaisaineisto; ennen 1987 viiden vuoden välein)." />}
+      {h.id === "h43b" && t.id === "p10" && <ContribBars highlight={["P10"]}
+        rows={(["P10", "P50", "tjt-Keskiarvo", "tjt-p90"] as const).map((k) => ({ id: k, label: { P10: "Pienituloisin kymmenys (P10)", P50: "Mediaani", "tjt-Keskiarvo": "Keskiarvo", "tjt-p90": "Suurituloisin kymmenys (P90)" }[k], fi: 0, se: 0,
+          diff: (NAYTTO.hypotheses.h43.tests[0]!.detail as unknown as { real: Record<string, Record<string, number>> }).real["2015_2024"]![k]! }))}
+        caption="reaalitulot kulutusyksikköä kohden 2015 → 2024, log-muutos % (Tilastokeskus 11x3)" />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
