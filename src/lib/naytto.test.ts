@@ -801,6 +801,22 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h37")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h37b")!)).toBe("ristiriita");
   });
+  it("H38–H38c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: { dlnH: number; share: number; rows: { id: string; diff: number }[]; all?: Record<string, { dlnH: number; H: number[]; parts: Record<string, number>; ptShare: number[]; usualFT: number[]; actualFT: number[]; weeks: number[] }> } };
+    const A = H.h38.tests as unknown as T[], B = H.h38b.tests as unknown as T[], C = H.h38c.tests as unknown as T[];
+    expect([...A, ...B, ...C].map((t) => t.result)).toEqual(["kumoaa", "kumoaa", "tukee", "tukee", "kumoaa", "kumoaa"]);
+    expect([...A, ...B, ...C].map((t) => Math.round(t.detail.share))).toEqual([12, 13, 63, 51, 9, 7]);
+    const all = A[0]!.detail.all!;
+    expect(all["FI_2011_2019"]).toMatchObject({ dlnH: -2.86, H: [1587, 1542], parts: { poissaoloviikot: -1.81, "osa-aikaistuminen": -0.33, "kokoaikaisten sopimustunnit": -0.25, "osaviikon poissaolot ja ylityöt": 0.0, "jäännös": -0.47 }, ptShare: [5.4, 6.1], usualFT: [40.4, 40.3], weeks: [41.8, 41.0] });
+    expect(all["FI_2008_2015"]).toMatchObject({ dlnH: -3.75, H: [1603, 1544], parts: { poissaoloviikot: -1.91, "osa-aikaistuminen": -0.47, "kokoaikaisten sopimustunnit": -0.25, "osaviikon poissaolot ja ylityöt": -1.0, "jäännös": -0.12 } });
+    expect(all["DK_2011_2019"]).toMatchObject({ dlnH: -4.0, parts: { poissaoloviikot: 0.64, "osaviikon poissaolot ja ylityöt": -3.19 }, actualFT: [39.3, 37.7] });
+    expect(all["SE_2011_2019"]).toMatchObject({ dlnH: -3.99, parts: { poissaoloviikot: -2.38, "osaviikon poissaolot ja ylityöt": -1.71 } });
+    expect([all["SE_2011_2019"]!.weeks[0]!, all["FI_2011_2019"]!.weeks[0]!].map((x) => Math.round(x))).toEqual([49, 42]);
+    expect(statusOfHypothesis(hypothesis("h38")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h38b")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h38c")!)).toBe("kumottu");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

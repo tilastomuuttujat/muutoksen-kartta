@@ -3306,6 +3306,69 @@ def h37():
     return h, hb
 
 
+def h38():
+    """H38–H38c: teollisuuden työtuntien lasku osiin (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE")
+    geos = "&".join(f"geo={g}" for g in G)
+    def na(unit):
+        _, t = eurostat_multi("nama_10_a64_e", f"{geos}&nace_r2=C&na_item=EMP_DC&unit={unit}&sinceTimePeriod=2007")
+        return {k[-1]: v for k, v in t.items()}
+    HW, PER = na("THS_HW"), na("THS_PER")
+    def lfs(ds):
+        ids, t = eurostat_multi(ds, f"{geos}&nace_r2=C&wstatus=EMP&age=Y_GE15&sex=T&unit=HR&sinceTimePeriod=2007")
+        keys = [k for k in ids if k not in ("time", "freq")]
+        return {(k[keys.index("geo")], k[keys.index("worktime")]): v for k, v in t.items()}
+    A, U = lfs("lfsa_ewhan2"), lfs("lfsa_ewhun2")
+    url = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsq_epgan2?{geos}&nace_r2=C&age=Y_GE15&sex=T&unit=THS_PER&format=JSON&lang=en"
+    d = json.load(urllib.request.urlopen(url, timeout=120))
+    ids, size = d["id"], d["size"]
+    cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    Q = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        Q.setdefault((k["geo"], k["worktime"], int(k["time"][:4])), []).append(float(v))
+    def share(g, y):
+        pt, tot = Q.get((g, "PT", y)), Q.get((g, "TOTAL", y))
+        return float(np.mean(pt)) / float(np.mean(tot)) if pt and tot and len(pt) == 4 and len(tot) == 4 else None
+    def dec(g, y0, y1):
+        H0, H1 = HW[g][y0] / PER[g][y0], HW[g][y1] / PER[g][y1]
+        a0, a1 = A[(g, "TOTAL")][y0], A[(g, "TOTAL")][y1]
+        dlnH = math.log(H1 / H0); dlnA = math.log(a1 / a0); dlnW = dlnH - dlnA
+        s0, s1 = share(g, y0), share(g, y1)
+        aft0, aft1, apt0 = A[(g, "FT")][y0], A[(g, "FT")][y1], A[(g, "PT")][y0]
+        uft0, uft1 = U[(g, "FT")][y0], U[(g, "FT")][y1]
+        dA = a1 - a0
+        comp = (s1 - s0) * (apt0 - aft0)
+        usual = (1 - s0) * (uft1 - uft0)
+        gapc = (1 - s0) * ((aft1 - uft1) - (aft0 - uft0))
+        rest = dA - comp - usual - gapc
+        conv = (lambda x: x / dA * dlnA) if abs(dA) > 1e-9 else (lambda x: 0.0)
+        parts = {"poissaoloviikot": dlnW, "osa-aikaistuminen": conv(comp), "kokoaikaisten sopimustunnit": conv(usual), "osaviikon poissaolot ja ylityöt": conv(gapc), "jäännös": conv(rest)}
+        return {"dlnH": dlnH, "H0": H0, "H1": H1, "parts": parts, "s0": s0, "s1": s1, "a": [a0, a1], "uft": [uft0, uft1], "aft": [aft0, aft1], "W": [H0 / a0, H1 / a1]}
+    R = {(g, y0, y1): dec(g, y0, y1) for g in G for (y0, y1) in ((2011, 2019), (2008, 2015))}
+    pp = lambda v: round(v * 100, 2)
+    def test(part, y0, y1, tid, design):
+        r = R[("FI", y0, y1)]
+        sh = r["parts"][part] / r["dlnH"] if r["dlnH"] < 0 else None
+        res = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        rows = [{"id": k, "label": k[0].upper() + k[1:], "fi": 0, "se": 0, "diff": pp(v)} for k, v in sorted(r["parts"].items(), key=lambda kv: kv[1])]
+        return {"id": tid, "design": design, "result": res, "date": today,
+                "summary": f"Teollisuus {y0} → {y1}: vuositunnit työllistä kohden {r['H0']:.0f} → {r['H1']:.0f} ({pp(r['dlnH']):+.1f} log-%); {part} {pp(r['parts'][part]):+.2f} ({round(sh * 100) if sh is not None else '–'} %)",
+                "detail": {"dlnH": pp(r["dlnH"]), "share": round(sh * 100, 1) if sh is not None else None, "rows": rows}}
+    out = []
+    for part, tid in (("osa-aikaistuminen", "osa-aika"), ("poissaoloviikot", "poissaolot"), ("kokoaikaisten sopimustunnit", "sopimustunnit")):
+        out.append({"tests": [test(part, 2011, 2019, tid, "tasmallisyys"), test(part, 2008, 2015, "toisto", "toisto")], "predictions": []})
+    desc = {f"{g}_{y0}_{y1}": {"dlnH": pp(r["dlnH"]), "H": [round(r["H0"]), round(r["H1"])], "parts": {k: pp(v) for k, v in r["parts"].items()},
+                               "ptShare": [round(r["s0"] * 100, 1), round(r["s1"] * 100, 1)], "actual": [round(x, 1) for x in r["a"]], "usualFT": [round(x, 1) for x in r["uft"]],
+                               "actualFT": [round(x, 1) for x in r["aft"]], "weeks": [round(x, 1) for x in r["W"]]} for (g, y0, y1), r in R.items()}
+    out[0]["tests"][0]["detail"]["all"] = desc
+    return tuple(out)
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3346,6 +3409,7 @@ def main():
     out["hypotheses"]["h35"] = h35()
     out["hypotheses"]["h36"], out["hypotheses"]["h36b"], out["hypotheses"]["h36c"] = h36()
     out["hypotheses"]["h37"], out["hypotheses"]["h37b"] = h37()
+    out["hypotheses"]["h38"], out["hypotheses"]["h38b"], out["hypotheses"]["h38c"] = h38()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

@@ -355,6 +355,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
         rows={(["FI", "SE", "DK"] as const).map((g) => ({ id: g, label: `${{ FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[g]}: ${t.id === "tuntijousto" ? "tunnit" : "työlliset"}`, fi: 0, se: 0,
           diff: Math.round(((h.tests[0]!.detail as unknown as { elasticities: Record<string, { normal: { emp: [number, number]; hours: [number, number] } }> }).elasticities[g]!.normal[t.id === "tuntijousto" ? "hours" : "emp"][0]) * 1000) / 10 }))}
         caption="jousto tuotokseen × 100 (eli muutos %, kun tuotos muuttuu 100 %), teollisuus 2001–2019 ilman vuosia 2009–2010; keskivirheet 3–14" />}
+      {(h.id === "h38" || h.id === "h38b" || h.id === "h38c") && <ContribBars highlight={[{ h38: "osa-aikaistuminen", h38b: "poissaoloviikot", h38c: "kokoaikaisten sopimustunnit" }[h.id]!]}
+        rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
+        caption="Suomen teollisuuden vuositunnit työllistä kohden, muutos osiin jaettuna, log-%-yks." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

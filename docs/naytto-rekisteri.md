@@ -3042,3 +3042,48 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kansantalouden tilinpidon tunnit perustuvat Suomessa osin samaan työvoimatutkimukseen, joten
     W on johdettu suure eikä itsenäinen mittaus.
   - Hajotelma kertoo, missä muodossa tunnit vähenivät, ei miksi.
+
+## H38, H38b ja H38c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h38()`).
+- **Suomen teollisuuden vuositunnit työllistä kohden:** 1 587 → 1 542 (2011 → 2019, −2,9 log-%) ja
+  1 603 → 1 544 (2008 → 2015, −3,8 log-%).
+- **Osat 2011 → 2019** (log-%-yks.; suluissa osuus):
+  - poissaoloviikot −1,81 (63 %)
+  - osa-aikaistuminen −0,33 (12 %)
+  - kokoaikaisten sopimustunnit −0,25 (9 %)
+  - osaviikon poissaolot ja ylityöt 0,00
+  - jäännös −0,47.
+- **Osat 2008 → 2015:**
+  - poissaoloviikot −1,91 (51 %)
+  - osa-aikaistuminen −0,47 (13 %)
+  - sopimustunnit −0,25 (7 %)
+  - osaviikon poissaolot ja ylityöt −1,00
+  - jäännös −0,12.
+- **Lähtöarvot:**
+  - Työssä vietetyt viikot (vuositunnit / todelliset viikkotunnit): 41,8 → 41,0 (2011 → 2019).
+  - Osa-aikaisten osuus: 5,4 → 6,1 %.
+  - Kokoaikaisten tavanomaiset viikkotunnit: 40,4 → 40,3.
+- **Tulokset ja tilat:**
+  - H38 T1 ja T2: kumoaa. Tila: kumottu.
+  - H38b T1 ja T2: tukee. Tila: ehdokas.
+  - H38c T1 ja T2: kumoaa. Tila: kumottu.
+- **Kuvaileva:**
+  - Tanska 2011 → 2019: tunnit −4,0 log-%, pääosin osaviikon poissaoloista ja ylitöiden
+    vähenemisestä (−3,19). Kokoaikaisten todelliset viikkotunnit laskivat 39,3:sta 37,7:ään.
+    Työssä vietetyt viikot lisääntyivät (+0,64).
+  - Ruotsi 2011 → 2019: tunnit −4,0 log-%; poissaoloviikot −2,38, osaviikon osat −1,71.
+  - Maiden viikkomäärät eivät ole vertailukelpoisia tasoina (Ruotsi noin 48 ja Suomi noin 41
+    viikkoa), koska tuntien laskentatapa eroaa. Muutokset ovat vertailukelpoisempia.
+- **Tulkinta:**
+  - Suomen teollisuuden tunnit vähenivät pääosin siksi, että kokonaisia poissaoloviikkoja tuli
+    lisää: noin 0,8 työviikkoa vähemmän vuodessa työllistä kohden 2011–2019.
+  - Osa-aikatyö ja sopimuksen mukainen työaika selittävät vähän.
+  - Aineisto ei kerro, mitä poissaolot olivat: lomia, sairauspoissaoloja, perhevapaita vai
+    kokoaikaisia lomautuksia.
+    - H37:n mukaan lomautukset vähenivät 2016–2019, joten ne eivät todennäköisesti selitä koko
+      kehitystä.
+    - Ikääntyvä työvoima kerryttää työehtosopimusten mukaan pidempiä lomia ja sairastaa
+      enemmän, mutta tätä ei testattu.
+  - Euroopan työvoimatutkimuksen viikkotunnit on julkaistu 0,1 tunnin tarkkuudella, joten pienet
+    osat ovat epätarkkoja.
