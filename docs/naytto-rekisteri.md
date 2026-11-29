@@ -3422,3 +3422,48 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Koko taloudessa työlliset kuitenkin lisääntyivät (1980–2024 +16 %), joten alojen menetykset
     korvautuivat muualla. Tämä ei kerro, kuka korvaavat työt sai.
   - Kotitalouksien tulot ovat keskiarvoja. Jakaumaa (mediaani, pienituloiset) ei testattu.
+
+## H43. Talouden kasvu kulkee tavalliselle kotitaloudelle heikommin kuin ennen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H42b:lle, jossa kotitalouksien keskimääräiset
+  tulot kasvoivat 2000–2024 BKT:ta nopeammin. Testataan, pätikö sama tavalliselle eli
+  mediaanikotitaloudelle.
+- **Aineisto:** StatFin 11x3, käytettävissä olevat rahatulot (ml. myyntivoitot, kokonaisaineisto,
+  SL1TJKT), kulutusyksikköä kohden. Tunnusluvut: keskiarvo, mediaani (P50), P10, P90, Gini ja
+  S80/S20. Vuosittain 1987–2024.
+- **Mittari:** m = Δln(mediaani) − Δln(keskiarvo). Testit perustuvat suhteisiin, joten hintojen
+  deflatointi ei vaikuta niihin.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | m:n vuosikeskiarvo 2000–2024 miinus 1987–2000 | Tukee: < −0,1 %-yks. vuodessa. Kumoaa: ≥ 0. Muuten: ei ratkea |
+
+## H43b. Pienituloisimpien tulot ovat jääneet tavallisista jälkeen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Aineisto:** kuten H43.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Δln(P10) − Δln(P50), 2000 → 2024 | Tukee: ≤ −5 log-%-yks. Kumoaa: ≥ 0. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2024 | Kuten T1 |
+
+## H43c. Tuloerot ovat kasvaneet vuoden 2000 jälkeen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Aineisto:** kuten H43.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Gini 2024 − Gini 2000 | Tukee: ≥ +1 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | S80/S20 2024 − S80/S20 2000 | Tukee: ≥ +0,2. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - P10:n, mediaanin, keskiarvon ja P90:n kehitys jaksoittain 1987–2000, 2000–2007, 2007–2015 ja
+    2015–2024.
+  - Reaalisena, jos taulukko ei jo ole kiinteähintainen; deflatoidaan kansantalouden tilinpidon
+    kulutuksen hintaindeksillä (P31_S14).
+  - Gini vuodesta 1966.
+- **Rajaus:**
+  - Myyntivoitot heiluttavat ylimpiä tuloja ja Giniä vuodesta toiseen; vertailuvuodet ovat kiinteät.
+  - Rahatuloihin ei sisälly julkisten palvelujen arvoa.
