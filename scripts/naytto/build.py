@@ -3740,6 +3740,49 @@ def h45(h44res):
     return h, hb
 
 
+def h46():
+    """H46: löysivätkö työttömät uuden työn nopeammin Tanskassa (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE")
+    geos = "&".join(f"geo={g}" for g in G)
+    def quarterly(ws, unit):
+        url = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsi_long_q?{geos}&wstatus={ws}&unit={unit}&s_adj=NSA&sex=T&format=JSON&lang=en"
+        d = json.load(urllib.request.urlopen(url, timeout=120))
+        t = {v: k for k, v in d["dimension"]["time"]["category"]["index"].items()}; g = {v: k for k, v in d["dimension"]["geo"]["category"]["index"].items()}
+        n = len(t); out = {}
+        for pos, v in d["value"].items():
+            p_ = int(pos); out.setdefault(g[p_ // n], {})[t[p_ % n]] = float(v)
+        return out
+    UE, EU = quarterly("UNE_EMP", "PC_UNE"), quarterly("EMP_UNE", "PC_EMP")
+    inwin = lambda q: "2010-Q2" <= q <= "2019-Q4"
+    mean_q = lambda d, g: float(np.mean([v for q, v in d[g].items() if inwin(q)]))
+    ue = {g: mean_q(UE, g) for g in G}; eu = {g: mean_q(EU, g) for g in G}
+    t1 = ue["DK"] - ue["FI"]
+    r1 = "tukee" if t1 >= 5 else "kumoaa" if t1 <= 0 else "ei-ratkea"
+    ltu = eurostat_annual("une_ltu_a", f"{geos}&indic_em=LTU&age=Y15-74&sex=T&unit=PC_UNE")
+    lm = {g: float(np.mean([ltu[g][y] for y in range(2010, 2020)])) for g in G}
+    t2 = lm["FI"] - lm["DK"]
+    r2 = "tukee" if t2 >= 3 else "kumoaa" if t2 <= 0 else "ei-ratkea"
+    er = eurostat_annual("lfsa_ergan", f"{geos}&age=Y20-64&sex=T&citizen=TOTAL&unit=PC")  # lfsi_emp_a:sta puuttuu 2008 (kirjattu poikkeama)
+    first = {g: next((y for y in range(2010, 2025) if er[g].get(y, 0) >= er[g][2008]), None) for g in G}
+    fd, ff = first["DK"], first["FI"]
+    r3 = "ei-ratkea" if fd is None and ff is None else "tukee" if (fd is not None and (ff is None or fd < ff)) else "kumoaa" if (ff is not None and (fd is None or fd > ff)) else "ei-ratkea"
+    ann = lambda d, g: sorted([y, round(float(np.mean([v for q, v in d[g].items() if q.startswith(str(y))])), 1)] for y in range(2011, 2025) if sum(1 for q in d[g] if q.startswith(str(y))) == 4)
+    tests = [
+        {"id": "siirtyma", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Työttömistä seuraavalla neljänneksellä töissä, keskiarvo 2010–2019: Tanska {ue['DK']:.1f} %, Suomi {ue['FI']:.1f} %, Ruotsi {ue['SE']:.1f} %; ero Tanska − Suomi {t1:+.1f} %-yks.",
+         "detail": {"ue": {g: round(v, 1) for g, v in ue.items()}, "eu": {g: round(v, 1) for g, v in eu.items()}, "diff": round(t1, 1),
+                    "annualUE": {g: ann(UE, g) for g in G}, "annualEU": {g: ann(EU, g) for g in G}}},
+        {"id": "pitkaaikais", "design": "toisto", "result": r2, "date": today,
+         "summary": f"Pitkäaikaistyöttömien osuus työttömistä, keskiarvo 2010–2019: Suomi {lm['FI']:.1f} %, Tanska {lm['DK']:.1f} %, Ruotsi {lm['SE']:.1f} %; ero Suomi − Tanska {t2:+.1f} %-yks.",
+         "detail": {"ltu": {g: round(v, 1) for g, v in lm.items()}, "diff": round(t2, 1), "series": {g: sorted([y, v] for y, v in ltu[g].items() if 2005 <= y <= 2024) for g in G}}},
+        {"id": "tyollisyysaste", "design": "ajoitus", "result": r3, "date": today,
+         "summary": f"Työllisyysaste (20–64) palasi vuoden 2008 tasolle: Tanska {fd or 'ei vuoteen 2024 mennessä'}, Suomi {ff or 'ei vuoteen 2024 mennessä'}, Ruotsi {first['SE'] or 'ei'}; 2008 Tanska {er['DK'][2008]:.1f} %, Suomi {er['FI'][2008]:.1f} %",
+         "detail": {"first": first, "y2008": {g: er[g][2008] for g in G}, "series": {g: sorted([y, v] for y, v in er[g].items() if 2005 <= y <= 2024) for g in G}}},
+    ]
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3788,6 +3831,7 @@ def main():
     out["hypotheses"]["h43"], out["hypotheses"]["h43b"], out["hypotheses"]["h43c"] = h43()
     out["hypotheses"]["h44"], out["hypotheses"]["h44b"] = h44(out["hypotheses"]["h43"])
     out["hypotheses"]["h45"], out["hypotheses"]["h45b"] = h45(out["hypotheses"]["h44"])
+    out["hypotheses"]["h46"] = h46()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

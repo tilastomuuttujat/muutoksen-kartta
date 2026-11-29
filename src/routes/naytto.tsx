@@ -394,6 +394,15 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h45b" && t.id === "toisto" && <ContribBars highlight={[]}
         rows={(t.detail as unknown as { yearly: [number, number, number][] }).yearly.flatMap(([y, inf, dec]) => [{ id: `${y}i`, label: `${y} inflaatio ja viive`, fi: 0, se: 0, diff: inf }, { id: `${y}p`, label: `${y} päätökset ja kokoonpano`, fi: 0, se: 0, diff: dec }])}
         caption="perusturvan varassa olevien reaalitulon muutos vuosittain osiin jaettuna, log-%-yks." />}
+      {h.id === "h46" && t.id === "siirtyma" && <LinesChart from={2011} to={2024} event={2015} eventLabel="2015" marks={[2019]} min={0}
+        lines={Object.entries((t.detail as unknown as { annualUE: Record<string, [number, number][]> }).annualUE).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Työttömistä seuraavalla neljänneksellä töissä, % (Eurostat lfsi_long_q, neljännesten vuosikeskiarvo; 2021 puuttuu)." />}
+      {h.id === "h46" && t.id === "pitkaaikais" && <LinesChart from={2009} to={2024} event={2009} eventLabel="2009" min={0}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s: s.filter(([y]) => y >= 2009), main: c === "FI" }))}
+        caption="Vähintään 12 kuukautta työttömänä olleet, % työttömistä (Eurostat une_ltu_a)." />}
+      {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

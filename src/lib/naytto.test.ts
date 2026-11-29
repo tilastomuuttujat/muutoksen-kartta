@@ -936,6 +936,19 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h45")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h45b")!)).toBe("ehdokas");
   });
+  it("H46 numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const [a, b, c] = NAYTTO.hypotheses.h46.tests as unknown as T[];
+    expect([a!.result, b!.result, c!.result]).toEqual(["tukee", "tukee", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ ue: { DK: 33.9, FI: 26.6, SE: 26.4 }, eu: { FI: 1.7, DK: 1.7, SE: 1.4 }, diff: 7.3 });
+    expect(b!.detail).toMatchObject({ ltu: { FI: 27.9, DK: 21.9, SE: 16.3 }, diff: 6.0 });
+    const L = b!.detail["series"] as Record<string, [number, number][]>; const at = (g: string, y: number) => L[g]!.find((x) => x[0] === y)![1];
+    expect([at("DK", 2009), at("DK", 2012), at("DK", 2019), at("FI", 2009), at("FI", 2016), at("FI", 2019)]).toEqual([9.0, 26.6, 16.4, 20.8, 32.1, 21.9]);
+    expect(c!.detail).toMatchObject({ first: { DK: 2021, FI: 2018, SE: 2015 }, y2008: { DK: 78.7, FI: 75.8 } });
+    const E = c!.detail["series"] as Record<string, [number, number][]>; const e = (g: string, y: number) => E[g]!.find((x) => x[0] === y)![1];
+    expect([e("DK", 2012), e("DK", 2013), e("FI", 2015)]).toEqual([74.3, 74.3, 72.9]);
+    expect(statusOfHypothesis(hypothesis("h46")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

@@ -3731,3 +3731,34 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Työvoimatutkimuksen siirtymät perustuvat pieniin otoksiin, joten neljännesvuosiarvot
     heiluvat. Testit käyttävät keskiarvoja.
   - Tulos ei osoita, että joustoturva olisi syy.
+
+## H46: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h46()`).
+- **Poikkeama kirjauksesta:** lfsi_emp_a:sta puuttuu työllisyysaste (% väestöstä) vuodelta 2008, joten
+  T3 laskettiin samasta työvoimatutkimuksesta taulusta lfsa_ergan (20–64, kaikki, %).
+- **T1 Täsmällisyys: tukee.** Työttömistä seuraavalla neljänneksellä töissä, keskiarvo 2010–2019:
+  Tanska 33,9 %, Suomi 26,6 % ja Ruotsi 26,4 %; ero +7,3 %-yks.
+- **T2 Toisto: tukee.** Pitkäaikaistyöttömien osuus työttömistä, keskiarvo 2010–2019: Suomi
+  27,9 %, Tanska 21,9 % ja Ruotsi 16,3 %; ero +6,0 %-yks.
+- **T3 Ajoitus: kumoaa.** Työllisyysaste (20–64) palasi vuoden 2008 tasolle:
+  - Suomessa 2018 (2008: 75,8 %), Tanskassa 2021 (78,7 %) ja Ruotsissa 2015.
+  - Tanskan työllisyysaste laski kriisissä enemmän: 78,7 % (2008) → 74,3 % (2012–2013).
+  - Suomen lasku oli loivempi: 75,8 % → 72,9 % (2015).
+- **Tila:** ristiriitainen.
+- **Kuvaileva:**
+  - Siirtymä työstä työttömyyteen, keskiarvo 2010–2019: Suomi 1,7 %, Tanska 1,7 % ja Ruotsi 1,4 %
+    työllisistä neljänneksessä. Koko taloudessa työpaikkansa menetti yhtä suuri osuus molemmissa
+    maissa.
+  - Pitkäaikaistyöttömien osuus Tanskassa: 9,0 % (2009), 26,6 % (2012) ja 16,4 % (2019).
+  - Suomessa: 20,8 % (2009), 32,1 % (2016) ja 21,9 % (2019).
+- **Tulkinta:**
+  - Tanskassa työttömät löysivät työn nopeammin: noin kolmannes neljänneksessä, kun Suomessa noin
+    neljännes. Pitkäaikaistyöttömiä oli vähemmän. Tämä sopii siihen, että Tanskassa irtisanotut
+    eivät jääneet pysyvästi työttömiksi.
+  - Tanskan työllisyysaste kuitenkin laski kriisissä enemmän ja palasi myöhemmin. Sen vuoden 2008
+    taso oli asuntobuumin huipulla, ja kriisi oli siellä syvä.
+  - Tanskan sopeutuminen ei siis ollut kivutonta: työpaikkoja menetettiin, mutta työttömyys jäi
+    lyhyemmäksi.
+  - Kokonaisuutena tulos tukee osittain joustoturvaa toimivana mekanismina, mutta ei osoita sitä
+    syyksi.
