@@ -2091,3 +2091,53 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     ja sovite kertovat, kuinka paljon tämä vaikuttaa.
   - Kotimainen kysyntä voi itsekin heiketä viennin takia (tulot ja työllisyys). Hajotelma kertoo
     välittömän kanavan, ei koko kerrannaisketjua.
+
+## H28 ja H28b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h28()`).
+- **Poikkeama kirjauksesta:** varastojen muutoksille (P52, P53) ei julkaista volyymisarjaa
+  (CLV15_MNAC), joten ne jäivät pois. Erät ovat vienti, kotitaloudet (P31_S14 ja P31_S15),
+  julkinen kulutus ja kiinteät investoinnit.
+- **Palvelujen arvonlisäkertoimet 2015** (palvelujen arvonlisää euroa kohden loppukäyttöä):
+
+  | Erä | Suomi | Ruotsi |
+  |---|---|---|
+  | Vienti | 0,23 | 0,33 |
+  | Kotitaloudet | 0,44 | 0,44 |
+  | Julkinen kulutus | 0,36 | 0,44 |
+  | Investoinnit | 0,09 | 0,24 |
+
+- **Loppukäytön volyymit 2007 → 2015:**
+  - Vienti: Suomi −7,9 %, Ruotsi +12,8 %.
+  - Kotitaloudet: Suomi +6,9 %, Ruotsi +18,8 %.
+  - Julkinen kulutus: Suomi +5,8 %, Ruotsi +12,5 %.
+  - Investoinnit: Suomi −11,6 %, Ruotsi +10,2 %.
+- **Hajotelma 2007 → 2015:**
+  - Ennustettu palvelujen ero Ruotsiin −7,4 %-yks.
+  - Vienti −2,8 (38 %).
+  - Kotimainen kysyntä −4,6 (62 %): kotitaloudet −2,6, julkinen −1,1, investoinnit −0,9.
+- **Hajotelma 2007 → 2019:**
+  - Ennustettu ero −10,2 %-yks.
+  - Vienti −4,2 (41 %).
+  - Kotimainen kysyntä −6,0 (59 %): kotitaloudet −3,5, julkinen −1,2, investoinnit −1,3.
+- **Sovite:**
+  - Toteutunut palvelujen (G–T) ero oli H27:ssä −12,1 (2015) ja −15,4 (2019).
+  - Malli tavoittaa siitä noin 61 % (2015) ja 66 % (2019).
+  - Loput syntyi palvelujen omasta tuottavuudesta tai rakenteen muutoksesta, joita kiinteät
+    kertoimet eivät näe.
+- **Herkkyys:** Suomen vuoden 2010 kertoimilla viennin osuus on 37 % (2015) ja 42 % (2019).
+- **H28 T1 ja T2: ei ratkea** (38 % ja 41 %). **Tila:** oletus.
+- **H28b T1: tukee** (62 %). **T2: tukee** (59 %). **Tila:** ehdokas (molemmat asetelmat
+  heikkoja tai keskitasoisia).
+- **Nokia-tarkistus** (kontribuutio arvonlisän kasvuun 2007 → 2015, %-yks.):
+  - Ohjelmointi ja tietopalvelut (J62–J63): Suomi +0,3, Ruotsi +3,2, ero −2,9. Tämä vastaa koko
+    J-alan erosta (−2,6).
+  - Tutkimus ja kehitys (M72): Ruotsin luku puuttuu. Suomessa +0,1.
+  - Muut A64-alat jäävät −0,4…+0,3 välille.
+  - Informaatioalan ero ei siis näy Nokian tutkimuksessa, vaan siinä, että Ruotsin
+    ohjelmisto- ja IT-palvelut kasvoivat voimakkaasti ja Suomen eivät.
+- **Tulkinta:**
+  - Noin kuusi kymmenestä ennustetusta palvelujen erosta tuli kotimaisesta kysynnästä, eniten
+    kotitalouksien kulutuksesta, ja noin neljä kymmenestä viennistä.
+  - Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta (tulot ja
+    työllisyys). Hajotelma kertoo välittömän kanavan, ei koko ketjua.

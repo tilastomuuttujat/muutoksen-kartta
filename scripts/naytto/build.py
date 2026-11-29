@@ -2490,6 +2490,105 @@ def h27():
     return {"tests": a, "predictions": []}, {"tests": b, "predictions": []}
 
 
+def io_matrix(dataset, geo, year):
+    """Kotimainen panos–tuotostaulukko (DOM, MIO_NAC): lehtitason koodit, A, v, x ja loppukäyttösarakkeet."""
+    ids, t = eurostat_multi(dataset, f"geo={geo}&unit=MIO_NAC&stk_flow=DOM&time={year}")
+    keys = [i for i in ids if i not in ("time", "freq")]
+    ia = next(j for j, i in enumerate(keys) if i.endswith("_ava")); iu = next(j for j, i in enumerate(keys) if i.endswith("_use"))
+    cell = {}
+    for k, v in t.items():
+        cell[(k[ia], k[iu])] = v[year]  # (tarjonta, käyttö)
+    strip = lambda c: c[4:] if c.startswith("CPA_") else c
+    cols = {c for (_, c) in cell}; rows = {r for (r, _) in cell}
+    codes = sorted(c for c in cols if c in rows and c not in ("TOTAL", "CPA_TOTAL") and strip(c)[:1].isalpha() and strip(c)[:1] in "ABCDEFGHIJKLMNOPQRSTU" and len(strip(c)) > 1)
+    leaf = [c for c in codes if not any(o != c and strip(o).startswith(strip(c)) for o in codes)]
+    n = len(leaf)
+    Z = np.array([[cell.get((r, c), 0.0) for c in leaf] for r in leaf])
+    x = np.array([cell.get(("P1", c), 0.0) for c in leaf]); va = np.array([cell.get(("B1G", c), 0.0) for c in leaf])
+    ok = x > 0
+    A = np.where(ok[None, :], Z / np.where(ok, x, 1)[None, :], 0.0)
+    v = np.where(ok, va / np.where(ok, x, 1), 0.0)
+    fd = lambda k: np.array([cell.get((r, k), 0.0) for r in leaf])
+    serv = np.array([strip(c)[:1] in "GHIJKLMNOPQRST" for c in leaf], dtype=bool)
+    return {"codes": [strip(c) for c in leaf], "A": A, "v": v, "x": x, "va": va, "fd": fd, "serv": serv, "n": n}
+
+
+def h28():
+    """H28 ja H28b: vienti vai kotimainen kysyntä palvelujen kasvueron takana (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    CATS = {"vienti": ["P6"], "kotitaloudet": ["P31_S14", "P31_S15"], "julkinen kulutus": ["P3_S13"], "investoinnit": ["P51G"]}
+    IOCOL = {"P6": "P6", "P31_S14": "P3_S14", "P31_S15": "P3_S15", "P3_S13": "P3_S13", "P51G": "P51G"}
+    items = [i for v in CATS.values() for i in v]
+    q = "&".join(f"na_item={i}" for i in items + ["B1G"])
+    _, nat = eurostat_multi("nama_10_gdp", f"geo=FI&geo=SE&unit=CLV15_MNAC&{q}&sinceTimePeriod=2007")
+    N = {(k[-1], k[-2]): v for k, v in nat.items()}  # (geo, na_item)
+    def mult(io, geo):
+        L = np.linalg.inv(np.eye(io["n"]) - io["A"])
+        m = {}
+        for i in items:
+            f = io["fd"](IOCOL[i])
+            induced = float((io["v"] * (L @ f))[io["serv"]].sum())
+            m[i] = induced / N[(geo, i)][2015]
+        return m
+    io = {"FI": io_matrix("naio_10_cp1750", "FI", 2015), "SE": io_matrix("naio_10_cp1700", "SE", 2015)}
+    M = {g: mult(io[g], g) for g in io}
+    M_fi10 = None
+    try:
+        io10 = io_matrix("naio_10_cp1750", "FI", 2010)
+        # 2010 kertoimet suhteutetaan vuoden 2010 loppukäyttöön käyvin hinnoin
+        _, natc = eurostat_multi("nama_10_gdp", f"geo=FI&unit=CP_MNAC&{q}&time=2010")
+        Nc = {k[-2]: v[2010] for k, v in natc.items()}
+        L10 = np.linalg.inv(np.eye(io10["n"]) - io10["A"])
+        M_fi10 = {i: float((io10["v"] * (L10 @ io10["fd"](IOCOL[i])))[io10["serv"]].sum()) / Nc[i] for i in items}
+    except Exception as e:
+        print("H28: vuoden 2010 taulukko ei saatavilla", e)
+    def decomp(end, Mfi=None):
+        res = {}
+        for g in ("FI", "SE"):
+            Mg = Mfi if (g == "FI" and Mfi) else M[g]
+            base = N[(g, "B1G")][2007]
+            res[g] = {c: sum(Mg[i] * (N[(g, i)][end] - N[(g, i)][2007]) for i in its) / base for c, its in CATS.items()}
+        diff = {c: res["FI"][c] - res["SE"][c] for c in CATS}
+        tot = sum(diff.values())
+        return res, diff, tot
+    pp = lambda x: round(x * 100, 1)
+    def test(end, which, tid, design):
+        res, diff, tot = decomp(end)
+        exp_sh = diff["vienti"] / tot if tot < 0 else None
+        dom_sh = (tot - diff["vienti"]) / tot if tot < 0 else None
+        sh = exp_sh if which == "vienti" else dom_sh
+        r_ = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        sens = None
+        if M_fi10:
+            _, d10, t10 = decomp(end, M_fi10)
+            sens = {"total": pp(t10), "exportShare": round(d10["vienti"] / t10 * 100, 1) if t10 < 0 else None}
+        return {"id": tid, "design": design, "result": r_, "date": today,
+                "summary": f"2007 → {end}: ennustettu palvelujen ero Ruotsiin {pp(tot):+.1f} %-yks.; vienti {pp(diff['vienti']):+.1f} ({round(exp_sh * 100) if exp_sh is not None else '–'} %), kotimainen kysyntä {pp(tot - diff['vienti']):+.1f} ({round(dom_sh * 100) if dom_sh is not None else '–'} %): kotitaloudet {pp(diff['kotitaloudet']):+.1f}, julkinen {pp(diff['julkinen kulutus']):+.1f}, investoinnit {pp(diff['investoinnit']):+.1f}",
+                "detail": {"total": pp(tot), "diff": {c: pp(v) for c, v in diff.items()}, "fi": {c: pp(v) for c, v in res["FI"].items()}, "se": {c: pp(v) for c, v in res["SE"].items()},
+                           "exportShare": round(exp_sh * 100, 1) if exp_sh is not None else None, "domesticShare": round(dom_sh * 100, 1) if dom_sh is not None else None,
+                           "multipliers": {g: {i: round(v, 3) for i, v in M[g].items()} for g in M}, "fi2010": sens,
+                           "volumes": {g: {i: round((N[(g, i)][end] / N[(g, i)][2007] - 1) * 100, 1) for i in items} for g in ("FI", "SE")}}}
+    a = [test(2015, "vienti", "vienti", "tasmallisyys"), test(2019, "vienti", "toisto", "toisto")]
+    b = [test(2015, "koti", "kotimainen", "tasmallisyys"), test(2019, "koti", "toisto", "toisto")]
+    # Nokia-tarkistus: J- ja M–N-erot A64-tasolla (kuvaileva)
+    subs = ["J58", "J59_J60", "J61", "J62_J63", "M69_M70", "M71", "M72", "M73", "M74_M75", "N77", "N78", "N79", "N80-N82", "J", "M_N", "TOTAL"]
+    qs = "&".join(f"nace_r2={x}" for x in subs)
+    _, v64 = eurostat_multi("nama_10_a64", f"geo=FI&geo=SE&{qs}&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, c64 = eurostat_multi("nama_10_a64", f"geo=FI&geo=SE&{qs}&na_item=B1G&unit=CP_MNAC&time=2007")
+    def g64(d, c, i):
+        return next((v for k, v in d.items() if c in k and i in k), None)
+    nokia = []
+    for i in subs[:-3]:
+        row = {"id": i}
+        for c in ("FI", "SE"):
+            vv, cc, tt = g64(v64, c, i), g64(c64, c, i), g64(c64, c, "TOTAL")
+            row[c] = pp(cc[2007] / tt[2007] * (vv[2015] / vv[2007] - 1)) if vv and cc and 2015 in vv and 2007 in vv else None
+        row["diff"] = round(row["FI"] - row["SE"], 1) if row["FI"] is not None and row["SE"] is not None else None
+        nokia.append(row)
+    b[0]["detail"]["nokiaCheck"] = nokia
+    return {"tests": a, "predictions": []}, {"tests": b, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2520,6 +2619,7 @@ def main():
     (out["hypotheses"]["h26"], out["hypotheses"]["h26b"], out["hypotheses"]["h26c"],
      out["hypotheses"]["h26d"], out["hypotheses"]["h26e"]) = h26()
     out["hypotheses"]["h27"], out["hypotheses"]["h27b"] = h27()
+    out["hypotheses"]["h28"], out["hypotheses"]["h28b"] = h28()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

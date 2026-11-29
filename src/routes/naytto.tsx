@@ -292,6 +292,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
         caption="Tavaroiden ja palvelujen vienti volyymina, 2008 = 100 (Eurostat nama_10_gdp)." />}
       {(h.id === "h27" || h.id === "h27b") && <ContribBars rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
         highlight={h.id === "h27" ? ["B-E*"] : ["F", "G-I", "L", "O-Q", "R-U"]} />}
+      {(h.id === "h28" || h.id === "h28b") && <ContribBars highlight={h.id === "h28" ? ["vienti"] : ["kotitaloudet", "julkinen kulutus", "investoinnit"]}
+        rows={Object.entries((t.detail as unknown as { diff: Record<string, number>; fi: Record<string, number>; se: Record<string, number> }).diff).sort((a, b) => a[1] - b[1]).map(([k, v]) => ({ id: k, label: k[0]!.toUpperCase() + k.slice(1), fi: 0, se: 0, diff: v }))}
+        caption="palvelujen arvonlisä, jonka erä synnyttää: Suomi miinus Ruotsi, %-yks. koko arvonlisästä 2007" />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
@@ -1068,9 +1071,9 @@ function Predictions({ list }: { list: Prediction[] }) {
   );
 }
 
-function ContribBars({ rows, highlight }: { rows: { id: string; label: string; fi: number; se: number; diff: number }[]; highlight: string[] }) {
+function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi miinus Ruotsi, %-yks. (vaalea: Nokia ja paperi, H26)" }: { rows: { id: string; label: string; fi: number; se: number; diff: number }[]; highlight: string[]; caption?: string }) {
   const W = 620, L = 230, R = 560, rh = 20, TOP = 6;
-  const lo = Math.min(-6, ...rows.map((r) => r.diff)), hi = Math.max(1, ...rows.map((r) => r.diff));
+  const lo = Math.min(-4, ...rows.map((r) => r.diff)) * 1.12, hi = Math.max(1, ...rows.map((r) => r.diff));
   const x = (v: number) => L + ((v - lo) / (hi - lo)) * (R - L);
   const H = TOP + rows.length * rh + 26;
   const fmt = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -1089,7 +1092,7 @@ function ContribBars({ rows, highlight }: { rows: { id: string; label: string; f
           );
         })}
         <line x1={x(0)} x2={x(0)} y1={TOP} y2={TOP + rows.length * rh} stroke="var(--foreground)" strokeOpacity={0.5} />
-        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">kontribuutio kasvuun, Suomi miinus Ruotsi, %-yks. (vaalea: Nokia ja paperi, H26)</text>
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">{caption}</text>
       </svg>
     </div>
   );

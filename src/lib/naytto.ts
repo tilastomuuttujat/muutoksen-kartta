@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -684,6 +684,32 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Kotimarkkina-alat selittävät noin puolet muun talouden erosta: 47 % vuoteen 2015 (raja jäi niukasti saavuttamatta) ja 51 % vuoteen 2019. Suurin yksittäinen ero oli kaupassa, kuljetuksessa ja majoituksessa. Toinen puoli syntyi informaatio-, asiantuntija- ja rahoituspalveluissa, joissa osa voi olla Nokian ohjelmisto- ja tutkimustyötä. Kirjanpito kertoo, missä ero näkyy, ei miksi: kaupan ja kuljetuksen heikkous voi myös seurata viennin heikkoutta.",
     next: "Erota kysyntä ja kerrannaisvaikutus panos–tuotostaulukoilla, ja tarkista, kuinka suuri osa J- ja M–N-alojen menetyksestä oli Nokian tutkimus- ja kehitystyötä.",
+  },
+  {
+    id: "h28",
+    title: "Palvelujen kasvuero Ruotsiin seurasi viennin heikkoutta",
+    claim: "Palvelujen kasvuero Ruotsiin 2007–2015 syntyi pääosin siitä, että vienti, joka käyttää palveluja välituotteina, kasvoi Suomessa heikosti.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Kysyntäpuolen hajotelma vuoden 2015 panos–tuotostaulukoilla; kilpaileva selitys on H28b. Varastot jäivät pois, koska niistä ei ole volyymisarjaa.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h28.tests,
+    predictions: [],
+    reading:
+      "Vienti selittää noin 40 % ennustetusta palvelujen erosta (38 % vuoteen 2015, 41 % vuoteen 2019), eli vähemmän kuin kirjattu puolet. Suomen vienti supistui 2007–2015 8 %, kun Ruotsin kasvoi 13 %, mutta Suomen viennissä palvelujen osuus on pienempi (0,23 vs. 0,33 euroa vientieuroa kohden). Viennin kerrannaisvaikutus on merkittävä, mutta se ei ole ensisijainen kanava.",
+    next: "Testaa koko ketju: kuinka suuri osa kotitalouksien kulutuksen heikkoudesta seurasi viennin romahduksen tulo- ja työllisyysvaikutuksista?",
+  },
+  {
+    id: "h28b",
+    title: "Palvelujen kasvuero Ruotsiin seurasi kotimaisen kysynnän heikkoutta",
+    claim: "Palvelujen kasvuero Ruotsiin syntyi pääosin kotimaisesta kysynnästä: kotitalouksien ja julkisesta kulutuksesta sekä investoinneista.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa, kilpailevana selityksenä H28:lle.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h28b.tests,
+    predictions: [],
+    reading:
+      "Kotimainen kysyntä selittää noin 60 % ennustetusta palvelujen erosta, eniten kotitalouksien kulutus: se kasvoi 2007–2015 Suomessa 7 % ja Ruotsissa 19 %. Malli tavoittaa noin kaksi kolmasosaa toteutuneesta palvelujen erosta. Informaatioalan ero ei näy Nokian tutkimuksessa vaan ohjelmisto- ja IT-palveluissa, jotka kasvoivat Ruotsissa voimakkaasti ja Suomessa eivät. Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta, joten tulos kertoo välittömän kanavan, ei koko ketjua.",
+    next: "Miksi kotitalouksien kulutus kasvoi Suomessa niin hitaasti: tulot, työllisyys, velkaantuminen vai säästäminen? Ja miksi Ruotsin IT-palvelut kasvoivat ja Suomen eivät?",
   },
   {
     id: "h2",
