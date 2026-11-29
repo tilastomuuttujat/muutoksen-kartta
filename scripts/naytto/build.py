@@ -2941,6 +2941,77 @@ def h32():
     return {"tests": tests, "predictions": []}
 
 
+def h33(h32res):
+    """H33 ja H33b: suhteelliset hinnat ja toimialojen tuottavuus (docs/naytto-rekisteri.md, 29.11.2026). Toimialat ja vientiosuudet H32:sta."""
+    today = str(date.today())
+    rng = np.random.default_rng(1)
+    pts = h32res["tests"][0]["detail"]["points"]
+    codes = [p["code"] for p in pts]; expo = {p["code"]: p["exp"] for p in pts}
+    _, vol = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, cur = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&na_item=B1G&unit=CP_MNAC&sinceTimePeriod=2007")
+    _, em = eurostat_multi("nama_10_a64_e", "geo=FI&geo=SE&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    _, gd = eurostat_multi("nama_10_gdp", "geo=FI&geo=SE&na_item=B1GQ&unit=PD15_NAC&sinceTimePeriod=2007")
+    GD = {k[-1]: v for k, v in gd.items()}
+    def bykey(d):
+        out = {}
+        for k, v in d.items():
+            code = [x for x in k if x not in ("FI", "SE", "B1G", "EMP_DC", "CLV15_MNAC", "CP_MNAC", "THS_PER")][0]
+            out[(k[-1], code)] = v
+        return out
+    V, C, E = bykey(vol), bykey(cur), bykey(em)
+    def ind(g, c, end):
+        r = math.log((C[(g, c)][end] / V[(g, c)][end]) / (C[(g, c)][2007] / V[(g, c)][2007])) - math.log(GD[g][end] / GD[g][2007])
+        p = math.log(V[(g, c)][end] / V[(g, c)][2007]) - math.log(E[(g, c)][end] / E[(g, c)][2007])
+        return r, p
+    def rk(v):
+        o = np.argsort(v, kind="stable"); r_ = np.empty(len(v)); r_[o] = np.arange(len(v)); return r_
+    def spear(x, y, positive):
+        rx, ry = rk(np.array(x)), rk(np.array(y))
+        rho = float(np.corrcoef(rx, ry)[0, 1])
+        draws = np.array([np.corrcoef(rx, rng.permutation(ry))[0, 1] for _ in range(10000)])
+        p = float(np.mean(draws >= rho)) if positive else float(np.mean(draws <= rho))
+        return rho, p
+    res = {}
+    for end in (2015, 2019):
+        R = []
+        for c in codes:
+            try:
+                rf, pf = ind("FI", c, end); rs, ps = ind("SE", c, end)
+            except (KeyError, ValueError, ZeroDivisionError):
+                continue
+            R.append({"code": c, "rf": rf, "pf": pf, "rs": rs, "ps": ps, "L": E[("FI", c)][2007], "exp": expo[c]})
+        ex = [r for r in R if r["exp"] >= 50]
+        w = np.array([r["L"] for r in ex], float)
+        agg = {k: float(np.average([r[k] for r in ex], weights=w)) for k in ("rf", "rs", "pf", "ps")}
+        res[end] = {"R": R, "ex": ex, "agg": agg}
+    pp = lambda v: round(v * 100, 1)
+    def build(positive):
+        R = res[2015]["R"]; agg = res[2015]["agg"]
+        t1 = spear([r["rf"] for r in R], [r["pf"] for r in R], positive)
+        t2 = spear([r["rf"] - r["rs"] for r in R], [r["pf"] - r["ps"] for r in R], positive)
+        gap = agg["rf"] - agg["rs"]
+        def v(rho, p):
+            if positive:
+                return "tukee" if rho > 0 and p < 0.05 else "kumoaa" if rho <= 0 else "ei-ratkea"
+            return "tukee" if rho < 0 and p < 0.05 else "kumoaa" if rho >= 0 else "ei-ratkea"
+        t3r = ("tukee" if gap < 0 else "kumoaa") if positive else ("tukee" if gap > 0 else "kumoaa")
+        P1 = [{"code": r["code"], "x": pp(r["rf"]), "y": pp(r["pf"])} for r in R]
+        P2 = [{"code": r["code"], "x": pp(r["rf"] - r["rs"]), "y": pp(r["pf"] - r["ps"])} for r in R]
+        ag = {end: {"priceFI": pp(res[end]["agg"]["rf"]), "priceSE": pp(res[end]["agg"]["rs"]), "prodFI": pp(res[end]["agg"]["pf"]), "prodSE": pp(res[end]["agg"]["ps"]),
+                    "valueFI": pp(res[end]["agg"]["rf"] + res[end]["agg"]["pf"]), "valueSE": pp(res[end]["agg"]["rs"] + res[end]["agg"]["ps"])} for end in (2015, 2019)}
+        return {"tests": [
+            {"id": "suomi", "design": "annos", "result": v(*t1), "date": today,
+             "summary": f"2007 → 2015, Suomen toimialat ({len(R)}): suhteellisen hinnan muutos vs. tuottavuuden muutos, rho = {t1[0]:.2f} (permutaatio-p = {t1[1]:.4f})",
+             "detail": {"rho": round(t1[0], 3), "p": round(t1[1], 4), "n": len(R), "points": P1}},
+            {"id": "erot", "design": "annos", "result": v(*t2), "date": today,
+             "summary": f"2007 → 2015, erot Suomi − Ruotsi toimialoittain ({len(R)}): rho = {t2[0]:.2f} (permutaatio-p = {t2[1]:.4f})",
+             "detail": {"rho": round(t2[0], 3), "p": round(t2[1], 4), "n": len(R), "points": P2}},
+            {"id": "vientialat", "design": "tasmallisyys", "result": t3r, "date": today,
+             "summary": f"Vientialat ({len(res[2015]['ex'])}), painotettu 2007 → 2015: suhteellinen hinta Suomi {pp(agg['rf']):+.1f}, Ruotsi {pp(agg['rs']):+.1f} log-%-yks. (ero {pp(gap):+.1f}); volyymituottavuus Suomi {pp(agg['pf']):+.1f}, Ruotsi {pp(agg['ps']):+.1f}",
+             "detail": {"gap": pp(gap), "nExport": len(res[2015]["ex"]), "aggregates": ag, "exportCodes": [r["code"] for r in res[2015]["ex"]]}}], "predictions": []}
+    return build(True), build(False)
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2976,6 +3047,7 @@ def main():
     out["hypotheses"]["h30"], out["hypotheses"]["h30b"], out["hypotheses"]["h30c"] = h30()
     out["hypotheses"]["h31"], out["hypotheses"]["h31b"], out["hypotheses"]["h31c"] = h31()
     out["hypotheses"]["h32"] = h32()
+    out["hypotheses"]["h33"], out["hypotheses"]["h33b"] = h33(out["hypotheses"]["h32"])
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

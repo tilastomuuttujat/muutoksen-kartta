@@ -2628,3 +2628,40 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     puhdas vientihinta.
   - Ruotsin hinnat ovat kruunuissa. Suhteellinen hinta vertaa alaa oman maan BKT:n hintoihin, joten
     valuutan muutos vaikuttaa vain alojen välisten erojen kautta.
+
+## H33 ja H33b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h33()`). 49 toimialaa; vientialoja 14
+  (A02, B, C13–C15, C16, C19, C22, C24, C25, C27, C28, C29, C30, H50 ja H51).
+- **Annos-testit 2007 → 2015** (suhteellisen hinnan muutos vs. volyymituottavuuden muutos):
+  - Suomen toimialat: rho = −0,64.
+  - Erot Suomi − Ruotsi: rho = −0,46.
+  - H33:n T1 ja T2: kumoaa. H33b:n T1 ja T2: tukee (p < 0,001).
+- **Vientialat, Suomen työllisillä painotettu** (log-%-yks., 2007 → 2015):
+
+  | | Suomi | Ruotsi |
+  |---|---|---|
+  | Suhteellinen hinta | −5,8 | +3,6 |
+  | Volyymituottavuus | −8,2 | −0,8 |
+  | Arvon tuottavuus (summa) | −14,0 | +2,9 |
+
+  - Hintaero −9,5. H33:n T3: tukee. H33b:n T3: kumoaa.
+  - Vuoteen 2019: hinnat Suomi −9,7 ja Ruotsi +0,8; volyymituottavuus −2,7 ja +3,9; arvon
+    tuottavuus −12,4 ja +4,7.
+- **Tila sääntöjen mukaan:**
+  - H33: kumottu, koska vahva asetelma kumoaa.
+  - H33b: ristiriitainen (kaksi vahvaa tukea samalla asetelmatyypillä ja yksi heikko kumoava).
+- **Tulkinta:**
+  - Annos-testien voimakas negatiivinen korrelaatio ei kerro kustannusten siirtymisestä hintoihin.
+    Se on tavallinen toimialojen välinen kuvio: aloilla, joilla tuottavuus kasvaa nopeasti, hinnat
+    laskevat suhteessa muihin (esimerkiksi televiestintä: hinta −60, tuottavuus +70).
+  - Lisäksi jakoharha, joka kirjattiin rajaukseen etukäteen, tuottaa samaa negatiivista
+    korrelaatiota. Annos-testit eivät siksi erottele hypoteeseja, vaikka ne ratkaisevat tilat
+    kirjattujen sääntöjen mukaan.
+  - Ratkaiseva havainto on vientialojen taso. Suomen vientialoilla sekä suhteelliset hinnat että
+    volyymituottavuus laskivat, kun Ruotsissa hinnat nousivat ja tuottavuus pysyi lähes ennallaan.
+  - Suomalaiset vientialat eivät siirtäneet kustannuksia hintoihin, mikä on H33b:n mekanismi. Ne
+    menettivät sekä hintaa että määrää.
+  - Ruotsin vientialojen hintojen nousu kruunuissa sopii kruunun heikkenemiseen 2008–2009 (H26e).
+    Oma valuutta nosti viejien kotivaluuttahintoja suhteessa muuhun talouteen, kun Suomessa sama
+    mekanismi puuttui. Tätä ei testattu erikseen.

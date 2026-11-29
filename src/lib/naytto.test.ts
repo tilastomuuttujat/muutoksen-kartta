@@ -724,6 +724,20 @@ describe("pilot results", () => {
     expect([grp(b!, true).length, med(grp(b!, true)), grp(b!, false).length, med(grp(b!, false))]).toEqual([17, 6.8, 10, -9.15]);
     expect(statusOfHypothesis(hypothesis("h32")!)).toBe("kumottu");
   });
+  it("H33 and H33b numbers quoted in the register", () => {
+    type T = { result: string; detail: { rho: number; p: number; n: number; points: { code: string; x: number; y: number }[]; gap?: number; nExport?: number; exportCodes?: string[]; aggregates?: Record<string, Record<string, number>> } };
+    const A = NAYTTO.hypotheses.h33.tests as unknown as T[], B = NAYTTO.hypotheses.h33b.tests as unknown as T[];
+    expect(A.map((t) => t.result)).toEqual(["kumoaa", "kumoaa", "tukee"]);
+    expect(B.map((t) => t.result)).toEqual(["tukee", "tukee", "kumoaa"]);
+    expect([A[0]!.detail.rho, A[1]!.detail.rho].map((v) => Math.round(v * 100) / 100)).toEqual([-0.64, -0.46]);
+    expect(B[0]!.detail.p).toBeLessThan(0.001); expect(B[1]!.detail.p).toBeLessThan(0.001);
+    expect(A[2]!.detail.exportCodes).toEqual(["A02", "B", "C13-C15", "C16", "C19", "C22", "C24", "C25", "C27", "C28", "C29", "C30", "H50", "H51"]);
+    expect(A[2]!.detail.gap).toBe(-9.5);
+    expect(A[2]!.detail.aggregates).toEqual({ "2015": { priceFI: -5.8, priceSE: 3.6, prodFI: -8.2, prodSE: -0.8, valueFI: -14.0, valueSE: 2.9 }, "2019": { priceFI: -9.7, priceSE: 0.8, prodFI: -2.7, prodSE: 3.9, valueFI: -12.4, valueSE: 4.7 } });
+    expect(A[0]!.detail.points.find((p) => p.code === "J61")).toMatchObject({ x: -59.9, y: 70.4 });
+    expect(statusOfHypothesis(hypothesis("h33")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h33b")!)).toBe("ristiriita");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

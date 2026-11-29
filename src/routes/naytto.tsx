@@ -320,6 +320,16 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
         pts={(t.detail as unknown as { points: { code: string; x: number; y: number }[] }).points.filter((p) => Math.abs(p.y) <= 60).map((p) => ({ label: p.code, x: p.x, y: p.y }))}
         xLabel={t.id === "erot" ? "kysyntäaltistuksen ero Suomi − Ruotsi 2007 → 2015, %-yks." : "kysyntäaltistus 2007 → 2015, %"}
         yLabel={`${t.id === "erot" ? "tuottavuuden muutoksen ero, log-%-yks." : "tuottavuus (arvonlisä / työllinen), log-%"}; yli ±60 rajattu kuvasta (${(t.detail as unknown as { points: { code: string; y: number }[] }).points.filter((p) => Math.abs(p.y) > 60).map((p) => p.code).join(", ") || "ei yhtään"}), testissä mukana`} />}
+      {(h.id === "h33" || h.id === "h33b") && t.id !== "vientialat" && <PointScatter dots
+        pts={(t.detail as unknown as { points: { code: string; x: number; y: number }[] }).points.filter((p) => Math.abs(p.y) <= 60 && Math.abs(p.x) <= 60).map((p) => ({ label: p.code, x: p.x, y: p.y }))}
+        xLabel={t.id === "erot" ? "suhteellisen hinnan muutoksen ero Suomi − Ruotsi 2007 → 2015, log-%-yks." : "suhteellisen hinnan muutos 2007 → 2015, log-%"}
+        yLabel={`tuottavuus (volyymi / työllinen)${t.id === "erot" ? ", ero" : ""}; yli ±60 rajattu kuvasta (${(t.detail as unknown as { points: { code: string; x: number; y: number }[] }).points.filter((p) => Math.abs(p.y) > 60 || Math.abs(p.x) > 60).map((p) => p.code).join(", ") || "ei yhtään"}), testissä mukana`} />}
+      {(h.id === "h33" || h.id === "h33b") && t.id === "vientialat" && <ContribBars highlight={["price"]}
+        rows={(() => { const a = (t.detail as unknown as { aggregates: Record<string, Record<string, number>> }).aggregates["2015"]!;
+          return [{ id: "price", label: "Suhteellinen hinta", fi: a["priceFI"]!, se: a["priceSE"]!, diff: (t.detail as unknown as { gap: number }).gap },
+            { id: "prod", label: "Volyymituottavuus", fi: a["prodFI"]!, se: a["prodSE"]!, diff: Math.round((a["prodFI"]! - a["prodSE"]!) * 10) / 10 },
+            { id: "value", label: "Arvon tuottavuus (yhteensä)", fi: a["valueFI"]!, se: a["valueSE"]!, diff: Math.round((a["valueFI"]! - a["valueSE"]!) * 10) / 10 }]; })()}
+        caption="vientialat 2007 → 2015, Suomi miinus Ruotsi, log-%-yks. (painotettu Suomen työllisillä)" />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
