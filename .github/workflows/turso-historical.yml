@@ -1,0 +1,123 @@
+name: Turso historical import
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-historical.yml]
+permissions:
+  contents: read
+concurrency: turso-historical-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify historical observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          specs = {
+              "gapminder.finland.children_per_woman_total_fertility.v20261026": (2024,"synt","12dt"),
+              "fi.histlabour.lfs2019.employment_rate": (2019,"tyti","13aj"),
+              "fi.historical20261026.jst.real_wage_index": (2021,"ati","14un"),
+              "fi.distribution.gini2020.disposable": (2019,"tjt","11x3"),
+              "fi.histlabour.lfs2019.unemployment_rate": (2019,"tyti","13aj"),
+          }
+          def statfin(domain, table):
+              return f"https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__{domain}/statfin_{domain}_pxt_{table}.px/"
+          
+          snapshot = {x["key"]:dict(x["values"]) for x in json.loads(pathlib.Path("src/data/indicators.json").read_text())["indicators"] if x["key"] in specs}
+          snapshot["fi.histlabour.lfs2019.unemployment_rate"] = dict(enumerate([6.8,7.7,7.7,6.8,7.2,8.4,9.7],2019))
+          records = {}
+          for key,(first,domain,table) in specs.items():
+              records[key] = [(int(y),v,statfin(domain,table),
+                  "Pitkä indeksi jatkettu StatFinin reaaliansioindeksin vuosimuutoksilla." if table=="14un" else f"StatFin {table}")
+                  for y,v in snapshot[key].items() if first <= int(y) <= 2025 and isinstance(v,(int,float))]
+          for suffix, numbers in {
+              "all_daily_average":[3143,3356,3545], "all_dec31":[3166,3406,3598],
+              "sentenced_dec31":[2325,2500,2602]}.items():
+              records["crime.hcs.fi.prison_"+suffix] = [
+                  (year,v,f"https://www.rikosseuraamus.fi/app/uploads/sites/11/{date}/RISE-Tilastollinen-vuosikirja-{edition}.pdf",
+                  "Rikosseuraamuslaitoksen tilastollinen vuosikirja")
+                  for year,v in enumerate(numbers,2023)
+                  for date,edition in [({2023:"2024/11",2024:"2024/11",2025:"2026/05"}[year],year)
+                                if suffix!="all_daily_average" else ("2026/05",2025)]]
+          writes, expected = [], []
+          summary = []
+          for key, points in records.items():
+              groups = read(f"SELECT DISTINCT group_key FROM {values} WHERE series_key=? AND value IS NOT NULL",key)
+              if len(groups) != 1:
+                  summary.append(f"Tarkistettava ryhmä tai tunniste: {key} ({len(groups)} ryhmää)")
+                  continue
+              group = groups[0][0]
+              existing = {int(y):v for y,v in read(f"SELECT year,value FROM {values} WHERE series_key=? AND group_key IS ?",key,group)}
+              for year,value,url,note in points:
+                  if year in existing:
+                      if existing[year] is None or float(existing[year]) != value:
+                          summary.append(f"Olemassa oleva poikkeaa: {key} {year} ({existing[year]} vs {value})")
+                      continue
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,url,note,f"20261129:long:{key}:{year}",'{"import_batch":"historical-20261129"}'))
+
+          def check(require_all):
+              count = 0
+              for key,group,year,value,url in expected:
+                  rows = read(f"SELECT value,source_url FROM {values} WHERE series_key=? AND year=? AND group_key IS ?",key,year,group)
+                  if rows:
+                      if len(rows) != 1 or rows[0][0] is None or float(rows[0][0]) != value or rows[0][1] != url:
+                          raise RuntimeError(f"Existing observation differs: {key} {year}")
+                      count += 1
+                  elif require_all:
+                      raise RuntimeError(f"Missing observation: {key} {year}")
+              return count
+          
+          before = check(False)
+          steps = [{"stmt":stmt("BEGIN IMMEDIATE")}]
+          for write in writes:
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+          steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+          steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+          result = pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+          if result["type"] != "ok":
+              raise RuntimeError(result["error"]["message"])
+          batch = result["response"]["result"]
+          if not batch["step_results"][-2] or any(batch["step_errors"]):
+              raise RuntimeError(batch["step_errors"])
+          after = check(True)
+          message = f"Verified {after} food-aid observations ({after-before} added)."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              print(message,file=output)
+              for line in summary:
+                  print(line, file=output)
+                  print(line)
+          PY
