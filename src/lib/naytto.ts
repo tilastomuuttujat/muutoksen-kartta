@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -710,6 +710,45 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Kotimainen kysyntä selittää noin 60 % ennustetusta palvelujen erosta, eniten kotitalouksien kulutus: se kasvoi 2007–2015 Suomessa 7 % ja Ruotsissa 19 %. Malli tavoittaa noin kaksi kolmasosaa toteutuneesta palvelujen erosta. Informaatioalan ero ei näy Nokian tutkimuksessa vaan ohjelmisto- ja IT-palveluissa, jotka kasvoivat Ruotsissa voimakkaasti ja Suomessa eivät. Kotitalouksien kulutuksen heikkous voi itsekin johtua viennin romahduksesta, joten tulos kertoo välittömän kanavan, ei koko ketjua.",
     next: "Miksi kotitalouksien kulutus kasvoi Suomessa niin hitaasti: tulot, työllisyys, velkaantuminen vai säästäminen? Ja miksi Ruotsin IT-palvelut kasvoivat ja Suomen eivät?",
+  },
+  {
+    id: "h29",
+    title: "Kulutus kasvoi hitaasti, koska tulot kasvoivat hitaasti",
+    claim: "Kotitalouksien kulutuksen ero Ruotsiin 2007–2015 johtui pääosin reaalisten käytettävissä olevien tulojen hitaasta kasvusta, ei säästämisasteen noususta.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Jatkoa H28b:lle; kilpaileva selitys on H29b.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h29.tests,
+    predictions: [],
+    reading:
+      "Tulot selittävät koko kulutuksen eron, ja enemmänkin. Reaalitulot kasvoivat 2007–2015 Suomessa 8 % ja Ruotsissa 24 %. Ruotsin säästämisaste nousi enemmän kuin Suomen (9,6 → 13,7 % vs. 6,7 → 8,2 %), joten ilman sitä kulutuksen ero olisi ollut vielä suurempi.",
+    next: "Mistä tulojen ero koostui: H29c.",
+  },
+  {
+    id: "h29b",
+    title: "Kulutus kasvoi hitaasti, koska kotitaloudet säästivät enemmän",
+    claim: "Kotitalouksien kulutuksen ero Ruotsiin johtui pääosin säästämisasteen noususta (varovaisuus, velkaantuminen).",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa, kilpailevana selityksenä H29:lle.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h29b.tests,
+    predictions: [],
+    reading:
+      "Kumottu. Suomalaiset eivät säästäneet itseään kulutuksen ulkopuolelle: säästämisaste nousi Ruotsissa enemmän kuin Suomessa. Velkaantuminenkaan ei selitä eroa: kotitalouksien velka suhteessa tuloihin kasvoi Suomessa 95:stä 108 prosenttiin vuoteen 2015, mutta Ruotsissa se oli suurempi ja kasvoi nopeammin (139 → 164 %).",
+    next: "Säästämisasteen kasvu Ruotsissa voi liittyä eläkesäästämiseen ja asuntovarallisuuteen; sitä ei ole tutkittu.",
+  },
+  {
+    id: "h29c",
+    title: "Tulot kasvoivat hitaasti, koska palkkasumma kasvoi hitaasti",
+    claim: "Reaalisten käytettävissä olevien tulojen ero Ruotsiin johtui pääosin palkkasummasta, ei verotuksesta, tulonsiirroista tai omaisuustuloista.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Kontribuutiot sektoritilinpidosta (S14_S15), deflatoitu kulutuksen hintaindeksillä.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h29c.tests,
+    predictions: [],
+    reading:
+      "Palkkasumma selittää tuloeron kokonaan: se lisäsi 2007–2015 reaalituloja Suomessa 0,7 ja Ruotsissa 20 prosenttiyksikköä. Suomessa palkansaajien määrä ei kasvanut (−0,7 % vs. Ruotsin +7,4 %), ja reaalipalkka palkansaajaa kohden nousi kahdeksassa vuodessa vain 1,5 % (Ruotsi +12 %). Palkkasumman erosta noin 44 % on työllisyyttä ja 56 % palkkoja. Verot, sosiaaliturvamaksut ja etuudet kavensivat eroa. Omaisuustulojen ero (−7 %-yks.) on toiseksi suurin.",
+    next: "Miksi reaalipalkat polkivat paikallaan: tuottavuus, kustannuskilpailukyky (H26e) vai hintojen nousu? Ja mitä Ruotsin omaisuustulojen kasvu oli?",
   },
   {
     id: "h2",

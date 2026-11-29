@@ -630,6 +630,36 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h28")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h28b")!)).toBe("ehdokas");
   });
+  it("H29–H29c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type C = { result: string; detail: { incomeShare: number; savingShare: number; fi: Record<string, number>; se: Record<string, number> } };
+    const [a1, a2] = H.h29.tests as unknown as C[];
+    expect(a1!.detail.fi).toMatchObject({ C: 5.9, Y: 7.7, save0: 6.7, save1: 8.2 });
+    expect(a1!.detail.se).toMatchObject({ C: 18.5, Y: 24.0, save0: 9.6, save1: 13.7 });
+    expect(a2!.detail.fi).toMatchObject({ C: 10.0, Y: 15.3, save1: 11.0 });
+    expect(a2!.detail.se).toMatchObject({ C: 27.5, Y: 38.9, save1: 17.0 });
+    expect([Math.round(a1!.detail.incomeShare), Math.round(a2!.detail.incomeShare), Math.round(a1!.detail.savingShare), Math.round(a2!.detail.savingShare)]).toEqual([126, 125, -26, -25]);
+    expect([a1!.result, a2!.result]).toEqual(["tukee", "tukee"]);
+    expect((H.h29b.tests as { result: string }[]).map((t) => t.result)).toEqual(["kumoaa", "kumoaa"]);
+    type I = { result: string; detail: { gap: number; resid: number; wageShare: number; rows: { id: string; fi: number; se: number; diff: number }[]; split?: Record<string, Record<string, { employees: number; realWage: number }>>; debt?: Record<string, [number, number][]> } };
+    const [c1, c2] = H.h29c.tests as unknown as I[];
+    expect([c1!.result, c2!.result]).toEqual(["tukee", "tukee"]);
+    expect([c1!.detail.gap, c1!.detail.resid, Math.round(c1!.detail.wageShare)]).toEqual([-17.1, 0, 113]);
+    expect([c2!.detail.gap, Math.round(c2!.detail.wageShare)]).toEqual([-22.0, 127]);
+    const r = Object.fromEntries(c1!.detail.rows.map((x) => [x.id, x.diff]));
+    expect(r).toMatchObject({ palkat: -19.3, "omaisuustulot netto": -7.2, "muut tulonsiirrot netto": -1.2, "sosiaalietuudet netto": 1.1, "yrittäjätulo ja toimintaylijäämä": 2.5, tuloverot: 2.7, "sosiaaliturvamaksut netto": 4.4 });
+    expect(c1!.detail.rows.find((x) => x.id === "palkat")).toMatchObject({ fi: 0.7, se: 20.0 });
+    expect(Object.fromEntries(c2!.detail.rows.map((x) => [x.id, x.diff]))).toMatchObject({ palkat: -27.9, "omaisuustulot netto": -9.4 });
+    expect(c1!.detail.split).toMatchObject({ FI: { "2015": { employees: -0.7, realWage: 1.5 } }, SE: { "2015": { employees: 7.4, realWage: 12.0 } } });
+    const sp = c1!.detail.split!; const lg = (v: number) => Math.log(1 + v / 100);
+    const share = (y: string) => { const e = lg(sp["FI"]![y]!.employees) - lg(sp["SE"]![y]!.employees), w = lg(sp["FI"]![y]!.realWage) - lg(sp["SE"]![y]!.realWage); return Math.round((e / (e + w)) * 100); };
+    expect([share("2015"), share("2019")]).toEqual([44, 42]);
+    const debt = c1!.detail.debt!;
+    expect([debt["FI"]!.find((x) => x[0] === 2007)![1], debt["FI"]!.find((x) => x[0] === 2015)![1], debt["SE"]!.find((x) => x[0] === 2007)![1], debt["SE"]!.find((x) => x[0] === 2015)![1]]).toEqual([94.8, 107.7, 139.3, 164.4]);
+    expect(statusOfHypothesis(hypothesis("h29")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h29b")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h29c")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

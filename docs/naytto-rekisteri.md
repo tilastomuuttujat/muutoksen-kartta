@@ -2209,3 +2209,49 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Palkkasumman heikkous voi seurata vientiä ja kustannustasoa (H26e) tai julkisen sektorin
     työllisyyttä.
   - Asuntojen hintojen varallisuusvaikutusta ei testata.
+
+## H29, H29b ja H29c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h29()`).
+- **Kulutus, tulot ja säästäminen:**
+
+  | | Suomi 2007 → 2015 | Ruotsi 2007 → 2015 | Suomi 2007 → 2019 | Ruotsi 2007 → 2019 |
+  |---|---|---|---|---|
+  | Reaalinen kulutus | +5,9 % | +18,5 % | +10,0 % | +27,5 % |
+  | Reaalitulot (P3 + B8G) | +7,7 % | +24,0 % | +15,3 % | +38,9 % |
+  | Säästämisaste | 6,7 → 8,2 % | 9,6 → 13,7 % | 6,7 → 11,0 % | 9,6 → 17,0 % |
+
+- **H29 T1 ja T2: tukee.** Tulojen osuus kulutuksen erosta oli 126 % (2015) ja 125 % (2019). Yli
+  100 % tarkoittaa, että Ruotsin säästämisaste nousi enemmän kuin Suomen: säästäminen kavensi
+  kulutuksen eroa.
+- **H29b T1 ja T2: kumoaa.** Säästämisen osuus oli −26 % ja −25 %.
+- **H29c T1 ja T2: tukee.** Reaaliset käytettävissä olevat tulot (B6G) kasvoivat 2007 → 2015
+  Suomessa 7,9 % ja Ruotsissa 25,0 % (ero −17,1 %-yks.; jäännös 0,0). Erien erot, %-yks.:
+  - palkat −19,3 (113 %)
+  - omaisuustulot −7,2
+  - muut tulonsiirrot −1,2
+  - sosiaalietuudet +1,1
+  - yrittäjätulo ja toimintaylijäämä +2,5
+  - tuloverot +2,7
+  - sosiaaliturvamaksut +4,4.
+- **Vuoteen 2019:** tuloero −22,0 %-yks.; palkat −27,9 (127 %), omaisuustulot −9,4.
+- **Tila:**
+  - H29: ehdokas.
+  - H29b: kumottu.
+  - H29c: ehdokas (asetelmat heikko ja keskitasoinen).
+- **Kuvaileva:**
+  - Palkansaajat 2007 → 2015: Suomi −0,7 %, Ruotsi +7,4 %.
+  - Reaalipalkka palkansaajaa kohden: Suomi +1,5 %, Ruotsi +12,0 %.
+  - Palkkasumman log-erosta noin 44 % on palkansaajien määrää ja 56 % palkkaa (2015). Vuoteen
+    2019 osuudet ovat 42 % ja 58 %.
+  - Velka suhteessa käytettävissä oleviin tuloihin: Suomi 95 % (2007) → 108 % (2015), Ruotsi
+    139 % → 164 %. Suomessa ei tapahtunut velkojen vähentämistä, ja Ruotsin velka oli suurempi
+    ja kasvoi nopeammin.
+- **Tulkinta:**
+  - Suomen kotitaloudet eivät kuluttaneet vähemmän varovaisuuttaan tai velkojensa takia, vaan
+    koska niiden tulot kasvoivat hitaasti.
+  - Tulot kasvoivat hitaasti, koska palkkasumma polki paikallaan. Palkansaajia ei tullut lisää, ja
+    reaalipalkka palkansaajaa kohden nousi kahdeksassa vuodessa vain 1,5 %.
+  - Verotus ja tulonsiirrot pikemminkin tasoittivat eroa kuin kasvattivat sitä.
+  - Omaisuustulojen ero on toiseksi suurin. Se liittyy osin Ruotsin asuntovarallisuuteen ja
+    korkoihin, eikä sitä ole tutkittu.

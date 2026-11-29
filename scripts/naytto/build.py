@@ -2589,6 +2589,99 @@ def h28():
     return {"tests": a, "predictions": []}, {"tests": b, "predictions": []}
 
 
+def h29():
+    """H29–H29c: miksi kotitalouksien kulutus kasvoi Suomessa hitaasti (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    items = ["P3", "B8G", "B6G", "D1", "B2A3G", "D4", "D62", "D61", "D5", "D7"]
+    q = "&".join(f"na_item={i}" for i in items)
+    ids, t = eurostat_multi("nasa_10_nf_tr", f"geo=FI&geo=SE&sector=S14_S15&unit=CP_MNAC&{q}&sinceTimePeriod=2007")
+    keys = [i for i in ids if i not in ("time", "freq")]
+    jd, ji, jg = keys.index("direct"), keys.index("na_item"), keys.index("geo")
+    S = {(k[jg], k[ji], k[jd]): v for k, v in t.items()}
+    def val(g, i, y, d=None):
+        if d:
+            return S.get((g, i, d), {}).get(y)
+        return next((S[(g, i, dd)][y] for dd in ("RECV", "PAID") if (g, i, dd) in S and y in S[(g, i, dd)]), None)
+    _, pd_ = eurostat_multi("nama_10_gdp", "geo=FI&geo=SE&na_item=P31_S14&unit=PD15_NAC&sinceTimePeriod=2007")
+    P = {k[-1]: v for k, v in pd_.items()}
+    comp = {
+        "palkat": lambda g, y: val(g, "D1", y, "RECV"),
+        "yrittäjätulo ja toimintaylijäämä": lambda g, y: val(g, "B2A3G", y),
+        "omaisuustulot netto": lambda g, y: (val(g, "D4", y, "RECV") or 0) - (val(g, "D4", y, "PAID") or 0),
+        "sosiaalietuudet netto": lambda g, y: (val(g, "D62", y, "RECV") or 0) - (val(g, "D62", y, "PAID") or 0),
+        "sosiaaliturvamaksut netto": lambda g, y: (val(g, "D61", y, "RECV") or 0) - (val(g, "D61", y, "PAID") or 0),
+        "tuloverot": lambda g, y: -(val(g, "D5", y, "PAID") or 0) + (val(g, "D5", y, "RECV") or 0),
+        "muut tulonsiirrot netto": lambda g, y: (val(g, "D7", y, "RECV") or 0) - (val(g, "D7", y, "PAID") or 0),
+    }
+    def cons(g, end):
+        C0, C1 = val(g, "P3", 2007), val(g, "P3", end)
+        Y0, Y1 = C0 + val(g, "B8G", 2007), C1 + val(g, "B8G", end)
+        p0, p1 = P[g][2007], P[g][end]
+        return {"dC": math.log(C1 / p1) - math.log(C0 / p0), "dY": math.log(Y1 / p1) - math.log(Y0 / p0), "dS": math.log(C1 / Y1) - math.log(C0 / Y0),
+                "save0": 1 - C0 / Y0, "save1": 1 - C1 / Y1}
+    def income(g, end):
+        p0, p1 = P[g][2007], P[g][end]; B0 = val(g, "B6G", 2007) / p0
+        c = {k: (f(g, end) / p1 - f(g, 2007) / p0) / B0 for k, f in comp.items()}
+        total = val(g, "B6G", end) / p1 / B0 - 1
+        return c, total
+    pc = lambda v: round((math.exp(v) - 1) * 100, 1)
+    pp = lambda v: round(v * 100, 1)
+    res = {}
+    for end in (2015, 2019):
+        a, b = cons("FI", end), cons("SE", end)
+        gC, gY, gS = a["dC"] - b["dC"], a["dY"] - b["dY"], a["dS"] - b["dS"]
+        cf, tf = income("FI", end); cs, ts = income("SE", end)
+        diff = {k: cf[k] - cs[k] for k in comp}
+        res[end] = {"a": a, "b": b, "gC": gC, "gY": gY, "gS": gS, "cf": cf, "cs": cs, "diff": diff, "tf": tf, "ts": ts,
+                    "resid": (tf - ts) - sum(diff.values())}
+    def v_share(sh):
+        return "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+    def t_cons(end, which, tid, design):
+        r = res[end]
+        if r["gC"] >= 0:
+            out = "ei-ratkea"; sh = None
+        else:
+            sh = (r["gY"] if which == "tulot" else r["gS"]) / r["gC"]; out = v_share(sh)
+        return {"id": tid, "design": design, "result": out, "date": today,
+                "summary": f"2007 → {end}: reaalinen kulutus Suomi {pc(r['a']['dC']):+.1f} %, Ruotsi {pc(r['b']['dC']):+.1f} %; reaalitulot Suomi {pc(r['a']['dY']):+.1f} %, Ruotsi {pc(r['b']['dY']):+.1f} %; säästämisaste Suomi {pp(r['a']['save0']):.1f} → {pp(r['a']['save1']):.1f} %, Ruotsi {pp(r['b']['save0']):.1f} → {pp(r['b']['save1']):.1f} %. Kulutuksen erosta tulot {round(r['gY'] / r['gC'] * 100)} %, säästäminen {round(r['gS'] / r['gC'] * 100)} %",
+                "detail": {"gapC": round(r["gC"] * 100, 1), "gapY": round(r["gY"] * 100, 1), "gapS": round(r["gS"] * 100, 1),
+                           "incomeShare": round(r["gY"] / r["gC"] * 100, 1), "savingShare": round(r["gS"] / r["gC"] * 100, 1),
+                           "fi": {"C": pc(r["a"]["dC"]), "Y": pc(r["a"]["dY"]), "save0": pp(r["a"]["save0"]), "save1": pp(r["a"]["save1"])},
+                           "se": {"C": pc(r["b"]["dC"]), "Y": pc(r["b"]["dY"]), "save0": pp(r["b"]["save0"]), "save1": pp(r["b"]["save1"])}}}
+    def t_inc(end, tid, design):
+        r = res[end]; gap = sum(r["diff"].values())
+        sh = r["diff"]["palkat"] / gap if gap < 0 else None
+        out = "ei-ratkea" if sh is None else v_share(sh)
+        rows = [{"id": k, "label": k[0].upper() + k[1:], "fi": pp(r["cf"][k]), "se": pp(r["cs"][k]), "diff": pp(v)} for k, v in sorted(r["diff"].items(), key=lambda kv: kv[1])]
+        return {"id": tid, "design": design, "result": out, "date": today,
+                "summary": f"2007 → {end}: reaaliset käytettävissä olevat tulot Suomi {pp(r['tf']):+.1f} %, Ruotsi {pp(r['ts']):+.1f} % (ero {pp(r['tf'] - r['ts']):+.1f} %-yks.); palkkasumma {pp(r['diff']['palkat']):+.1f} ({round(sh * 100) if sh is not None else '–'} % erien erosta), tuloverot {pp(r['diff']['tuloverot']):+.1f}, sosiaalietuudet {pp(r['diff']['sosiaalietuudet netto']):+.1f}, omaisuustulot {pp(r['diff']['omaisuustulot netto']):+.1f}",
+                "detail": {"gap": pp(r["tf"] - r["ts"]), "sum": pp(gap), "resid": pp(r["resid"]), "wageShare": round(sh * 100, 1) if sh is not None else None, "rows": rows}}
+    h = {"tests": [t_cons(2015, "tulot", "tulot", "tasmallisyys"), t_cons(2019, "tulot", "toisto", "toisto")], "predictions": []}
+    hb = {"tests": [t_cons(2015, "saasto", "saastaminen", "tasmallisyys"), t_cons(2019, "saasto", "toisto", "toisto")], "predictions": []}
+    hc = {"tests": [t_inc(2015, "palkat", "tasmallisyys"), t_inc(2019, "toisto", "toisto")], "predictions": []}
+    # Kuvaileva: palkansaajat ja reaalipalkka, velka / tulot
+    _, emp = eurostat_multi("nama_10_pe", "geo=FI&geo=SE&na_item=SAL_DC&unit=THS_PER&sinceTimePeriod=2007")
+    E = {k[-1]: v for k, v in emp.items()}
+    split = {}
+    for g in ("FI", "SE"):
+        split[g] = {}
+        for end in (2015, 2019):
+            n = E[g][end] / E[g][2007] - 1
+            w = (val(g, "D1", end, "RECV") / P[g][end] / E[g][end]) / (val(g, "D1", 2007, "RECV") / P[g][2007] / E[g][2007]) - 1
+            split[g][str(end)] = {"employees": pp(n), "realWage": pp(w)}
+    debt = {}
+    try:
+        idsb, fb = eurostat_multi("nasa_10_f_bs", "geo=FI&geo=SE&sector=S14_S15&finpos=LIAB&na_item=F4&unit=MIO_NAC&co_nco=NCO&sinceTimePeriod=2005")
+        for k, v in fb.items():
+            g = k[-1]
+            debt[g] = sorted((y, round(v[y] / val(g, "B6G", y) * 100, 1)) for y in v if val(g, "B6G", y))
+    except Exception as e:
+        print("H29: velkatietoja ei saatu", e)
+    hc["tests"][0]["detail"]["split"] = split
+    hc["tests"][0]["detail"]["debt"] = debt
+    return h, hb, hc
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2620,6 +2713,7 @@ def main():
      out["hypotheses"]["h26d"], out["hypotheses"]["h26e"]) = h26()
     out["hypotheses"]["h27"], out["hypotheses"]["h27b"] = h27()
     out["hypotheses"]["h28"], out["hypotheses"]["h28b"] = h28()
+    out["hypotheses"]["h29"], out["hypotheses"]["h29b"], out["hypotheses"]["h29c"] = h29()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

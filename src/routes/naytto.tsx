@@ -295,6 +295,11 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {(h.id === "h28" || h.id === "h28b") && <ContribBars highlight={h.id === "h28" ? ["vienti"] : ["kotitaloudet", "julkinen kulutus", "investoinnit"]}
         rows={Object.entries((t.detail as unknown as { diff: Record<string, number>; fi: Record<string, number>; se: Record<string, number> }).diff).sort((a, b) => a[1] - b[1]).map(([k, v]) => ({ id: k, label: k[0]!.toUpperCase() + k.slice(1), fi: 0, se: 0, diff: v }))}
         caption="palvelujen arvonlisä, jonka erä synnyttää: Suomi miinus Ruotsi, %-yks. koko arvonlisästä 2007" />}
+      {(h.id === "h29" || h.id === "h29b") && <ContribBars highlight={h.id === "h29" ? ["tulot"] : ["saasto"]}
+        rows={[{ id: "tulot", label: "Reaalitulot", fi: 0, se: 0, diff: (t.detail as { gapY: number }).gapY }, { id: "saasto", label: "Säästäminen (kulutus / tulot)", fi: 0, se: 0, diff: (t.detail as { gapS: number }).gapS }]}
+        caption="kulutuksen kasvuero Ruotsiin osiin jaettuna, log-%-yks." />}
+      {h.id === "h29c" && <ContribBars highlight={["palkat"]} rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
+        caption="kontribuutio reaalisten käytettävissä olevien tulojen kasvuun, Suomi miinus Ruotsi, %-yks." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
@@ -305,7 +310,7 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h5" && t.id === "ikaluokat" && <CohortChart detail={t.detail as Cohorts} />}
       {t.id === "esikoisika" && <CohortChart detail={t.detail as Cohorts} outcomeLabel="Esikoisia naista kohden 30 ikävuoteen mennessä (20–29-v.)" scale={100} unit="/100" zero={false}
         note={`Jos huono tulovaihe lykkäisi perheen perustamista, alemman käyrän pitäisi painua laman ikäluokkien ja finanssikriisin ikäluokkien kohdalla trendin alle. Testissä molemmista poistettiin ikäluokkien suora trendi. Esikoiset 40 ikävuoteen mennessä: r = ${nf((t.detail as { by40: { r: number } }).by40.r)}.`} />}
-      {(t.id === "hinnat" || t.id === "korot" || t.id === "tulot" || t.id === "luotto") && <HousingDots h={h.id} id={t.id} detail={t.detail as Housing} />}
+      {(h.id === "h1f" || h.id === "h1g") && (t.id === "hinnat" || t.id === "korot" || t.id === "tulot" || t.id === "luotto") && <HousingDots h={h.id} id={t.id} detail={t.detail as Housing} />}
     </li>
   );
 }
