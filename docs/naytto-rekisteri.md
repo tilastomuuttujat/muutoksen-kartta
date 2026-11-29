@@ -2310,3 +2310,46 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Identiteetti kertoo, mistä osista ero koostuu, ei syy-yhteyttä.
   - Tuottavuuden hidas kasvu voi itsekin seurata kysynnän heikkoutta (vajaakäyttö).
+
+## H30, H30b ja H30c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h30()`).
+- **Reaalipalkka palkansaajaa kohden (D1 / palkansaajat / kulutuksen hintaindeksi):**
+  - Suomi +1,6 % ja Ruotsi +12,4 % (2007 → 2015); ero −10,1 log-%-yks.
+  - Suomi +1,6 % ja Ruotsi +17,0 % (2007 → 2019); ero −14,1.
+- **Osat** (log-%-yks., Suomi miinus Ruotsi; suluissa osuus reaalipalkan erosta):
+
+  | Osa | 2007 → 2015 | 2007 → 2019 |
+  |---|---|---|
+  | Tuottavuus (BKT / työllinen) | −9,2 (92 %) | −7,6 (54 %) |
+  | Hintakiila (BKT-hinnat / kulutushinnat) | −4,2 (42 %) | −5,1 (36 %) |
+  | Palkkojen osuus BKT:sta | +1,6 (−16 %) | −3,3 (23 %) |
+  | Työllisten rakenne | +1,8 (−18 %) | +1,9 (−14 %) |
+
+- **Maittain 2007 → 2015:**
+  - Tuottavuus: Suomi −4,5 %, Ruotsi +4,7 %.
+  - Hintakiila: Suomi −0,5 %, Ruotsi +3,7 %.
+  - Palkkaosuus: Suomi +6,3 %, Ruotsi +4,6 %.
+- **H30 T1 ja T2: tukee.** **Tila:** ehdokas.
+- **H30b T1: kumoaa** (palkkaosuus nousi Suomessa enemmän kuin Ruotsissa). **T2: kumoaa** (23 %).
+  **Tila:** kumottu.
+- **H30c T1 ja T2: ei ratkea** (42 % ja 36 %). **Tila:** oletus.
+- **Kuvaileva:**
+  - Vaihtosuhde 2007 → 2015: Suomi −0,8 %, Ruotsi +1,5 %. Vuoteen 2019: −1,4 % ja +0,7 %.
+  - Tehdyt tunnit työllistä kohden 2007 → 2015: Suomi −3,2 %, Ruotsi +0,4 %. Noin 3,6 %-yks.
+    Suomen tuottavuuden erosta työllistä kohden on lyhentyneitä työtunteja, joten ero tuntia kohden
+    on pienempi (noin −5,6).
+  - Arvonlisän tuottavuus työllistä kohden 2007 → 2015: Suomi −6,3 %, ilman elektroniikkaa ja
+    paperia −3,2 %. Ruotsi +4,9 % ja +5,4 %.
+    - Nokia ja paperi selittävät noin neljänneksen tuottavuuserosta.
+    - Vuoteen 2019 Suomen tuottavuus ilman niitä oli +0,1 %, Ruotsin +7,0 %.
+- **Tulkinta:**
+  - Reaalipalkat eivät jääneet jälkeen palkkamaltin takia. Palkkojen osuus BKT:sta nousi Suomessa
+    2015 asti, mikä sopii H26e:n havaintoon kustannustason noususta. Osuus laski vasta
+    kilpailukykysopimuksen jälkeen.
+  - Pääsyy on tuottavuus: tuotos työllistä kohden laski Suomessa, kun se nousi Ruotsissa. Tämä
+    näkyy myös ilman Nokiaa ja paperia, ja osa siitä on lyhentyneitä työtunteja.
+  - Toinen tekijä on hintakiila. Ruotsissa BKT:n hinnat nousivat kulutushintoja nopeammin, joten
+    sama tuotos osti enemmän kulutusta. Suomessa näin ei käynyt.
+  - Tuottavuuden lasku voi itsekin seurata kysynnän heikkoutta. Identiteetti ei erota syytä ja
+    seurausta.

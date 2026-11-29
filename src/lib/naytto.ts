@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -749,6 +749,45 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Palkkasumma selittää tuloeron kokonaan: se lisäsi 2007–2015 reaalituloja Suomessa 0,7 ja Ruotsissa 20 prosenttiyksikköä. Suomessa palkansaajien määrä ei kasvanut (−0,7 % vs. Ruotsin +7,4 %), ja reaalipalkka palkansaajaa kohden nousi kahdeksassa vuodessa vain 1,5 % (Ruotsi +12 %). Palkkasumman erosta noin 44 % on työllisyyttä ja 56 % palkkoja. Verot, sosiaaliturvamaksut ja etuudet kavensivat eroa. Omaisuustulojen ero (−7 %-yks.) on toiseksi suurin.",
     next: "Miksi reaalipalkat polkivat paikallaan: tuottavuus, kustannuskilpailukyky (H26e) vai hintojen nousu? Ja mitä Ruotsin omaisuustulojen kasvu oli?",
+  },
+  {
+    id: "h30",
+    title: "Reaalipalkat polkivat paikallaan, koska tuottavuus ei kasvanut",
+    claim: "Reaalipalkan ero Ruotsiin 2007–2015 johtui pääosin työn tuottavuuden hitaasta kasvusta.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Identiteetti: reaalipalkka = tuottavuus × palkkaosuus × hintakiila × työllisten rakenne. Kilpailevat selitykset ovat H30b ja H30c.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h30.tests,
+    predictions: [],
+    reading:
+      "Tuottavuus on pääsyy: tuotos työllistä kohden laski 2007–2015 Suomessa 4,5 %, kun se nousi Ruotsissa 4,7 %. Se selittää 92 % reaalipalkan erosta vuoteen 2015 ja 54 % vuoteen 2019. Ero näkyy myös ilman Nokiaa ja paperia (ne selittävät noin neljänneksen tuottavuuserosta). Osa erosta on lyhentyneitä työtunteja: tunnit työllistä kohden vähenivät Suomessa 3 %. Tuottavuuden lasku voi itsekin seurata kysynnän heikkoutta, eikä identiteetti erota syytä ja seurausta.",
+    next: "Miksi tuottavuus laski muuallakin kuin Nokiassa ja paperissa: vajaakäyttö, investointien heikkous vai toimialojen sisäinen hidastuminen?",
+  },
+  {
+    id: "h30b",
+    title: "Reaalipalkat jäivät jälkeen tuottavuudesta (palkkamaltti)",
+    claim: "Kustannuskilpailukyvyn palauttaminen pakotti palkat jäämään tuottavuuden kehityksestä, jolloin palkkojen osuus BKT:sta laski Suomessa suhteessa Ruotsiin.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa, kilpailevana selityksenä H30:lle.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h30b.tests,
+    predictions: [],
+    reading:
+      "Kumottu. Palkat eivät jääneet tuottavuudesta, vaan päinvastoin: palkkojen osuus BKT:sta nousi Suomessa 2007–2015 enemmän (+6,3 %) kuin Ruotsissa (+4,6 %). Tämä sopii H26e:n havaintoon kustannustason noususta. Palkkaosuus laski vasta kilpailukykysopimuksen jälkeen, ja sekin selittää vuoteen 2019 vain 23 % erosta.",
+    next: "Palkkamaltti tuli vasta 2016 jälkeen. Vaikuttiko se työllisyyteen ja vientiin, kuten H26e:n järjestys antaa olettaa?",
+  },
+  {
+    id: "h30c",
+    title: "Kuluttajahinnat nousivat tuottajahintoja nopeammin (hintakiila)",
+    claim: "Sama palkka osti Suomessa vähemmän, koska kulutuksen hinnat nousivat BKT:n hintoja nopeammin (vaihtosuhde, kulutusverot).",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa, kilpailevana selityksenä H30:lle.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h30c.tests,
+    predictions: [],
+    reading:
+      "Hintakiila selittää noin 40 % reaalipalkan erosta (42 % vuoteen 2015 ja 36 % vuoteen 2019), eli kirjattu raja jäi saavuttamatta. Ero ei johtunut niinkään Suomen kuluttajahinnoista kuin Ruotsista: siellä BKT:n hinnat nousivat 3,7 % kulutushintoja nopeammin, joten sama tuotos osti enemmän kulutusta. Vaihtosuhde heikkeni Suomessa hieman (−0,8 %) ja parani Ruotsissa (+1,5 %).",
+    next: "Mikä nosti Ruotsin BKT-hintoja suhteessa kulutushintoihin: vientihinnat, investointihinnat vai julkisen sektorin hinnat?",
   },
   {
     id: "h2",

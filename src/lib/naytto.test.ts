@@ -660,6 +660,28 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h29b")!)).toBe("kumottu");
     expect(statusOfHypothesis(hypothesis("h29c")!)).toBe("ehdokas");
   });
+  it("H30–H30c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type T = { result: string; detail: { gapW: number; fiW: number; seW: number; shares: Record<string, number>; rows: { id: string; fi: number; se: number; diff: number }[]; termsOfTrade?: Record<string, Record<string, number>>; hoursPerWorker?: Record<string, Record<string, number>>; productivityExcl?: Record<string, Record<string, { all: number; excl: number }>> } };
+    const [a1, a2] = H.h30.tests as unknown as T[];
+    expect([a1!.detail.fiW, a1!.detail.seW, a1!.detail.gapW, a2!.detail.fiW, a2!.detail.seW, a2!.detail.gapW]).toEqual([1.6, 12.4, -10.1, 1.6, 17.0, -14.1]);
+    const d = (t: T) => Object.fromEntries(t.detail.rows.map((r) => [r.id, r.diff]));
+    expect(d(a1!)).toEqual({ tuottavuus: -9.2, hintakiila: -4.2, palkkaosuus: 1.6, rakenne: 1.8 });
+    expect(d(a2!)).toEqual({ tuottavuus: -7.6, hintakiila: -5.1, palkkaosuus: -3.3, rakenne: 1.9 });
+    expect(a1!.detail.shares).toEqual({ tuottavuus: 91.9, hintakiila: 41.7, palkkaosuus: -16.0, rakenne: -17.5 });
+    expect(a2!.detail.shares).toEqual({ tuottavuus: 54.3, hintakiila: 36.2, palkkaosuus: 23.1, rakenne: -13.5 });
+    const r1 = Object.fromEntries(a1!.detail.rows.map((r) => [r.id, [r.fi, r.se]]));
+    expect(r1).toMatchObject({ tuottavuus: [-4.5, 4.7], hintakiila: [-0.5, 3.7], palkkaosuus: [6.3, 4.6] });
+    expect(a1!.detail.termsOfTrade).toEqual({ FI: { "2015": -0.8, "2019": -1.4 }, SE: { "2015": 1.5, "2019": 0.7 } });
+    expect([a1!.detail.hoursPerWorker!["FI"]!["2015"], a1!.detail.hoursPerWorker!["SE"]!["2015"]]).toEqual([-3.2, 0.4]);
+    expect(a1!.detail.productivityExcl).toEqual({ FI: { "2015": { all: -6.3, excl: -3.2 }, "2019": { all: -3.3, excl: 0.1 } }, SE: { "2015": { all: 4.9, excl: 5.4 }, "2019": { all: 6.5, excl: 7.0 } } });
+    expect([a1!.result, a2!.result]).toEqual(["tukee", "tukee"]);
+    expect((H.h30b.tests as { result: string }[]).map((t) => t.result)).toEqual(["kumoaa", "kumoaa"]);
+    expect((H.h30c.tests as { result: string }[]).map((t) => t.result)).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(statusOfHypothesis(hypothesis("h30")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h30b")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h30c")!)).toBe("oletus");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

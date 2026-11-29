@@ -2682,6 +2682,74 @@ def h29():
     return h, hb, hc
 
 
+def h30():
+    """H30–H30c: reaalipalkan erot osiin (tuottavuus, palkkaosuus, hintakiila, rakenne), docs/naytto-rekisteri.md 29.11.2026."""
+    today = str(date.today())
+    g2 = "geo=FI&geo=SE&sinceTimePeriod=2007"
+    def series(ds, q):
+        ids, t = eurostat_multi(ds, f"{g2}&{q}")
+        return {k[-1]: v for k, v in t.items()}
+    Y = series("nama_10_gdp", "na_item=B1GQ&unit=CLV15_MNAC")
+    Py = series("nama_10_gdp", "na_item=B1GQ&unit=PD15_NAC")
+    Yn = series("nama_10_gdp", "na_item=B1GQ&unit=CP_MNAC")
+    D1 = series("nama_10_gdp", "na_item=D1&unit=CP_MNAC")
+    Pc = series("nama_10_gdp", "na_item=P31_S14&unit=PD15_NAC")
+    Px = series("nama_10_gdp", "na_item=P6&unit=PD15_NAC")
+    Pm = series("nama_10_gdp", "na_item=P7&unit=PD15_NAC")
+    E = series("nama_10_pe", "na_item=EMP_DC&unit=THS_PER")
+    Sal = series("nama_10_pe", "na_item=SAL_DC&unit=THS_PER")
+    try:
+        Hrs = series("nama_10_a10_e", "na_item=EMP_DC&unit=THS_HW&nace_r2=TOTAL")
+    except Exception:
+        Hrs = {}
+    def parts(g, y):
+        return {"tuottavuus": math.log(Y[g][y] / E[g][y]), "palkkaosuus": math.log(D1[g][y] / Yn[g][y]),
+                "hintakiila": math.log(Py[g][y] / Pc[g][y]), "rakenne": math.log(E[g][y] / Sal[g][y]),
+                "W": math.log(D1[g][y] / Sal[g][y] / Pc[g][y])}
+    pc = lambda v: round((math.exp(v) - 1) * 100, 1)
+    res = {}
+    for end in (2015, 2019):
+        ch = {g: {k: parts(g, end)[k] - parts(g, 2007)[k] for k in parts(g, 2007)} for g in ("FI", "SE")}
+        gap = {k: ch["FI"][k] - ch["SE"][k] for k in ch["FI"]}
+        res[end] = {"ch": ch, "gap": gap}
+    LBL = {"tuottavuus": "Tuottavuus (BKT / työllinen)", "palkkaosuus": "Palkkojen osuus BKT:sta", "hintakiila": "Hintakiila (BKT-hinnat / kulutushinnat)", "rakenne": "Työllisten rakenne"}
+    def test(end, part, tid, design):
+        r = res[end]; gw = r["gap"]["W"]
+        sh = r["gap"][part] / gw if gw < 0 else None
+        out = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        rows = [{"id": k, "label": LBL[k], "fi": pc(r["ch"]["FI"][k]), "se": pc(r["ch"]["SE"][k]), "diff": round(r["gap"][k] * 100, 1)} for k in sorted(LBL, key=lambda k: r["gap"][k])]
+        shares = {k: round(r["gap"][k] / gw * 100, 1) for k in LBL}
+        return {"id": tid, "design": design, "result": out, "date": today,
+                "summary": f"2007 → {end}: reaalipalkka palkansaajaa kohden Suomi {pc(r['ch']['FI']['W']):+.1f} %, Ruotsi {pc(r['ch']['SE']['W']):+.1f} % (ero {r['gap']['W'] * 100:+.1f} log-%-yks.); tuottavuus {r['gap']['tuottavuus'] * 100:+.1f} ({round(shares['tuottavuus'])} %), palkkaosuus {r['gap']['palkkaosuus'] * 100:+.1f} ({round(shares['palkkaosuus'])} %), hintakiila {r['gap']['hintakiila'] * 100:+.1f} ({round(shares['hintakiila'])} %), rakenne {r['gap']['rakenne'] * 100:+.1f} ({round(shares['rakenne'])} %)",
+                "detail": {"gapW": round(gw * 100, 1), "fiW": pc(r["ch"]["FI"]["W"]), "seW": pc(r["ch"]["SE"]["W"]), "shares": shares, "rows": rows}}
+    h = {"tests": [test(2015, "tuottavuus", "tuottavuus", "tasmallisyys"), test(2019, "tuottavuus", "toisto", "toisto")], "predictions": []}
+    hb = {"tests": [test(2015, "palkkaosuus", "palkkaosuus", "tasmallisyys"), test(2019, "palkkaosuus", "toisto", "toisto")], "predictions": []}
+    hc = {"tests": [test(2015, "hintakiila", "hintakiila", "tasmallisyys"), test(2019, "hintakiila", "toisto", "toisto")], "predictions": []}
+    tot = {g: {str(end): pc(math.log((Px[g][end] / Pm[g][end]) / (Px[g][2007] / Pm[g][2007]))) for end in (2015, 2019)} for g in ("FI", "SE")}
+    hours = {}
+    if Hrs:
+        hours = {g: {str(end): pc(math.log((Hrs[g][end] / E[g][end]) / (Hrs[g][2007] / E[g][2007]))) for end in (2015, 2019)} for g in ("FI", "SE") if g in Hrs}
+    # tuottavuus ilman elektroniikkaa ja paperia (H26:n kirjanpito, arvonlisä): työllisten muutos samana
+    _, vol = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, cur = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CP_MNAC&time=2007")
+    _, emp64 = eurostat_multi("nama_10_a64_e", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    gget = lambda d, g, i: next(v for k, v in d.items() if g in k and i in k)
+    excl = {}
+    for g in ("FI", "SE"):
+        excl[g] = {}
+        for end in (2015, 2019):
+            T07 = gget(cur, g, "TOTAL")[2007]
+            sh = {i: gget(cur, g, i)[2007] / T07 for i in ("C26", "C17")}
+            gr = {i: gget(vol, g, i)[end] / gget(vol, g, i)[2007] - 1 for i in ("C26", "C17")}
+            G = gget(vol, g, "TOTAL")[end] / gget(vol, g, "TOTAL")[2007] - 1
+            R = (G - sum(sh[i] * gr[i] for i in sh)) / (1 - sum(sh.values()))
+            e0 = gget(emp64, g, "TOTAL")[2007] - gget(emp64, g, "C26")[2007] - gget(emp64, g, "C17")[2007]
+            e1 = gget(emp64, g, "TOTAL")[end] - gget(emp64, g, "C26")[end] - gget(emp64, g, "C17")[end]
+            excl[g][str(end)] = {"all": pc(math.log((1 + G) / (gget(emp64, g, "TOTAL")[end] / gget(emp64, g, "TOTAL")[2007]))), "excl": pc(math.log((1 + R) / (e1 / e0)))}
+    h["tests"][0]["detail"].update({"termsOfTrade": tot, "hoursPerWorker": hours, "productivityExcl": excl})
+    return h, hb, hc
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2714,6 +2782,7 @@ def main():
     out["hypotheses"]["h27"], out["hypotheses"]["h27b"] = h27()
     out["hypotheses"]["h28"], out["hypotheses"]["h28b"] = h28()
     out["hypotheses"]["h29"], out["hypotheses"]["h29b"], out["hypotheses"]["h29c"] = h29()
+    out["hypotheses"]["h30"], out["hypotheses"]["h30b"], out["hypotheses"]["h30c"] = h30()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
