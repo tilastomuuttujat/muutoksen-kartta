@@ -4022,3 +4022,43 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kuljetuspalvelut sisältävät joukkoliikenteen lisäksi lento-, taksi- ja muut kuljetukset.
   - Hintataso ei kerro yhteyksien sujuvuudesta (vuorovälit, matka-ajat). Sille ei ole maiden
     kesken vertailukelpoista avointa aineistoa.
+
+## H50–H52: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h50_52()`).
+- **Poikkeama (H50 T2):** une_rt_a (15–74) alkaa vasta 2009. Työttömyysaste otettiin taulusta
+  lfsa_urgan (15–74, 1995–). HICP alkaa 1996, joten jakso on 1997–2019 (23 vuotta). Kirjatulla
+  taululla (2009–2019, 11 vuotta) tulos oli samansuuntainen: Suomi +0,12, Tanska −0,45.
+- **H50 T1 täsmällisyys: kumoaa.** Pitkäaikaistyöttömien osuus työttömistä 2021–2025, Suomi /
+  Tanska:
+  - perusaste 17,9 / 12,6 %
+  - keskiaste 22,9 / 12,7 %
+  - korkea-aste 28,9 / 16,0 %.
+  - Ero Suomen haitaksi on matalasti koulutetuilla +5,3 ja korkeasti koulutetuilla +12,9 %-yks.;
+    erotus −7,5.
+- **H50 T2 ajoitus: tukee.** Reaaliansion vuosimuutos työttömyysprosenttia kohden: Suomi +0,17
+  (keskivirhe 0,12), Tanska −0,31 (0,13); erotus +0,48.
+- **H50 tila:** ristiriitainen.
+- **H50 kuvaileva:** matalapalkkaisten osuus palkansaajista (GE10): Suomi 5,0 % ja Tanska 8,7 %
+  (2018); 2022 6,5 / 9,7 %.
+- **H51:** ei testattu (aineisto ei saatavilla). Tila: oletus.
+- **H52 T1 täsmällisyys: tukee.** Kuljetuspalvelujen hintataso suhteessa kulutuksen hintatasoon
+  2010–2019: Suomi 1,05 ja Tanska 0,92; suhde 1,15.
+  - Absoluuttiset hintatasot (EU27 = 100) olivat lähes samat: kuljetuspalvelut Suomi 132,6 ja
+    Tanska 131,6.
+  - Ero syntyy siitä, että Tanskan muu kulutus on kalliimpaa (143,6 vs. 126,5).
+- **H52 tila:** ehdokas.
+- **H52 kuvaileva, työmatka-aika 2019** (osuus työllisistä):
+  - vähintään 60 min: Tanska 8,0 % ja Suomi 5,0 %
+  - vähintään 30 min: 35,4 / 30,7 %
+  - 1–14 min: 25,2 / 29,5 %.
+- **Tulkinta:**
+  - Suomen palkat joustavat heikommin kuin Tanskan, ja matalapalkkaisia töitä on vähemmän. Haitta ei
+    kuitenkaan kohdistu niihin, joihin vähimmäispalkkojen pitäisi osua: Suomen pitkäaikaistyöttömyyden
+    ero Tanskaan on suurin korkeasti koulutetuilla. Palkkajäykkyys ei siis selitä, ketkä jäävät
+    työttömiksi.
+  - Joukkoliikenne on Suomessa suhteessa muuhun kulutukseen kalliimpaa, ja tanskalaiset kulkevat
+    pidempiä työmatkoja. Liikenteen vaikutus rajautuu kuitenkin sijainnin epäsuhtaan, joka H49:n
+    mukaan koski 14 % työttömistä.
+  - Sivuhavainto: korkeasti koulutettujen pitkäaikaistyöttömyys on Suomessa lähes kaksinkertainen
+    Tanskaan nähden. Tätä ei ole kirjattu hypoteesiksi.

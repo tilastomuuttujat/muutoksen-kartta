@@ -3939,6 +3939,61 @@ def h49():
     return {"tests": tests, "predictions": []}
 
 
+def h50_52():
+    """H50–H52: palkanmuodostus, paikallinen sopiminen ja liikenne (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    G = "geo=FI&geo=DK"
+    # H50 T1: koulutusryhmittäinen pitkäaikaistyöttömyys 2021–2025
+    _, lt = eurostat_multi("lfst_r_lfu2ltu", f"{G}&sex=T&age=Y15-74&unit=PC_UNE&sinceTimePeriod=2021&untilTimePeriod=2025")
+    m = {(k[0], k[-1]): float(np.mean(list(v.values()))) for k, v in lt.items()}
+    edu = {e: {c: round(m[(e, c)], 1) for c in ("FI", "DK")} for e in ("ED0-2", "ED3_4", "ED5-8", "TOTAL")}
+    gl, gh = m[("ED0-2", "FI")] - m[("ED0-2", "DK")], m[("ED5-8", "FI")] - m[("ED5-8", "DK")]
+    t1 = gl - gh
+    r1 = "tukee" if t1 >= 3 else "kumoaa" if t1 <= 0 else "ei-ratkea"
+    # H50 T2: palkkakäyrä 1996–2019
+    _, w = eurostat_multi("nama_10_lp_ulc", f"{G}&na_item=D1_SAL_PER&unit=NAC&sinceTimePeriod=1995&untilTimePeriod=2019")
+    _, hc = eurostat_multi("prc_hicp_aind", f"{G}&coicop=CP00&unit=INX_A_AVG&sinceTimePeriod=1995&untilTimePeriod=2019")
+    # une_rt_a (15–74) alkaa vasta 2009: käytetään lfsa_urgan, ja HICP alkaa 1996, joten jakso on 1997–2019 (kirjattu poikkeama).
+    _, un = eurostat_multi("lfsa_urgan", f"{G}&age=Y15-74&sex=T&citizen=TOTAL&unit=PC&sinceTimePeriod=1996&untilTimePeriod=2019")
+    W = {k[-1]: v for k, v in w.items()}; P = {k[-1]: v for k, v in hc.items()}; Un = {k[-1]: v for k, v in un.items()}
+    fit = {}
+    for c in ("FI", "DK"):
+        yrs = [y for y in range(1996, 2020) if all(y in d[c] and (y - 1) in d[c] for d in (W, P)) and y in Un[c]]
+        g = np.array([100 * ((W[c][y] / P[c][y]) / (W[c][y - 1] / P[c][y - 1]) - 1) for y in yrs]); u = np.array([Un[c][y] for y in yrs])
+        X = np.column_stack([np.ones(len(u)), u]); beta, res, *_ = np.linalg.lstsq(X, g, rcond=None)
+        e = g - X @ beta; se = float(np.sqrt((e @ e) / (len(u) - 2) / ((u - u.mean()) @ (u - u.mean()))))
+        fit[c] = {"b": round(float(beta[1]), 2), "se": round(se, 2), "n": len(yrs), "years": [yrs[0], yrs[-1]], "pts": [[y, round(float(uu), 1), round(float(gg), 2)] for y, uu, gg in zip(yrs, u, g)]}
+    bdu = float(fit["FI"]["b"]) - float(fit["DK"]["b"])
+    r2_ = "tukee" if bdu >= 0.3 else "kumoaa" if bdu <= 0 else "ei-ratkea"
+    _, lw = eurostat_multi("earn_ses_pub1s", f"{G}&sex=T&sizeclas=GE10&unit=PC")
+    lowp = {k[-1]: {y: v for y, v in sorted(vv.items())} for k, vv in lw.items()}
+    h50 = {"tests": [
+        {"id": "koulutus", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Pitkäaikaistyöttömien osuus työttömistä 2021–2025, Suomi / Tanska: matalasti koulutetut {edu['ED0-2']['FI']:.1f} / {edu['ED0-2']['DK']:.1f} %, korkeasti koulutetut {edu['ED5-8']['FI']:.1f} / {edu['ED5-8']['DK']:.1f} %. Ero Suomen haitaksi on matalasti koulutetuilla {gl:+.1f} ja korkeasti koulutetuilla {gh:+.1f} %-yks.; erotus {t1:+.1f} %-yks.",
+         "detail": {"edu": edu, "gapLow": round(gl, 1), "gapHigh": round(gh, 1), "diff": round(t1, 1), "lowPay": lowp}},
+        {"id": "palkkakayra", "design": "ajoitus", "result": r2_, "date": today,
+         "summary": f"Reaaliansion vuosimuutos työttömyysasteen funktiona {fit['FI']['years'][0]}–{fit['FI']['years'][1]}: Suomi {fit['FI']['b']:+.2f} (keskivirhe {fit['FI']['se']:.2f}), Tanska {fit['DK']['b']:+.2f} ({fit['DK']['se']:.2f}) %-yks. työttömyysprosenttia kohden; erotus {bdu:+.2f}.",
+         "detail": {"fit": fit, "diff": round(bdu, 2)}},
+    ], "predictions": []}
+    h51 = {"tests": [{"id": "sopimusjarjestelma", "design": "toisto", "result": "ei-testattu", "date": today,
+                      "summary": "Ei testattu: sopimusjärjestelmän mittarit (OECD/AIAS ICTWSS) eivät ole saatavilla, eikä yritystason aineistoa paikallisista sopimuksista ole avoimena."}], "predictions": []}
+    # H52: kuljetuspalvelujen suhteellinen hintataso
+    _, pl = eurostat_multi("prc_ppp_ind", f"{G}&na_item=PLI_EU27_2020&ppp_cat=A010703&ppp_cat=A01&sinceTimePeriod=2010&untilTimePeriod=2019")
+    PL = {(k[1], k[-1]): v for k, v in pl.items()}
+    rel = {c: float(np.mean([PL[("A010703", c)][y] / PL[("A01", c)][y] for y in range(2010, 2020)])) for c in ("FI", "DK")}
+    lvl = {c: {k: round(float(np.mean([PL[(k, c)][y] for y in range(2010, 2020)])), 1) for k in ("A010703", "A01")} for c in ("FI", "DK")}
+    ratio = rel["FI"] / rel["DK"]
+    r3 = "tukee" if ratio >= 1.05 else "kumoaa" if ratio <= 1.0 else "ei-ratkea"
+    _, cm = eurostat_multi("lfso_19plwk28", f"{G}&deg_urb=TOTAL&isced11=TOTAL&age=Y15-74&sex=T&unit=THS_PER")
+    C = {(k[2], k[-1]): v.get(2019) for k, v in cm.items()}
+    durs = sorted(set(k[0] for k in C))
+    h52 = {"tests": [{"id": "hinta", "design": "tasmallisyys", "result": r3, "date": today,
+                      "summary": f"Kuljetuspalvelujen hintataso suhteessa kulutuksen hintatasoon 2010–2019: Suomi {rel['FI']:.2f}, Tanska {rel['DK']:.2f}; Suomi / Tanska = {ratio:.2f}. Kuljetuspalvelut olivat Suomessa suhteessa {'halvempia' if ratio < 1 else 'kalliimpia'} kuin Tanskassa.",
+                      "detail": {"rel": {c: round(v, 3) for c, v in rel.items()}, "ratio": round(ratio, 3), "levels": lvl, "commute": {"durations": durs, "values": {f"{d}|{c}": C[(d, c)] for (d, c) in C}}}}],
+           "predictions": []}
+    return h50, h51, h52
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3991,6 +4046,7 @@ def main():
     out["hypotheses"]["h47"], out["hypotheses"]["h47b"] = h47(out["hypotheses"]["h46"])
     out["hypotheses"]["h48"] = h48()
     out["hypotheses"]["h49"] = h49()
+    out["hypotheses"]["h50"], out["hypotheses"]["h51"], out["hypotheses"]["h52"] = h50_52()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

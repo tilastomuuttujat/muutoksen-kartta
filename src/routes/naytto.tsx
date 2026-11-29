@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h50" && t.id === "koulutus" && <ContribBars highlight={[]}
+        rows={Object.entries((t.detail as unknown as { edu: Record<string, { FI: number; DK: number }> }).edu).filter(([e]) => e !== "TOTAL").map(([e, v]) => ({ id: e, label: { "ED0-2": "Perusaste", ED3_4: "Keskiaste", "ED5-8": "Korkea-aste" }[e] ?? e, fi: v.FI, se: v.DK, diff: Math.round((v.FI - v.DK) * 10) / 10 }))}
+        caption="pitkäaikaistyöttömien osuus työttömistä 2021–2025, Suomi − Tanska, %-yks." />}
+      {h.id === "h50" && t.id === "palkkakayra" && <WageCurve fit={(t.detail as unknown as { fit: Record<string, { b: number; pts: [number, number, number][] }> }).fit} />}
       {h.id === "h49" && t.id === "seutu-annos" && <SeutuDots rows={(t.detail as unknown as { rows: SeutuRow[] }).rows} />}
       {h.id === "h48" && t.id === "tihea-alue" && <DensityDots rows={(t.detail as unknown as { rows: DensRow[] }).rows} />}
       {h.id === "h47" && <ContribBars highlight={[]}
@@ -1180,6 +1184,34 @@ function Predictions({ list }: { list: Prediction[] }) {
         Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
         Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
+    </div>
+  );
+}
+
+function WageCurve({ fit }: { fit: Record<string, { b: number; pts: [number, number, number][] }> }) {
+  const W = 620, L = 46, R = 600, T = 12, B = 230, H = 270;
+  const x = (u: number) => L + ((u - 2) / (16 - 2)) * (R - L), y = (g: number) => B - ((g + 2) / (4 + 2)) * (B - T);
+  const nf2 = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const line = (c: string) => {
+    const p = fit[c]!.pts, mu = p.reduce((a, q) => a + q[1], 0) / p.length, mg = p.reduce((a, q) => a + q[2], 0) / p.length, b = fit[c]!.b;
+    const us = p.map((q) => q[1]), u0 = Math.min(...us), u1 = Math.max(...us);
+    return { x1: x(u0), y1: y(mg + b * (u0 - mu)), x2: x(u1), y2: y(mg + b * (u1 - mu)) };
+  };
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img" aria-label={`Palkkakäyrä: Suomi kulmakerroin ${nf2(fit["FI"]!.b)}, Tanska ${nf2(fit["DK"]!.b)}`}>
+        {[-2, 0, 2, 4].map((v) => <g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeOpacity={v === 0 ? 1 : 0.6} /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">{v > 0 ? "+" : v < 0 ? "−" : ""}{Math.abs(v)} %</text></g>)}
+        {[4, 8, 12, 16].map((u) => <text key={u} x={x(u)} y={B + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">{u} %</text>)}
+        {(["DK", "FI"] as const).map((c) => (
+          <g key={c}>
+            {fit[c]!.pts.map(([yr, u, g]) => <circle key={yr} cx={x(u)} cy={y(g)} r={3.5} fill={c === "FI" ? "var(--primary)" : "var(--foreground)"} fillOpacity={c === "FI" ? 0.8 : 0.35} />)}
+            <line {...line(c)} stroke={c === "FI" ? "var(--primary)" : "var(--foreground)"} strokeOpacity={c === "FI" ? 1 : 0.6} strokeWidth={2} />
+          </g>
+        ))}
+        <text x={x(15.8)} y={y(-1.2)} textAnchor="end" className="fill-foreground text-[10px] font-semibold">Suomi {nf2(fit["FI"]!.b)}</text>
+        <text x={x(15.8)} y={y(-1.7)} textAnchor="end" className="fill-muted-foreground text-[10px]">Tanska {nf2(fit["DK"]!.b)}</text>
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">työttömyysaste (vaaka) ja reaaliansion vuosimuutos palkansaajaa kohden (pysty), 1997–2019</text>
+      </svg>
     </div>
   );
 }

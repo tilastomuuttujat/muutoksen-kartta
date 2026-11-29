@@ -960,6 +960,23 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H50–H52 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h50.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["kumoaa", "tukee"]);
+    expect(a!.detail).toMatchObject({ edu: { "ED0-2": { FI: 17.9, DK: 12.6 }, "ED5-8": { FI: 28.9, DK: 16 }, TOTAL: { FI: 22.9, DK: 13.7 } }, gapLow: 5.3, gapHigh: 12.9, diff: -7.5 });
+    expect((a!.detail["lowPay"] as Record<string, Record<string, number>>)["FI"]!["2018"]).toBe(5.03);
+    expect((a!.detail["lowPay"] as Record<string, Record<string, number>>)["DK"]!["2018"]).toBe(8.69);
+    expect(b!.detail).toMatchObject({ fit: { FI: { b: 0.17, se: 0.12, n: 23, years: [1997, 2019] }, DK: { b: -0.31, se: 0.13 } }, diff: 0.48 });
+    expect(statusOfHypothesis(hypothesis("h50")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h51")!)).toBe("oletus");
+    const [c] = NAYTTO.hypotheses.h52.tests as unknown as { result: string; detail: { rel: Record<string, number>; ratio: number; levels: Record<string, Record<string, number>>; commute: { values: Record<string, number> } } }[];
+    expect(c!.result).toBe("tukee");
+    expect(c!.detail).toMatchObject({ rel: { FI: 1.05, DK: 0.916 }, ratio: 1.146, levels: { FI: { A010703: 132.6 }, DK: { A010703: 131.6 } } });
+    const v = c!.detail.commute.values, tot = (k: string) => v[`MN0|${k}`]! + v[`MN_GE1|${k}`]! + v[`NRP|${k}`]!;
+    expect(Math.round((100 * v["MN_GE60|DK"]!) / tot("DK"))).toBe(8);
+    expect(Math.round((100 * v["MN_GE60|FI"]!) / tot("FI"))).toBe(5);
+    expect(statusOfHypothesis(hypothesis("h52")!)).toBe("ehdokas");
+  });
   it("H49 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h49.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["ei-ratkea", "ei-ratkea"]);
