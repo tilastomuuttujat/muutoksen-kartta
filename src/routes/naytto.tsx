@@ -391,6 +391,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
         rows={[...(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows,
           ...Object.entries((t.detail as unknown as { transfers: Record<string, number> }).transfers).filter(([, v]) => Math.abs(v) >= 1).map(([k, v]) => ({ id: k, label: `  josta ${k}`, fi: 0, se: 0, diff: v }))]}
         caption="kymmenys I 2015 → 2024: kontribuutio tuloihin kulutusyksikköä kohden, % (TK 128c)" />}
+      {h.id === "h45b" && t.id === "toisto" && <ContribBars highlight={[]}
+        rows={(t.detail as unknown as { yearly: [number, number, number][] }).yearly.flatMap(([y, inf, dec]) => [{ id: `${y}i`, label: `${y} inflaatio ja viive`, fi: 0, se: 0, diff: inf }, { id: `${y}p`, label: `${y} päätökset ja kokoonpano`, fi: 0, se: 0, diff: dec }])}
+        caption="perusturvan varassa olevien reaalitulon muutos vuosittain osiin jaettuna, log-%-yks." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

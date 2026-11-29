@@ -3658,3 +3658,47 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     päätöksiä.
   - Viiveen yksinkertaistus: todellinen indeksi lasketaan edellisen vuoden kolmannen
     neljänneksen hinnoista.
+
+## H45 ja H45b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h45()`).
+- **Poikkeama kirjauksesta:** kuluttajahintaindeksi otettiin taulusta 11xt (KHI 2010 = 100), koska
+  11xc alkaa vasta 2015 ja viivemalli tarvitsee vuoden 2014. Sarja on sama indeksi eri
+  perusvuodella.
+- **H45 T1: kumoaa.** 2020 → 2024:
+  - Reaalitulo −11,3 log-%: inflaatio ja indeksiviive −1,2, päätökset ja kokoonpano −10,0.
+  - Inflaation osuus 11 %.
+- **H45 T2: ei ratkea.** 2015 → 2024: reaalitulo −5,9; inflaatio −1,8 (30 %), päätökset ja
+  kokoonpano −4,1.
+- **H45: oletus** (yksi heikko kumoava, yksi ratkaisematon).
+- **H45b T1: tukee** (89 %). **T2: tukee** (70 %).
+- **H45b: ehdokas.**
+- **Vuosittaiset osat** (log-%-yks.; inflaatio ja viive / päätökset ja kokoonpano):
+
+  | Vuosi | Inflaatio ja viive | Päätökset ja kokoonpano |
+  |---|---|---|
+  | 2016 | −0,6 | +0,7 |
+  | 2017 | −0,4 | +2,3 |
+  | 2018 | −0,4 | +0,2 |
+  | 2019 | +0,1 | −0,1 |
+  | 2020 | +0,6 | +2,9 |
+  | 2021 | −1,8 | −0,6 |
+  | 2022 | −4,8 | +0,8 |
+  | 2023 | +0,8 | −4,7 |
+  | 2024 | +4,5 | −5,5 |
+
+  Vuodet 2015 → 2020: reaalitulo +5,4, josta inflaatio −0,5 ja päätökset ja kokoonpano +5,9.
+- **Tulkinta:**
+  - Inflaatio painoi perusturvan varassa olevien ostovoimaa 2021–2022 (yhteensä noin −6,6).
+    Viiveellä tehdyt indeksitarkistukset palauttivat sen pääosin 2023–2024.
+  - Reaalitulojen lasku 2020–2024 ei siis jäänyt pysyväksi inflaation vuoksi. Se syntyi päätösten
+    ja kokoonpanon osasta, joka laski 2023–2024 yhteensä noin 10 log-%-yks.
+  - Vuoden 2024 osa (−5,5) sopii vuoden 2024 etuusleikkauksiin, kuten asumistuen ja
+    työttömyysturvan muutoksiin.
+  - Vuoden 2023 osa (−4,7) on vaikeampi tulkita, koska kansaneläkeindeksiä nostettiin silloin
+    poikkeuksellisen paljon. Se voi kertoa ryhmän kokoonpanon muutoksesta tai etuuksista, joita
+    indeksi ei kata. Tätä ei voitu erottaa.
+  - Indeksijäädytysten vuodet 2016–2019 eivät näy perusturvan varassa olevien keskituloissa
+    laskuna, koska päätösten osa oli niinä vuosina positiivinen. Kuva koskee kuitenkin ryhmän
+    keskiarvoa eikä yksittäisiä etuuksia.
+  - Varmempi erottelu vaatii Kelan etuuksien nimellistasot, joita ei saatu.

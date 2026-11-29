@@ -3700,6 +3700,46 @@ def h44(h43res):
     return h, hb
 
 
+def h45(h44res):
+    """H45 ja H45b: inflaatio vs. etuuspäätökset perusturvan varassa olevilla (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    L = math.log
+    _, t = px("khi/11xt.px", [("timeperiod_y", [str(y) for y in range(2013, 2025)]), ("indeksisarja_1_20160101", ["0_2010"]), ("contentscode", ["Pisteluku"])])
+    K = {int(k[0]): v for k, v in t.items()}
+    S = h44res["tests"][0]["detail"]["series"]
+    R = {y: v for y, v in S["perusturva"]}; M = {y: v for y, v in S["mediaani"]}
+    N = {y: R[y] * K[y] / K[2024] for y in R if y in K}
+    def dec(a, b):
+        B = {a: N[a]}
+        for y in range(a + 1, b + 1):
+            B[y] = B[y - 1] * K[y - 1] / K[y - 2]
+        real = L(N[b] / N[a]) - L(K[b] / K[a])
+        infl = L(B[b] / B[a]) - L(K[b] / K[a])
+        dec_ = L(N[b] / B[b]) - L(N[a] / B[a])
+        yearly = []
+        for y in range(a + 1, b + 1):
+            yearly.append([y, round((L(B[y] / B[y - 1]) - L(K[y] / K[y - 1])) * 100, 1), round((L(N[y] / N[y - 1]) - L(B[y] / B[y - 1])) * 100, 1)])
+        return {"real": real, "infl": infl, "dec": dec_, "yearly": yearly, "median": L(M[b] / M[a])}
+    D = {(a, b): dec(a, b) for a, b in ((2020, 2024), (2015, 2024), (2015, 2020))}
+    pp = lambda v: round(v * 100, 1)
+    def verdict(part, a, b):
+        d = D[(a, b)]
+        if d["real"] >= 0:
+            return "ei-ratkea", None
+        sh = d[part] / d["real"]
+        return ("tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"), sh
+    def test(part, a, b, tid, design, label):
+        res, sh = verdict(part, a, b); d = D[(a, b)]
+        return {"id": tid, "design": design, "result": res, "date": today,
+                "summary": f"{a} → {b}: perusturvan varassa olevien reaalitulo {pp(d['real']):+.1f} log-%; inflaatio ja indeksiviive {pp(d['infl']):+.1f}, päätökset ja kokoonpano {pp(d['dec']):+.1f}; {label} {round(sh * 100) if sh is not None else '–'} %. Koko väestön mediaani {pp(d['median']):+.1f}",
+                "detail": {"real": pp(d["real"]), "infl": pp(d["infl"]), "dec": pp(d["dec"]), "share": round(sh * 100, 1) if sh is not None else None, "median": pp(d["median"]), "yearly": d["yearly"]}}
+    h = {"tests": [test("infl", 2020, 2024, "inflaatio", "tasmallisyys", "inflaation osuus"), test("infl", 2015, 2024, "toisto", "toisto", "inflaation osuus")], "predictions": []}
+    hb = {"tests": [test("dec", 2020, 2024, "paatokset", "tasmallisyys", "päätösten osuus"), test("dec", 2015, 2024, "toisto", "toisto", "päätösten osuus")], "predictions": []}
+    h["tests"][0]["detail"]["y2015_2020"] = {k: pp(v) for k, v in D[(2015, 2020)].items() if k != "yearly"}
+    h["tests"][0]["detail"]["cpi"] = [[y, round(K[y], 2)] for y in range(2014, 2025)]
+    return h, hb
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3747,6 +3787,7 @@ def main():
     out["hypotheses"]["h42"], out["hypotheses"]["h42b"], out["hypotheses"]["h42c"] = h42()
     out["hypotheses"]["h43"], out["hypotheses"]["h43b"], out["hypotheses"]["h43c"] = h43()
     out["hypotheses"]["h44"], out["hypotheses"]["h44b"] = h44(out["hypotheses"]["h43"])
+    out["hypotheses"]["h45"], out["hypotheses"]["h45b"] = h45(out["hypotheses"]["h44"])
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

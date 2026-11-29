@@ -923,6 +923,19 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h44")!)).toBe("ehdokas");
     expect(statusOfHypothesis(hypothesis("h44b")!)).toBe("ehdokas");
   });
+  it("H45 and H45b numbers quoted in the register", () => {
+    type T = { result: string; detail: { real: number; infl: number; dec: number; share: number | null; median: number; yearly: [number, number, number][]; y2015_2020?: Record<string, number> } };
+    const [a1, a2] = NAYTTO.hypotheses.h45.tests as unknown as T[]; const [b1, b2] = NAYTTO.hypotheses.h45b.tests as unknown as T[];
+    expect([a1, a2, b1, b2].map((t) => t!.result)).toEqual(["kumoaa", "ei-ratkea", "tukee", "tukee"]);
+    expect([a1!.detail.real, a1!.detail.infl, a1!.detail.dec, a1!.detail.median]).toEqual([-11.3, -1.2, -10.0, -1.5]);
+    expect([a2!.detail.real, a2!.detail.infl, a2!.detail.dec, a2!.detail.median]).toEqual([-5.9, -1.8, -4.1, 3.6]);
+    expect([a1!.detail.share, a2!.detail.share, b1!.detail.share, b2!.detail.share].map((v) => Math.round(v!))).toEqual([11, 30, 89, 70]);
+    expect(a2!.detail.yearly).toEqual([[2016, -0.6, 0.7], [2017, -0.4, 2.3], [2018, -0.4, 0.2], [2019, 0.1, -0.1], [2020, 0.6, 2.9], [2021, -1.8, -0.6], [2022, -4.8, 0.8], [2023, 0.8, -4.7], [2024, 4.5, -5.5]]);
+    expect(a1!.detail.y2015_2020).toMatchObject({ real: 5.4, infl: -0.5, dec: 5.9 });
+    expect(Math.round((-1.8 - 4.8) * 10) / 10).toBe(-6.6);
+    expect(statusOfHypothesis(hypothesis("h45")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h45b")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
