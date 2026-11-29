@@ -2353,3 +2353,70 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     sama tuotos osti enemmän kulutusta. Suomessa näin ei käynyt.
   - Tuottavuuden lasku voi itsekin seurata kysynnän heikkoutta. Identiteetti ei erota syytä ja
     seurausta.
+
+## H31. Tuottavuus laski, koska kapasiteettia oli vajaakäytössä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H30:lle: ilman elektroniikkaa ja paperia
+  Suomen arvonlisä työllistä kohden muuttui 2007–2015 −3,2 %, kun Ruotsissa se muuttui +5,4 %.
+- **Väite:** tuottavuus laski, koska kysyntä oli heikkoa ja yritykset pitivät työvoimaa ja
+  kapasiteettia vajaakäytössä.
+- **Aineisto:** Eurostat ei_bsin_q_r2, teollisuuden kapasiteetin käyttöaste (BS-ICU-PC,
+  kausitasoitettu), neljännesvuodet.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | (keskiarvo 2012Q1–2015Q4 − keskiarvo 2000Q1–2007Q4), Suomi miinus Ruotsi | Tukee: ≤ −3 %-yks. Kumoaa: ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** käyttöaste 2000–2024 molemmissa maissa.
+- **Jo tiedossa, ei testi:** H30:n kuvailevan osan mukaan Suomen tuottavuus ilman elektroniikkaa ja
+  paperia kasvoi 2015–2019 enemmän (noin +3 %) kuin Ruotsin (noin +1,5 %). Se sopii
+  vajaakäyttöön, mutta koska se nähtiin ennen kirjausta, sitä ei lasketa testiksi.
+
+## H31b. Tuottavuus laski, koska investoinnit jäivät jälkeen
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa.
+- **Väite:** tuottavuuserosta Ruotsiin pääosa johtui pääoman kasvusta työllistä kohden.
+- **Aineisto:**
+  - nama_10_nfa_st: kiinteä nettopääomakanta (N11N, CLV15_MNAC), koko talous miinus C17 ja C26.
+  - nama_10_a64 ja nama_10_a64_e: arvonlisä ja työlliset, koko talous miinus C17 ja C26.
+  - nama_10_gdp ja nama_10_a64: palkkaosuus.
+- **Menetelmä (kasvulaskenta):**
+  - Δln(Y/L) = α·Δln(K/L) + kokonaistuottavuus (jäännös).
+  - Y = arvonlisä ilman C17:ää ja C26:ta, kuten H26. L = työlliset ilman niitä. K = pääomakanta
+    ilman niitä.
+  - α = 1 − D1 / B1G koko taloudelle, alku- ja loppuvuoden keskiarvo, maittain.
+  - Pääoman osuus = α·Δln(K/L):n ero / Δln(Y/L):n ero (Suomi − Ruotsi).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Pääoman osuus tuottavuuserosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos tuottavuusero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H31c. Tuottavuus laski, koska työ siirtyi matalan tuottavuuden aloille
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys: toimialojen sisällä tuottavuus
+  ei heikentynyt, vaan työ siirtyi teollisuudesta palveluihin, joiden tuottavuuden taso on
+  matalampi.
+- **Aineisto:**
+  - nama_10_a10 ja nama_10_a10_e: arvonlisä (CLV15_MNAC) ja työlliset.
+  - Toimialat: A, B–E ilman C17:ää ja C26:ta, F, G–I, J, K, L, M–N, O–Q, R–U.
+  - B–E:n osuus saadaan vähentämällä C17 ja C26 (nama_10_a64 ja nama_10_a64_e).
+- **Menetelmä (shift-share):**
+  - Tuottavuus P = Σ Y_i / Σ L_i.
+  - ΔP = Σ s_i,0·ΔP_i (sisäinen) + Σ Δs_i·P_i,0 (siirtymä) + Σ Δs_i·ΔP_i (yhteisvaikutus).
+    Tässä s_i on alan työllisosuus.
+  - Osat suhteutetaan P_0:aan (%). Siirtymän osuus = (siirtymä + yhteisvaikutus):n ero /
+    ΔP-eron summa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Siirtymän osuus tuottavuuserosta 2007 → 2015 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+- **Kuvaileva:** sisäinen muutos toimialoittain (ΔP_i molemmissa maissa) ja työtunnit.
+- **Rajaus:**
+  - Ketjutetut volyymit eivät summaudu tarkasti, joten jäännös raportoidaan.
+  - Kiinteistöalan (L) tuottavuuteen sisältyy laskennallinen asuntojen vuokra. Ala on mukana,
+    mutta sen vaikutus näytetään erikseen.
+  - Kasvulaskennan α ei huomioi yrittäjien työtuloa, joten pääoman osuus voi olla yliarvioitu
+    molemmissa maissa samalla tavalla.
