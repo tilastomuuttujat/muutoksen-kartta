@@ -2983,3 +2983,62 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     testattu.
   - Lomautukset selittävät tuntien vaihtelun kriisin alussa, mutta eivät tuntien pitkää laskua.
   - Estimaatit ovat epätarkkoja (keskivirheet 0,08–0,14), joten erot ovat suuntia.
+
+## H38. Teollisuuden työtunnit vähenivät, koska osa-aikatyö yleistyi
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H37:lle: Suomen teollisuuden tunnit työllistä
+  kohden laskivat 1 587:stä (2011) 1 542:een (2019), eikä lasku seurannut lomautuksia.
+- **Aineisto** (teollisuus C, Suomi):
+  - nama_10_a64_e: tehdyt tunnit (THS_HW) ja työlliset (THS_PER), EMP_DC.
+  - Eurostat LFS:
+    - lfsa_ewhan2: todelliset viikkotunnit niillä, jotka olivat töissä viitekaudella.
+    - lfsa_ewhun2: tavanomaiset viikkotunnit.
+    - Molemmista kaikki työlliset (EMP), kokoaikaiset (FT) ja osa-aikaiset (PT), ikä 15+,
+      molemmat sukupuolet.
+  - lfsq_epgan2: osa-aikaisten osuus (PT / TOTAL), neljännesvuosien keskiarvo, ikä 15+.
+- **Hajotelma**, muutos alkuvuodesta loppuvuoteen:
+  - Δln(vuositunnit / työllinen) = Δln W + Δln A.
+    - A = todelliset viikkotunnit töissä olleilla.
+    - W = vuositunnit / A, eli työssä vietetyt viikot. W:n lasku tarkoittaa enemmän kokonaisia
+      poissaoloviikkoja: lomat, sairaudet, kokoaikaiset lomautukset ja perhevapaat.
+  - A = (1 − s)·A_FT + s·A_PT. ΔA jaetaan osiin:
+    - osa-aikaistuminen: Δs·(A_PT,0 − A_FT,0)
+    - kokoaikaisten tavanomaiset tunnit: (1 − s_0)·ΔU_FT
+    - kokoaikaisten osaviikon poissaolot ja ylityöt: (1 − s_0)·Δ(A_FT − U_FT)
+    - jäännös: osa-aikaisten tunnit ja yhteisvaikutus.
+  - Osat muunnetaan log-asteikolle kertomalla osuudella ΔA:sta ja Δln A:lla.
+- **Osuudet:** osan osuus Δln(vuositunnit / työllinen):sta.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Osa-aikaistumisen osuus 2011 → 2019 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos tunnit eivät laskeneet: ei ratkea |
+| T2 Toisto | Sama 2008 → 2015 | Kuten T1 |
+
+## H38b. Teollisuuden työtunnit vähenivät, koska kokonaisia poissaoloviikkoja tuli lisää
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys: lomat, sairauspoissaolot,
+  kokoaikaiset lomautukset ja perhevapaat.
+- **Aineisto ja hajotelma:** kuten H38; osa = Δln W.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Poissaoloviikkojen osuus 2011 → 2019 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2008 → 2015 | Kuten T1 |
+
+## H38c. Teollisuuden työtunnit vähenivät, koska kokoaikaisten sopimuksen mukainen työaika lyheni
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys.
+- **Aineisto ja hajotelma:** kuten H38; osa = kokoaikaisten tavanomaiset tunnit.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kokoaikaisten tavanomaisten tuntien osuus 2011 → 2019 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2008 → 2015 | Kuten T1 |
+
+- **Kuvaileva:**
+  - Sama hajotelma Tanskalle ja Ruotsille.
+  - Osaviikon poissaolojen ja ylitöiden osa sekä jäännös.
+- **Rajaus:**
+  - Kansantalouden tilinpidon tunnit perustuvat Suomessa osin samaan työvoimatutkimukseen, joten
+    W on johdettu suure eikä itsenäinen mittaus.
+  - Hajotelma kertoo, missä muodossa tunnit vähenivät, ei miksi.
