@@ -303,6 +303,19 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {(h.id === "h30" || h.id === "h30b" || h.id === "h30c") && <ContribBars highlight={[{ h30: "tuottavuus", h30b: "palkkaosuus", h30c: "hintakiila" }[h.id]!]}
         rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
         caption="reaalipalkan (palkansaajaa kohden) kasvuero Ruotsiin osiin jaettuna, log-%-yks." />}
+      {h.id === "h31" && <LinesChart from={2000} to={2024} event={2008} eventLabel="finanssikriisi" marks={[2012, 2015]} min={60}
+        lines={Object.entries((t.detail as unknown as { yearly: Record<string, [number, number][]> }).yearly).map(([c, s]) => ({ label: c === "FI" ? "Suomi" : "Ruotsi", s, main: c === "FI" }))}
+        caption="Teollisuuden kapasiteetin käyttöaste, % (Eurostat ei_bsin_q_r2, vuosikeskiarvo neljännesvuosista). Testi vertaa vuosia 2012–2015 vuosiin 2000–2007." />}
+      {h.id === "h31b" && <ContribBars highlight={["deep"]} rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
+        caption="tuottavuuden kasvuero Ruotsiin (ilman elektroniikkaa ja paperia), log-%-yks." />}
+      {h.id === "h31c" && <ContribBars highlight={["shift"]}
+        rows={(() => {
+          const d = t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[]; byInd: Record<string, Record<string, { within: number }>> };
+          const L: Record<string, string> = { A: "Alkutuotanto", "B-E": "Muu teollisuus ja energia", F: "Rakentaminen", "G-I": "Kauppa, kuljetus, majoitus", J: "Informaatio", K: "Rahoitus", L: "Kiinteistöt", M_N: "Asiantuntija- ja hallintopalvelut", "O-Q": "Julkinen hallinto, koulutus, terveys", "R-U": "Muut palvelut" };
+          const within = Object.keys(L).map((k) => ({ id: k, label: `${L[k]} (sisäinen)`, fi: 0, se: 0, diff: Math.round((d.byInd["FI"]![k]!.within - d.byInd["SE"]![k]!.within) * 10) / 10 }));
+          return [...within, d.rows.find((r) => r.id === "shift")!].sort((a, b) => a.diff - b.diff);
+        })()}
+        caption="tuottavuuden kasvuero Ruotsiin: toimialojen sisäinen muutos ja työn siirtyminen alojen välillä, %-yks." />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

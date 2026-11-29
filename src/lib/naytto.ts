@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h31: { tests: Test[]; predictions: Prediction[] }; h31b: { tests: Test[]; predictions: Prediction[] }; h31c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -788,6 +788,45 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "Hintakiila selittää noin 40 % reaalipalkan erosta (42 % vuoteen 2015 ja 36 % vuoteen 2019), eli kirjattu raja jäi saavuttamatta. Ero ei johtunut niinkään Suomen kuluttajahinnoista kuin Ruotsista: siellä BKT:n hinnat nousivat 3,7 % kulutushintoja nopeammin, joten sama tuotos osti enemmän kulutusta. Vaihtosuhde heikkeni Suomessa hieman (−0,8 %) ja parani Ruotsissa (+1,5 %).",
     next: "Mikä nosti Ruotsin BKT-hintoja suhteessa kulutushintoihin: vientihinnat, investointihinnat vai julkisen sektorin hinnat?",
+  },
+  {
+    id: "h31",
+    title: "Tuottavuus laski, koska kapasiteettia oli vajaakäytössä",
+    claim: "Tuottavuus laski Nokian ja paperin ulkopuolella, koska kysyntä oli heikkoa ja yritykset pitivät työvoimaa ja kapasiteettia vajaakäytössä.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Tuottavuuden elpyminen 2015–2019 oli jo nähty H30:ssä, joten sitä ei laskettu testiksi.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h31.tests,
+    predictions: [],
+    reading:
+      "Ei ratkea. Teollisuuden kapasiteetin käyttöaste laski 2012–2015 molemmissa maissa: Suomessa 5,6 ja Ruotsissa 4,4 prosenttiyksikköä vuosien 2000–2007 tasosta. Ero oli pienempi kuin kirjattu raja. Vajaakäyttö sopii osaan tuottavuuden laskusta, koska tuottavuus elpyi, kun käyttöaste nousi 2016–2019, mutta se ei yksin selitä eroa Ruotsiin. Vuonna 2024 Suomen käyttöaste oli taas selvästi Ruotsia matalampi.",
+    next: "Palvelualoilla käyttöastetta ei mitata. Kokeile palvelujen luottamusindikaattoria tai työtunteja henkeä kohden toimialoittain.",
+  },
+  {
+    id: "h31b",
+    title: "Tuottavuus laski, koska investoinnit jäivät jälkeen",
+    claim: "Tuottavuuserosta Ruotsiin pääosa (Nokia ja paperi pois lukien) johtui pääoman kasvusta työllistä kohden.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Kasvulaskenta: pääoman syveneminen ja kokonaistuottavuus.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h31b.tests,
+    predictions: [],
+    reading:
+      "Kumottu. Pääomaa työllistä kohden kertyi 2007–2015 Suomessa lähes yhtä paljon kuin Ruotsissa (+11 % molemmissa). Pääoma selittää vain 5–8 % tuottavuuserosta. Loput on kokonaistuottavuutta: samalla työllä ja pääomalla saatiin Suomessa vähemmän tuotosta.",
+    next: "Kokonaistuottavuus on jäännös. Mitä siihen kuuluu: vajaakäyttö, tuotteiden hinnat ja laatu, vai innovaatioiden ja yritysdynamiikan hidastuminen?",
+  },
+  {
+    id: "h31c",
+    title: "Tuottavuus laski, koska työ siirtyi matalan tuottavuuden aloille",
+    claim: "Toimialojen sisällä tuottavuus ei heikentynyt, vaan työ siirtyi teollisuudesta palveluihin, joiden tuottavuuden taso on matalampi.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Shift-share, 10 toimialaa ilman elektroniikkaa ja paperia.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h31c.tests,
+    predictions: [],
+    reading:
+      "Kumottu. Työn siirtyminen alojen välillä ei selitä eroa lainkaan (−13 % ja −3 %). Lasku tapahtui toimialojen sisällä, ja se on laaja: muu teollisuus, kauppa ja kuljetus, julkiset palvelut, informaatio, asiantuntijapalvelut ja rahoitus jäivät kaikki Ruotsista. Julkisen sektorin tuotos mitataan osin panoksilla, joten sen osuus on epävarma.",
+    next: "Miksi tuottavuus heikkeni lähes kaikilla aloilla samaan aikaan? Yhteinen tekijä voi olla kysyntä tai jokin koko taloutta koskeva muutos.",
   },
   {
     id: "h2",

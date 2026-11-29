@@ -2750,6 +2750,103 @@ def h30():
     return h, hb, hc
 
 
+def h31():
+    """H31–H31c: miksi tuottavuus laski Nokian ja paperin ulkopuolella (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    pc = lambda v: round((math.exp(v) - 1) * 100, 1)
+    # ——— H31: kapasiteetin käyttöaste ———
+    url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsin_q_r2?geo=FI&geo=SE&indic=BS-ICU-PC&s_adj=SA&format=JSON&lang=en"
+    d = json.load(urllib.request.urlopen(url, timeout=120))
+    geo = {v: k for k, v in d["dimension"]["geo"]["category"]["index"].items()}
+    tim = {v: k for k, v in d["dimension"]["time"]["category"]["index"].items()}
+    nt = len(tim)
+    cu = {}
+    for pos, v in d["value"].items():
+        p_ = int(pos); cu.setdefault(geo[p_ // nt], {})[tim[p_ % nt]] = float(v)
+    avg = lambda g, y0, y1: float(np.mean([v for q, v in cu[g].items() if y0 <= int(q[:4]) <= y1]))
+    drop = {g: avg(g, 2012, 2015) - avg(g, 2000, 2007) for g in ("FI", "SE")}
+    gap = drop["FI"] - drop["SE"]
+    r1 = "tukee" if gap <= -3 else "kumoaa" if gap >= 0 else "ei-ratkea"
+    yearly = {g: sorted((y, round(float(np.mean([v for q, v in cu[g].items() if int(q[:4]) == y])), 1)) for y in sorted({int(q[:4]) for q in cu[g]}) if 2000 <= y <= 2024 and sum(1 for q in cu[g] if int(q[:4]) == y) == 4) for g in ("FI", "SE")}
+    h = {"tests": [{"id": "kayttoaste", "design": "tasmallisyys", "result": r1, "date": today,
+                    "summary": f"Teollisuuden kapasiteetin käyttöaste, keskiarvo 2012–2015 miinus 2000–2007: Suomi {drop['FI']:+.1f} %-yks. ({avg('FI', 2000, 2007):.1f} → {avg('FI', 2012, 2015):.1f} %), Ruotsi {drop['SE']:+.1f} ({avg('SE', 2000, 2007):.1f} → {avg('SE', 2012, 2015):.1f} %); ero {gap:+.1f}",
+                    "detail": {"fi": round(drop["FI"], 1), "se": round(drop["SE"], 1), "gap": round(gap, 1), "yearly": yearly,
+                               "levels": {g: [round(avg(g, 2000, 2007), 1), round(avg(g, 2012, 2015), 1)] for g in ("FI", "SE")}}}], "predictions": []}
+    # ——— yhteiset: arvonlisä, työlliset ja pääoma ilman C17:ää ja C26:ta ———
+    _, v64 = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, c64 = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=B1G&unit=CP_MNAC&sinceTimePeriod=2007")
+    _, e64 = eurostat_multi("nama_10_a64_e", "geo=FI&geo=SE&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    _, kst = eurostat_multi("nama_10_nfa_st", "geo=FI&geo=SE&asset10=N11N&unit=CLV15_MNAC&nace_r2=TOTAL&nace_r2=C26&nace_r2=C17&sinceTimePeriod=2007")
+    _, d1 = eurostat_multi("nama_10_gdp", "geo=FI&geo=SE&na_item=D1&unit=CP_MNAC&sinceTimePeriod=2007")
+    gg = lambda dd, g, i: next(v for k, v in dd.items() if g in k and i in k)
+    D1 = {k[-1]: v for k, v in d1.items()}
+    def rest_growth(g, end):
+        T07 = gg(c64, g, "TOTAL")[2007]
+        sh = {i: gg(c64, g, i)[2007] / T07 for i in ("C26", "C17")}
+        gr = {i: gg(v64, g, i)[end] / gg(v64, g, i)[2007] - 1 for i in sh}
+        G = gg(v64, g, "TOTAL")[end] / gg(v64, g, "TOTAL")[2007] - 1
+        return (G - sum(sh[i] * gr[i] for i in sh)) / (1 - sum(sh.values()))
+    def rest(dd, g, y):
+        return gg(dd, g, "TOTAL")[y] - gg(dd, g, "C26")[y] - gg(dd, g, "C17")[y]
+    acc = {}
+    for end in (2015, 2019):
+        acc[end] = {}
+        for g in ("FI", "SE"):
+            dY = math.log(1 + rest_growth(g, end)); dL = math.log(rest(e64, g, end) / rest(e64, g, 2007)); dK = math.log(rest(kst, g, end) / rest(kst, g, 2007))
+            alpha = 1 - float(np.mean([D1[g][y] / gg(c64, g, "TOTAL")[y] for y in (2007, end)]))
+            acc[end][g] = {"dP": dY - dL, "deep": alpha * (dK - dL), "tfp": dY - dL - alpha * (dK - dL), "alpha": alpha, "kl": dK - dL}
+    def t_cap(end, tid, design):
+        a, b = acc[end]["FI"], acc[end]["SE"]
+        gP, gD = a["dP"] - b["dP"], a["deep"] - b["deep"]
+        sh = gD / gP if gP < 0 else None
+        out = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        rows = [{"id": "deep", "label": "Pääoma työllistä kohden", "fi": round(a["deep"] * 100, 1), "se": round(b["deep"] * 100, 1), "diff": round(gD * 100, 1)},
+                {"id": "tfp", "label": "Kokonaistuottavuus", "fi": round(a["tfp"] * 100, 1), "se": round(b["tfp"] * 100, 1), "diff": round((a["tfp"] - b["tfp"]) * 100, 1)}]
+        return {"id": tid, "design": design, "result": out, "date": today,
+                "summary": f"2007 → {end}, ilman elektroniikkaa ja paperia: tuottavuus Suomi {pc(a['dP']):+.1f} %, Ruotsi {pc(b['dP']):+.1f} % (ero {gP * 100:+.1f} log-%-yks.); pääoma työllistä kohden Suomi {pc(a['kl']):+.1f} %, Ruotsi {pc(b['kl']):+.1f} %; pääoman osuus erosta {round(sh * 100) if sh is not None else '–'} %, kokonaistuottavuuden {round((1 - sh) * 100) if sh is not None else '–'} %",
+                "detail": {"gapP": round(gP * 100, 1), "capShare": round(sh * 100, 1) if sh is not None else None, "rows": rows,
+                           "fi": {k: round(v * 100, 2) for k, v in a.items()}, "se": {k: round(v * 100, 2) for k, v in b.items()}}}
+    hb = {"tests": [t_cap(2015, "paaoma", "tasmallisyys"), t_cap(2019, "toisto", "toisto")], "predictions": []}
+    # ——— H31c: shift-share ———
+    SEC = ["A", "B-E", "F", "G-I", "J", "K", "L", "M_N", "O-Q", "R-U"]
+    q = "&".join(f"nace_r2={x}" for x in SEC)
+    _, v10 = eurostat_multi("nama_10_a10", f"geo=FI&geo=SE&{q}&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, e10 = eurostat_multi("nama_10_a10_e", f"geo=FI&geo=SE&{q}&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    def secs(g, y):
+        out = {}
+        for i in SEC:
+            Y, L = gg(v10, g, i)[y], gg(e10, g, i)[y]
+            if i == "B-E":
+                Y -= gg(v64, g, "C26")[y] + gg(v64, g, "C17")[y]; L -= gg(e64, g, "C26")[y] + gg(e64, g, "C17")[y]
+            out[i] = (Y, L)
+        return out
+    def shift(g, end):
+        a, b = secs(g, 2007), secs(g, end)
+        L0, L1 = sum(x[1] for x in a.values()), sum(x[1] for x in b.values())
+        P0 = sum(x[0] for x in a.values()) / L0; P1 = sum(x[0] for x in b.values()) / L1
+        p0 = {i: a[i][0] / a[i][1] for i in SEC}; p1 = {i: b[i][0] / b[i][1] for i in SEC}
+        s0 = {i: a[i][1] / L0 for i in SEC}; s1 = {i: b[i][1] / L1 for i in SEC}
+        within = sum(s0[i] * (p1[i] - p0[i]) for i in SEC) / P0
+        between = sum((s1[i] - s0[i]) * p0[i] for i in SEC) / P0
+        inter = sum((s1[i] - s0[i]) * (p1[i] - p0[i]) for i in SEC) / P0
+        byind = {i: {"dp": round((p1[i] / p0[i] - 1) * 100, 1), "within": round(s0[i] * (p1[i] - p0[i]) / P0 * 100, 2), "between": round((s1[i] - s0[i]) * p0[i] / P0 * 100, 2)} for i in SEC}
+        return {"total": P1 / P0 - 1, "within": within, "between": between, "inter": inter, "byind": byind}
+    def t_shift(end, tid, design):
+        a, b = shift("FI", end), shift("SE", end)
+        gT = a["total"] - b["total"]; gS = (a["between"] + a["inter"]) - (b["between"] + b["inter"]); gW = a["within"] - b["within"]
+        sh = gS / gT if gT < 0 else None
+        out = "ei-ratkea" if sh is None else "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+        pp = lambda v: round(v * 100, 1)
+        rows = [{"id": "within", "label": "Toimialojen sisäinen muutos", "fi": pp(a["within"]), "se": pp(b["within"]), "diff": pp(gW)},
+                {"id": "shift", "label": "Työn siirtyminen alojen välillä", "fi": pp(a["between"] + a["inter"]), "se": pp(b["between"] + b["inter"]), "diff": pp(gS)}]
+        return {"id": tid, "design": design, "result": out, "date": today,
+                "summary": f"2007 → {end}, 10 toimialaa ilman elektroniikkaa ja paperia: tuottavuus Suomi {pp(a['total']):+.1f} %, Ruotsi {pp(b['total']):+.1f} %; ero {pp(gT):+.1f} %-yks., siitä toimialojen sisäinen {pp(gW):+.1f} ja siirtymä {pp(gS):+.1f} ({round(sh * 100) if sh is not None else '–'} %)",
+                "detail": {"gap": pp(gT), "shiftShare": round(sh * 100, 1) if sh is not None else None, "rows": rows,
+                           "byInd": {"FI": a["byind"], "SE": b["byind"]}}}
+    hc = {"tests": [t_shift(2015, "siirtyma", "tasmallisyys"), t_shift(2019, "toisto", "toisto")], "predictions": []}
+    return h, hb, hc
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2783,6 +2880,7 @@ def main():
     out["hypotheses"]["h28"], out["hypotheses"]["h28b"] = h28()
     out["hypotheses"]["h29"], out["hypotheses"]["h29b"], out["hypotheses"]["h29c"] = h29()
     out["hypotheses"]["h30"], out["hypotheses"]["h30b"], out["hypotheses"]["h30c"] = h30()
+    out["hypotheses"]["h31"], out["hypotheses"]["h31b"], out["hypotheses"]["h31c"] = h31()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

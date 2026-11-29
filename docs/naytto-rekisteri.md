@@ -2420,3 +2420,54 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     mutta sen vaikutus näytetään erikseen.
   - Kasvulaskennan α ei huomioi yrittäjien työtuloa, joten pääoman osuus voi olla yliarvioitu
     molemmissa maissa samalla tavalla.
+
+## H31, H31b ja H31c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h31()`).
+- **H31 T1: ei ratkea.** Teollisuuden kapasiteetin käyttöaste:
+  - Suomi 84,4 % (2000–2007) → 78,8 % (2012–2015), muutos −5,6 %-yks.
+  - Ruotsi 85,3 % → 81,0 %, muutos −4,4.
+  - Ero −1,2 %-yks.; raja oli −3. Vajaakäyttöä oli molemmissa maissa, Suomessa hieman enemmän.
+  - Kuvaileva: 2016–2019 Suomen käyttöaste nousi 82–84 prosenttiin ja Ruotsin 85–88 prosenttiin.
+    Vuonna 2024 Suomessa se oli 74,6 % ja Ruotsissa 83,2 %.
+  - **Tila:** oletus.
+- **H31b T1 ja T2: kumoaa.** Kasvulaskenta ilman elektroniikkaa ja paperia:
+
+  | | Suomi 2007 → 2015 | Ruotsi 2007 → 2015 |
+  |---|---|---|
+  | Tuottavuus (Δln, %) | −3,2 | +5,2 |
+  | Pääoma työllistä kohden (Δln, %) | +10,5 | +11,0 |
+  | α | 0,46 | 0,48 |
+  | Pääoman syveneminen (α·Δln K/L) | +4,8 | +5,2 |
+  | Kokonaistuottavuus (jäännös) | −8,0 | 0,0 |
+
+  - Pääoman osuus tuottavuuserosta oli 5 % (2015) ja 8 % (2019). Kokonaistuottavuuden osuus oli
+    95 % ja 92 %.
+  - **Tila:** kumottu.
+- **H31c T1 ja T2: kumoaa.** Shift-share, 10 toimialaa ilman elektroniikkaa ja paperia:
+  - 2007 → 2015: tuottavuus Suomi −4,2 %, Ruotsi +4,5 %; ero −8,7 %-yks. Siitä toimialojen
+    sisäinen −9,8 ja siirtymä +1,1 (−13 %).
+  - 2007 → 2019: ero −7,2; sisäinen −7,4 ja siirtymä +0,2 (−3 %).
+  - **Tila:** kumottu.
+- **Kuvaileva:** toimialojen sisäisen muutoksen ero 2007 → 2015 (Suomi − Ruotsi, %-yks. koko
+  tuottavuudesta):
+  - muu teollisuus ja energia −2,9
+  - kauppa, kuljetus, majoitus −2,1
+  - julkinen hallinto, koulutus, terveys −1,6
+  - informaatio −1,6
+  - asiantuntija- ja hallintopalvelut −1,5
+  - rahoitus −1,2
+  - rakentaminen +0,6
+  - alkutuotanto +0,7.
+- **Tulkinta:**
+  - Tuottavuuden lasku ei johtunut investointien puutteesta: pääomaa työllistä kohden tuli
+    Suomessa lähes yhtä paljon kuin Ruotsissa.
+  - Se ei myöskään johtunut siitä, että työ siirtyi matalan tuottavuuden aloille.
+  - Lasku tapahtui toimialojen sisällä, ja se näkyy kokonaistuottavuutena eli samalla työllä ja
+    pääomalla saatiin vähemmän tuotosta. Ero on laaja: lähes kaikilla aloilla Suomi jäi Ruotsista.
+  - Vajaakäyttö sopii osaan tästä, koska käyttöaste oli Suomessa hieman Ruotsia matalampi ja
+    tuottavuus elpyi 2015–2019. Kirjattu raja jäi kuitenkin saavuttamatta.
+  - Julkisen sektorin (O–Q) tuotos mitataan osin panosten perusteella, joten sen tuottavuuden muutos
+    on epävarma.
+  - Kokonaistuottavuus on jäännös: se kertoo, mitä työ ja pääoma eivät selitä, ei sitä, mikä sen
+    aiheutti.

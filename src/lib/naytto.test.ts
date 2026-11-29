@@ -682,6 +682,31 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h30b")!)).toBe("kumottu");
     expect(statusOfHypothesis(hypothesis("h30c")!)).toBe("oletus");
   });
+  it("H31–H31c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    const c = H.h31.tests[0] as unknown as { result: string; detail: { fi: number; se: number; gap: number; levels: Record<string, number[]>; yearly: Record<string, [number, number][]> } };
+    expect(c.result).toBe("ei-ratkea");
+    expect([c.detail.fi, c.detail.se, c.detail.gap]).toEqual([-5.6, -4.4, -1.2]);
+    expect(c.detail.levels).toEqual({ FI: [84.4, 78.8], SE: [85.3, 81.0] });
+    const yr = (g: string, y: number) => c.detail.yearly[g]!.find((x) => x[0] === y)![1];
+    expect([yr("FI", 2024), yr("SE", 2024), yr("FI", 2018), yr("SE", 2018)]).toEqual([74.6, 83.2, 83.8, 87.8]);
+    type B = { result: string; detail: { gapP: number; capShare: number; fi: Record<string, number>; se: Record<string, number> } };
+    const [b1, b2] = H.h31b.tests as unknown as B[];
+    expect([b1!.result, b2!.result]).toEqual(["kumoaa", "kumoaa"]);
+    expect([Math.round(b1!.detail.capShare), Math.round(b2!.detail.capShare)]).toEqual([5, 8]);
+    expect([b1!.detail.fi["dP"], b1!.detail.se["dP"], b1!.detail.fi["kl"], b1!.detail.se["kl"], b1!.detail.fi["deep"], b1!.detail.se["deep"], b1!.detail.fi["tfp"]].map((v) => Math.round(v! * 10) / 10)).toEqual([-3.2, 5.2, 10.5, 11, 4.8, 5.2, -8]);
+    expect([b1!.detail.fi["alpha"], b1!.detail.se["alpha"]].map((v) => Math.round(v!) / 100)).toEqual([0.46, 0.48]);
+    type C = { result: string; detail: { gap: number; shiftShare: number; rows: { id: string; fi: number; se: number; diff: number }[]; byInd: Record<string, Record<string, { within: number }>> } };
+    const [s1, s2] = H.h31c.tests as unknown as C[];
+    expect([s1!.result, s2!.result]).toEqual(["kumoaa", "kumoaa"]);
+    expect([s1!.detail.gap, Math.round(s1!.detail.shiftShare), s2!.detail.gap, Math.round(s2!.detail.shiftShare)]).toEqual([-8.7, -13, -7.2, -3]);
+    expect(Object.fromEntries(s1!.detail.rows.map((r) => [r.id, r.diff]))).toEqual({ within: -9.8, shift: 1.1 });
+    const w = (k: string) => Math.round((s1!.detail.byInd["FI"]![k]!.within - s1!.detail.byInd["SE"]![k]!.within) * 10) / 10;
+    expect(["B-E", "G-I", "O-Q", "J", "M_N", "K", "F", "A"].map(w)).toEqual([-2.9, -2.1, -1.6, -1.6, -1.5, -1.2, 0.6, 0.7]);
+    expect(statusOfHypothesis(hypothesis("h31")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h31b")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h31c")!)).toBe("kumottu");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
