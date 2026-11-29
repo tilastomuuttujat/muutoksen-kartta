@@ -3967,3 +3967,58 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     huolimatta maan keskitasoa korkeampi.
   - Tämä yhdessä H48:n kanssa viittaa siihen, että Suomen ja Tanskan ero ei synny välimatkoista,
     vaan osaamisen, ammatin tai työvoimapolitiikan eroista. Niitä ei ole testattu.
+
+## H50. Suomen hitaampi työllistyminen johtuu jäykästä palkanmuodostuksesta
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H46–H49:lle. Käyttäjän ehdotus:
+  työmarkkinajärjestöjen joustamattomuus.
+- **Väite:** liittojen sopimat vähimmäispalkat (yleissitovuus) ja keskitetty palkanmuodostus
+  estävät palkkoja joustamasta. Siksi vähiten tuottavien työttömien työllistäminen ei kannata, ja
+  palkat reagoivat työttömyyteen heikosti.
+- **Avoimuus:** tarkistusten yhteydessä nähtiin naisten matalapalkkaisten osuudet
+  (earn_ses_pub1s) ja kuljetuksen hintatasot (A0107). Koulutusryhmittäisiä lukuja 2021–2025 ja
+  palkkakäyrää ei ole katsottu.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Pitkäaikaistyöttömien osuus työttömistä 2021–2025 (lfst_r_lfu2ltu, PC_UNE, koko maa): ero Suomi − Tanska matalasti koulutetuilla (ED0-2) miinus sama ero korkeasti koulutetuilla (ED5-8) | Tukee: ≥ 3 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Ajoitus | Palkkakäyrä 1996–2019: reaaliansio palkansaajaa kohden (nama_10_lp_ulc D1_SAL_PER, kansallinen valuutta, deflatoitu HICP:llä), vuosimuutos % työttömyysasteen (une_rt_a, 15–74) funktiona, maittain. Verrataan kulmakertoimia | Tukee: b_FI − b_DK ≥ 0,3 (Suomen palkat reagoivat heikommin). Kumoaa: b_FI ≤ b_DK. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Matalapalkkaisten osuus palkansaajista (earn_ses_pub1s, kaikki).
+  - Keskimääräinen tuntiansio ostovoimakorjattuna (earn_ses_pub2s).
+- **Rajaus:**
+  - Testit kertovat, sopiiko havainto jäykkyyteen. Ne eivät erottele yleissitovuutta, työttömyysturvaa
+    tai työvoimapalveluja, jotka voivat tuottaa saman kuvion.
+  - Kahden maan vertailussa mikä tahansa maiden ero voi selittää tuloksen.
+
+## H51. Suomen hitaampi työllistyminen johtuu paikallisen sopimisen vähäisyydestä
+
+- **Kirjattu:** 29.11.2026. Käyttäjän ehdotus.
+- **Väite:** kun palkoista ja työajoista ei voi sopia yrityksessä, yritys sopeutuu vähentämällä
+  väkeä tai jättämällä palkkaamatta, ja työttömät jäävät ulos.
+- **Ei testattu:** sopimusjärjestelmän mittarit (OECD/AIAS ICTWSS: neuvottelutaso, yleissitovuus,
+  avausehdot) eivät ole saatavilla tästä ympäristöstä (OECD:n palvelimet estetty).
+  Yritystason aineistoa paikallisista sopimuksista ei ole avoimena.
+- **Testattaisiin:** maapaneelissa (EU-maat 2000–2019) neuvottelujen keskittyneisyys ja avausehdot
+  vs. uudelleentyöllistyminen (lfsi_long_q), sekä Suomen vuoden 2016 kilpailukykysopimuksen ja
+  myöhempien paikallisen sopimisen muutosten ajoitus.
+
+## H52. Suomen hitaampi työllistyminen johtuu heikoista liikenneyhteyksistä ja kalliista joukkoliikenteestä
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Käyttäjän ehdotus.
+- **Väite:** työmatkat ovat Suomessa hankalampia ja kalliimpia, joten työtön ei ota vastaan työtä
+  kauempaa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kuljetuspalvelujen hintataso (prc_ppp_ind, A010703, EU27 = 100) suhteessa kotitalouksien kulutuksen hintatasoon (A01), keskiarvo 2010–2019; Suomi / Tanska | Tukee: suhde ≥ 1,05. Kumoaa: ≤ 1,00. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Työmatka-aika 2019 (lfso_19plwk28): osuus työllisistä, joiden matka kestää alle 15 min ja
+    vähintään 60 min.
+  - H49:n kohtaanto-indeksi rajaa vaikutusta: seutujen välinen epäsuhta koski 14 % työttömistä.
+- **Rajaus:**
+  - Kuljetuspalvelut sisältävät joukkoliikenteen lisäksi lento-, taksi- ja muut kuljetukset.
+  - Hintataso ei kerro yhteyksien sujuvuudesta (vuorovälit, matka-ajat). Sille ei ole maiden
+    kesken vertailukelpoista avointa aineistoa.
