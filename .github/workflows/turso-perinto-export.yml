@@ -1,0 +1,91 @@
+name: Export Perintöskanneri from Turso
+on:
+  push:
+    branches: [perinto-paivitys-20261129]
+    paths: [.github/workflows/turso-perinto-export.yml]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export published Finnish series
+        env:
+          TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request
+          path=pathlib.Path("src/data/perinto-turso.json")
+          data=json.loads(path.read_text())
+          token=os.environ["TURSO_TOKEN"]
+          
+          def query(sql):
+              url="https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              body={"requests":[{"type":"execute","stmt":{"sql":sql}},{"type":"close"}]}
+              req=urllib.request.Request(url,json.dumps(body).encode(),{"Authorization":"Bearer "+token,"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=90) as response:
+                  item=json.load(response)["results"][0]
+              if item["type"]!="ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[c.get("value") for c in row] for row in item["response"]["result"]["rows"]]
+          
+          predicate="""(s.series_key LIKE 'foodaid.fead.%' OR s.series_key LIKE 'foodaid.survey.%'
+          OR s.series_key LIKE 'eurostat.erkaantuminen.%' OR s.series_key LIKE 'gmd.2026_09.%'
+          OR s.series_key LIKE 'eurostat.demo_fordagec.%' OR s.series_key LIKE 'eurostat.ert_eff_ic_a.%'
+          OR s.series_key LIKE 'eurostat.nama_10_gdp.%' OR s.series_key LIKE 'eurostat.nama_10_a64.%'
+          OR s.series_key LIKE 'eurostat.nama_10_a64_e.%' OR s.series_key LIKE 'eurostat.nama_10_nfa_st.%'
+          OR s.series_key='eurostat.ei_bsin_q_r2.bs_icu_pc.sa.annual')"""
+          keys={x["key"] for x in data["series"]}
+          specs={}
+          for key,title,unit,year,value,url,note in query(f"""
+          SELECT s.series_key,s.title,s.unit,v.year,v.value,v.source_url,v.validation_note
+          FROM public__indicator_series s JOIN public__indicator_values v USING(series_key)
+          WHERE {predicate} AND s.published=1 AND v.is_published=1 AND v.group_key='FI'
+          AND v.value IS NOT NULL AND v.year BETWEEN 1850 AND 2025
+          ORDER BY s.series_key,v.year
+          """):
+              if key in keys:
+                  continue
+              if key.startswith("foodaid."):
+                  lane="Toimeentulo ja eriarvoisuus"
+              elif "demo_" in key:
+                  lane="Väestö ja perhe"
+              elif any(x in key for x in ("hlth_","demo_mlexpec")):
+                  lane="Terveys ja hoiva"
+              elif "edat_" in key:
+                  lane="Koulutus ja kulttuuri"
+              elif any(x in key for x in ("gov","ca_gdp")):
+                  lane="Julkinen talous"
+              elif any(x in key for x in ("ilc_lvho","rhpi")):
+                  lane="Asuminen ja alueet"
+              elif "ilc_" in key:
+                  lane="Toimeentulo ja eriarvoisuus"
+              elif any(x in key for x in ("lfsa","lfsi","unemp","une_ltu","nama_10_a64_e")):
+                  lane="Työ ja tuotanto"
+              else:
+                  lane="Talous ja rahoitus"
+              year=int(year)
+              entry=specs.setdefault(key,{"key":key,"title":title,"unit":unit,"lane":lane,
+                  "yearBasis":"calendar","group":"FI","from":year,"values":[],"sources":[],"note":note or ""})
+              entry["values"].extend([None]*(year-entry["from"]+1-len(entry["values"])))
+              entry["values"][year-entry["from"]]=float(value)
+              if url and url not in entry["sources"]:
+                  entry["sources"].append(url)
+              if note and ("osavuosi" in note or "loppuvuodesta" in note) and note!=entry["note"]:
+                  entry["note"]+=f" {year}: {note.rsplit('. ',1)[-1]}."
+          additions=[s for s in specs.values() if sum(v is not None for v in s["values"])>=2]
+          assert len(additions)>100 and any(s["key"]=="foodaid.fead.tonnes" for s in additions)
+          data["series"].extend(additions)
+          assert len({s["key"] for s in data["series"]})==len(data["series"])
+          data.setdefault("additionalExportRuns",[]).append(int(os.environ["GITHUB_RUN_ID"]))
+          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          print(f"Added {len(additions)} Finnish series, {sum(sum(v is not None for v in s['values']) for s in additions)} observations.")
+          PY
+      - name: Commit verified snapshot to staging branch
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/perinto-turso.json
+          git commit -m 'Päivitä Perintöskannerin Turso-ote'
+          git push
