@@ -1941,3 +1941,52 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Sopeutumisen järjestys sopii väitteeseen: Suomen kustannustaso nousi kriisissä, kun Ruotsin
     laski, ja kääntyi vasta kilpailukykysopimuksen vuosina. Vienti palasi sen jälkeen.
   - Järjestys ei kerro, kuinka paljon kasvua euro maksoi.
+
+## H27. Muun talouden kasvuero Ruotsiin syntyi muussa teollisuudessa
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H26:lle: Nokia ja paperi selittivät noin
+  viidenneksen Suomen kasvuerosta Ruotsiin. Missä loput syntyi?
+- **Väite:** muun talouden ero syntyi pääosin muussa teollisuudessa ja energiassa, eli vientialoilla,
+  joihin kustannustaso (H26e) ja vientikysyntä osuvat suoraan.
+- **Aineisto:** Eurostat nama_10_a10 ja nama_10_a64, bruttoarvonlisä (B1G), CLV15_MEUR ja CP_MEUR,
+  Suomi ja Ruotsi.
+- **Laskelma (kirjanpito):**
+  - Toimialan i kontribuutio maan kasvuun: k_i = s_i × g_i. Tässä s_i on alan osuus arvonlisästä
+    käyvin hinnoin 2007 ja g_i volyymin kasvu 2007 → loppuvuosi.
+  - Toimialat: A, B–E, F, G–I, J, K, L, M–N, O–Q ja R–U. B–E:stä erotetaan C17 ja C26, joten
+    "muu teollisuus ja energia" = k(B–E) − k(C17) − k(C26).
+  - Kontribuutioero: Δ_i = k_i(Suomi) − k_i(Ruotsi).
+  - Muun talouden ero = kaikkien Δ_i:n summa ilman C17:ää ja C26:ta.
+  - Jäännös (ketjutuksen summautumattomuus) = kokonaisero − kaikkien Δ_i:n summa. Se raportoidaan
+    erikseen.
+  - Ryhmän osuus = ryhmän Δ:iden summa / muun talouden ero.
+- **Ryhmät:**
+  - Muu teollisuus ja energia: B–E ilman C17:ää ja C26:ta.
+  - Kotimarkkina-alat: F, G–I, L, O–Q ja R–U.
+  - Muut palvelut: J, K ja M–N.
+  - Alkutuotanto: A.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Muun teollisuuden ja energian osuus muun talouden erosta 2007 → 2015 | Tukee: osuus ≥ 50 %. Kumoaa: osuus < 25 %. Muuten: ei ratkea. Jos muun talouden ero ≥ 0: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+## H27b. Muun talouden kasvuero syntyi kotimarkkina-aloilla
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys H27:lle: ero syntyi kotimaisesta
+  kysynnästä riippuvilla aloilla (rakentaminen, kauppa ja kuljetus, kiinteistöt, julkiset palvelut,
+  muut palvelut).
+- **Aineisto ja laskelma:** kuten H27; ryhmä = kotimarkkina-alat.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kotimarkkina-alojen osuus muun talouden erosta 2007 → 2015 | Tukee: osuus ≥ 50 %. Kumoaa: osuus < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Sama 2007 → 2019 | Kuten T1 |
+
+- **Kuvaileva:** kaikkien toimialojen Δ_i, osuudet ja kasvut molemmissa maissa.
+- **Rajaus:**
+  - Nokian tutkimus- ja ohjelmistotyö kuuluu ryhmään "muut palvelut" (J, M–N), joten osa sen
+    erosta voi olla Nokiaa.
+  - Kirjanpito kertoo, missä ero näkyy, ei miksi. Kotimarkkina-alojen heikkous voi olla
+    vientialojen iskun kerrannaisvaikutusta.
+  - H27 ja H27b voivat molemmat jäädä ilman tukea, jos ero jakautuu tasaisesti.
