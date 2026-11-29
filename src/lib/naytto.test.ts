@@ -764,6 +764,26 @@ describe("pilot results", () => {
     expect([v.length, ...v.slice(0, 3)]).toEqual([25, "CY", "EL", "FI"]);
     expect(statusOfHypothesis(hypothesis("h35")!)).toBe("ristiriita");
   });
+  it("H36–H36c numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    type D = { result: string; detail: Record<string, unknown> };
+    const [a1, a2] = H.h36.tests as unknown as D[]; const [b1, b2] = H.h36b.tests as unknown as D[]; const [c1] = H.h36c.tests as unknown as D[];
+    expect([a1!.result, a2!.result, b1!.result, b2!.result, c1!.result]).toEqual(["kumoaa", "kumoaa", "tukee", "tukee", "tukee"]);
+    expect(a1!.detail).toMatchObject({ gap: -22.7, within: -20.1, comp: -2.6, n: 11 });
+    expect(a2!.detail).toMatchObject({ gap: -33.7, within: -29.7, comp: -4.0 });
+    expect([a1!.detail["share"], a2!.detail["share"], b1!.detail["share"]]).toEqual([11.5, 12.0, 88.5]);
+    expect(b2!.detail).toMatchObject({ k: 10, n: 11 }); expect(Math.round((b2!.detail["p"] as number) * 1000) / 1000).toBe(0.006);
+    const tab = b2!.detail["table"] as { code: string; wFI: number; vFI: number; vDK: number; dyFI: number; dyDK: number; dlFI: number; dlDK: number; hoursFI: number; hoursDK: number }[];
+    expect(tab.filter((r) => r.vFI >= r.vDK).map((r) => r.code)).toEqual(["A02"]);
+    const w = tab.reduce((s, r) => s + r.wFI, 0); const avg = (k: "dyFI" | "dyDK" | "dlFI" | "dlDK" | "hoursFI" | "hoursDK") => Math.round((tab.reduce((s, r) => s + r.wFI * r[k], 0) / w) * 10) / 10;
+    expect([avg("dyFI"), avg("dyDK"), avg("dlFI"), avg("dlDK"), avg("hoursFI"), avg("hoursDK")]).toEqual([-24.6, -20.2, -17.4, -30.7, -4.2, 2.0]);
+    const c28 = tab.find((r) => r.code === "C28")!, c25 = tab.find((r) => r.code === "C25")!;
+    expect([c28.dyFI, c28.dyDK, c28.dlFI, c28.dlDK, c25.dyFI, c25.dyDK, c25.dlFI, c25.dlDK].map(Math.round)).toEqual([-16, -19, -10, -31, -39, -16, -16, -23]);
+    expect(c1!.detail).toMatchObject({ pgap: -17.7, lpart: -13.3, ypart: -4.4 }); expect(Math.round(c1!.detail["share"] as number)).toBe(75);
+    expect(statusOfHypothesis(hypothesis("h36")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h36b")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h36c")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

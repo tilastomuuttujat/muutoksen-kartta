@@ -343,6 +343,11 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
           .map(([k, v]) => ({ id: k, label: `${COUNTRY_FI[k] ?? k}${v.group === "vertailu" ? " (ei testissä)" : ""}`, fi: 0, se: 0, diff: (t.id === "ryhmat" ? v.price : v.value)! }))
           .sort((a, b) => a.diff - b.diff)}
         caption={`vientialat 2007 → 2015, ${t.id === "ryhmat" ? "suhteellinen hinta" : "arvon tuottavuus"}, log-%-yks.; korostettu = kelluva kurssi`} />}
+      {((h.id === "h36b" && t.id === "merkki") || h.id === "h36c") && <ContribBars highlight={[]}
+        rows={(NAYTTO.hypotheses.h36b.tests[1]!.detail as unknown as { table: { code: string; name: string; vFI: number; vDK: number; dlFI: number; dlDK: number }[] }).table
+          .map((r) => ({ id: r.code, label: r.name, fi: 0, se: 0, diff: h.id === "h36c" ? Math.round(-(r.dlFI - r.dlDK) * 10) / 10 : Math.round((r.vFI - r.vDK) * 10) / 10 }))
+          .sort((a, b) => a.diff - b.diff)}
+        caption={h.id === "h36c" ? "työllisyysosa 2007 → 2015, log-%-yks.; negatiivinen = Tanska vähensi työllisiä enemmän" : "vientialojen arvon tuottavuus 2007 → 2015, Suomi miinus Tanska, log-%-yks."} />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

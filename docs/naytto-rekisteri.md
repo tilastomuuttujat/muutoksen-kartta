@@ -2867,3 +2867,36 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Tanskan vientialat ovat pieniä. Muutama yritys voi heiluttaa alan lukuja.
   - Hajotelma ei kerro, miksi työllisyys tai tuotanto sopeutui eri tavoin.
+
+## H36, H36b ja H36c: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h36()`). Kaikki 11 alaa olivat saatavilla
+  molemmista maista.
+- **H36 T1 ja T2: kumoaa.** Vientialojen arvon tuottavuuden ero Suomi − Tanska:
+  - 2007 → 2015: −22,7 log-%-yks.; rakenne −2,6 (11 %) ja alojen sisäinen −20,1 (89 %).
+  - 2007 → 2019: −33,7; rakenne −4,0 (12 %) ja alojen sisäinen −29,7 (88 %).
+  - **Tila:** kumottu.
+- **H36b T1: tukee** (89 %). **T2: tukee.** Suomi jäi Tanskasta 10 alalla 11:stä (binomi-p =
+  0,006); ainoa poikkeus oli metsätalous (A02).
+  - **Tila:** ehdokas (molemmat asetelmat heikko tai keskitasoinen).
+- **H36c T1: tukee.** Volyymituottavuuden ero Suomen painoilla 2007 → 2015 oli −17,7 log-%-yks.
+  - Siitä työllisyyden erilainen sopeutuminen −13,3 (75 %) ja tuotannon määrä −4,4.
+  - **Tila:** ehdokas.
+- **Kuvaileva** (Suomen painoilla, 11 alaa, 2007 → 2015):
+  - Tuotos: Suomi −24,6, Tanska −20,2 log-%.
+  - Työlliset: Suomi −17,4, Tanska −30,7.
+  - Tunnit työllistä kohden: Suomi −4,2, Tanska +2,0.
+  - Suurimmat alat:
+    - Koneet (C28): tuotos Suomi −16, Tanska −19; työlliset −10 ja −31.
+    - Metallituotteet (C25): tuotos −39 ja −16; työlliset −16 ja −23.
+- **Tulkinta:**
+  - Ero ei johtunut alarakenteesta. Samoilla aloilla Suomen vientialojen arvon tuottavuus jäi
+    Tanskasta lähes kaikkialla.
+  - Tuotanto supistui molemmissa maissa suunnilleen yhtä paljon. Tanskassa työllisiä väheni
+    selvästi enemmän, ja tunnit työllistä kohden pysyivät ennallaan.
+  - Suomessa työllisiä väheni vähemmän ja työtunnit työllistä kohden vähenivät. Se sopii
+    lomautuksiin ja työvoiman pitämiseen, mutta sitä ei testattu suoraan.
+  - Suomen vientialojen tuottavuuden lasku oli siis pääosin sopeutumisen tapa: sama
+    tuotannon pudotus jaettiin useammalle työlliselle.
+  - Tämä ei kerro, kumpi tapa oli parempi työntekijöille tai taloudelle. Työllisyyden
+    säilyttäminen on myös hyöty, eikä kumpaakaan arvioida tässä.

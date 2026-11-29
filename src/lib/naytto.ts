@@ -76,7 +76,7 @@ export type Describe = {
 };
 type Data = {
   built: string;
-  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h31: { tests: Test[]; predictions: Prediction[] }; h31b: { tests: Test[]; predictions: Prediction[] }; h31c: { tests: Test[]; predictions: Prediction[] }; h32: { tests: Test[]; predictions: Prediction[] }; h33: { tests: Test[]; predictions: Prediction[] }; h33b: { tests: Test[]; predictions: Prediction[] }; h34: { tests: Test[]; predictions: Prediction[] }; h35: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
+  hypotheses: { h1: H1Data; h1g: { tests: Test[]; predictions: Prediction[]; describe: Describe }; h1f: { tests: Test[]; predictions: Prediction[] }; h1e: { tests: Test[]; predictions: Prediction[]; model: { a: number; b: number; sd: number; n: number } }; h2: { tests: Test[]; predictions: Prediction[] }; h3: { tests: Test[]; predictions: Prediction[] }; h4: { tests: Test[]; predictions: Prediction[] }; h5: { tests: Test[]; predictions: Prediction[] }; h7: { tests: Test[]; predictions: Prediction[] }; h8: { tests: Test[]; predictions: Prediction[] }; h9: { tests: Test[]; predictions: Prediction[] }; h10: { tests: Test[]; predictions: Prediction[]; extra: Record<string, unknown> }; h11: { tests: Test[]; predictions: Prediction[] }; h12: { tests: Test[]; predictions: Prediction[] }; h13: { tests: Test[]; predictions: Prediction[] }; h15: { tests: Test[]; predictions: Prediction[] }; h16: { tests: Test[]; predictions: Prediction[] }; h17: { tests: Test[]; predictions: Prediction[] }; h18: { tests: Test[]; predictions: Prediction[] }; h19: { tests: Test[]; predictions: Prediction[] }; h20: { tests: Test[]; predictions: Prediction[] }; h21: { tests: Test[]; predictions: Prediction[] }; h22: { tests: Test[]; predictions: Prediction[] }; h23: { tests: Test[]; predictions: Prediction[] }; h24: { tests: Test[]; predictions: Prediction[] }; h24b: { tests: Test[]; predictions: Prediction[] }; h24c: { tests: Test[]; predictions: Prediction[] }; h24d: { tests: Test[]; predictions: Prediction[] }; h24e: { tests: Test[]; predictions: Prediction[] }; h24f: { tests: Test[]; predictions: Prediction[] }; h25: { tests: Test[]; predictions: Prediction[] }; h25b: { tests: Test[]; predictions: Prediction[] }; h25c: { tests: Test[]; predictions: Prediction[] }; h25d: { tests: Test[]; predictions: Prediction[] }; h26: { tests: Test[]; predictions: Prediction[] }; h26b: { tests: Test[]; predictions: Prediction[] }; h26c: { tests: Test[]; predictions: Prediction[] }; h26d: { tests: Test[]; predictions: Prediction[] }; h26e: { tests: Test[]; predictions: Prediction[] }; h27: { tests: Test[]; predictions: Prediction[] }; h27b: { tests: Test[]; predictions: Prediction[] }; h28: { tests: Test[]; predictions: Prediction[] }; h28b: { tests: Test[]; predictions: Prediction[] }; h29: { tests: Test[]; predictions: Prediction[] }; h29b: { tests: Test[]; predictions: Prediction[] }; h29c: { tests: Test[]; predictions: Prediction[] }; h30: { tests: Test[]; predictions: Prediction[] }; h30b: { tests: Test[]; predictions: Prediction[] }; h30c: { tests: Test[]; predictions: Prediction[] }; h31: { tests: Test[]; predictions: Prediction[] }; h31b: { tests: Test[]; predictions: Prediction[] }; h31c: { tests: Test[]; predictions: Prediction[] }; h32: { tests: Test[]; predictions: Prediction[] }; h33: { tests: Test[]; predictions: Prediction[] }; h33b: { tests: Test[]; predictions: Prediction[] }; h34: { tests: Test[]; predictions: Prediction[] }; h35: { tests: Test[]; predictions: Prediction[] }; h36: { tests: Test[]; predictions: Prediction[] }; h36b: { tests: Test[]; predictions: Prediction[] }; h36c: { tests: Test[]; predictions: Prediction[] }; h14: { tests: Test[]; predictions: Prediction[]; extra: { dev1992_1999pct: number } }; h6: { tests: Test[]; predictions: Prediction[]; extra: Record<string, { dev: number; pct: number; percentile: number }> } };
 };
 export const NAYTTO = raw as unknown as Data;
 
@@ -892,6 +892,45 @@ export const HYPOTHESES: Hypothesis[] = [
     reading:
       "H34:n havainto ei yleistynyt. Kelluvan kurssin maissa vientialojen suhteelliset hinnat eivät kehittyneet paremmin vaan pikemminkin heikommin (mediaani −4,7 vs. −0,9). Ruotsin vientialojen hintojen nousu on siis Ruotsin oma piirre. Kelluvan kurssin maiden vientialojen arvon tuottavuus kasvoi kyllä selvästi enemmän (+30 vs. +7), mutta se syntyi volyymista nousevissa talouksissa (Puola, Romania, Unkari), kuten rajaukseen kirjattiin etukäteen. Suomen vientialojen arvon tuottavuus heikkeni kolmanneksi eniten 25 maasta; vain Kypros ja Kreikka jäivät heikommiksi. Tanska kulki samaa hintapolkua kuin Suomi, mutta sen vientialojen arvon tuottavuus kasvoi (+10).",
     next: "Miksi Suomen vientialojen volyymituottavuus heikkeni, kun Tanskassa samoilla aloilla ja samalla kurssijärjestelmällä näin ei käynyt? Vertaa Suomea ja Tanskaa toimialoittain.",
+  },
+  {
+    id: "h36",
+    title: "Suomen ja Tanskan vientialojen ero syntyi alarakenteesta",
+    claim: "Suomen vientialat painottuivat aloille, joilla kaikkialla meni huonosti; samojen alojen sisällä Suomi ei jäänyt Tanskasta.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. 11 vientialaa; ero jaettiin alojen sisäiseen osaan ja rakenteeseen. Kilpaileva selitys on H36b.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h36.tests,
+    predictions: [],
+    reading:
+      "Kumottu. Rakenne selittää vain 11–12 % erosta. Vientialojen arvon tuottavuuden ero Tanskaan oli 2007–2015 −22,7 ja vuoteen 2019 −33,7 log-%-yks., ja lähes kaikki siitä syntyi samojen alojen sisällä.",
+    next: "Katso H36b ja H36c: ero oli alojen sisäinen ja liittyi työvoiman sopeutumiseen.",
+  },
+  {
+    id: "h36b",
+    title: "Suomen ja Tanskan vientialojen ero syntyi samojen alojen sisällä",
+    claim: "Suomen ja Tanskan vientialojen arvon tuottavuuden ero syntyi pääosin samojen toimialojen sisällä.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa, kilpailevana selityksenä H36:lle; lisäksi merkkitesti alojen lukumäärästä.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h36b.tests,
+    predictions: [],
+    reading:
+      "Alojen sisäinen ero selittää 89 % erosta, ja Suomi jäi Tanskasta 10 alalla 11:stä; ainoa poikkeus oli metsätalous. Kyse ei ollut muutamasta huonosta alasta vaan yhteisestä piirteestä.",
+    next: "Mikä yhteinen piirre? H36c: työvoiman sopeutuminen.",
+  },
+  {
+    id: "h36c",
+    title: "Tanska sopeutui vähentämällä työvoimaa, Suomi pitämällä sen",
+    claim: "Volyymituottavuuden ero samoilla vientialoilla johtui pääosin työllisyyden erilaisesta sopeutumisesta (Tanskassa työpaikat vähenivät enemmän), ei tuotannon määrästä.",
+    registered: "2026-11-29",
+    preregistered: "Kirjattu ennen laskentaa. Volyymituottavuuden ero jaettiin tuotoksen ja työllisten osiin Suomen painoilla.",
+    map: { edge: "ei omaa yhteyttä kartassa", confidence: null },
+    tests: NAYTTO.hypotheses.h36c.tests,
+    predictions: [],
+    reading:
+      "Työllisyyden erilainen sopeutuminen selittää 75 % volyymituottavuuden erosta. Tuotanto supistui 2007–2015 molemmissa maissa suunnilleen yhtä paljon (Suomi −25, Tanska −20 log-%), mutta Tanskassa työllisiä väheni selvästi enemmän (−31 vs. −17). Suomessa tunnit työllistä kohden vähenivät (−4 vs. Tanskan +2), mikä sopii lomautuksiin ja työvoiman pitämiseen (ei testattu suoraan). Suomen vientialojen tuottavuuden lasku oli siis pääosin sopeutumisen tapa: sama tuotannon pudotus jaettiin useammalle työlliselle. Tämä ei kerro, kumpi tapa oli parempi; työllisyyden säilyttäminen on myös hyöty.",
+    next: "Miksi tapa erosi? Ehdokkaita ovat irtisanomissuoja ja lomautusjärjestelmä, työttömyysturva (Tanskan joustoturva) ja yritysten odotukset kysynnän palaamisesta.",
   },
   {
     id: "h2",

@@ -3173,6 +3173,75 @@ def h35():
     return {"tests": tests, "predictions": []}
 
 
+def h36():
+    """H36–H36c: Suomi vs. Tanska vientialoittain (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    IND = ["A02", "C13-C15", "C16", "C22", "C24", "C25", "C27", "C28", "C29", "C30", "H51"]
+    NAMES = {"A02": "Metsätalous", "C13-C15": "Tekstiili ja vaatteet", "C16": "Puutuotteet (sahat)", "C22": "Kumi ja muovi", "C24": "Metallien jalostus",
+             "C25": "Metallituotteet", "C27": "Sähkölaitteet", "C28": "Koneet ja laitteet", "C29": "Moottoriajoneuvot", "C30": "Muut kulkuneuvot", "H51": "Ilmaliikenne"}
+    q = "&".join(f"nace_r2={c}" for c in IND)
+    def get(ds, extra):
+        ids, t = eurostat_multi(ds, f"geo=FI&geo=DK&{q}&{extra}")
+        keys = [k for k in ids if k not in ("time", "freq")]
+        return {(k[keys.index("geo")], k[keys.index("nace_r2")]): v for k, v in t.items()}
+    V = get("nama_10_a64", "na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    C = get("nama_10_a64", "na_item=B1G&unit=CP_MNAC&sinceTimePeriod=2007")
+    E = get("nama_10_a64_e", "na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    try:
+        HW = get("nama_10_a64_e", "na_item=EMP_DC&unit=THS_HW&sinceTimePeriod=2007")
+    except Exception:
+        HW = {}
+    _, gd = eurostat_multi("nama_10_gdp", "geo=FI&geo=DK&na_item=B1GQ&unit=PD15_NAC&sinceTimePeriod=2007")
+    GD = {k[-1]: v for k, v in gd.items()}
+    def ok(g, c, end):
+        return all((g, c) in d and all(y in d[(g, c)] and d[(g, c)][y] > 0 for y in (2007, end)) for d in (V, C, E))
+    def m(g, c, end):
+        r = math.log((C[(g, c)][end] / V[(g, c)][end]) / (C[(g, c)][2007] / V[(g, c)][2007])) - math.log(GD[g][end] / GD[g][2007])
+        dy = math.log(V[(g, c)][end] / V[(g, c)][2007]); dl = math.log(E[(g, c)][end] / E[(g, c)][2007])
+        h = None
+        if (g, c) in HW and all(y in HW[(g, c)] and HW[(g, c)][y] > 0 for y in (2007, end)):
+            h = math.log((HW[(g, c)][end] / E[(g, c)][end]) / (HW[(g, c)][2007] / E[(g, c)][2007]))
+        return {"r": r, "dy": dy, "dl": dl, "p": dy - dl, "v": r + dy - dl, "hours": h}
+    res = {}
+    for end in (2015, 2019):
+        inds = [c for c in IND if ok("FI", c, end) and ok("DK", c, end)]
+        wF = {c: E[("FI", c)][2007] for c in inds}; wD = {c: E[("DK", c)][2007] for c in inds}
+        sF, sD = sum(wF.values()), sum(wD.values())
+        wF = {c: v / sF for c, v in wF.items()}; wD = {c: v / sD for c, v in wD.items()}
+        F = {c: m("FI", c, end) for c in inds}; D = {c: m("DK", c, end) for c in inds}
+        gap = sum(wF[c] * F[c]["v"] for c in inds) - sum(wD[c] * D[c]["v"] for c in inds)
+        within = sum(wF[c] * (F[c]["v"] - D[c]["v"]) for c in inds)
+        comp = sum((wF[c] - wD[c]) * D[c]["v"] for c in inds)
+        pgap = sum(wF[c] * (F[c]["p"] - D[c]["p"]) for c in inds)
+        lpart = sum(wF[c] * -(F[c]["dl"] - D[c]["dl"]) for c in inds)
+        res[end] = {"inds": inds, "wF": wF, "wD": wD, "F": F, "D": D, "gap": gap, "within": within, "comp": comp, "pgap": pgap, "lpart": lpart}
+    pp = lambda v: None if v is None else round(v * 100, 1)
+    def share_v(sh):
+        return "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+    def dec(end, part, tid, design):
+        r = res[end]
+        sh = (r[part] / r["gap"]) if r["gap"] < 0 else None
+        return {"id": tid, "design": design, "result": "ei-ratkea" if sh is None else share_v(sh), "date": today,
+                "summary": f"2007 → {end}, {len(r['inds'])} vientialaa: arvon tuottavuuden ero Suomi − Tanska {pp(r['gap']):+.1f} log-%-yks.; alojen sisäinen {pp(r['within']):+.1f} ({round(r['within'] / r['gap'] * 100)} %), rakenne {pp(r['comp']):+.1f} ({round(r['comp'] / r['gap'] * 100)} %)",
+                "detail": {"gap": pp(r["gap"]), "within": pp(r["within"]), "comp": pp(r["comp"]), "share": round(sh * 100, 1) if sh is not None else None, "n": len(r["inds"])}}
+    r15 = res[2015]; inds = r15["inds"]; n = len(inds)
+    k = sum(1 for c in inds if r15["F"][c]["v"] < r15["D"][c]["v"])
+    pbin = sum(math.comb(n, j) for j in range(k, n + 1)) / 2 ** n
+    signr = "tukee" if pbin < 0.05 else "kumoaa" if k <= n // 2 else "ei-ratkea"
+    table = [{"code": c, "name": NAMES[c], "wFI": round(r15["wF"][c] * 100, 1), "wDK": round(r15["wD"][c] * 100, 1),
+              **{f"{key}{g}": pp(src[c][key]) for g, src in (("FI", r15["F"]), ("DK", r15["D"])) for key in ("r", "p", "v", "dy", "dl", "hours")}} for c in inds]
+    lsh = r15["lpart"] / r15["pgap"] if r15["pgap"] < 0 else None
+    h36 = {"tests": [dec(2015, "comp", "rakenne", "tasmallisyys"), dec(2019, "comp", "toisto", "toisto")], "predictions": []}
+    h36b = {"tests": [dec(2015, "within", "sisainen", "tasmallisyys"),
+                      {"id": "merkki", "design": "toisto", "result": signr, "date": today,
+                       "summary": f"Suomen arvon tuottavuus jäi Tanskasta {k} alalla {n}:stä 2007 → 2015 (yksisuuntainen binomi-p = {pbin:.3f})",
+                       "detail": {"k": k, "n": n, "p": round(pbin, 4), "table": table}}], "predictions": []}
+    h36c = {"tests": [{"id": "tyollisyys", "design": "tasmallisyys", "result": "ei-ratkea" if lsh is None else share_v(lsh), "date": today,
+                       "summary": f"2007 → 2015, Suomen painoilla: volyymituottavuuden ero Suomi − Tanska {pp(r15['pgap']):+.1f} log-%-yks.; siitä työllisyyden erilainen sopeutuminen {pp(r15['lpart']):+.1f} ({round(lsh * 100) if lsh is not None else '–'} %) ja tuotannon määrä {pp(r15['pgap'] - r15['lpart']):+.1f}",
+                       "detail": {"pgap": pp(r15["pgap"]), "lpart": pp(r15["lpart"]), "ypart": pp(r15["pgap"] - r15["lpart"]), "share": round(lsh * 100, 1) if lsh is not None else None}}], "predictions": []}
+    return h36, h36b, h36c
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -3211,6 +3280,7 @@ def main():
     out["hypotheses"]["h33"], out["hypotheses"]["h33b"] = h33(out["hypotheses"]["h32"])
     out["hypotheses"]["h34"] = h34(out["hypotheses"]["h33"])
     out["hypotheses"]["h35"] = h35()
+    out["hypotheses"]["h36"], out["hypotheses"]["h36b"], out["hypotheses"]["h36c"] = h36()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
