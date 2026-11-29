@@ -1,0 +1,27 @@
+name: Turso coverage
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+permissions: {}
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - name: Check database connection
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("TURSO_TOKEN")
+          if not token:
+              raise SystemExit("Turso Actions secret is missing")
+          url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+          body = {"requests":[{"type":"execute","stmt":{"sql":"SELECT COUNT(*) FROM public__indicator_series"}},{"type":"close"}]}
+          req = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              result = json.load(response)["results"][0]
+          if result.get("type") != "ok":
+              raise SystemExit("Turso query failed")
+          print("Indicator series:", result["response"]["result"]["rows"][0][0]["value"])
+          PY
