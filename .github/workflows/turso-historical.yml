@@ -71,8 +71,14 @@ jobs:
           summary = []
           for key, points in records.items():
               groups = read(f"SELECT DISTINCT group_key FROM {values} WHERE series_key=? AND value IS NOT NULL",key)
-              if key == 'fi.distribution.gini2020.disposable' and ['FI'] in groups:
-                  groups = [['FI']]
+              if key == "fi.distribution.gini2020.disposable" and len(groups) > 1:
+                  matches = []
+                  for candidate, in groups:
+                      overlap = read(f"SELECT year,value FROM {values} WHERE series_key=? AND group_key IS ? AND year BETWEEN 2000 AND 2018 AND value IS NOT NULL",key,candidate)
+                      paired = [(float(v),snapshot[key][int(y)]) for y,v in overlap if int(y) in snapshot[key]]
+                      if len(paired) >= 5 and all(abs(v-ref) < 0.0001 for v,ref in paired):
+                          matches.append([candidate])
+                  groups = matches
               if len(groups) != 1:
                   summary.append(f"Tarkistettava ryhmä tai tunniste: {key} ({len(groups)} ryhmää)")
                   continue
