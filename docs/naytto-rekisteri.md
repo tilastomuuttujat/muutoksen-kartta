@@ -2544,3 +2544,33 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     vaikuttavat myös muut vientiä koskevat tekijät (hinnat, kustannuskilpailukyky, kilpailu), joita
     altistus ei erota kysynnästä.
   - Vuoden 2015 rakenne oletetaan koko jaksolle.
+
+## H32: tulos
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h32()`). 49 toimialaa molemmissa maissa.
+- **Erien volyymikasvu 2007 → 2015:**
+  - Suomi: vienti −7,9 %, kotitaloudet +6,0 %, julkinen +5,8 %, investoinnit −11,6 %.
+  - Ruotsi: vienti +12,8 %, kotitaloudet +18,1 %, julkinen +12,5 %, investoinnit +10,2 %.
+- **T1 Annos (Suomi): kumoaa.** rho = −0,07 (p = 0,69).
+- **T2 Toisto (Ruotsi): kumoaa.** rho = −0,02 (p = 0,55).
+- **T3 Annos (erot): kumoaa.** rho = −0,10 (p = 0,74).
+  - Työllisillä painotettu kulmakerroin on −1,62 eli väärän suuntainen.
+  - Työllisillä painotettu toimialojen tuottavuusero oli −6,3 log-%-yks.
+- **Tila:** kumottu.
+- **Kuvaileva:**
+  - Vuoteen 2019: Suomi rho = +0,20 (p = 0,08), Ruotsi +0,15 (p = 0,15), erot +0,01 (p = 0,47).
+  - Jälkikäteinen kuvaileva vertailu, ei testi: tuottavuuden mediaanimuutos 2007 → 2015 toimialoilla,
+    joiden tuotoksesta vähintään puolet palvelee vientiä:
+    - Suomi −6,4 % (14 alaa), Ruotsi +6,8 % (17 alaa).
+    - Alle viidenneksen vientiä palvelevilla aloilla Suomi −8,2 % (15) ja Ruotsi −9,2 % (10).
+    - Ero Ruotsiin syntyi siis vientialoilla. Kotimarkkinapalveluissa tuottavuus työllistä kohden
+      laski molemmissa maissa yhtä paljon.
+- **Tulkinta:**
+  - Toimialojen tuottavuuden muutos ei seurannut niiden kysyntäaltistusta kummassakaan maassa,
+    eikä maiden välinen ero toimialoittain seurannut altistusten eroa.
+  - Vajaakäyttö ei siis selitä toimialojen tuottavuuden laskua sillä tavalla, että heikoimman
+    kysynnän alat olisivat menettäneet eniten.
+  - Vientialojen heikkous Ruotsiin verrattuna liittyy vientiin, mutta se näkyy alakohtaisena eikä
+    kysyntäaltistuksen mukaisena. Siihen voivat vaikuttaa kustannuskilpailukyky (H26e),
+    vientihinnat ja alakohtaiset iskut.
+  - Altistus vaihtelee lähinnä vientisuuntautuneisuuden mukaan, joten testi on karkea.

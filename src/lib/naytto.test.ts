@@ -707,6 +707,23 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h31b")!)).toBe("kumottu");
     expect(statusOfHypothesis(hypothesis("h31c")!)).toBe("kumottu");
   });
+  it("H32 numbers quoted in the register", () => {
+    type T = { result: string; detail: { rho: number; p: number; n: number; points: { code: string; x: number; y: number; exp?: number }[]; slope?: number; wGap?: number; growth?: Record<string, Record<string, number>>; y2019?: Record<string, { rho: number; p: number }> } };
+    const [a, b, c] = NAYTTO.hypotheses.h32.tests as unknown as T[];
+    expect([a!.result, b!.result, c!.result]).toEqual(["kumoaa", "kumoaa", "kumoaa"]);
+    expect([a!.detail.n, b!.detail.n, c!.detail.n]).toEqual([49, 49, 49]);
+    expect([a!.detail.rho, b!.detail.rho, c!.detail.rho].map((v) => Math.round(v * 100) / 100)).toEqual([-0.07, -0.02, -0.1]);
+    expect([a!.detail.p, b!.detail.p, c!.detail.p].map((v) => Math.round(v * 100) / 100)).toEqual([0.69, 0.55, 0.74]);
+    expect([c!.detail.slope, c!.detail.wGap]).toEqual([-1.62, -6.3]);
+    expect(a!.detail.growth).toEqual({ FI: { vienti: -7.9, kotitaloudet: 6.0, julkinen: 5.8, investoinnit: -11.6 }, SE: { vienti: 12.8, kotitaloudet: 18.1, julkinen: 12.5, investoinnit: 10.2 } });
+    const y = c!.detail.y2019!;
+    expect([y["fi"]!.rho, y["fi"]!.p, y["se"]!.rho, y["df"]!.rho].map((v) => Math.round(v * 100) / 100)).toEqual([0.2, 0.08, 0.15, 0.01]);
+    const med = (v: number[]) => { const s = [...v].sort((p, q) => p - q); const m = s.length >> 1; return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2; };
+    const grp = (t: T, hi: boolean) => t.detail.points.filter((p) => (hi ? p.exp! >= 50 : p.exp! < 20)).map((p) => p.y);
+    expect([grp(a!, true).length, med(grp(a!, true)), grp(a!, false).length, med(grp(a!, false))]).toEqual([14, -6.35, 15, -8.2]);
+    expect([grp(b!, true).length, med(grp(b!, true)), grp(b!, false).length, med(grp(b!, false))]).toEqual([17, 6.8, 10, -9.15]);
+    expect(statusOfHypothesis(hypothesis("h32")!)).toBe("kumottu");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);

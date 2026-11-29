@@ -316,6 +316,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
           return [...within, d.rows.find((r) => r.id === "shift")!].sort((a, b) => a.diff - b.diff);
         })()}
         caption="tuottavuuden kasvuero Ruotsiin: toimialojen sisäinen muutos ja työn siirtyminen alojen välillä, %-yks." />}
+      {h.id === "h32" && <PointScatter dots
+        pts={(t.detail as unknown as { points: { code: string; x: number; y: number }[] }).points.filter((p) => Math.abs(p.y) <= 60).map((p) => ({ label: p.code, x: p.x, y: p.y }))}
+        xLabel={t.id === "erot" ? "kysyntäaltistuksen ero Suomi − Ruotsi 2007 → 2015, %-yks." : "kysyntäaltistus 2007 → 2015, %"}
+        yLabel={`${t.id === "erot" ? "tuottavuuden muutoksen ero, log-%-yks." : "tuottavuus (arvonlisä / työllinen), log-%"}; yli ±60 rajattu kuvasta (${(t.detail as unknown as { points: { code: string; y: number }[] }).points.filter((p) => Math.abs(p.y) > 60).map((p) => p.code).join(", ") || "ei yhtään"}), testissä mukana`} />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}

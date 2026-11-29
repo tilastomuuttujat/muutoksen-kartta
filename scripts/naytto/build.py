@@ -2847,6 +2847,100 @@ def h31():
     return h, hb, hc
 
 
+IO2A64 = {"C10-12": "C10-C12", "C13-15": "C13-C15", "C31_32": "C31_C32", "E37-39": "E37-E39", "J59_60": "J59_J60", "J62_63": "J62_J63",
+          "M69_70": "M69_M70", "M74_75": "M74_M75", "N80-82": "N80-N82", "Q87_88": "Q87_Q88", "R90-92": "R90-R92", "D": "D35", "O": "O84", "P": "P85"}
+
+
+def h32():
+    """H32: seurasiko toimialojen tuottavuus niiden kysyntäaltistusta (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    rng = np.random.default_rng(1)
+    CATS = {"vienti": ["P6"], "kotitaloudet": ["P31_S14", "P31_S15"], "julkinen": ["P3_S13"], "investoinnit": ["P51G"]}
+    IOCOL = {"P6": ["P6"], "kotitaloudet": ["P3_S14", "P3_S15"], "julkinen": ["P3_S13"], "investoinnit": ["P51G"]}
+    q = "&".join(f"na_item={i}" for v in CATS.values() for i in v)
+    _, nat = eurostat_multi("nama_10_gdp", f"geo=FI&geo=SE&unit=CLV15_MNAC&{q}&sinceTimePeriod=2007")
+    N = {(k[-1], k[-2]): v for k, v in nat.items()}
+    def g_k(geo, end):
+        return {c: sum(N[(geo, i)][end] for i in its) / sum(N[(geo, i)][2007] for i in its) - 1 for c, its in CATS.items()}
+    EXCL = {"C26", "C17", "L68A", "L68B", "O84", "P85", "Q86", "Q87_Q88", "T", "U"}
+    io = {"FI": io_matrix("naio_10_cp1750", "FI", 2015), "SE": io_matrix("naio_10_cp1700", "SE", 2015)}
+    expo = {}
+    for g, m in io.items():
+        L = np.linalg.inv(np.eye(m["n"]) - m["A"])
+        X = {"vienti": L @ m["fd"]("P6"), "kotitaloudet": L @ (m["fd"]("P3_S14") + m["fd"]("P3_S15")), "julkinen": L @ m["fd"]("P3_S13"), "investoinnit": L @ m["fd"]("P51G")}
+        tot = sum(X.values())
+        expo[g] = {IO2A64.get(c, c): {k: float(X[k][j] / tot[j]) for k in X} for j, c in enumerate(m["codes"]) if tot[j] > 0}
+    _, va = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&na_item=B1G&unit=CLV15_MNAC&sinceTimePeriod=2007")
+    _, em = eurostat_multi("nama_10_a64_e", "geo=FI&geo=SE&na_item=EMP_DC&unit=THS_PER&sinceTimePeriod=2007")
+    def bykey(d):
+        out = {}
+        for k, v in d.items():
+            geo = k[-1]; code = [x for x in k if x not in ("FI", "SE", "B1G", "EMP_DC", "CLV15_MNAC", "THS_PER")][0]
+            out[(geo, code)] = v
+        return out
+    VA, EM = bykey(va), bykey(em)
+    def rows(end):
+        R = []
+        gk = {g: g_k(g, end) for g in ("FI", "SE")}
+        for code in sorted(set(expo["FI"]) & set(expo["SE"])):
+            if code in EXCL:
+                continue
+            ok = all((g, code) in VA and (g, code) in EM and all(y in VA[(g, code)] and y in EM[(g, code)] and VA[(g, code)][y] > 0 and EM[(g, code)][y] > 0 for y in (2007, end)) for g in ("FI", "SE"))
+            if not ok:
+                continue
+            r = {"code": code}
+            for g in ("FI", "SE"):
+                r[g + "D"] = sum(expo[g][code][k] * gk[g][k] for k in CATS)
+                r[g + "P"] = math.log(VA[(g, code)][end] / VA[(g, code)][2007]) - math.log(EM[(g, code)][end] / EM[(g, code)][2007])
+                r[g + "L"] = EM[(g, code)][2007]
+                r[g + "exp"] = expo[g][code]["vienti"]
+            R.append(r)
+        return R
+    def rk(v):
+        o = np.argsort(v, kind="stable"); r_ = np.empty(len(v)); r_[o] = np.arange(len(v)); return r_
+    def spear(x, y):
+        rx, ry = rk(np.array(x)), rk(np.array(y))
+        rho = float(np.corrcoef(rx, ry)[0, 1])
+        p = float(np.mean(np.array([np.corrcoef(rx, rng.permutation(ry))[0, 1] for _ in range(10000)]) >= rho))
+        return rho, p
+    verdict = lambda rho, p: "tukee" if rho > 0 and p < 0.05 else "kumoaa" if rho <= 0 else "ei-ratkea"
+    pts = lambda R, xk, yk: [{"code": r["code"], "x": round(r[xk] * 100, 1) if isinstance(xk, str) else None, "y": round(r[yk] * 100, 1)} for r in R]
+    out = {}
+    for end in (2015, 2019):
+        R = rows(end)
+        fi = spear([r["FID"] for r in R], [r["FIP"] for r in R])
+        se = spear([r["SED"] for r in R], [r["SEP"] for r in R])
+        dD = [r["FID"] - r["SED"] for r in R]; dP = [r["FIP"] - r["SEP"] for r in R]
+        df = spear(dD, dP)
+        w = np.array([r["FIL"] for r in R], float); X = np.column_stack([np.ones(len(R)), dD]); W = np.diag(w)
+        b = np.linalg.solve(X.T @ W @ X, X.T @ W @ np.array(dP))
+        wP = float(np.average(dP, weights=w)); wD = float(np.average(dD, weights=w))
+        out[end] = {"R": R, "fi": fi, "se": se, "df": df, "slope": float(b[1]), "wGap": wP, "pred": float(b[1]) * wD, "wD": wD}
+    def test(end, tid, design, which):
+        o = out[end]; rho, p = o[which]
+        lab = {"fi": "Suomen toimialat", "se": "Ruotsin toimialat", "df": "erot Suomi − Ruotsi toimialoittain"}[which]
+        R = o["R"]
+        if which == "fi":
+            P = [{"code": r["code"], "x": round(r["FID"] * 100, 1), "y": round(r["FIP"] * 100, 1), "exp": round(r["FIexp"] * 100)} for r in R]
+        elif which == "se":
+            P = [{"code": r["code"], "x": round(r["SED"] * 100, 1), "y": round(r["SEP"] * 100, 1), "exp": round(r["SEexp"] * 100)} for r in R]
+        else:
+            P = [{"code": r["code"], "x": round((r["FID"] - r["SED"]) * 100, 1), "y": round((r["FIP"] - r["SEP"]) * 100, 1)} for r in R]
+        det = {"rho": round(rho, 3), "p": round(p, 4), "n": len(R), "points": P}
+        if which == "df":
+            det.update({"slope": round(o["slope"], 2), "wGap": round(o["wGap"] * 100, 1), "wD": round(o["wD"] * 100, 1), "pred": round(o["pred"] * 100, 1),
+                        "predShare": round(o["pred"] / o["wGap"] * 100, 1) if o["wGap"] != 0 else None})
+        return {"id": tid, "design": design, "result": verdict(rho, p), "date": today,
+                "summary": f"2007 → {end}, {lab} ({len(R)}): kysyntäaltistus vs. tuottavuuden muutos, rho = {rho:.2f} (permutaatio-p = {p:.4f})" + ((f"; painotettu kulmakerroin {o['slope']:.2f}, altistusero ennustaa {round(o['pred'] / o['wGap'] * 100)} % toimialojen tuottavuuserosta ({o['wGap'] * 100:+.1f} log-%-yks.)" if o["slope"] > 0 else f"; painotettu kulmakerroin {o['slope']:.2f} on väärän suuntainen, joten altistusero ei ennusta toimialojen tuottavuuseroa ({o['wGap'] * 100:+.1f} log-%-yks.)") if which == "df" else ""),
+                "detail": det}
+    tests = [test(2015, "suomi", "annos", "fi"), test(2015, "ruotsi", "toisto", "se"), test(2015, "erot", "annos", "df")]
+    later = {k: {"rho": round(out[2019][k][0], 3), "p": round(out[2019][k][1], 4)} for k in ("fi", "se", "df")}
+    later["predShare"] = round(out[2019]["pred"] / out[2019]["wGap"] * 100, 1)
+    tests[2]["detail"]["y2019"] = later
+    tests[0]["detail"]["growth"] = {g: {k: round(v * 100, 1) for k, v in g_k(g, 2015).items()} for g in ("FI", "SE")}
+    return {"tests": tests, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2881,6 +2975,7 @@ def main():
     out["hypotheses"]["h29"], out["hypotheses"]["h29b"], out["hypotheses"]["h29c"] = h29()
     out["hypotheses"]["h30"], out["hypotheses"]["h30b"], out["hypotheses"]["h30c"] = h30()
     out["hypotheses"]["h31"], out["hypotheses"]["h31b"], out["hypotheses"]["h31c"] = h31()
+    out["hypotheses"]["h32"] = h32()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
