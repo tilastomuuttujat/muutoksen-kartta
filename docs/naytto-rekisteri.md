@@ -3087,3 +3087,53 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
       enemmän, mutta tätä ei testattu.
   - Euroopan työvoimatutkimuksen viikkotunnit on julkaistu 0,1 tunnin tarkkuudella, joten pienet
     osat ovat epätarkkoja.
+
+## H39. Poissaoloviikot lisääntyivät, koska lomat pitenivät
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Jatkoa H38b:lle: Suomen teollisuuden tunnit
+  vähenivät 2011–2019 pääosin kokonaisten poissaoloviikkojen vuoksi.
+- **Aineistorajoite:** poissaolon syy on saatavilla vain kaikille työllisille, ei toimialoittain.
+  Testi koskee siksi koko taloutta. Tulos kertoo, mitä poissaolot yleisesti olivat, ei
+  välttämättä teollisuudessa.
+- **Aineisto:**
+  - Eurostat lfsi_abs_q_h: koko viitekauden viikon poissa olleet työlliset syyn mukaan
+    (TOTAL, LAYOFF, HOL, ILL_DIS_OWN, OTH), 20–64-vuotiaat, kausitasoittamaton, tuhansia,
+    2006–2020.
+  - Työlliset: lfsq_egan (20–64, TOTAL).
+- **Mittari:** poissaoloaste = poissa olleet / työlliset, neljännesvuosien keskiarvo vuosittain;
+  syittäin.
+- **Hajotelma:** Δ poissaoloaste = Σ syiden Δ. Syyn osuus = syyn Δ / kokonais-Δ.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Lomien (HOL) osuus poissaoloasteen kasvusta 2011 → 2019 | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea. Jos poissaoloaste ei kasvanut: ei ratkea |
+| T2 Toisto | Sama 2008 → 2015 | Kuten T1 |
+
+## H39b. Poissaoloviikot lisääntyivät, koska sairauspoissaolot lisääntyivät
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys (esimerkiksi ikääntyminen).
+- **Aineisto ja hajotelma:** kuten H39; syy = ILL_DIS_OWN.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Sairauden osuus 2011 → 2019 | Kuten H39 |
+| T2 Toisto | Sama 2008 → 2015 | Kuten H39 |
+
+## H39c. Poissaoloviikot lisääntyivät, koska kokoaikaiset lomautukset lisääntyivät
+
+- **Kirjattu:** 29.11.2026, ennen laskentaa. Kilpaileva selitys.
+- **Aineisto ja hajotelma:** kuten H39; syy = LAYOFF.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Lomautusten osuus 2011 → 2019 | Kuten H39 |
+| T2 Toisto | Sama 2008 → 2015 | Kuten H39 |
+
+- **Kuvaileva:**
+  - Muut syyt (OTH, johon kuuluvat muun muassa perhevapaat ja koulutus).
+  - Vuosisarjat 2006–2020.
+  - Tanska ja Ruotsi samalla hajotelmalla.
+- **Rajaus:**
+  - Koko talous eikä teollisuus.
+  - Mittari laskee vain koko viikon poissaolot.
+  - Kausitasoittamattomien neljännesten keskiarvo tasoittaa lomakauden.
