@@ -1990,3 +1990,46 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kirjanpito kertoo, missä ero näkyy, ei miksi. Kotimarkkina-alojen heikkous voi olla
     vientialojen iskun kerrannaisvaikutusta.
   - H27 ja H27b voivat molemmat jäädä ilman tukea, jos ero jakautuu tasaisesti.
+
+## H27 ja H27b: tulokset
+
+- **Laskettu:** 29.11.2026 (scripts/naytto/build.py, `h27()`).
+- **Lähtöluvut:**
+  - Kokonaisero Ruotsiin 2007 → 2015 oli −17,9 %-yks. Siitä muun talouden ero −14,4 ja jäännös
+    +0,4 %-yks.
+  - Vuoteen 2019 kokonaisero oli −19,4, muun talouden ero −16,1 ja jäännös +0,8.
+- **Kontribuutioerot 2007 → 2015** (%-yks., Suomi miinus Ruotsi):
+
+  | Toimiala | Suomi | Ruotsi | Ero |
+  |---|---|---|---|
+  | Kauppa, kuljetus, majoitus (G–I) | −1,1 | +3,3 | −4,4 |
+  | Elektroniikka (C26) | −3,9 | −0,5 | −3,4 |
+  | Informaatio ja viestintä (J) | +1,5 | +4,1 | −2,6 |
+  | Asiantuntija- ja hallintopalvelut (M–N) | +0,1 | +2,3 | −2,2 |
+  | Muu teollisuus ja energia | −2,4 | −0,8 | −1,7 |
+  | Julkinen hallinto, koulutus, terveys (O–Q) | −0,5 | +1,0 | −1,5 |
+  | Rahoitus (K) | −0,1 | +1,0 | −1,2 |
+  | Rakentaminen (F) | −0,6 | 0,0 | −0,6 |
+  | Paperi (C17) | −0,6 | −0,1 | −0,5 |
+  | Muut (R–U, L, A) | | | −0,2 |
+
+- **H27 T1: kumoaa.** Muun teollisuuden ja energian osuus muun talouden erosta oli 11 %.
+- **H27 T2: kumoaa.** Vuoteen 2019 osuus oli 2 %.
+- **H27: kumottu**, koska kaksi testiä kumoaa.
+- **H27b T1: ei ratkea.** Kotimarkkina-alojen osuus 2015 oli 47 %, eli raja jäi niukasti
+  saavuttamatta.
+- **H27b T2: tukee.** Vuoteen 2019 osuus oli 51 %.
+- **H27b: ehdokas.**
+- **Kuvaileva:**
+  - Muiden palvelujen (J, K, M–N) osuus oli 41 % (2015) ja 50 % (2019).
+  - Suurin yksittäinen ero oli kaupassa, kuljetuksessa ja majoituksessa: −4,4 %-yks. (2015) ja
+    −5,4 (2019).
+- **Tulkinta:**
+  - Ero ei syntynyt muussa vientiteollisuudessa. Muu teollisuus kehittyi Suomessa heikosti, mutta
+    se selittää erosta vain pienen osan.
+  - Ero syntyi palveluissa, ja se on puoliksi kotimarkkina-aloja ja puoliksi informaatio-,
+    asiantuntija- ja rahoituspalveluja.
+  - Informaatio- ja asiantuntijapalveluissa ero voi osin olla Nokian ohjelmisto- ja
+    tutkimustyötä (rajaus).
+  - Kaupassa ja kuljetuksessa ero voi osin seurata viennin ja teollisuuden heikkoutta.
+  - Kirjanpito ei erota kysynnän heikkoutta ja vientialojen kerrannaisvaikutusta.

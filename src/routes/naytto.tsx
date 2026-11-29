@@ -290,6 +290,8 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h26e" && t.id === "vienti" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008 = 100" min={60}
         lines={["Suomi", "Ruotsi", "Tanska"].map((c) => ({ label: c, s: (t.detail as unknown as { countries: Record<string, { exports: [number, number][] }> }).countries[c]!.exports, main: c === "Suomi" }))}
         caption="Tavaroiden ja palvelujen vienti volyymina, 2008 = 100 (Eurostat nama_10_gdp)." />}
+      {(h.id === "h27" || h.id === "h27b") && <ContribBars rows={(t.detail as unknown as { rows: { id: string; label: string; fi: number; se: number; diff: number }[] }).rows}
+        highlight={h.id === "h27" ? ["B-E*"] : ["F", "G-I", "L", "O-Q", "R-U"]} />}
       {h.id === "h14" && t.id === "katkos" && <BreakChart detail={t.detail as Break} cfg={{ trend: [1976, 1987], win: [1988, 1991], from: 1960, label: "laki voimaan 1/1988", ticks: [1960, 1976, 1988, 2000, 2025], zeroTicks: [0, 1, 2, 3], caption: "Avioerot 1 000 asukasta kohden (StatFin 121v). Katkoviiva: vuosien 1976–1987 trendi jatkettuna. Poikkeama 1988–1991 oli suurempi kuin kaikissa tavallisissa jaksoissa." }} />}
       {h.id === "h13" && t.id === "suomi" && <DecouplingChart detail={t.detail as { co2: [number, number][]; gdp: [number, number][] }} />}
       {h.id === "h12" && t.id === "toisto" && <CountryCorr h="h12" detail={t.detail as Pooled & Rc} />}
@@ -1062,6 +1064,33 @@ function Predictions({ list }: { list: Prediction[] }) {
         Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
         Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
+    </div>
+  );
+}
+
+function ContribBars({ rows, highlight }: { rows: { id: string; label: string; fi: number; se: number; diff: number }[]; highlight: string[] }) {
+  const W = 620, L = 230, R = 560, rh = 20, TOP = 6;
+  const lo = Math.min(-6, ...rows.map((r) => r.diff)), hi = Math.max(1, ...rows.map((r) => r.diff));
+  const x = (v: number) => L + ((v - lo) / (hi - lo)) * (R - L);
+  const H = TOP + rows.length * rh + 26;
+  const fmt = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img" aria-label={`Kontribuutioero Ruotsiin toimialoittain: ${rows.map((r) => `${r.label} ${fmt(r.diff)}`).join("; ")}`}>
+        {rows.map((r, i) => {
+          const y = TOP + i * rh, nokia = r.id === "C17" || r.id === "C26", hl = highlight.includes(r.id);
+          return (
+            <g key={r.id}>
+              <text x={L - 8} y={y + 13} textAnchor="end" className={`text-[11px] ${hl ? "fill-foreground font-semibold" : "fill-muted-foreground"}`}>{r.label}</text>
+              <rect x={Math.min(x(0), x(r.diff))} y={y + 3} width={Math.abs(x(r.diff) - x(0))} height={13} rx={2}
+                fill={hl ? "var(--primary)" : "var(--foreground)"} fillOpacity={nokia ? 0.15 : hl ? 0.85 : 0.35} />
+              <text x={r.diff < 0 ? Math.min(x(0), x(r.diff)) - 4 : x(r.diff) + 4} y={y + 13} textAnchor={r.diff < 0 ? "end" : "start"} className="fill-muted-foreground text-[10px]">{fmt(r.diff)}</text>
+            </g>
+          );
+        })}
+        <line x1={x(0)} x2={x(0)} y1={TOP} y2={TOP + rows.length * rh} stroke="var(--foreground)" strokeOpacity={0.5} />
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">kontribuutio kasvuun, Suomi miinus Ruotsi, %-yks. (vaalea: Nokia ja paperi, H26)</text>
+      </svg>
     </div>
   );
 }

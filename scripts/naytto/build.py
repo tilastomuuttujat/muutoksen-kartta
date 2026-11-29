@@ -2442,6 +2442,54 @@ def h26():
             {"tests": [t26d], "predictions": []}, {"tests": t26e, "predictions": []})
 
 
+def h27():
+    """H27 ja H27b: missä Suomen muun talouden kasvuero Ruotsiin syntyi (docs/naytto-rekisteri.md, 29.11.2026)."""
+    today = str(date.today())
+    SEC = ["TOTAL", "A", "B-E", "F", "G-I", "J", "K", "L", "M_N", "O-Q", "R-U"]
+    q = "&".join(f"nace_r2={x}" for x in SEC)
+    _, vol = eurostat_multi("nama_10_a10", f"geo=FI&geo=SE&{q}&na_item=B1G&unit=CLV15_MEUR&sinceTimePeriod=2007")
+    _, cur = eurostat_multi("nama_10_a10", f"geo=FI&geo=SE&{q}&na_item=B1G&unit=CP_MEUR&sinceTimePeriod=2007&untilTimePeriod=2007")
+    _, v64 = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=C17&nace_r2=C26&na_item=B1G&unit=CLV15_MEUR&sinceTimePeriod=2007")
+    _, c64 = eurostat_multi("nama_10_a64", "geo=FI&geo=SE&nace_r2=C17&nace_r2=C26&na_item=B1G&unit=CP_MEUR&sinceTimePeriod=2007&untilTimePeriod=2007")
+    get = lambda d, c, i: next(v for k, v in d.items() if c in k and i in k)
+    GROUPS = {"muu teollisuus ja energia": ["B-E*"], "kotimarkkina-alat": ["F", "G-I", "L", "O-Q", "R-U"], "muut palvelut": ["J", "K", "M_N"], "alkutuotanto": ["A"]}
+    LABEL = {"A": "Alkutuotanto", "B-E*": "Muu teollisuus ja energia", "C17": "Paperi", "C26": "Elektroniikka", "F": "Rakentaminen", "G-I": "Kauppa, kuljetus, majoitus",
+             "J": "Informaatio ja viestintä", "K": "Rahoitus", "L": "Kiinteistöt", "M_N": "Asiantuntija- ja hallintopalvelut", "O-Q": "Julkinen hallinto, koulutus, terveys", "R-U": "Muut palvelut"}
+    def contrib(c, end):
+        T07 = get(cur, c, "TOTAL")[2007]
+        k = {}
+        for i in SEC[1:]:
+            k[i] = get(cur, c, i)[2007] / T07 * (get(vol, c, i)[end] / get(vol, c, i)[2007] - 1)
+        for i in ("C17", "C26"):
+            k[i] = get(c64, c, i)[2007] / T07 * (get(v64, c, i)[end] / get(v64, c, i)[2007] - 1)
+        k["B-E*"] = k.pop("B-E") - k["C17"] - k["C26"]
+        G = get(vol, c, "TOTAL")[end] / get(vol, c, "TOTAL")[2007] - 1
+        return G, k
+    out = {}
+    for end in (2015, 2019):
+        Gf, kf = contrib("FI", end); Gs, ks = contrib("SE", end)
+        D = {i: kf[i] - ks[i] for i in kf}
+        rest = sum(v for i, v in D.items() if i not in ("C17", "C26"))
+        share = {g: sum(D[i] for i in m) / rest for g, m in GROUPS.items()}
+        out[end] = {"gap": Gf - Gs, "rest": rest, "resid": (Gf - Gs) - sum(D.values()), "D": D, "share": share, "kf": kf, "ks": ks}
+    def verdict(group, end):
+        o = out[end]
+        if o["rest"] >= 0:
+            return "ei-ratkea"
+        sh = o["share"][group]
+        return "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+    pp = lambda x: round(x * 100, 1)
+    rows = lambda end: [{"id": i, "label": LABEL[i], "fi": pp(out[end]["kf"][i]), "se": pp(out[end]["ks"][i]), "diff": pp(out[end]["D"][i])} for i in sorted(out[end]["D"], key=lambda i: out[end]["D"][i])]
+    def test(group, end, tid, design):
+        o = out[end]
+        return {"id": tid, "design": design, "result": verdict(group, end), "date": today,
+                "summary": f"2007 → {end}: muun talouden ero Ruotsiin {pp(o['rest']):+.1f} %-yks.; siitä {group} {round(o['share'][group] * 100)} % (muu teollisuus ja energia {round(o['share']['muu teollisuus ja energia'] * 100)} %, kotimarkkina-alat {round(o['share']['kotimarkkina-alat'] * 100)} %, muut palvelut {round(o['share']['muut palvelut'] * 100)} %)",
+                "detail": {"gap": pp(o["gap"]), "rest": pp(o["rest"]), "resid": pp(o["resid"]), "shares": {g: round(v * 100, 1) for g, v in o["share"].items()}, "rows": rows(end)}}
+    a = [test("muu teollisuus ja energia", 2015, "teollisuus", "tasmallisyys"), test("muu teollisuus ja energia", 2019, "toisto", "toisto")]
+    b = [test("kotimarkkina-alat", 2015, "kotimarkkinat", "tasmallisyys"), test("kotimarkkina-alat", 2019, "toisto", "toisto")]
+    return {"tests": a, "predictions": []}, {"tests": b, "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -2471,6 +2519,7 @@ def main():
     out["hypotheses"]["h25c"], out["hypotheses"]["h25d"] = h25cd()
     (out["hypotheses"]["h26"], out["hypotheses"]["h26b"], out["hypotheses"]["h26c"],
      out["hypotheses"]["h26d"], out["hypotheses"]["h26e"]) = h26()
+    out["hypotheses"]["h27"], out["hypotheses"]["h27b"] = h27()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

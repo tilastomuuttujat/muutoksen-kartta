@@ -593,6 +593,22 @@ describe("pilot results", () => {
     for (const k of ["h26", "h26b", "h26c", "h26d"]) expect(statusOfHypothesis(hypothesis(k)!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h26e")!)).toBe("ehdokas");
   });
+  it("H27 and H27b numbers quoted in the register", () => {
+    const H = NAYTTO.hypotheses;
+    const [a1, a2] = H.h27.tests as { result: string; detail: { gap: number; rest: number; resid: number; shares: Record<string, number>; rows: { id: string; fi: number; se: number; diff: number }[] } }[];
+    expect([a1!.result, a2!.result]).toEqual(["kumoaa", "kumoaa"]);
+    expect([a1!.detail.gap, a1!.detail.rest, a1!.detail.resid]).toEqual([-17.9, -14.4, 0.4]);
+    expect([a2!.detail.gap, a2!.detail.rest, a2!.detail.resid]).toEqual([-19.4, -16.1, 0.8]);
+    expect(a1!.detail.shares).toMatchObject({ "muu teollisuus ja energia": 11.5, "kotimarkkina-alat": 47.2, "muut palvelut": 41.2 });
+    expect(a2!.detail.shares).toMatchObject({ "muu teollisuus ja energia": 1.7, "kotimarkkina-alat": 51.0, "muut palvelut": 49.5 });
+    expect((a1!.detail as unknown as { shares: Record<string, number> }).shares["muu teollisuus ja energia"]).toBeLessThan(25);
+    expect(a1!.detail.rows.slice(0, 4).map((r) => [r.id, r.fi, r.se, r.diff])).toEqual([["G-I", -1.1, 3.3, -4.4], ["C26", -3.9, -0.5, -3.4], ["J", 1.5, 4.1, -2.6], ["M_N", 0.1, 2.3, -2.2]]);
+    expect(a2!.detail.rows[0]).toMatchObject({ id: "G-I", diff: -5.4 });
+    const [b1, b2] = H.h27b.tests as { result: string }[];
+    expect([b1!.result, b2!.result]).toEqual(["ei-ratkea", "tukee"]);
+    expect(statusOfHypothesis(hypothesis("h27")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h27b")!)).toBe("ehdokas");
+  });
   it("every prediction has an interval around its point and is registered", () => {
     for (const h of HYPOTHESES) for (const p of h.predictions) {
       expect(p.lo).toBeLessThan(p.point);
