@@ -4633,3 +4633,49 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     havainto on Suomen korkea-asteen opiskelijakohtaisten menojen lasku (−29 %), joka on kuvaileva.
   - Asumistuen ja toimeentulotuen menojen kasvua ei voi vuositasolla yhdistää pitkäaikaistyöttömyyteen
     eikä vuokriin. Suurin hyppy (2016) viittaa etuus- tai luokittelumuutokseen.
+
+## H66. Vientimarkkinaosuuksien kehitys selittää maiden kasvuerot 2010-luvulla
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Lukijan kommentista: Tanskan talousmenestyksen
+  avaimet löytyvät vientimarkkinoilta.
+- **Aineisto:**
+  - Eurostat tipsex10: maailman vientimarkkinaosuuden muutos, tavarat ja palvelut (GS), 3 vuoden
+    %-muutos. Muutos 2010 → 2019 ketjutetaan kolmesta jaksosta, jotka päättyvät vuosiin 2013, 2016
+    ja 2019.
+  - Reaali-BKT asukasta kohden: nama_10_pc CLV10_EUR_HAB, 2010 → 2019.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toisto | EU- ja ETA-maat, joista molemmat tiedot: markkinaosuuden muutos vs. BKT/as. kasvu, Spearman ρ, permutaatio-p | Tukee: ρ ≥ 0,4 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+| T2 Täsmällisyys | Suomen markkinaosuuden muutos vs. Tanska ja Ruotsi | Tukee: Suomi vähintään 10 %-yks. heikompi kuin molemmat. Kumoaa: Suomi ≥ jompikumpi. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - Vienti on osa BKT:ta, joten yhteys on osin mekaaninen. Markkinaosuus vakioi maailmankysynnän,
+    mikä lieventää tätä.
+  - Pieniä ja poikkeuksellisia maita (Irlanti) ei poisteta; järjestyskorrelaatio vaimentaa niiden
+    vaikutusta.
+
+## H67. Tanskan panostusalat (lääkkeet, sähkölaitteet, koneet) vetivät kasvua enemmän kuin vastaavat alat Suomessa
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Lukijan kommentista: onnistuneet panostukset
+  kasvaville toimialoille.
+- **Aineisto:**
+  - nama_10_a64: arvonlisä (B1G, CLV15_MEUR).
+  - nama_10_a64_e: työlliset (EMP_DC, THS_PER).
+  - Toimialat: lääkkeet C21, sähkölaitteet C27 ja koneet C28 (tuulivoima kuuluu pääosin näihin).
+  - Jakso 2010 → 2023. Ruotsilta puuttuu C21, joten Ruotsi on mukana vain kuvailevana (C27–C28).
+- **Mittari:** alojen kontribuutio = (alojen arvonlisä 2023 − 2010) / koko talouden arvonlisä
+  2010, %. Ketjutetut volyymit eivät ole tarkasti summautuvia, joten tulos on likiarvo.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kontribuutio, Tanska − Suomi | Tukee: ≥ +2 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Alojen työllisten muutos %, Tanska − Suomi | Tukee: ≥ +20 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Toimialoittain.
+  - Alojen osuus koko kasvusta.
+  - Ruotsi C27–C28.
+- **Rajaus:**
+  - Testi mittaa alojen kehitystä, ei sitä, johtuiko se julkisista panostuksista.
+  - Novo Nordiskin ulkomainen tuotanto ei näy Tanskan arvonlisässä.
