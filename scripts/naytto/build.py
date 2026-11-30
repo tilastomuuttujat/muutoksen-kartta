@@ -4111,6 +4111,122 @@ def h53_55():
     return h53, h54, h55
 
 
+def eurostat_q(dataset, params):
+    """Kuten eurostat_multi, mutta aika säilyy merkkijonona (esim. 2015-Q1)."""
+    d = json.load(urllib.request.urlopen(f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}?{params}&format=JSON&lang=en", timeout=180))
+    ids, size = d["id"], d["size"]
+    cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    out = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        out.setdefault(tuple(k[i] for i in ids if i not in ("time", "freq")), {})[k["time"]] = float(v)
+    return ids, out
+
+
+def h56_57():
+    """H56 (Beveridge-käyrä) ja H57 (luova tuho) (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    # ——— H56 T1: työnvälitystilasto ———
+    meta = json.load(urllib.request.urlopen(PX + "tyonv/12r5.px", timeout=120))
+    tm = next(v for v in meta["variables"] if v["code"] == "timeperiod_m")["values"]
+    months = [m for m in tm if 2009 <= int(m[:4]) <= 2025]
+    _, d = px("tyonv/12r5.px", [("Alue", ["SSS"]), ("timeperiod_m", months), ("contentscode", ["TYOTTOMATLOPUSSA", "AVPAIKATLOPUSSA", "TYOVOIMATK"])])
+    yr = {}
+    for (a, m, c), v in d.items():
+        yr.setdefault(int(m[:4]), {}).setdefault(c, []).append(v)
+    reg = {}
+    for y, cs in sorted(yr.items()):
+        if all(len(cs.get(c, [])) == 12 for c in ("TYOTTOMATLOPUSSA", "AVPAIKATLOPUSSA", "TYOVOIMATK")):
+            lf = float(np.mean(cs["TYOVOIMATK"]))
+            u, v = 100 * float(np.mean(cs["TYOTTOMATLOPUSSA"])) / lf, 100 * float(np.mean(cs["AVPAIKATLOPUSSA"])) / lf
+            reg[y] = {"u": round(u, 2), "v": round(v, 3), "idx": math.log(u) + math.log(v)}
+    pos = lambda S, ys: float(np.mean([S[y]["idx"] for y in ys]))
+    t1 = pos(reg, range(2015, 2020)) - pos(reg, range(2009, 2012))
+    r1 = "tukee" if t1 >= 0.15 else "kumoaa" if t1 <= 0 else "ei-ratkea"
+    late = pos(reg, [y for y in range(2021, 2026) if y in reg]) - pos(reg, range(2015, 2020))
+    # ——— H56 T2: Eurostat, Suomi vs. Tanska ———
+    # Tanska julkaisee avoimet paikat vain aloilta B–N, joten käytetään molemmille B–N:ää (kirjattu poikkeama).
+    _, jv = eurostat_q("jvs_q_nace2", "geo=FI&geo=DK&nace_r2=B-N&indic_em=JVR&s_adj=NSA&sinceTimePeriod=2009-Q1&untilTimePeriod=2019-Q4")
+    _, ur = eurostat_q("une_rt_q", "geo=FI&geo=DK&age=Y15-74&sex=T&unit=PC_ACT&s_adj=SA&sinceTimePeriod=2009-Q1&untilTimePeriod=2019-Q4")
+    sizes = {}
+    for k in jv:
+        sizes.setdefault(k[-1], set()).add(k[2])
+    size = "TOTAL" if all("TOTAL" in sizes.get(g, set()) for g in ("FI", "DK")) else "GE10"
+    V = {k[-1]: v for k, v in jv.items() if k[2] == size}; U = {k[-1]: v for k, v in ur.items()}
+    ann = {}
+    for g in ("FI", "DK"):
+        for y in range(2009, 2020):
+            qs = [f"{y}-Q{i}" for i in range(1, 5)]
+            if all(q in V[g] for q in qs) and all(q in U[g] for q in qs):
+                u, v = float(np.mean([U[g][q] for q in qs])), float(np.mean([V[g][q] for q in qs]))
+                ann.setdefault(g, {})[y] = {"u": round(u, 2), "v": round(v, 2), "idx": math.log(u) + math.log(v)}
+    common = sorted(set(ann["FI"]) & set(ann["DK"]))
+    first = [y for y in common if y < 2015][:2]
+    ch = {g: pos(ann[g], range(2015, 2020)) - pos(ann[g], first) for g in ("FI", "DK")}
+    t2 = ch["FI"] - ch["DK"]
+    r2_ = "tukee" if t2 >= 0.15 else "kumoaa" if t2 <= 0 else "ei-ratkea"
+    # Kuvaileva herkkyys: Suomen avointen paikkojen aste putoaa 2012 → 2013 (mahdollinen menetelmäkatko); lähtöjakso 2013–2014.
+    chs = {g: pos(ann[g], range(2015, 2020)) - pos(ann[g], [2013, 2014]) for g in ("FI", "DK")}
+    strip = lambda S: {str(y): {"u": x["u"], "v": x["v"], "idx": round(x["idx"], 3)} for y, x in S.items()}
+    h56 = {"tests": [
+        {"id": "rekisteri", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Työnvälitystilasto: työttömyysaste {np.mean([reg[y]['u'] for y in range(2009, 2012)]):.1f} → {np.mean([reg[y]['u'] for y in range(2015, 2020)]):.1f} % ja avointen paikkojen aste {np.mean([reg[y]['v'] for y in range(2009, 2012)]):.2f} → {np.mean([reg[y]['v'] for y in range(2015, 2020)]):.2f} % (2009–2011 → 2015–2019). Beveridge-käyrän sijaintiluku muuttui {t1:+.2f}.",
+         "detail": {"shift": round(t1, 2), "lateShift": round(late, 2), "years": strip(reg)}},
+        {"id": "tanska", "design": "toisto", "result": r2_, "date": today,
+         "summary": f"Eurostat ({first[0]}–{first[-1]} → 2015–2019): sijaintiluvun muutos Suomi {ch['FI']:+.2f}, Tanska {ch['DK']:+.2f}; erotus {t2:+.2f}.",
+         "detail": {"size": size, "first": first, "change": {g: round(v, 2) for g, v in ch.items()}, "diff": round(t2, 2), "sens": {"change": {g: round(v, 2) for g, v in chs.items()}, "diff": round(chs["FI"] - chs["DK"], 2)}, "years": {g: strip(ann[g]) for g in ("FI", "DK")}}},
+    ], "predictions": []}
+    # ——— H57 ———
+    SEC = ["C", "F", "G", "H", "I", "J", "M", "N"]
+    q = "&".join(f"nace_r2={x}" for x in ["B-N_X_K642"] + SEC) + "&" + "&".join(f"indic_sb={x}" for x in ["V16910", "V16920", "V16930", "V97020", "V97030", "V97041", "V11910", "V11920", "V11930"])
+    _, bd = eurostat_multi("bd_9bd_sz_cl_r2", f"geo=FI&geo=DK&{q}&sinceTimePeriod=2010&untilTimePeriod=2019")
+    B_ = {}
+    for k, v in bd.items():
+        ind, sz, nace, g = k[0], k[1], k[2], k[-1]
+        B_.setdefault((g, nace, sz), {})[ind] = v
+    def realloc(g, nace, ys):
+        x = B_.get((g, nace, "TOTAL"), {})
+        return float(np.mean([100 * (x["V16920"][y] + x["V16930"][y]) / x["V16910"][y] for y in ys]))
+    def years_ok(nace):
+        ok = [y for y in range(2010, 2020) if all(y in B_.get((g, nace, "TOTAL"), {}).get(i, {}) for g in ("FI", "DK") for i in ("V16910", "V16920", "V16930"))]
+        return ok
+    ys0 = years_ok("B-N_X_K642")
+    tot = {g: realloc(g, "B-N_X_K642", ys0) for g in ("FI", "DK")}
+    d1 = tot["DK"] - tot["FI"]
+    q1 = "tukee" if d1 >= 1 else "kumoaa" if d1 <= 0 else "ei-ratkea"
+    secs = []
+    for s_ in SEC:
+        ys = years_ok(s_)
+        if len(ys) >= 6:
+            fi_, dk_ = realloc("FI", s_, ys), realloc("DK", s_, ys)
+            secs.append({"id": s_, "fi": round(fi_, 1), "dk": round(dk_, 1), "n": len(ys)})
+    wins = sum(1 for r in secs if r["dk"] > r["fi"])
+    q2 = "tukee" if wins >= 6 else "kumoaa" if wins <= 3 else "ei-ratkea"
+    rate = lambda g, ind: round(float(np.mean([B_[(g, "B-N_X_K642", "TOTAL")][ind][y] for y in ys0 if y in B_[(g, "B-N_X_K642", "TOTAL")].get(ind, {})])), 1)
+    def emp_churn(g):
+        vals = []
+        for y in ys0:
+            a = sum(B_.get((g, "B-N_X_K642", sz), {}).get("V11910", {}).get(y, 0) for sz in ("1-4", "5-9", "GE10"))
+            b = sum(B_.get((g, "B-N_X_K642", sz), {}).get("V11920", {}).get(y, 0) for sz in ("1-4", "5-9", "GE10"))
+            c = sum(B_.get((g, "B-N_X_K642", sz), {}).get("V11930", {}).get(y, 0) for sz in ("1-4", "5-9", "GE10"))
+            if a:
+                vals.append(100 * (b + c) / a)
+        return round(float(np.mean(vals)), 1) if vals else None
+    desc = {g: {"birth": rate(g, "V97020"), "death": rate(g, "V97030"), "surv1": rate(g, "V97041"), "empChurn": emp_churn(g)} for g in ("FI", "DK")}
+    h57 = {"tests": [
+        {"id": "kohdentuminen", "design": "tasmallisyys", "result": q1, "date": today,
+         "summary": f"Syntyneiden ja kuolleiden yritysten työlliset suhteessa kaikkiin työllisiin, yrityssektori {ys0[0]}–{ys0[-1]}: Tanska {tot['DK']:.1f} %, Suomi {tot['FI']:.1f} %; erotus {d1:+.1f} %-yks.",
+         "detail": {"years": ys0, "total": {g: round(v, 1) for g, v in tot.items()}, "diff": round(d1, 1), "desc": desc}},
+        {"id": "toimialat", "design": "toisto", "result": q2, "date": today,
+         "summary": f"Toimialoittain Tanskassa uudelleenkohdentuminen oli suurempi {wins}/{len(secs)} alalla.",
+         "detail": {"wins": wins, "rows": secs}},
+    ], "predictions": []}
+    return h56, h57
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4165,6 +4281,7 @@ def main():
     out["hypotheses"]["h49"] = h49()
     out["hypotheses"]["h50"], out["hypotheses"]["h51"], out["hypotheses"]["h52"] = h50_52()
     out["hypotheses"]["h53"], out["hypotheses"]["h54"], out["hypotheses"]["h55"] = h53_55()
+    out["hypotheses"]["h56"], out["hypotheses"]["h57"] = h56_57()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

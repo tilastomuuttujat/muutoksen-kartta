@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H56 and H57 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h56.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ shift: 0.55, lateShift: 0.19 });
+    expect(b!.detail).toMatchObject({ size: "TOTAL", first: [2010, 2011], change: { FI: -0.01, DK: 0.12 }, diff: -0.14, sens: { change: { FI: 0.32, DK: 0.05 }, diff: 0.28 } });
+    const [c, d] = NAYTTO.hypotheses.h57.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([c!.result, d!.result]).toEqual(["ei-ratkea", "tukee"]);
+    expect(c!.detail).toMatchObject({ total: { FI: 2.5, DK: 2.9 }, diff: 0.4, desc: { FI: { birth: 8.1, death: 7.1, surv1: 82.2, empChurn: 7.7 }, DK: { birth: 10.9, death: 10.5, surv1: 73.4, empChurn: 7.7 } } });
+    expect(d!.detail).toMatchObject({ wins: 6 });
+    expect(statusOfHypothesis(hypothesis("h56")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h57")!)).toBe("ehdokas");
+  });
   it("H53–H55 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h53.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);

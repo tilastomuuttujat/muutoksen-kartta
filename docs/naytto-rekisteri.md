@@ -4224,3 +4224,46 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     supistuminen jäävät pois.
   - Yritysrekisterien käytännöt (esimerkiksi yritysten lopettamisen kirjaaminen) voivat erota
     maittain.
+
+## H56 ja H57: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h56_57()`).
+- **Poikkeama (H56 T2):** Tanska julkaisee avoimet työpaikat vain aloilta B–N (B–S puuttuu), joten
+  molemmille käytettiin B–N:ää (kokoluokka TOTAL, kausitasoittamaton). Tanskan sarja alkaa 2010,
+  joten lähtöjakso on 2010–2011.
+- **H56 T1 täsmällisyys: tukee.** Työnvälitystilasto 2009–2011 → 2015–2019:
+  - työttömyysaste 9,9 → 11,4 %
+  - avointen paikkojen aste 1,16 → 1,81 %
+  - sijaintiluku +0,55.
+  - Kuvaileva: 2021–2025 vs. 2015–2019 +0,19.
+- **H56 T2 toisto: kumoaa.** Sijaintiluvun muutos Suomi −0,01 ja Tanska +0,12; erotus −0,14.
+- **H56 kuvaileva herkkyys:** Suomen Eurostat-sarjassa avointen paikkojen aste putoaa 2,27 %:sta
+  (2012) 1,43 %:iin (2013) työttömyyden muuttuessa vähän. Tämä viittaa menetelmäkatkoon
+  (tarkistamatta). Lähtöjaksolla 2013–2014 muutokset ovat Suomi +0,32 ja Tanska +0,05; erotus +0,28.
+  Herkkyys ei muuta kirjattua tulosta.
+- **H56 tila:** ristiriitainen.
+- **H57 T1 täsmällisyys: ei ratkea.** Syntyneiden ja kuolleiden yritysten työlliset, % kaikista
+  työllisistä (2010, 2012–2019; 2011 puuttuu): Tanska 2,9 % ja Suomi 2,5 %; erotus +0,4 %-yks.
+- **H57 T2 toisto: tukee.** Tanska > Suomi 6/8 alalla:
+  - informaatio 4,1 / 2,0
+  - hallinto- ja tukipalvelut 4,0 / 2,2
+  - majoitus ja ravitsemus 5,1 / 4,2
+  - asiantuntijapalvelut 5,3 / 4,5
+  - kuljetus 2,6 / 2,1
+  - teollisuus 0,9 / 0,8
+  - rakentaminen 3,6 / 3,6 (tasan)
+  - kauppa 2,3 / 2,4.
+- **H57 tila:** ehdokas.
+- **H57 kuvaileva** (Tanska / Suomi):
+  - yritysten syntyvyys 10,9 / 8,1 %
+  - kuolleisuus 10,5 / 7,1 %
+  - yhden vuoden eloonjääminen 73,4 / 82,2 %
+  - työnantajayritysten vaihtuvuus 7,7 / 7,7 %.
+- **Tulkinta:**
+  - Suomen 2010-luvun työttömyydessä on vahva rakenteellinen osa: avoimia paikkoja ja työttömiä oli
+    samaan aikaan enemmän. Tanska-vertailun kumoava tulos syntyy todennäköisesti Suomen sarjan
+    katkosta.
+  - Luova tuho on Tanskassa hieman voimakkaampaa, erityisesti palveluissa. Ero yritysten synnyssä
+    ja kuolemassa on kuitenkin pieni. Tanskan nopeampi sopeutuminen syntyy pääosin muualla:
+    jatkavien yritysten herkemmästä työvoiman sopeuttamisesta (H38) ja työttömien nopeammasta
+    siirtymästä (H46, H53).

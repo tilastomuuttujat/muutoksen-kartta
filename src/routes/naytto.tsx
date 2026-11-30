@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h56" && t.id === "rekisteri" && <BeveridgeChart years={(t.detail as unknown as { years: Record<string, { u: number; v: number }> }).years} />}
+      {h.id === "h57" && t.id === "toimialat" && <ContribBars highlight={[]}
+        rows={(t.detail as unknown as { rows: { id: string; fi: number; dk: number }[] }).rows.map((r) => ({ id: r.id, label: { C: "Teollisuus", F: "Rakentaminen", G: "Kauppa", H: "Kuljetus", I: "Majoitus ja ravitsemus", J: "Informaatio", M: "Asiantuntijapalvelut", N: "Hallinto- ja tukipalvelut" }[r.id] ?? r.id, fi: r.fi, se: r.dk, diff: Math.round((r.dk - r.fi) * 10) / 10 })).sort((a, b) => a.diff - b.diff)}
+        caption="syntyneiden ja kuolleiden yritysten työlliset, % työllisistä, Tanska − Suomi, %-yks." />}
       {h.id === "h53" && t.id === "menot" && <SpendBars rows={((h.tests[1]!.detail as unknown as { rows: { geo: string; act: number; ue: number }[] }).rows).filter((r) => r.act >= 300)} />}
       {h.id === "h54" && t.id === "siirtyma" && <LinesChart from={2008} to={2019} event={2012} eventLabel="ensimmäiset päättyvät" min={0}
         lines={Object.entries((t.detail as unknown as { benefit: Record<string, Record<string, number>> }).benefit).filter(([k]) => k.endsWith("M_GE24")).map(([k, v]) => ({ label: { DK: "Tanska", FI: "Suomi", SE: "Ruotsi" }[k.split("|")[0]!] ?? k, s: Object.entries(v).map(([y, x]) => [Number(y), x] as [number, number]), main: k.startsWith("DK") }))}
@@ -1191,6 +1195,32 @@ function Predictions({ list }: { list: Prediction[] }) {
         Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
         Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
+    </div>
+  );
+}
+
+function BeveridgeChart({ years }: { years: Record<string, { u: number; v: number }> }) {
+  const pts = Object.entries(years).map(([y, p]) => ({ y: Number(y), ...p })).filter((p) => p.y <= 2019);
+  const W = 620, L = 50, R = 600, T = 12, B = 220, H = 262;
+  const x = (u: number) => L + ((u - 8) / (14 - 8)) * (R - L), y = (v: number) => B - ((v - 0.8) / (2.6 - 0.8)) * (B - T);
+  const nf = (v: number, d = 1) => v.toLocaleString("fi-FI", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (
+    <div className="mt-2 overflow-x-auto">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img" aria-label={`Beveridge-käyrä 2009–2019: ${pts.map((p) => `${p.y} työttömiä ${nf(p.u)} %, avoimia ${nf(p.v, 2)} %`).join("; ")}`}>
+        {[1, 1.5, 2, 2.5].map((v) => <g key={v}><line x1={L} x2={R} y1={y(v)} y2={y(v)} stroke="var(--border)" /><text x={L - 6} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">{nf(v)} %</text></g>)}
+        {[8, 10, 12, 14].map((u) => <text key={u} x={x(u)} y={B + 16} textAnchor="middle" className="fill-muted-foreground text-[10px]">{u} %</text>)}
+        <path d={pts.map((p, i) => `${i ? "L" : "M"}${x(p.u)} ${y(p.v)}`).join("")} fill="none" stroke="var(--primary)" strokeWidth={2} strokeOpacity={0.7} />
+        {pts.map((p) => {
+          const early = p.y <= 2011, late = p.y >= 2015;
+          return (
+            <g key={p.y}>
+              <circle cx={x(p.u)} cy={y(p.v)} r={4.5} fill={late ? "var(--primary)" : "var(--foreground)"} fillOpacity={early || late ? 0.9 : 0.35} />
+              <text x={x(p.u) + 7} y={y(p.v) + (p.y === 2010 ? 12 : -5)} className="fill-muted-foreground text-[10px]">{p.y}</text>
+            </g>
+          );
+        })}
+        <text x={(L + R) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">työttömät työnhakijat, % työvoimasta (vaaka) · avoimet työpaikat, % työvoimasta (pysty) · työnvälitystilasto</text>
+      </svg>
     </div>
   );
 }
