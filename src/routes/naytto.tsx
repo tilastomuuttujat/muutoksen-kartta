@@ -403,6 +403,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h64" && t.id === "oppilas" && <ContribBars highlight={["FIED5-8"]}
+        rows={(() => { const L = (t.detail as unknown as { levels: Record<string, Record<string, number>> }).levels; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" }, A: Record<string, string> = { ED1_2: "perusaste", ED3_4: "toinen aste", "ED5-8": "korkea-aste" };
+          return ["ED1_2", "ED3_4", "ED5-8"].flatMap((lv) => ["FI", "DK", "SE"].map((c) => ({ id: `${c}${lv}`, label: `${N[c]}: ${A[lv]}`, fi: 0, se: 0, diff: L[c]![lv] ?? 0 }))); })()}
+        caption="oppilaitosten menot oppilasta kohden, reaalimuutos %, 2012 → 2023" />}
+      {h.id === "h65" && t.id === "pitkaaikais" && <LinesChart from={2008} to={2019} event={2017} eventLabel="2017" min={80}
+        lines={Object.entries(t.detail as unknown as Record<string, { spend: Record<string, number> }>).map(([c, v]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s: Object.entries(v.spend).map(([y, x]) => [Number(y), x] as [number, number]), main: c === "FI" }))}
+        caption="Asumistuen ja toimeentulotuen reaalimenot asukasta kohden, 2008 = 100 (COFOG GF1006 + GF1007, koko julkinen talous)." />}
       {h.id === "h63" && t.id === "suomi" && <ContribBars highlight={["FIs", "FIg"]}
         rows={(() => { const d = t.detail as unknown as { groups: Record<string, { unemp: { realChange: number } }>; general: Record<string, { unemp: { realChange: number } }> }; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" };
           return ["FI", "DK", "SE"].flatMap((c) => [{ id: `${c}s`, label: `${N[c]}: valtio`, fi: 0, se: 0, diff: d.groups[c]!.unemp.realChange }, { id: `${c}g`, label: `${N[c]}: koko julkinen talous`, fi: 0, se: 0, diff: d.general[c]!.unemp.realChange }]); })()}

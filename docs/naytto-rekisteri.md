@@ -4605,3 +4605,31 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Vain kymmenen vuosimuutosta, joten testi on heikko.
   - Etuuksien tasomuutokset (esimerkiksi asumistuen uudistus 2015) näkyvät satunnaisvaihteluna.
+
+## H64 ja H65: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h64_65()`).
+- **Poikkeamat:**
+  - H64 T2: kokonaisluokka on ED02-8 (ED1-8 puuttuu). Menot deflatoitiin kansallisessa valuutassa
+    HICP:llä PPS:n sijaan, koska PPS sisältää maiden suhteellisen hintatason muutokset.
+  - H65: une_ltu_a (THS_PER) alkaa Suomelle ja Tanskalle 2009, joten vuosimuutokset ovat 2010–2019
+    (ilman 2017).
+- **H64 T1 toisto: ei ratkea.** Koulutusmenot (GF09, S13), reaalimuutos asukasta kohden
+  2007–2008 → 2021–2023: Suomi +0,9 %, Tanska +3,5 % ja Ruotsi +15,1 %.
+- **H64 T2 täsmällisyys: kumoaa.** Oppilaitosten menot oppilasta kohden, reaalimuutos 2012 → 2023:
+  Suomi +0,4 %, Tanska −4,2 % ja Ruotsi +7,7 %.
+- **H64 kuvaileva, asteittain** (Suomi / Tanska / Ruotsi):
+  - perusaste +15,1 / 0,0 / +18,7
+  - toinen aste −5,9 / −23,8 / +6,9
+  - korkea-aste −28,8 / +27,1 / −1,8 %.
+- **H64 tila:** oletus. H63:n sivuhavainto (2007–2019) ei kestänyt Tanskan osalta.
+- **H65 T1 annos–vaste: ei ratkea.** r = +0,21 (p = 0,27).
+- **H65 T2 täsmällisyys: kumoaa.** r(vuokrat) = +0,29; erotus −0,08. Tanskassa r = +0,60 ja +0,41,
+  Ruotsissa +0,26 ja +0,26.
+- **H65 kuvaileva:** menot 2008 = 100 → 2015 149 → 2016 200 → 2019 186 (Suomi).
+- **H65 tila:** oletus.
+- **Tulkinta:**
+  - Koulutusmenojen jälkeen jääminen pätee Ruotsiin verrattuna, ei Tanskaan. Selvin yksittäinen
+    havainto on Suomen korkea-asteen opiskelijakohtaisten menojen lasku (−29 %), joka on kuvaileva.
+  - Asumistuen ja toimeentulotuen menojen kasvua ei voi vuositasolla yhdistää pitkäaikaistyöttömyyteen
+    eikä vuokriin. Suurin hyppy (2016) viittaa etuus- tai luokittelumuutokseen.

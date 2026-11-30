@@ -4468,6 +4468,76 @@ def h63():
     return mk("unemp", "työttömyyteen liittyvät menot (työttömyys, asuminen, toimeentulotuki)"), mk("age", "ikääntymiseen liittyvät menot (vanhuus, terveys)")
 
 
+def h64_65():
+    """H64 (koulutusmenot) ja H65 (asumistuki ja toimeentulotuki) (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    av = lambda d, ys: float(np.mean([d[y] for y in ys]))
+    _, pc = eurostat_multi("nama_10_pc", f"{geos}&na_item=B1GQ&unit=CLV10_EUR_HAB&sinceTimePeriod=2007")
+    PC = {k[-1]: v for k, v in pc.items()}
+    codes = ["GF09", "GF0901", "GF0902", "GF0904", "GF1006", "GF1007"]
+    _, cg = eurostat_multi("gov_10a_exp", f"{geos}&sector=S13&na_item=TE&unit=PC_GDP&" + "&".join(f"cofog99={x}" for x in codes) + "&sinceTimePeriod=2007")
+    CG = {(k[-1], k[2]): v for k, v in cg.items()}
+    A = (2007, 2008)
+    lastc = min(max(CG[(g, "GF09")]) for g in G); late = tuple(y for y in (2021, 2022, 2023) if y <= lastc)
+    rc = lambda g, c, end: 100 * (av(CG[(g, c)], end) * av(PC[g], end) / (av(CG[(g, c)], A) * av(PC[g], A)) - 1)
+    t1v = {g: rc(g, "GF09", late) for g in G}
+    r1 = "tukee" if all(t1v["FI"] <= t1v[c] - 8 for c in ("DK", "SE")) else "kumoaa" if any(t1v["FI"] >= t1v[c] for c in ("DK", "SE")) else "ei-ratkea"
+    sub = {g: {c: round(rc(g, c, late), 1) for c in ("GF0901", "GF0902", "GF0904") if (g, c) in CG} for g in G}
+    # T2: oppilaitosten menot oppilasta kohden, kansallinen valuutta deflatoituna HICP:llä (kirjattu poikkeama: PPS:n sijaan).
+    _, ps = eurostat_multi("educ_uoe_fine09", f"{geos}&unit=NAC&isced11=ED02-8&isced11=ED1_2&isced11=ED3_4&isced11=ED5-8")
+    PS = {(k[-1], k[1]): v for k, v in ps.items()}
+    _, hc = eurostat_multi("prc_hicp_aind", f"{geos}&coicop=CP00&unit=INX_A_AVG&sinceTimePeriod=2010")
+    HC = {k[-1]: v for k, v in hc.items()}
+    yrs = sorted(set.intersection(*[set(PS[(g, "ED02-8")]) & set(HC[g]) for g in G]))
+    y0, y1 = yrs[0], yrs[-1]
+    rp = lambda g, lv: 100 * ((PS[(g, lv)][y1] / HC[g][y1]) / (PS[(g, lv)][y0] / HC[g][y0]) - 1)
+    t2v = {g: rp(g, "ED02-8") for g in G}
+    r2_ = "tukee" if all(t2v["FI"] <= t2v[c] - 8 for c in ("DK", "SE")) else "kumoaa" if any(t2v["FI"] >= t2v[c] for c in ("DK", "SE")) else "ei-ratkea"
+    lev = {g: {lv: round(rp(g, lv), 1) for lv in ("ED1_2", "ED3_4", "ED5-8") if (g, lv) in PS and y0 in PS[(g, lv)] and y1 in PS[(g, lv)]} for g in G}
+    f1 = lambda v: f"{v:+.1f}"
+    h64 = {"tests": [
+        {"id": "asukas", "design": "toisto", "result": r1, "date": today,
+         "summary": f"Koulutusmenot (COFOG, koko julkinen talous), reaalimuutos asukasta kohden 2007–2008 → {late[0]}–{late[-1]}: Suomi {f1(t1v['FI'])} %, Tanska {f1(t1v['DK'])} %, Ruotsi {f1(t1v['SE'])} %.",
+         "detail": {"late": list(late), "change": {g: round(v, 1) for g, v in t1v.items()}, "sub": sub}},
+        {"id": "oppilas", "design": "tasmallisyys", "result": r2_, "date": today,
+         "summary": f"Oppilaitosten menot oppilasta kohden (kaikki asteet), reaalimuutos {y0} → {y1}: Suomi {f1(t2v['FI'])} %, Tanska {f1(t2v['DK'])} %, Ruotsi {f1(t2v['SE'])} %.",
+         "detail": {"years": [y0, y1], "change": {g: round(v, 1) for g, v in t2v.items()}, "levels": lev}},
+    ], "predictions": []}
+    # ——— H65 ———
+    _, lt = eurostat_multi("une_ltu_a", f"{geos}&indic_em=LTU&age=Y15-74&sex=T&unit=THS_PER&sinceTimePeriod=2008&untilTimePeriod=2019")
+    LT = {k[-1]: v for k, v in lt.items()}
+    _, rh = eurostat_multi("prc_hicp_aind", f"{geos}&coicop=CP041&coicop=CP00&unit=INX_A_AVG&sinceTimePeriod=2008&untilTimePeriod=2019")
+    RH = {(k[-1], k[1]): v for k, v in rh.items()}
+    def series(g):
+        sp = {y: (CG[(g, "GF1006")][y] + CG[(g, "GF1007")][y]) * PC[g][y] for y in range(2008, 2020)}
+        rent = {y: RH[(g, "CP041")][y] / RH[(g, "CP00")][y] for y in range(2008, 2020)}
+        # une_ltu_a (THS_PER) alkaa Suomelle ja Tanskalle vasta 2009, joten ensimmäinen muutos on 2010 (kirjattu poikkeama).
+        ys = [y for y in range(2010, 2020) if y != 2017]
+        d = lambda S: [math.log(S[y]) - math.log(S[y - 1]) for y in ys]
+        return ys, d(sp), d(LT[g]), d(rent), sp
+    out = {}
+    for g in G:
+        ys, ds, dl, dr, sp = series(g)
+        rl = float(np.corrcoef(ds, dl)[0, 1]); rr = float(np.corrcoef(ds, dr)[0, 1])
+        rng = np.random.default_rng(65); perm = [float(np.corrcoef(ds, rng.permutation(dl))[0, 1]) for _ in range(5000)]
+        out[g] = {"rLtu": round(rl, 2), "rRent": round(rr, 2), "p": round(float(np.mean([q >= rl for q in perm])), 3),
+                  "spend": {str(y): round(v / sp[2008] * 100, 1) for y, v in sp.items()}, "ltu": {str(y): LT[g][y] for y in range(2009, 2020)}}
+    fi = out["FI"]
+    q1 = "tukee" if (fi["rLtu"] >= 0.5 and fi["p"] < 0.05) else "kumoaa" if fi["rLtu"] <= 0 else "ei-ratkea"
+    dd = fi["rLtu"] - fi["rRent"]
+    q2 = "tukee" if dd >= 0.3 else "kumoaa" if dd <= 0 else "ei-ratkea"
+    h65 = {"tests": [
+        {"id": "pitkaaikais", "design": "annos", "result": q1, "date": today,
+         "summary": f"Suomi 2010–2019 (ilman 2017): asumistuen ja toimeentulotuen reaalimenojen vuosimuutos vs. pitkäaikaistyöttömien määrän muutos r = {fi['rLtu']:+.2f} (permutaatio-p = {fi['p']:.2f}). Menot kasvoivat 2008 → 2019 reaalisesti {fi['spend']['2019'] - 100:+.0f} % (asukasta kohden).",
+         "detail": out},
+        {"id": "vuokrat", "design": "tasmallisyys", "result": q2, "date": today,
+         "summary": f"Vertailu vuokriin: r(reaalivuokrat) = {fi['rRent']:+.2f}; erotus r(pitkäaikaistyöttömät) − r(vuokrat) = {dd:+.2f}. Tanskassa r = {out['DK']['rLtu']:+.2f} ja {out['DK']['rRent']:+.2f}, Ruotsissa {out['SE']['rLtu']:+.2f} ja {out['SE']['rRent']:+.2f}.",
+         "detail": {"diff": round(dd, 2)}},
+    ], "predictions": []}
+    return h64, h65
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4527,6 +4597,7 @@ def main():
     out["hypotheses"]["h60"], out["hypotheses"]["h61"] = h60_61()
     out["hypotheses"]["h62"], out["hypotheses"]["h62b"] = h62()
     out["hypotheses"]["h63"], out["hypotheses"]["h63b"] = h63()
+    out["hypotheses"]["h64"], out["hypotheses"]["h65"] = h64_65()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

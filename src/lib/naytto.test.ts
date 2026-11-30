@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H64 and H65 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h64.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["ei-ratkea", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ late: [2021, 2022, 2023], change: { FI: 0.9, DK: 3.5, SE: 15.1 } });
+    expect(b!.detail).toMatchObject({ years: [2012, 2023], change: { FI: 0.4, DK: -4.2, SE: 7.7 }, levels: { FI: { ED1_2: 15.1, ED3_4: -5.9, "ED5-8": -28.8 }, DK: { "ED5-8": 27.1 }, SE: { "ED5-8": -1.8 } } });
+    const [c, d] = NAYTTO.hypotheses.h65.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([c!.result, d!.result]).toEqual(["ei-ratkea", "kumoaa"]);
+    expect(c!.detail).toMatchObject({ FI: { rLtu: 0.21, rRent: 0.29, spend: { "2015": 149.1, "2016": 199.5, "2019": 185.6 } }, DK: { rLtu: 0.6, rRent: 0.41 }, SE: { rLtu: 0.26, rRent: 0.26 } });
+    expect(d!.detail).toMatchObject({ diff: -0.08 });
+    expect(statusOfHypothesis(hypothesis("h64")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h65")!)).toBe("oletus");
+  });
   it("H63 and H63b numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h63.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     const [c, d] = NAYTTO.hypotheses.h63b.tests as unknown as { result: string; detail: Record<string, unknown> }[];
