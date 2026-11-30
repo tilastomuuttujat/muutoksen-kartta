@@ -403,6 +403,12 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h60" && <LinesChart from={2008} to={2024} event={2023} eventLabel="2023" min={0}
+        lines={Object.entries((t.detail as unknown as { countries: Record<string, { series: Record<string, Record<string, number>> }> }).countries["FI"]!.series).map(([sec, v]) => ({ label: { S1311: "Valtio", S1313: "Kunnat ja alueet", S1314: "Työeläke ja Kela" }[sec] ?? sec, s: Object.entries(v).map(([y, x]) => [Number(y), x] as [number, number]), main: sec === "S1311" }))}
+        caption="Suomen vanhuusmenot osasektoreittain, % BKT:sta (COFOG; sisältää osasektorien väliset siirrot). 2023: hyvinvointialueuudistus." />}
+      {h.id === "h61" && t.id === "rakenteellinen" && <LinesChart from={2010} to={2025} event={2015} eventLabel="2015–2019" marks={[2019]} min={-4}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, Record<string, number>> }).series).map(([c, v]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s: Object.entries(v).map(([y, x]) => [Number(y), x] as [number, number]), main: c === "FI" }))}
+        caption="Rakenteellinen perusjäämä, % potentiaalisesta BKT:sta (AMECO, julkinen talous)." />}
       {h.id === "h58" && t.id === "hajotelma" && <LinesChart from={2008} to={2024} event={2009} eventLabel="2009" min={0}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Valtion (keskushallinnon) velka, % BKT:sta, vuoden lopussa (Eurostat gov_10q_ggdebt)." />}

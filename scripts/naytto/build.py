@@ -4295,6 +4295,69 @@ def h58_59():
     return h58, h59
 
 
+def ameco(var, countries=("FIN", "DNK", "SWE"), years=range(2008, 2026)):
+    """AMECO (EU-komissio) wq-rajapinta: {ISO2: {vuosi: arvo}}. Taulukko on HTML:ää."""
+    url = f"https://ec.europa.eu/economy_finance/ameco/wq/series?fullVariable={var}&countries={','.join(countries)}&years={','.join(map(str, years))}&Lastyear=0&Yearorder=ASC"
+    t = urllib.request.urlopen(url, timeout=120).read().decode("utf-8")
+    head = re.findall(r"<th>([^<]*)</th>", t.split("</thead>")[0])[3:]
+    iso = {"Finland": "FI", "Denmark": "DK", "Sweden": "SE"}
+    out = {}
+    for row in re.findall(r"<tr>(.*?)</tr>", t.split("<tbody>")[1], re.S):
+        cells = re.findall(r"<td[^>]*>([^<]*)</td>", row)
+        if not cells or cells[0] not in iso:
+            continue
+        out[iso[cells[0]]] = {int(y): float(v) for y, v in zip(head, cells[3:]) if v.strip() not in ("", "NA")}
+    return out
+
+
+def h60_61():
+    """H60 (vanhuusmenot ja valtion alijäämä) ja H61 (rakenteellinen alijäämä) (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    _, oa = eurostat_multi("gov_10a_exp", f"{geos}&cofog99=GF1002&na_item=TE&unit=PC_GDP&sector=S13&sector=S1311&sector=S1313&sector=S1314&sinceTimePeriod=2008")
+    OA = {(k[-1], k[1]): v for k, v in oa.items()}
+    _, ed = eurostat_multi("gov_10dd_edpt1", f"{geos}&na_item=B9&sector=S1311&unit=PC_GDP&sinceTimePeriod=2008")
+    _, ip = eurostat_multi("gov_10a_main", f"{geos}&na_item=D41PAY&na_item=B9&sector=S1311&sector=S1314&unit=PC_GDP&sinceTimePeriod=2008")
+    B9 = {k[-1]: v for k, v in ed.items()}; IP = {(k[-1], k[1], k[2]): v for k, v in ip.items()}
+    pb = lambda g, y: B9[g][y] + IP[(g, "S1311", "D41PAY")][y]
+    late = [2022, 2023, 2024]
+    m = lambda d: float(np.mean([d[y] for y in late]))
+    res = {}
+    for g in G:
+        dpb = pb(g, 2008) - float(np.mean([pb(g, y) for y in late]))  # heikkeneminen (+ = heikompi)
+        doa = {sec: m(OA[(g, sec)]) - OA[(g, sec)][2008] for sec in ("S13", "S1311", "S1313", "S1314") if (g, sec) in OA}
+        res[g] = {"pbDeter": round(dpb, 2), "oa": {k: round(v, 2) for k, v in doa.items()},
+                  "series": {sec: {str(y): round(v, 2) for y, v in sorted(OA[(g, sec)].items())} for sec in ("S1311", "S1313", "S1314") if (g, sec) in OA}}
+    ratio = res["FI"]["oa"]["S1311"] / res["FI"]["pbDeter"] if res["FI"]["pbDeter"] > 0 else None
+    r1 = "ei-ratkea" if ratio is None else "tukee" if ratio >= 0.5 else "kumoaa" if ratio < 0.25 else "ei-ratkea"
+    fi = res["FI"]
+    h60 = {"tests": [{"id": "valtio", "design": "tasmallisyys", "result": r1, "date": today,
+        "summary": f"Suomi 2008 → 2022–2024, %-yks. BKT:sta: valtion perusjäämä heikkeni {fi['pbDeter']:.1f}. Vanhuusmenot kasvoivat valtiolla {fi['oa']['S1311']:+.1f}, sosiaaliturvarahastoissa (työeläke, Kela) {fi['oa']['S1314']:+.1f} ja paikallishallinnossa {fi['oa']['S1313']:+.1f} (koko julkinen talous {fi['oa']['S13']:+.1f}). Valtion vanhuusmenojen kasvu / perusjäämän heikkeneminen = {ratio:.2f}.",
+        "detail": {"ratio": round(ratio, 2) if ratio is not None else None, "countries": res}}], "predictions": []}
+    # ——— H61 ———
+    spb = ameco("1.0.319.0.UBLGBPS"); sb = ameco("1.0.319.0.UBLGAPS"); gap = ameco("1.0.0.0.AVGDGP")
+    avg = lambda d, ys: float(np.mean([d[y] for y in ys]))
+    ys = range(2015, 2020)
+    t1 = {g: avg(spb[g], ys) for g in G}
+    q1 = "tukee" if (t1["FI"] < 0 and t1["FI"] <= t1["DK"] - 1 and t1["FI"] <= t1["SE"] - 1) else "kumoaa" if (t1["FI"] >= t1["DK"] or t1["FI"] >= t1["SE"]) else "ei-ratkea"
+    ss = {g: avg(IP[(g, "S1314", "B9")], ys) for g in G}
+    adj = {g: t1[g] - ss[g] for g in G}
+    q2 = "tukee" if (adj["FI"] <= -1 and adj["DK"] >= adj["FI"] + 2 and adj["SE"] >= adj["FI"] + 2) else "kumoaa" if adj["FI"] >= 0 else "ei-ratkea"
+    ser = {g: {str(y): round(v, 2) for y, v in sorted(spb[g].items())} for g in G}
+    f2 = lambda v: f"{v:+.1f}"
+    h61 = {"tests": [
+        {"id": "rakenteellinen", "design": "tasmallisyys", "result": q1, "date": today,
+         "summary": f"Rakenteellinen perusjäämä (AMECO, julkinen talous), keskiarvo 2015–2019: Suomi {f2(t1['FI'])}, Tanska {f2(t1['DK'])}, Ruotsi {f2(t1['SE'])} % potentiaalisesta BKT:sta.",
+         "detail": {"avg": {g: round(v, 2) for g, v in t1.items()}, "series": ser,
+                    "sb": {g: {str(y): round(v, 2) for y, v in sorted(sb[g].items())} for g in G},
+                    "gap": {g: {str(y): round(v, 2) for y, v in sorted(gap[g].items())} for g in G}}},
+        {"id": "ilman-rahastoja", "design": "tasmallisyys", "result": q2, "date": today,
+         "summary": f"Ilman sosiaaliturvarahastojen ylijäämää (Suomi {f2(ss['FI'])}, Tanska {f2(ss['DK'])}, Ruotsi {f2(ss['SE'])} % BKT:sta): Suomi {f2(adj['FI'])}, Tanska {f2(adj['DK'])}, Ruotsi {f2(adj['SE'])}.",
+         "detail": {"ssFunds": {g: round(v, 2) for g, v in ss.items()}, "adj": {g: round(v, 2) for g, v in adj.items()}}},
+    ], "predictions": []}
+    return h60, h61
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4351,6 +4414,7 @@ def main():
     out["hypotheses"]["h53"], out["hypotheses"]["h54"], out["hypotheses"]["h55"] = h53_55()
     out["hypotheses"]["h56"], out["hypotheses"]["h57"] = h56_57()
     out["hypotheses"]["h58"], out["hypotheses"]["h59"] = h58_59()
+    out["hypotheses"]["h60"], out["hypotheses"]["h61"] = h60_61()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

@@ -4402,3 +4402,29 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Rakenteellinen jäämä perustuu komission arvioon potentiaalisesta tuotannosta, ja arviota
     tarkistetaan jälkikäteen.
   - S1314:n vähentäminen on likiarvo: rahastojen ylijäämä ei ole suhdannekorjattu.
+
+## H60 ja H61: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h60_61()`). Ei poikkeamia kirjauksesta.
+- **H60 T1 täsmällisyys: ei ratkea.** Suomi 2008 → 2022–2024:
+  - Valtion perusjäämä heikkeni 3,77 %-yks. BKT:sta.
+  - Vanhuusmenot kasvoivat valtiolla +1,83, sosiaaliturvarahastoissa +4,77 ja paikallishallinnossa
+    +1,57 (koko julkinen talous +6,17).
+  - Suhde 0,49; kirjattu raja 0,5.
+- **H60 kuvaileva:**
+  - Valtion vanhuusmenot: 3,3 (2008), 3,8 (2022), 5,7 (2023) ja 5,9 (2024) % BKT:sta. Hyppy 2023 on
+    hyvinvointialueuudistuksen rahoitussiirto.
+  - Tanskassa valtion vanhuusmenot kasvoivat +0,67, Ruotsissa −0,10.
+- **H60 tila:** oletus.
+- **H61 T1 täsmällisyys: ei ratkea.** Rakenteellinen perusjäämä 2015–2019: Suomi −0,06, Tanska
+  +2,28 ja Ruotsi +0,80 % potentiaalisesta BKT:sta. Ero Ruotsiin 0,86 jäi alle kirjatun
+  1 %-yksikön.
+- **H61 T2 täsmällisyys: tukee.** Ilman sosiaaliturvarahastojen ylijäämää (Suomi 1,30, Tanska 0,00
+  ja Ruotsi 0,12): Suomi −1,36, Tanska +2,28 ja Ruotsi +0,68.
+- **H61 tila:** ehdokas.
+- **Tulkinta:**
+  - Valtion alijäämä 2009–2022 ei selity ikääntymisellä: ikääntymisen menot kasvoivat pääosin
+    eläkemaksuilla rahoitetuissa työeläkerahastoissa.
+  - Suhdannekorjattuna valtion ja kuntien yhteenlaskettu perusjäämä oli Suomessa 2015–2019
+    alijäämäinen, Tanskassa ja Ruotsissa ylijäämäinen. Alijäämä ei siis ollut pelkkä suhdanteen
+    seuraus.

@@ -960,6 +960,19 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H60 and H61 numbers quoted in the register", () => {
+    const [a] = NAYTTO.hypotheses.h60.tests as unknown as { result: string; detail: { ratio: number; countries: Record<string, { pbDeter: number; oa: Record<string, number>; series: Record<string, Record<string, number>> }> } }[];
+    expect(a!.result).toBe("ei-ratkea");
+    expect(a!.detail.ratio).toBe(0.49);
+    expect(a!.detail.countries["FI"]).toMatchObject({ pbDeter: 3.77, oa: { S13: 6.17, S1311: 1.83, S1313: 1.57, S1314: 4.77 } });
+    expect([a!.detail.countries["FI"]!.series["S1311"]!["2008"], a!.detail.countries["FI"]!.series["S1311"]!["2022"], a!.detail.countries["FI"]!.series["S1311"]!["2023"]]).toEqual([3.3, 3.8, 5.7]);
+    const [b, c] = NAYTTO.hypotheses.h61.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([b!.result, c!.result]).toEqual(["ei-ratkea", "tukee"]);
+    expect(b!.detail).toMatchObject({ avg: { FI: -0.06, DK: 2.28, SE: 0.8 } });
+    expect(c!.detail).toMatchObject({ ssFunds: { FI: 1.3, DK: 0, SE: 0.12 }, adj: { FI: -1.36, DK: 2.28, SE: 0.68 } });
+    expect(statusOfHypothesis(hypothesis("h60")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h61")!)).toBe("ehdokas");
+  });
   it("H58 and H59 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h58.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["tukee", "tukee"]);
