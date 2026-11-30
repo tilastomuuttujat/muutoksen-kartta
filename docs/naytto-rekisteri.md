@@ -4354,3 +4354,51 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Suomen menojen poikkeuksellinen kasvu on vanhuusmenoissa (+7,0 %-yks. vs. alle +1 naapureissa).
     Osa siitä on BKT:n heikkouden tulosta, ja suuri osa maksetaan eläkerahastoista. Valtion
     budjetin osuutta ei ole eritelty.
+
+## H60. Ikääntymisen menot selittävät valtion alijäämän
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Jatkoa H59:lle: Suomen vanhuusmenot kasvoivat
+  2008–2024 7,0 %-yks. BKT:sta. Kuinka suuri osa osui valtioon, ja selittääkö se valtion
+  alijäämän?
+- **Aineisto:**
+  - gov_10a_exp: vanhuus (GF1002), TE, % BKT:sta, osasektoreittain valtio (S1311), paikallishallinto
+    (S1313) ja sosiaaliturvarahastot (S1314).
+  - Valtion perusjäämä: H58:n tapaan (EDP-taulun B9 + gov_10a_main D41PAY, S1311).
+- **Mittari:**
+  - Valtion vanhuusmenojen muutos 2008 → keskiarvo 2022–2024.
+  - Suhdetta verrataan valtion perusjäämän heikkenemiseen samalla jaksolla (2008 → keskiarvo
+    2022–2024).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Valtion vanhuusmenojen kasvu / valtion perusjäämän heikkeneminen | Tukee: ≥ 0,5. Kumoaa: < 0,25. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Vanhuusmenojen kasvun jakautuminen osasektoreille.
+  - Vuosisarjat, koska vuoden 2023 hyvinvointialueuudistus siirsi vanhuspalvelujen rahoituksen
+    valtiolle.
+  - Sama Tanskalle ja Ruotsille.
+- **Rajaus:** osasektorien luvut sisältävät julkisyhteisöjen väliset siirrot. Valtion siirto
+  Kelalle tai hyvinvointialueille voi näkyä sekä valtion että vastaanottajan menoissa.
+
+## H61. Suomen julkisen talouden alijäämä oli rakenteellinen eikä suhdanteen aiheuttama
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa.
+- **Aineisto:** EU-komission AMECO.
+  - Rakenteellinen perusjäämä (UBLGBPS), julkinen talous, % potentiaalisesta BKT:sta.
+  - Sosiaaliturvarahastojen rahoitusjäämä (gov_10a_main, S1314, B9, % BKT:sta).
+- **Avoimuus:** pääsyä tarkistettaessa nähtiin rakenteellisen jäämän (UBLGAPS) ja rakenteellisen
+  perusjäämän (UBLGBPS) arvoja vuosilta 2012 ja 2017–2019 Suomelle ja Tanskalle. T1:n tulos on
+  siksi osin ennakoitavissa. T2:n korjattua mittaria ei ole katsottu.
+- **Jakso:** 2015–2019, ennen koronaa ja suhdanteen kääntyessä noususuuntaan.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Rakenteellinen perusjäämä, keskiarvo 2015–2019 | Tukee: Suomi < 0 ja vähintään 1 %-yks. alempi kuin Tanska ja Ruotsi. Kumoaa: Suomi ≥ Tanska tai Ruotsi. Muuten: ei ratkea |
+| T2 Täsmällisyys | Sama ilman sosiaaliturvarahastojen ylijäämää (rakenteellinen perusjäämä − S1314 B9). Arvioi valtion ja kuntien rakenteellista jäämää | Tukee: Suomi ≤ −1 % ja Tanska ja Ruotsi ≥ Suomi + 2 %-yks. Kumoaa: Suomi ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** rakenteellinen perusjäämä vuosittain 2010–2024 ja tuotantokuilu.
+- **Rajaus:**
+  - Rakenteellinen jäämä perustuu komission arvioon potentiaalisesta tuotannosta, ja arviota
+    tarkistetaan jälkikäteen.
+  - S1314:n vähentäminen on likiarvo: rahastojen ylijäämä ei ole suhdannekorjattu.
