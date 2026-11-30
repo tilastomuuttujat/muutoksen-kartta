@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H58 and H59 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h58.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "tukee"]);
+    expect(a!.detail).toMatchObject({ central: { FI: { d2008: 31, d2024: 68.7, total: 37.7, primary: 34.8, interest: 16.5, growth: -20.2 }, DK: { d2008: 27, d2024: 21.4, primary: -24.7 }, SE: { d2008: 32.3, d2024: 20, primary: -4.4 } }, share: { DK: 1.37, SE: 0.78 } });
+    expect(b!.detail).toMatchObject({ primary: { FI: { "2017": -0.8, "2018": -0.4, "2019": -0.3 }, DK: { "2017": 2.2 }, SE: { "2017": 2.1 } } });
+    const [c, d] = NAYTTO.hypotheses.h59.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([c!.result, d!.result]).toEqual(["kumoaa", "ei-ratkea"]);
+    expect(c!.detail).toMatchObject({ year: 2024, levels: { FI: { "2008": { maint: 10.8, build: 9.4, old: 8.5 }, "2024": { maint: 11, build: 10.8, old: 15.5 } } }, net: { FI: -1.2, DK: -2.1, SE: -3.5 } });
+    expect(d!.detail).toMatchObject({ diff: { DK: 0.9, SE: 2.3 } });
+    expect(statusOfHypothesis(hypothesis("h58")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h59")!)).toBe("oletus");
+  });
   it("H56 and H57 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h56.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["tukee", "kumoaa"]);

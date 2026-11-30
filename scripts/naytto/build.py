@@ -4227,6 +4227,74 @@ def h56_57():
     return h56, h57
 
 
+def h58_59():
+    """H58 (valtion velkaero) ja H59 (velan käyttö) (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    _, dq = eurostat_q("gov_10q_ggdebt", f"{geos}&na_item=GD&sector=S1311&sector=S13&unit=PC_GDP&sinceTimePeriod=2008-Q1")
+    DEBT = {(k[-1], k[1]): {int(q[:4]): v for q, v in vv.items() if q.endswith("Q4")} for k, vv in dq.items()}
+    _, mn = eurostat_multi("gov_10a_main", f"{geos}&na_item=B9&na_item=D41PAY&sector=S1311&sector=S13&sector=S1313&unit=PC_GDP&sinceTimePeriod=2008")
+    # Rahoitusjäämä (B9) EDP-taulusta: gov_10a_main:sta puuttuu Tanskan valtion B9 2024 (kirjattu poikkeama).
+    _, ed = eurostat_multi("gov_10dd_edpt1", f"{geos}&na_item=B9&na_item=D41PAY&sector=S13&sector=S1311&sector=S1313&unit=PC_GDP&sinceTimePeriod=2008")
+    MN = {(k[-1], k[1], k[2]): v for k, v in mn.items()}
+    for k, v in ed.items():
+        if k[2] == "B9" or (k[-1], k[1], k[2]) not in MN:
+            MN[(k[-1], k[1], k[2])] = v
+    _, gd = eurostat_multi("nama_10_gdp", f"{geos}&na_item=B1GQ&unit=CP_MNAC&sinceTimePeriod=2008")
+    Y = {k[-1]: v for k, v in gd.items()}
+    def decomp(g, sec, y1=2024):
+        b = DEBT[(g, sec)]; pd = it = gr = 0.0
+        for t in range(2009, y1 + 1):
+            gg = Y[g][t] / Y[g][t - 1] - 1
+            pd += -(MN[(g, sec, "B9")][t] + MN[(g, sec, "D41PAY")][t]); it += MN[(g, sec, "D41PAY")][t]; gr += -b[t - 1] * gg / (1 + gg)
+        tot = b[y1] - b[2008]
+        return {"d2008": round(b[2008], 1), "d2024": round(b[y1], 1), "total": round(tot, 1), "primary": round(pd, 1), "interest": round(it, 1), "growth": round(gr, 1), "other": round(tot - pd - it - gr, 1)}
+    dc = {g: decomp(g, "S1311") for g in G}; dc13 = {g: decomp(g, "S13") for g in G}
+    share = {c: (dc["FI"]["primary"] - dc[c]["primary"]) / (dc["FI"]["total"] - dc[c]["total"]) for c in ("DK", "SE")}
+    r1 = "tukee" if all(v >= 0.5 for v in share.values()) else "kumoaa" if all(v < 0.25 for v in share.values()) else "ei-ratkea"
+    pb = {g: {t: round(MN[(g, "S1311", "B9")][t] + MN[(g, "S1311", "D41PAY")][t], 2) for t in (2017, 2018, 2019)} for g in G}
+    neg = lambda g: sum(1 for v in pb[g].values() if v < 0); posn = lambda g: sum(1 for v in pb[g].values() if v > 0)
+    r2_ = "tukee" if (neg("FI") >= 2 and posn("DK") >= 2 and posn("SE") >= 2) else "kumoaa" if posn("FI") >= 2 else "ei-ratkea"
+    cl = {g: round(sum(MN[(g, "S1311", "B9")][t] + MN[(g, "S1313", "B9")][t] for t in range(2009, 2025)), 1) for g in G}
+    h58 = {"tests": [
+        {"id": "hajotelma", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Valtion velka 2008 → 2024: Suomi {dc['FI']['d2008']:.1f} → {dc['FI']['d2024']:.1f}, Tanska {dc['DK']['d2008']:.1f} → {dc['DK']['d2024']:.1f}, Ruotsi {dc['SE']['d2008']:.1f} → {dc['SE']['d2024']:.1f} % BKT:sta. Perusalijäämän kertymä Suomi {dc['FI']['primary']:+.1f}, Tanska {dc['DK']['primary']:+.1f}, Ruotsi {dc['SE']['primary']:+.1f}; osuus velkaerosta Tanskaan {100*share['DK']:.0f} % ja Ruotsiin {100*share['SE']:.0f} %.",
+         "detail": {"central": dc, "general": dc13, "share": {c: round(v, 2) for c, v in share.items()}, "centralLocalB9": cl,
+                    "series": {g: sorted([y, round(v, 1)] for y, v in DEBT[(g, "S1311")].items() if 2008 <= y <= 2024) for g in G}}},
+        {"id": "hyvat-vuodet", "design": "ajoitus", "result": r2_, "date": today,
+         "summary": f"Valtion perusjäämä 2017–2019 (% BKT:sta): Suomi {', '.join(f'{v:+.1f}' for v in pb['FI'].values())}; Tanska {', '.join(f'{v:+.1f}' for v in pb['DK'].values())}; Ruotsi {', '.join(f'{v:+.1f}' for v in pb['SE'].values())}.",
+         "detail": {"primary": {g: {str(t): v for t, v in pb[g].items()} for g in G}}},
+    ], "predictions": []}
+    # ——— H59 ———
+    CF = ["GF10", "GF1002", "GF1005", "GF09", "GF0105", "GF0204", "GF0305", "GF0406", "GF0507", "GF0605", "GF0705", "GF0805", "GF0907", "GF1008"]
+    _, cf = eurostat_multi("gov_10a_exp", f"{geos}&sector=S13&unit=PC_GDP&na_item=TE&" + "&".join(f"cofog99={x}" for x in CF) + "&sinceTimePeriod=2008")
+    _, iv = eurostat_multi("gov_10a_main", f"{geos}&sector=S13&unit=PC_GDP&na_item=P51G&sinceTimePeriod=2008")
+    C = {}
+    for k, v in cf.items():
+        C[(k[-1], next(x for x in k if str(x).startswith("GF")))] = v
+    IV = {k[-1]: v for k, v in iv.items()}
+    yl = min(max(C[(g, "GF10")]) for g in G); yl = min(yl, min(max(IV[g]) for g in G))
+    def comp(g, y):
+        maint = C[(g, "GF10")][y] - C[(g, "GF1002")][y]; build_ = IV[g][y] + C[(g, "GF09")][y]
+        rd = sum(C.get((g, x), {}).get(y, 0.0) for x in CF if x not in ("GF10", "GF1002", "GF1005", "GF09"))
+        return {"maint": round(maint, 2), "build": round(build_, 2), "old": round(C[(g, "GF1002")][y], 2), "unemp": round(C[(g, "GF1005")][y], 2), "inv": round(IV[g][y], 2), "edu": round(C[(g, "GF09")][y], 2), "rd": round(rd, 2)}
+    lv = {g: {"2008": comp(g, 2008), str(yl): comp(g, yl)} for g in G}
+    net = {g: (lv[g][str(yl)]["maint"] - lv[g]["2008"]["maint"]) - (lv[g][str(yl)]["build"] - lv[g]["2008"]["build"]) for g in G}
+    q1 = "tukee" if net["FI"] >= 1.0 else "kumoaa" if net["FI"] <= 0 else "ei-ratkea"
+    dd = {c: net["FI"] - net[c] for c in ("DK", "SE")}
+    q2 = "tukee" if all(v >= 1.0 for v in dd.values()) else "kumoaa" if any(v <= 0 for v in dd.values()) else "ei-ratkea"
+    ch = lambda g, k: lv[g][str(yl)][k] - lv[g]["2008"][k]
+    h59 = {"tests": [
+        {"id": "suomi", "design": "tasmallisyys", "result": q1, "date": today,
+         "summary": f"Suomi 2008 → {yl}, % BKT:sta: ylläpitävät menot (sosiaaliturva ilman vanhuutta) {lv['FI']['2008']['maint']:.1f} → {lv['FI'][str(yl)]['maint']:.1f}, rakentavat menot (investoinnit + koulutus) {lv['FI']['2008']['build']:.1f} → {lv['FI'][str(yl)]['build']:.1f}; erotus {net['FI']:+.1f} %-yks.",
+         "detail": {"year": yl, "levels": lv, "net": {g: round(v, 2) for g, v in net.items()}}},
+        {"id": "vertailu", "design": "toisto", "result": q2, "date": today,
+         "summary": f"Sama erotus Tanskassa {net['DK']:+.1f} ja Ruotsissa {net['SE']:+.1f} %-yks.; Suomi miinus Tanska {dd['DK']:+.1f}, miinus Ruotsi {dd['SE']:+.1f}. Vanhuusmenojen muutos: Suomi {ch('FI','old'):+.1f}, Tanska {ch('DK','old'):+.1f}, Ruotsi {ch('SE','old'):+.1f}.",
+         "detail": {"diff": {c: round(v, 2) for c, v in dd.items()}}},
+    ], "predictions": []}
+    return h58, h59
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4282,6 +4350,7 @@ def main():
     out["hypotheses"]["h50"], out["hypotheses"]["h51"], out["hypotheses"]["h52"] = h50_52()
     out["hypotheses"]["h53"], out["hypotheses"]["h54"], out["hypotheses"]["h55"] = h53_55()
     out["hypotheses"]["h56"], out["hypotheses"]["h57"] = h56_57()
+    out["hypotheses"]["h58"], out["hypotheses"]["h59"] = h58_59()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

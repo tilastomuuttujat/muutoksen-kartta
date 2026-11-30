@@ -4316,3 +4316,41 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Investoinneissa ja koulutusmenoissa on pientä päällekkäisyyttä (koulurakennukset).
   - Menojen nimi ei kerro niiden vaikuttavuutta: kaikki koulutusmenot eivät kasvata tulevia
     tuloja, ja jotkin sosiaalimenot (esimerkiksi kuntoutus) voivat kasvattaa.
+
+## H58 ja H59: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h58_59()`).
+- **Poikkeama (H58):** rahoitusjäämä (B9) otettiin EDP-taulusta gov_10dd_edpt1, koska
+  gov_10a_main:sta puuttui Tanskan valtion B9 vuodelta 2024. Korkomenot ovat gov_10a_main:sta
+  kirjauksen mukaisesti.
+- **H58 T1 täsmällisyys: tukee.** Valtion velka 2008 → 2024: Suomi 31,0 → 68,7, Tanska
+  27,0 → 21,4 ja Ruotsi 32,3 → 20,0 % BKT:sta. Kertymä 2009–2024:
+
+  | | Perusalijäämä | Korot | Kasvu | Muu |
+  |---|---|---|---|---|
+  | Suomi | +34,8 | +16,5 | −20,2 | +6,6 |
+  | Tanska | −24,7 | +15,2 | −15,6 | +19,5 |
+  | Ruotsi | −4,4 | +8,7 | −18,4 | +1,8 |
+
+  Perusalijäämän osuus velkaerosta: Tanskaan 137 % ja Ruotsiin 78 %.
+- **H58 T2 ajoitus: tukee.** Valtion perusjäämä 2017–2019: Suomi −0,8, −0,4 ja −0,3; Tanska
+  +2,2, +1,5 ja +4,8; Ruotsi +2,1, +1,7 ja +1,6 % BKT:sta.
+- **H58 tila:** ehdokas (kaksi heikkoa asetelmaa).
+- **H58 kuvaileva:** valtion ja kuntien rahoitusjäämien kertymä 2009–2024: Suomi −60,8, Tanska
+  +11,6 ja Ruotsi −11,4 % BKT:sta.
+- **H59 T1 täsmällisyys: kumoaa.** Suomi 2008 → 2024: ylläpitävät menot 10,8 → 11,0 ja rakentavat
+  menot 9,4 → 10,8 % BKT:sta (investoinnit 3,6 → 4,5, koulutus 5,8 → 6,3); erotus −1,2 %-yks.
+- **H59 T2 toisto: ei ratkea.** Erotus Tanskassa −2,1 ja Ruotsissa −3,5; Suomi miinus Tanska
+  +0,9 ja miinus Ruotsi +2,3.
+- **H59 tila:** oletus (yksi heikko kumoava testi).
+- **H59 kuvaileva:**
+  - Vanhuusmenot 2008 → 2024: Suomi 8,5 → 15,5, Tanska 6,3 → 7,2 ja Ruotsi 10,3 → 10,9 % BKT:sta.
+  - Työttömyysmenot: Suomi 1,9 → 1,6 ja Tanska 2,5 → 1,4.
+- **Tulkinta:**
+  - Valtion velkaero syntyi siitä, että Suomen valtion menot ylittivät tulot vuodesta toiseen, myös
+    hyvinä vuosina. Korot ja kasvu eivät selitä eroa.
+  - Artikkelin väite, että velalla ylläpidettiin eikä rakennettu, ei saa tukea tällä mittarilla:
+    investointien ja koulutuksen osuus BKT:sta kasvoi.
+  - Suomen menojen poikkeuksellinen kasvu on vanhuusmenoissa (+7,0 %-yks. vs. alle +1 naapureissa).
+    Osa siitä on BKT:n heikkouden tulosta, ja suuri osa maksetaan eläkerahastoista. Valtion
+    budjetin osuutta ei ole eritelty.

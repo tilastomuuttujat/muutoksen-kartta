@@ -403,6 +403,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h58" && t.id === "hajotelma" && <LinesChart from={2008} to={2024} event={2009} eventLabel="2009" min={0}
+        lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
+        caption="Valtion (keskushallinnon) velka, % BKT:sta, vuoden lopussa (Eurostat gov_10q_ggdebt)." />}
+      {h.id === "h59" && t.id === "suomi" && <ContribBars highlight={["old"]}
+        rows={(() => { const d = t.detail as unknown as { year: number; levels: Record<string, Record<string, Record<string, number>>> }; const L = d.levels["FI"]!, a = L["2008"]!, b = L[String(d.year)]!;
+          return [["build", "Investoinnit ja koulutus"], ["maint", "Sosiaaliturva ilman vanhuutta"], ["unemp", "– josta työttömyys"], ["old", "Vanhuus"]].map(([k, label]) => ({ id: k!, label: label!, fi: b[k!]!, se: a[k!]!, diff: Math.round((b[k!]! - a[k!]!) * 10) / 10 })); })()}
+        caption="Suomen julkiset menot, muutos 2008 → 2024, %-yks. BKT:sta" />}
       {h.id === "h56" && t.id === "rekisteri" && <BeveridgeChart years={(t.detail as unknown as { years: Record<string, { u: number; v: number }> }).years} />}
       {h.id === "h57" && t.id === "toimialat" && <ContribBars highlight={[]}
         rows={(t.detail as unknown as { rows: { id: string; fi: number; dk: number }[] }).rows.map((r) => ({ id: r.id, label: { C: "Teollisuus", F: "Rakentaminen", G: "Kauppa", H: "Kuljetus", I: "Majoitus ja ravitsemus", J: "Informaatio", M: "Asiantuntijapalvelut", N: "Hallinto- ja tukipalvelut" }[r.id] ?? r.id, fi: r.fi, se: r.dk, diff: Math.round((r.dk - r.fi) * 10) / 10 })).sort((a, b) => a.diff - b.diff)}
