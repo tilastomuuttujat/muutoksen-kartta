@@ -4763,3 +4763,30 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     kauppaa.
   - Osa on kotimarkkinoiden palveluja: vähittäiskauppa, autokauppa ja majoitus.
   - Kuvio toistaa Suomen ja Ruotsin vertailun (H26–H29).
+
+## H69. Tanskan tukkukaupan kasvu oli pääosin ulkomailla tapahtuvaa kauppaa (merchanting)
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Jatkoa H68:lle: Tanskan tukkukauppa (G46) lisäsi
+  arvonlisää 2,2 %-yks. 2010 → 2023. Merchanting tarkoittaa, että tanskalainen yritys ostaa ja
+  myy tavaran ulkomailla, eikä tavara käy Tanskassa. Kate kirjautuu Tanskan vienniksi ja
+  tukkukaupan arvonlisäksi, mutta työllistää Tanskassa vähän.
+- **Aineisto:**
+  - Merchanting, nettovienti: bop_c6_a, G2, BAL, milj. €.
+  - Tukkukaupan arvonlisä (käyvin hinnoin): nama_10_a64, G46, CP_MEUR.
+  - Työlliset: nama_10_a64_e, G46, EMP_DC.
+  - Volyymit: nama_10_a64, G46, CLV15_MEUR.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Tanska: merchanting-nettoviennin muutos / tukkukaupan arvonlisän muutos (käyvin hinnoin), 2010 → 2023 | Tukee: ≥ 0,5. Kumoaa: < 0,25. Muuten: ei ratkea |
+| T2 Täsmällisyys | Tanska: tukkukaupan reaalisen arvonlisän kasvu miinus työllisten kasvu (%-yks.), 2010 → 2023. Merchanting kasvattaa arvonlisää lisäämättä työtä | Tukee: ≥ 30. Kumoaa: ≤ 10. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Sama Suomelle ja Ruotsille.
+  - Merchanting % BKT:sta vuosittain.
+  - Merikuljetus (SC1, Tanskalle 2015–).
+- **Rajaus:**
+  - Merchanting-nettovienti ja tukkukaupan arvonlisä eivät ole täysin sama asia. Kate sisältää
+    välituotekäyttöä, ja osa merchantingista voi kirjautua muille toimialoille, esimerkiksi
+    lääketeollisuuden pääkonttoreille.
+  - Osuus voi siksi ylittää yhden.
