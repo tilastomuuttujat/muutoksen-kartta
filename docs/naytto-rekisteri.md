@@ -4706,3 +4706,29 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     erotu.
   - Ilman lääketeollisuuttakin Tanska kasvoi noin kaksi kertaa Suomen tahtia, joten Tanskan etu
     ei ole yhden yrityksen varassa.
+
+## H68. Tanskan kasvuetu lääketeollisuuden ulkopuolella syntyi markkinapalveluista
+
+## H68b. Tanskan kasvuetu lääketeollisuuden ulkopuolella syntyi teollisuudesta
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Kilpailevat selitykset. Jatkoa H67:lle: ilman
+  lääketeollisuutta Tanskan arvonlisä kasvoi 2010 → 2023 15,7 % ja Suomen 7,8 %. Missä ero syntyi?
+- **Aineisto:** nama_10_a64, B1G, CLV15_MEUR, 2010 → 2023.
+- **Kontribuutio:** (alan arvonlisä 2023 − 2010) / (koko arvonlisä 2010 − lääketeollisuus 2010), %.
+  Ketjutetut volyymit eivät ole tarkasti summautuvia.
+- **Ryhmät:**
+  - Markkinapalvelut (H68): kauppa, kuljetus ja majoitus G–I; informaatio J; rahoitus K;
+    asiantuntija- ja hallintopalvelut M_N; muut palvelut R–U.
+  - Teollisuus (H68b): B–E ilman lääketeollisuutta (C21).
+  - Muut, vain kuvailevana: maatalous A, rakentaminen F, asuminen L, julkiset palvelut O–Q.
+- **Mittari:** ryhmän osuus kontribuutioiden erosta Tanska − Suomi.
+
+| Testi | Asetelma | H68 (markkinapalvelut) | H68b (teollisuus) |
+|---|---|---|---|
+| T1 Täsmällisyys | Osuus erosta Tanska − Suomi | Tukee: ≥ 0,5. Kumoaa: < 0,25 | Sama teollisuudelle |
+| T2 Toisto | Sama Ruotsi − Suomi (Ruotsin lääketeollisuus ei ole saatavilla, joten Ruotsi koko taloudella ja Suomi ilman C21:tä) | Tukee: ≥ 0,5. Kumoaa: < 0,25 | Sama |
+
+- **Kuvaileva:**
+  - Kaikki ryhmät.
+  - Jakso 2010 → 2019 erikseen.
+  - Työllisten muutos ryhmittäin.
