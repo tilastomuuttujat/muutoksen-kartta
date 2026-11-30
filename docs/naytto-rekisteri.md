@@ -4496,3 +4496,37 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     kasvanut eikä menoja sopeutettu siihen.
   - Kirjattu rajaus (BKT:n heikkous näkyy menojen osuuden kasvuna) osoittautui olennaiseksi.
   - Verorakenne muuttui: tuloverot kevenivät ja kulutusverot kiristyivät suunnilleen yhtä paljon.
+
+## H63. Valtion menojen kasvu tuli työttömyyteen liittyvistä menoista
+
+## H63b. Valtion menojen kasvu tuli ikääntymiseen liittyvistä menoista
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Jatkoa H62:lle: valtion menot ilman korkoja kasvoivat
+  2007–2008 → 2018–2019 reaalisesti 9,4 % asukasta kohden, pääosin siirtoina. Mihin tehtäviin
+  kasvu meni?
+- **Aineisto:** Eurostat gov_10a_exp (COFOG), valtio (S1311), TE, % BKT:sta. Muunnetaan
+  reaalimuutokseksi asukasta kohden H62:n tapaan (osuus × reaali-BKT asukasta kohden,
+  nama_10_pc CLV10_EUR_HAB). Siirrot muille julkisyhteisöille kuuluvat tehtäviin, joita ne
+  rahoittavat.
+- **Ryhmät:**
+  - Työttömyyteen liittyvät (H63): työttömyys GF1005, asuminen GF1006, muu sosiaalinen syrjäytyminen
+    GF1007 (toimeentulotuki).
+  - Ikääntymiseen liittyvät (H63b): vanhuus GF1002, terveys GF07.
+- **Mittari:** ryhmän osuus valtion menojen (ilman korkoja, GF0107 pois) reaalikasvusta jaettuna
+  ryhmän osuudella lähtötason menoista. Suhde > 1 tarkoittaa, että ryhmä kasvoi muita menoja
+  nopeammin.
+- **Jaksot:** 2007–2008 → 2018–2019 (sama kuin H62).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Suomi: ryhmän kasvuosuus / tasoosuus | Tukee: ≥ 2,0. Kumoaa: ≤ 1,0. Muuten: ei ratkea |
+| T2 Toisto | Suomen suhde miinus Tanskan ja Ruotsin suhde | Tukee: ≥ +1,0 molempiin. Kumoaa: ≤ 0 molempiin. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Kaikki pääluokat GF01–GF10 ja sosiaaliturvan alaluokat.
+  - Yleiset siirrot julkisyhteisöjen välillä (GF0108).
+  - Loppujakso 2021–2022.
+- **Rajaus:**
+  - Valtion menot luokitellaan tehtäviin sen mukaan, mitä siirrot rahoittavat. Yleiset
+    valtionosuudet (GF0108) eivät kohdistu mihinkään tehtävään.
+  - Osuudet ovat pieniä lukuja, joten suhde voi heilahtaa paljon.
