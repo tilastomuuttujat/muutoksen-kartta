@@ -4562,3 +4562,46 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Sivuhavainto: koulutusmenot eivät kasvaneet Suomessa reaalisesti asukasta kohden, kun ne
     kasvoivat Tanskassa ja Ruotsissa. Tämä tarkentaa H59:ää, jonka BKT-osuusmittarilla koulutusmenot
     kasvoivat. Ei kirjattu testi; ehdotetaan omaksi hypoteesikseen.
+
+## H64. Suomen koulutusmenot jäivät reaalisesti jälkeen Tanskasta ja Ruotsista
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. H63:n sivuhavainto: koko julkisen talouden
+  koulutusmenot (COFOG GF09) muuttuivat 2007–2008 → 2018–2019 reaalisesti asukasta kohden Suomessa
+  −0,6 %, Tanskassa +12,4 % ja Ruotsissa +18,4 %.
+- **Avoimuus:** havainto on jo nähty, joten sitä ei käytetä testinä. Testit tehdään mittareilla,
+  joita ei ole katsottu.
+- **Huomio:** vuonna 2017 opiskelijat siirtyivät opintotuen asumislisästä yleiseen asumistukeen.
+  Jos asumislisä oli luokiteltu koulutukseen, siirto pienentää Suomen koulutusmenoja vuodesta 2017.
+  Siksi T2 mittaa oppilaitosten menoja oppilasta kohden, joissa opintotuet eivät ole mukana.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toisto | COFOG GF09, S13, reaalimuutos asukasta kohden (H63:n tapaan), 2007–2008 → 2021–2023 (pidempi jakso) | Tukee: Suomi vähintään 8 %-yks. alempi kuin Tanska ja Ruotsi. Kumoaa: Suomi ≥ Tanska tai Ruotsi. Muuten: ei ratkea |
+| T2 Täsmällisyys | Oppilaitosten menot oppilasta kohden, PPS, kaikki asteet (educ_uoe_fine09, ED1-8 tai lähin yhteinen kokonaisluokka); muutos ensimmäisestä yhteisestä vuodesta viimeiseen, deflatoituna HICP:llä | Tukee: Suomen muutos vähintään 8 %-yks. alempi kuin Tanskan ja Ruotsin. Kumoaa: Suomi ≥ Tanska tai Ruotsi. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Asteittain: perus-, toinen ja korkea-aste.
+  - Koulutusmenojen alaluokat (GF0901–GF0904).
+
+## H65. Asumistuen ja toimeentulotuen kasvu johtui pitkittyneestä työttömyydestä
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Kilpailija: asumiskustannusten nousu.
+- **Aineisto:**
+  - Menot: S13, asuminen GF1006 + muu sosiaalinen syrjäytyminen GF1007, reaalisesti asukasta
+    kohden.
+  - Pitkäaikaistyöttömät: une_ltu_a, LTU, tuhatta, 15–74.
+  - Vuokrat: HICP CP041 suhteessa CP00 (prc_hicp_aind, INX_A_AVG).
+- **Asetelma:** vuosimuutokset 2009–2019 (log-muutokset). Vuoden 2017 muutos jätetään pois
+  (toimeentulotuki Kelaan ja opiskelijat yleiseen asumistukeen).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos–vaste | Menojen muutos vs. pitkäaikaistyöttömien määrän muutos, Pearson r, permutaatio-p | Tukee: r ≥ 0,5 ja p < 0,05. Kumoaa: r ≤ 0. Muuten: ei ratkea |
+| T2 Täsmällisyys | r(pitkäaikaistyöttömät) − r(reaalivuokrat) | Tukee: ≥ 0,3. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Tasot vuosittain.
+  - Sama Ruotsille ja Tanskalle.
+- **Rajaus:**
+  - Vain kymmenen vuosimuutosta, joten testi on heikko.
+  - Etuuksien tasomuutokset (esimerkiksi asumistuen uudistus 2015) näkyvät satunnaisvaihteluna.
