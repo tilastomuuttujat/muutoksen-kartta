@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h62" && t.id === "suomi" && <ContribBars highlight={["FIexp", "FIrev"]}
+        rows={(() => { const r = (t.detail as unknown as { real: Record<string, { gdp: number; rev: number; exp: number }> }).real; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" };
+          return ["FI", "DK", "SE"].flatMap((c) => [{ id: `${c}gdp`, label: `${N[c]}: BKT/as.`, fi: 0, se: 0, diff: r[c]!.gdp }, { id: `${c}rev`, label: `${N[c]}: valtion tulot`, fi: 0, se: 0, diff: r[c]!.rev }, { id: `${c}exp`, label: `${N[c]}: valtion perusmenot`, fi: 0, se: 0, diff: r[c]!.exp }]); })()}
+        caption="reaalimuutos asukasta kohden, %, 2007–2008 → 2018–2019 (perusmenot = menot ilman korkoja)" />}
       {h.id === "h60" && <LinesChart from={2008} to={2024} event={2023} eventLabel="2023" min={0}
         lines={Object.entries((t.detail as unknown as { countries: Record<string, { series: Record<string, Record<string, number>> }> }).countries["FI"]!.series).map(([sec, v]) => ({ label: { S1311: "Valtio", S1313: "Kunnat ja alueet", S1314: "Työeläke ja Kela" }[sec] ?? sec, s: Object.entries(v).map(([y, x]) => [Number(y), x] as [number, number]), main: sec === "S1311" }))}
         caption="Suomen vanhuusmenot osasektoreittain, % BKT:sta (COFOG; sisältää osasektorien väliset siirrot). 2023: hyvinvointialueuudistus." />}

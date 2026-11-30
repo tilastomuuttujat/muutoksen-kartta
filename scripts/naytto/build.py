@@ -4358,6 +4358,55 @@ def h60_61():
     return h60, h61
 
 
+def h62():
+    """H62 ja H62b: valtion perusjäämän heikkeneminen, tulot vai menot (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    IT = ["TR", "TE", "D41PAY", "D2REC", "D5REC", "D61REC", "D1PAY", "P2", "D62PAY", "D7PAY", "D73PAY", "P51G"]
+    _, mn = eurostat_multi("gov_10a_main", f"{geos}&sector=S1311&unit=PC_GDP&" + "&".join(f"na_item={x}" for x in IT) + "&sinceTimePeriod=2007")
+    M = {(k[-1], k[2]): v for k, v in mn.items()}
+    av = lambda g, it, ys: float(np.mean([M[(g, it)][y] for y in ys]))
+    A, Bp, Cp = (2007, 2008), (2018, 2019), (2021, 2022)
+    def parts(g, end):
+        tr = av(g, "TR", end) - av(g, "TR", A)
+        pe = (av(g, "TE", end) - av(g, "D41PAY", end)) - (av(g, "TE", A) - av(g, "D41PAY", A))
+        return {"dTR": round(tr, 2), "dPE": round(pe, 2), "dPB": round(tr - pe, 2)}
+    P = {g: parts(g, Bp) for g in G}; P2 = {g: parts(g, Cp) for g in G}
+    def shares(dtr, dpe):
+        det = dpe - dtr
+        return (None, None) if det <= 0 else (-dtr / det, dpe / det)
+    sR, sE = shares(P["FI"]["dTR"], P["FI"]["dPE"])
+    rule = lambda v: "ei-ratkea" if v is None else "tukee" if v >= 0.5 else "kumoaa" if v < 0.25 else "ei-ratkea"
+    gap = {c: shares(P["FI"]["dTR"] - P[c]["dTR"], P["FI"]["dPE"] - P[c]["dPE"]) for c in ("DK", "SE")}
+    def both(i):
+        vs = [gap[c][i] for c in ("DK", "SE")]
+        if any(v is None for v in vs):
+            return "ei-ratkea"
+        return "tukee" if all(v >= 0.5 for v in vs) else "kumoaa" if all(v < 0.25 for v in vs) else "ei-ratkea"
+    items = {g: {it: round(av(g, it, Bp) - av(g, it, A), 2) for it in IT if (g, it) in M} for g in G}
+    lv = {g: {it: [round(av(g, it, A), 1), round(av(g, it, Bp), 1)] for it in IT if (g, it) in M} for g in G}
+    fs = lambda v: "– (ei heikkenemiseroa)" if v is None else f"{100*v:.0f} %"
+    sg = lambda v: "0.0" if round(v, 1) == 0 else f"{v:+.1f}"
+    # Kuvaileva: reaalimuutos asukasta kohden = (osuus loppu / osuus alku) × (reaali-BKT/as. loppu / alku) − 1.
+    _, pc = eurostat_multi("nama_10_pc", f"{geos}&na_item=B1GQ&unit=CLV10_EUR_HAB&sinceTimePeriod=2007")
+    PC = {k[-1]: v for k, v in pc.items()}
+    real = {}
+    for g in G:
+        gr = float(np.mean([PC[g][y] for y in Bp])) / float(np.mean([PC[g][y] for y in A]))
+        pe0 = av(g, "TE", A) - av(g, "D41PAY", A); pe1 = av(g, "TE", Bp) - av(g, "D41PAY", Bp)
+        real[g] = {"gdp": round(100 * (gr - 1), 1), "rev": round(100 * (av(g, "TR", Bp) / av(g, "TR", A) * gr - 1), 1), "exp": round(100 * (pe1 / pe0 * gr - 1), 1)}
+    base = {"parts": P, "partsLate": P2, "items": items, "levels": lv, "real": real}
+    t1R = {"id": "suomi", "design": "tasmallisyys", "result": rule(sR), "date": today,
+           "summary": f"Suomen valtio 2007–2008 → 2018–2019, %-yks. BKT:sta: tulot {P['FI']['dTR']:+.1f}, perusmenot {P['FI']['dPE']:+.1f}, perusjäämä {P['FI']['dPB']:+.1f}. Tulojen osuus heikkenemisestä {fs(sR)}, menojen {fs(sE)}.",
+           "detail": {**base, "share": {"rev": None if sR is None else round(sR, 2), "exp": None if sE is None else round(sE, 2)}}}
+    t2R = {"id": "vertailu", "design": "toisto", "result": both(0), "date": today,
+           "summary": f"Ero vertailumaihin: tulojen osuus Tanskaan {fs(gap['DK'][0])}, Ruotsiin {fs(gap['SE'][0])}; menojen osuus Ruotsiin {fs(gap['SE'][1])}. Muutokset: Tanska tulot {sg(P['DK']['dTR'])}, perusmenot {sg(P['DK']['dPE'])}; Ruotsi tulot {sg(P['SE']['dTR'])}, perusmenot {sg(P['SE']['dPE'])}.",
+           "detail": {"gap": {c: {"rev": None if v[0] is None else round(v[0], 2), "exp": None if v[1] is None else round(v[1], 2)} for c, v in gap.items()}}}
+    t1E = {**t1R, "result": rule(sE), "detail": {"share": t1R["detail"]["share"]}}
+    t2E = {**t2R, "result": both(1), "detail": t2R["detail"]}
+    return {"tests": [t1R, t2R], "predictions": []}, {"tests": [t1E, t2E], "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4415,6 +4464,7 @@ def main():
     out["hypotheses"]["h56"], out["hypotheses"]["h57"] = h56_57()
     out["hypotheses"]["h58"], out["hypotheses"]["h59"] = h58_59()
     out["hypotheses"]["h60"], out["hypotheses"]["h61"] = h60_61()
+    out["hypotheses"]["h62"], out["hypotheses"]["h62b"] = h62()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

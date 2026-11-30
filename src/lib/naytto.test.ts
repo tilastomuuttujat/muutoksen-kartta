@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H62 and H62b numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h62.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    const [c, d] = NAYTTO.hypotheses.h62b.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result, c!.result, d!.result]).toEqual(["kumoaa", "ei-ratkea", "tukee", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ parts: { FI: { dTR: 0.1, dPE: 2.5, dPB: -2.4 }, DK: { dTR: -1.2, dPE: 1.4, dPB: -2.6 }, SE: { dTR: -1.45, dPE: -0, dPB: -1.45 } }, share: { rev: -0.04, exp: 1.04 },
+      real: { FI: { gdp: -1.4, rev: -1, exp: 9.4 }, DK: { gdp: 5.3, rev: 2.2, exp: 9.6 }, SE: { gdp: 7.7, rev: 2.8, exp: 7.7 } } });
+    expect((a!.detail["items"] as Record<string, Record<string, number>>)["FI"]).toMatchObject({ D7PAY: 2.75, D2REC: 1.65, D5REC: -1.6 });
+    expect((a!.detail["levels"] as Record<string, Record<string, number[]>>)["FI"]!["TR"]).toEqual([24.6, 24.8]);
+    expect(b!.detail).toMatchObject({ gap: { DK: { rev: null, exp: null }, SE: { rev: -1.63, exp: 2.63 } } });
+    expect(statusOfHypothesis(hypothesis("h62")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h62b")!)).toBe("ehdokas");
+  });
   it("H60 and H61 numbers quoted in the register", () => {
     const [a] = NAYTTO.hypotheses.h60.tests as unknown as { result: string; detail: { ratio: number; countries: Record<string, { pbDeter: number; oa: Record<string, number>; series: Record<string, Record<string, number>> }> } }[];
     expect(a!.result).toBe("ei-ratkea");

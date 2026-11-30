@@ -4459,3 +4459,40 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - BKT-osuudet muuttuvat myös, kun BKT muuttuu. Tulot seuraavat BKT:ta, menot eivät välttämättä,
     joten heikko BKT näkyy menojen osuuden kasvuna.
   - Valtion siirrot kunnille (D73PAY) kuuluvat valtion menoihin.
+
+## H62 ja H62b: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h62()`). Ei poikkeamia kirjauksesta.
+  Kuvailevaan erittelyyn lisättiin muut tulonsiirrot (D7PAY), koska D73PAY puuttuu Suomelta ja
+  Tanskalta.
+- **Muutokset 2007–2008 → 2018–2019,** %-yks. BKT:sta:
+
+  | | Tulot | Perusmenot | Perusjäämä |
+  |---|---|---|---|
+  | Suomi | +0,1 | +2,5 | −2,4 |
+  | Tanska | −1,2 | +1,4 | −2,6 |
+  | Ruotsi | −1,45 | 0,0 | −1,45 |
+
+- **H62 T1: kumoaa** (tulojen osuus −4 %). **H62b T1: tukee** (menojen osuus 104 %).
+- **T2 (molemmat): ei ratkea.** Tanskan valtion perusjäämä heikkeni enemmän kuin Suomen, joten
+  eroa ei ole jaettavana. Ruotsiin verrattuna tulojen osuus oli −163 % ja menojen 263 %.
+- **Tilat:** H62 oletus ja H62b ehdokas.
+- **Kuvaileva, Suomen erät:**
+  - muut tulonsiirrot (D7PAY: valtionosuudet, siirrot Kelalle ym.) +2,75
+  - tuotannon ja tuonnin verot +1,65
+  - tulo- ja varallisuusverot −1,6
+  - muut erät alle ±0,5.
+- **Kuvaileva, reaalimuutos asukasta kohden:**
+
+  | | BKT | Valtion tulot | Valtion perusmenot |
+  |---|---|---|---|
+  | Suomi | −1,4 % | −1,0 % | +9,4 % |
+  | Tanska | +5,3 % | +2,2 % | +9,6 % |
+  | Ruotsi | +7,7 % | +2,8 % | +7,7 % |
+
+- **Tulkinta:**
+  - BKT-osuuksina heikkeneminen johtui menoista. Asukasta kohden reaalisesti Suomen valtion menot
+    kasvoivat kuitenkin samaa tahtia kuin Tanskan ja Ruotsin. Ero syntyi siitä, ettei Suomen talous
+    kasvanut eikä menoja sopeutettu siihen.
+  - Kirjattu rajaus (BKT:n heikkous näkyy menojen osuuden kasvuna) osoittautui olennaiseksi.
+  - Verorakenne muuttui: tuloverot kevenivät ja kulutusverot kiristyivät suunnilleen yhtä paljon.
