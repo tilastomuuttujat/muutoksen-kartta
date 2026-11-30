@@ -4657,6 +4657,43 @@ def h68():
     return mk("market", "Markkinapalvelujen"), mk("industry", "Teollisuuden")
 
 
+def h69():
+    """H69: Tanskan tukkukaupan kasvu ja merchanting (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    _, bp = eurostat_multi("bop_c6_a", f"{geos}&currency=MIO_EUR&partner=WRL_REST&sector10=S1&sectpart=S1&bop_item=G2&bop_item=SC1&stk_flow=BAL&sinceTimePeriod=2010")
+    BP = {(k[-1], k[1]): v for k, v in bp.items()}
+    _, va = eurostat_multi("nama_10_a64", f"{geos}&na_item=B1G&unit=CP_MEUR&unit=CLV15_MEUR&nace_r2=G46&sinceTimePeriod=2010&untilTimePeriod=2023")
+    VA = {(k[-1], k[0]): v for k, v in va.items()}
+    _, em = eurostat_multi("nama_10_a64_e", f"{geos}&na_item=EMP_DC&unit=THS_PER&nace_r2=G46&sinceTimePeriod=2010&untilTimePeriod=2023")
+    EM = {k[-1]: v for k, v in em.items()}
+    _, gd = eurostat_multi("nama_10_gdp", f"{geos}&na_item=B1GQ&unit=CP_MEUR&sinceTimePeriod=2010")
+    GD = {k[-1]: v for k, v in gd.items()}
+    res = {}
+    for g in G:
+        if (g, "CP_MEUR") not in VA or g not in EM:
+            continue
+        dm = BP[(g, "G2")][2023] - BP[(g, "G2")][2010]; dv = VA[(g, "CP_MEUR")][2023] - VA[(g, "CP_MEUR")][2010]
+        rg = 100 * (VA[(g, "CLV15_MEUR")][2023] / VA[(g, "CLV15_MEUR")][2010] - 1); eg = 100 * (EM[g][2023] / EM[g][2010] - 1)
+        res[g] = {"merch": [round(BP[(g, "G2")][2010]), round(BP[(g, "G2")][2023])], "va": [round(VA[(g, "CP_MEUR")][2010]), round(VA[(g, "CP_MEUR")][2023])],
+                  "share": round(dm / dv, 2) if dv > 0 else None, "realGrowth": round(rg, 1), "empGrowth": round(eg, 1), "gap": round(rg - eg, 1),
+                  "emp": [round(EM[g][2010], 1), round(EM[g][2023], 1)],
+                  "merchPctGdp": {str(y): round(100 * BP[(g, "G2")][y] / GD[g][y], 2) for y in range(2010, 2025) if y in BP[(g, "G2")] and y in GD[g]}}
+    dk = res["DK"]
+    r1 = "ei-ratkea" if dk["share"] is None else "tukee" if dk["share"] >= 0.5 else "kumoaa" if dk["share"] < 0.25 else "ei-ratkea"
+    r2_ = "tukee" if dk["gap"] >= 30 else "kumoaa" if dk["gap"] <= 10 else "ei-ratkea"
+    sea = {g: {str(y): round(100 * BP[(g, "SC1")][y] / GD[g][y], 2) for y in (2015, 2019, 2023) if (g, "SC1") in BP and y in BP[(g, "SC1")]} for g in G}
+    fm = lambda v: f"{v:,}".replace(",", " ")
+    return {"tests": [
+        {"id": "merchanting", "design": "tasmallisyys", "result": r1, "date": today,
+         "summary": f"Tanska 2010 → 2023: merchanting-nettovienti {fm(dk['merch'][0])} → {fm(dk['merch'][1])} milj. €, tukkukaupan arvonlisä {fm(dk['va'][0])} → {fm(dk['va'][1])} milj. € (käyvin hinnoin). Merchantingin kasvu / arvonlisän kasvu = {dk['share']:.2f}.",
+         "detail": {"countries": res, "sea": sea}},
+        {"id": "tyo", "design": "tasmallisyys", "result": r2_, "date": today,
+         "summary": f"Tanskan tukkukauppa 2010 → 2023: reaalinen arvonlisä {dk['realGrowth']:+.0f} %, työlliset {dk['empGrowth']:+.0f} % ({dk['emp'][0]:.0f} → {dk['emp'][1]:.0f} tuhatta); erotus {dk['gap']:+.0f} %-yks. Suomi: arvonlisä {res['FI']['realGrowth']:+.0f} %, työlliset {res['FI']['empGrowth']:+.0f} %.",
+         "detail": {}},
+    ], "predictions": []}
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4719,6 +4756,7 @@ def main():
     out["hypotheses"]["h64"], out["hypotheses"]["h65"] = h64_65()
     out["hypotheses"]["h66"], out["hypotheses"]["h67"] = h66_67()
     out["hypotheses"]["h68"], out["hypotheses"]["h68b"] = h68()
+    out["hypotheses"]["h69"] = h69()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

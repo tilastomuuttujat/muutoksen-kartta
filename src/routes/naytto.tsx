@@ -403,6 +403,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h69" && t.id === "merchanting" && <LinesChart from={2010} to={2024} event={2010} eventLabel="" min={0}
+        lines={Object.entries((t.detail as unknown as { countries: Record<string, { merchPctGdp: Record<string, number> }> }).countries).map(([c, v]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s: Object.entries(v.merchPctGdp).map(([y, x]) => [Number(y), x] as [number, number]), main: c === "DK" }))}
+        caption="Merchanting-nettovienti (ulkomailla tapahtuva kauppa), % BKT:sta (Eurostat bop_c6_a)." />}
       {h.id === "h68" && t.id === "tanska" && <ContribBars highlight={["DKH50", "DKG46"]}
         rows={(() => { const gi = (t.detail as unknown as { gi: Record<string, Record<string, number>> }).gi; const N: Record<string, string> = { G45: "autokauppa", G46: "tukkukauppa", G47: "vähittäiskauppa", H50: "merikuljetus", I: "majoitus ja ravitsemus" };
           return ["DK", "FI"].flatMap((c) => ["G45", "G46", "G47", "H50", "I"].map((k) => ({ id: `${c}${k}`, label: `${c === "DK" ? "Tanska" : "Suomi"}: ${N[k]}`, fi: 0, se: 0, diff: gi[c]![k] ?? 0 }))); })()}

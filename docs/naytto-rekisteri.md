@@ -4790,3 +4790,23 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     välituotekäyttöä, ja osa merchantingista voi kirjautua muille toimialoille, esimerkiksi
     lääketeollisuuden pääkonttoreille.
   - Osuus voi siksi ylittää yhden.
+
+## H69: tulos
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h69()`). Ei poikkeamia kirjauksesta.
+- **T1 täsmällisyys: tukee.** Tanska 2010 → 2023:
+  - merchanting-nettovienti 3 716 → 9 717 milj. €
+  - tukkukaupan arvonlisä 16 128 → 27 364 milj. € (käyvin hinnoin)
+  - osuus 0,53.
+- **T2 täsmällisyys: kumoaa.** Tanskan tukkukauppa: reaalinen arvonlisä +25,0 %, työlliset +18,8 %
+  (167,6 → 199,2 tuhatta); erotus +6,1 %-yks.
+- **Tila:** ristiriitainen.
+- **Kuvaileva:**
+  - Suomi: merchanting 0 → 1 649 milj. €; tukkukaupan reaalinen arvonlisä −9,4 % ja työlliset
+    −2,2 %.
+  - Ruotsi: merchanting 1,54 → 3,49 % BKT:sta; reaalinen arvonlisä +33,0 % ja työlliset +7,7 %.
+  - Merikuljetuksen nettovienti 2023: Tanska 3,75 % ja Suomi −0,74 % BKT:sta.
+- **Tulkinta:**
+  - Merchanting kasvoi Tanskassa paljon ja vastaa noin puolta tukkukaupan arvonlisän kasvusta.
+  - Tukkukauppa kuitenkin myös työllisti lähes arvonlisän tahtia, joten kasvu ei ollut pelkkää
+    ulkomailla tapahtuvaa kirjanpitoa.

@@ -960,6 +960,13 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H69 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h69.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ countries: { DK: { merch: [3716, 9717], va: [16128, 27364], share: 0.53, realGrowth: 25, empGrowth: 18.8, gap: 6.1, emp: [167.6, 199.2], merchPctGdp: { "2010": 1.53, "2023": 2.6 } },
+      FI: { realGrowth: -9.4, empGrowth: -2.2 }, SE: { merchPctGdp: { "2023": 3.49 } } }, sea: { DK: { "2023": 3.75 }, FI: { "2023": -0.74 } } });
+    expect(statusOfHypothesis(hypothesis("h69")!)).toBe("ristiriita");
+  });
   it("H68 and H68b numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h68.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     const [c, d] = NAYTTO.hypotheses.h68b.tests as unknown as { result: string }[];
