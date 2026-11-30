@@ -4810,3 +4810,40 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Merchanting kasvoi Tanskassa paljon ja vastaa noin puolta tukkukaupan arvonlisän kasvusta.
   - Tukkukauppa kuitenkin myös työllisti lähes arvonlisän tahtia, joten kasvu ei ollut pelkkää
     ulkomailla tapahtuvaa kirjanpitoa.
+
+## H70. Suomella on suhteellinen etu teollisen puurakentamisen viennissä
+
+## H70b. Suomen puurakentamisen vienti kasvoi kilpailijamaita nopeammin
+
+## H70c. Suomen puutuoteviennin jalostusaste nousi kohti rakentamisen tuotteita
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Käyttäjän pyyntö: testataan teollinen puurakentaminen
+  vientinä. Aiemmin keskusteltiin vientimallista, jossa Suomi toimittaa kokonaisia kaupunginosia.
+- **Aineisto:** Eurostat Comext DS-045409, vienti (flow 2) maailmaan (WORLD), euroa, vuodet
+  2012–2024.
+- **Tuotteet** (HS4/HS6, pysyvät koodit):
+  - Puurakentamisen tuotteet: 940610 (puiset tehdasvalmisteiset rakennukset), 4418 (rakennuspuusepän
+    tuotteet: liimapuu, CLT, ikkunat, ovet) ja 4412 (vaneri ja LVL).
+  - Vertailu: 4407 (sahatavara), kokonaisvienti TOTAL.
+- **Vertailumaat:** Ruotsi, Viro, Latvia, Itävalta, Saksa ja Puola. EU27 on RCA:n perusta (EU27:n
+  vienti maailmaan).
+- **RCA (Balassa):** (maan puurakentamisvienti / maan kokonaisvienti) / (EU27:n
+  puurakentamisvienti / EU27:n kokonaisvienti).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H70 T1 Täsmällisyys | Suomen RCA, keskiarvo 2022–2024 | Tukee: ≥ 1,5. Kumoaa: < 1,0. Muuten: ei ratkea |
+| H70 T2 Ajoitus | Suomen RCA 2012–2014 → 2022–2024 | Tukee: nousu ≥ 10 %. Kumoaa: lasku. Muuten: ei ratkea |
+| H70b T1 Toisto | Puurakentamisviennin arvon kasvu 2012–2014 → 2022–2024, Suomi vs. vertailumaat | Tukee: Suomi ≥ vertailumaiden mediaani. Kumoaa: Suomi heikoin. Muuten: ei ratkea |
+| H70c T1 Täsmällisyys | Suomi: puurakentamisvienti / sahatavaravienti, 2012–2014 → 2022–2024 | Tukee: nousu ≥ 10 %. Kumoaa: lasku. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Tuoteryhmittäin.
+  - Kohdemaat 2022–2024 (kymmenen suurinta) ja lähimarkkinoiden osuus (Itämeren ja Pohjanmeren
+    maat: SE, NO, DK, DE, NL, BE, UK, PL, EE, LV, LT, FR).
+  - Puiset tehdasvalmisteiset rakennukset (940610) maittain, Viro mukaan lukien.
+- **Rajaus:**
+  - 4412 sisältää vaneria myös muuhun kuin rakentamiseen, esimerkiksi ajoneuvoihin.
+  - 940610 sisältää myös saunat, pihavarastot ja hirsitalot.
+  - Arvot ovat käyvin hinnoin, joten hintojen nousu (2021–2022) näkyy kasvuna.
+  - Kokonaisten kaupunginosien järjestelmätoimituksia ei voi erottaa tullitilastosta.
