@@ -4732,3 +4732,34 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Kaikki ryhmät.
   - Jakso 2010 → 2019 erikseen.
   - Työllisten muutos ryhmittäin.
+
+## H68 ja H68b: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h68()`). Ei poikkeamia kirjauksesta.
+- **Kontribuutiot 2010 → 2023,** ilman lääketeollisuutta, %-yks. (Suomi / Tanska / Ruotsi):
+  - markkinapalvelut +5,88 / +12,35 / +19,18
+  - teollisuus −1,80 / −1,20 / +2,32
+  - rakentaminen −1,16 / +0,99 / +1,46
+  - asuminen +3,58 / +3,03 / +2,70
+  - julkiset palvelut +1,25 / +1,35 / +1,11
+  - maatalous +0,20 / −0,22 / +0,30.
+- **H68 T1: tukee** (markkinapalvelujen osuus erosta Tanskaan 77 %). **H68 T2: tukee** (Ruotsiin
+  70 %).
+- **H68b T1: kumoaa** (teollisuuden osuus 7 %). **H68b T2: kumoaa** (22 %).
+- **Tilat:** H68 ehdokas ja H68b kumottu.
+- **Kuvaileva, markkinapalvelut** (Suomi / Tanska): kauppa, kuljetus ja majoitus −0,93 / +5,91;
+  informaatio +3,33 / +3,46; rahoitus +0,82 / −0,76; asiantuntija- ja hallintopalvelut
+  +2,43 / +3,52.
+- **Kuvaileva, G–I eriteltynä** (Tanska / Suomi):
+  - merikuljetus +1,72 / −0,05
+  - tukkukauppa +2,23 / −0,41
+  - vähittäiskauppa +0,84 / +0,30
+  - autokauppa +0,72 / +0,12
+  - majoitus ja ravitsemus +0,50 / −0,03.
+- **Kuvaileva, 2010 → 2019:** markkinapalvelut Suomi +4,61 ja Tanska +8,88.
+- **Tulkinta:**
+  - Tanskan kasvuetu lääketeollisuuden ulkopuolella syntyi palveluissa, ei teollisuudessa.
+  - Siitä osa on vientiä: merikuljetus ja tukkukauppa, johon voi sisältyä ulkomailla tapahtuvaa
+    kauppaa.
+  - Osa on kotimarkkinoiden palveluja: vähittäiskauppa, autokauppa ja majoitus.
+  - Kuvio toistaa Suomen ja Ruotsin vertailun (H26–H29).

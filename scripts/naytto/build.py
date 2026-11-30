@@ -4603,6 +4603,60 @@ def h66_67():
     return h66, h67
 
 
+def h68():
+    """H68 ja H68b: Tanskan kasvu lääketeollisuuden ulkopuolella, palvelut vai teollisuus (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    codes = ["TOTAL", "A", "B-E", "C21", "F", "G-I", "J", "K", "L", "M_N", "O-Q", "R-U"]
+    _, va = eurostat_multi("nama_10_a64", f"{geos}&na_item=B1G&unit=CLV15_MEUR&" + "&".join(f"nace_r2={c}" for c in codes) + "&sinceTimePeriod=2010&untilTimePeriod=2023")
+    _, em = eurostat_multi("nama_10_a64_e", f"{geos}&na_item=EMP_DC&unit=THS_PER&" + "&".join(f"nace_r2={c}" for c in codes) + "&sinceTimePeriod=2010&untilTimePeriod=2023")
+    V = {(k[-1], k[1]): v for k, v in va.items()}; E = {(k[-1], k[1]): v for k, v in em.items()}
+    GR = {"market": ["G-I", "J", "K", "M_N", "R-U"], "industry": ["B-E"], "agri": ["A"], "constr": ["F"], "housing": ["L"], "public": ["O-Q"]}
+    def contrib(g, y1, exc21=True):
+        c21 = exc21 and (g, "C21") in V
+        base = V[(g, "TOTAL")][2010] - (V[(g, "C21")][2010] if c21 else 0)
+        d = lambda code: V[(g, code)][y1] - V[(g, code)][2010] - ((V[(g, "C21")][y1] - V[(g, "C21")][2010]) if (code == "B-E" and c21) else 0)
+        return {k: 100 * sum(d(c) for c in cs) / base for k, cs in GR.items()}
+    C = {g: contrib(g, 2023) for g in G}; C19 = {g: contrib(g, 2019) for g in G}
+    def bycode(g):
+        c21 = (g, "C21") in V; base = V[(g, "TOTAL")][2010] - (V[(g, "C21")][2010] if c21 else 0)
+        return {c: round(100 * (V[(g, c)][2023] - V[(g, c)][2010]) / base, 2) for c in GR["market"]}
+    BY = {g: bycode(g) for g in G}
+    # Kuvaileva: G–I eriteltynä (merikuljetus H50 ja tukkukauppa G46 ovat osin vientiä).
+    sub = ["G45", "G46", "G47", "H", "H50", "I"]
+    _, vs = eurostat_multi("nama_10_a64", f"{geos}&na_item=B1G&unit=CLV15_MEUR&" + "&".join(f"nace_r2={c}" for c in sub) + "&sinceTimePeriod=2010&untilTimePeriod=2023")
+    VS = {(k[-1], k[1]): v for k, v in vs.items()}
+    def gi(g):
+        base = V[(g, "TOTAL")][2010] - (V[(g, "C21")][2010] if (g, "C21") in V else 0)
+        return {c: round(100 * (VS[(g, c)][2023] - VS[(g, c)][2010]) / base, 2) for c in sub if (g, c) in VS}
+    GI = {g: gi(g) for g in G}
+    def share(a, b, k):
+        tot = sum(C[a][x] - C[b][x] for x in GR)
+        return (C[a][k] - C[b][k]) / tot if tot > 0 else None
+    rule = lambda v: "ei-ratkea" if v is None else "tukee" if v >= 0.5 else "kumoaa" if v < 0.25 else "ei-ratkea"
+    sh = {k: {"DK": share("DK", "FI", k), "SE": share("SE", "FI", k)} for k in GR}
+    def emp(g):
+        out = {}
+        for k, cs in GR.items():
+            a = sum(E[(g, c)][2010] for c in cs if (g, c) in E); b = sum(E[(g, c)][2023] for c in cs if (g, c) in E)
+            if k == "industry" and (g, "C21") in E:
+                a -= E[(g, "C21")][2010]; b -= E[(g, "C21")][2023]
+            out[k] = [round(a, 1), round(b, 1)]
+        return out
+    EMP = {g: emp(g) for g in G}
+    rnd = lambda d: {g: {k: round(v, 2) for k, v in x.items()} for g, x in d.items()}
+    pct = lambda v: "–" if v is None else f"{100*v:.0f} %"
+    def mk(k, name):
+        a = {"id": "tanska", "design": "tasmallisyys", "result": rule(sh[k]["DK"]), "date": today,
+             "summary": f"Kontribuutio arvonlisän kasvuun 2010 → 2023 ilman lääketeollisuutta: markkinapalvelut Tanska {C['DK']['market']:+.1f}, Suomi {C['FI']['market']:+.1f}; teollisuus Tanska {C['DK']['industry']:+.1f}, Suomi {C['FI']['industry']:+.1f} %-yks. {name} osuus erosta Tanskaan {pct(sh[k]['DK'])}.",
+             "detail": {"contrib": rnd(C), "contrib2019": rnd(C19), "share": {x: {c: None if v is None else round(v, 2) for c, v in y.items()} for x, y in sh.items()}, "emp": EMP, "market": BY, "gi": GI}}
+        b = {"id": "ruotsi", "design": "toisto", "result": rule(sh[k]["SE"]), "date": today,
+             "summary": f"Ruotsi (koko talous) − Suomi: {name} osuus erosta {pct(sh[k]['SE'])}. Markkinapalvelut Ruotsi {C['SE']['market']:+.1f}, teollisuus Ruotsi {C['SE']['industry']:+.1f} %-yks.",
+             "detail": {}}
+        return {"tests": [a, b], "predictions": []}
+    return mk("market", "Markkinapalvelujen"), mk("industry", "Teollisuuden")
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4664,6 +4718,7 @@ def main():
     out["hypotheses"]["h63"], out["hypotheses"]["h63b"] = h63()
     out["hypotheses"]["h64"], out["hypotheses"]["h65"] = h64_65()
     out["hypotheses"]["h66"], out["hypotheses"]["h67"] = h66_67()
+    out["hypotheses"]["h68"], out["hypotheses"]["h68b"] = h68()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

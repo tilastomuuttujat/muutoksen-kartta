@@ -960,6 +960,16 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H68 and H68b numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h68.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    const [c, d] = NAYTTO.hypotheses.h68b.tests as unknown as { result: string }[];
+    expect([a!.result, b!.result, c!.result, d!.result]).toEqual(["tukee", "tukee", "kumoaa", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ contrib: { FI: { market: 5.88, industry: -1.8 }, DK: { market: 12.35, industry: -1.2 }, SE: { market: 19.18, industry: 2.32 } },
+      share: { market: { DK: 0.77, SE: 0.7 }, industry: { DK: 0.07, SE: 0.22 } },
+      market: { FI: { "G-I": -0.93 }, DK: { "G-I": 5.91 } }, gi: { DK: { H50: 1.72, G46: 2.23, G47: 0.84, G45: 0.72, I: 0.5 }, FI: { G47: 0.3, G45: 0.12, I: -0.03 } } });
+    expect(statusOfHypothesis(hypothesis("h68")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h68b")!)).toBe("kumottu");
+  });
   it("H66 and H67 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h66.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);

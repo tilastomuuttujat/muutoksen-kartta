@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h68" && t.id === "tanska" && <ContribBars highlight={["DKH50", "DKG46"]}
+        rows={(() => { const gi = (t.detail as unknown as { gi: Record<string, Record<string, number>> }).gi; const N: Record<string, string> = { G45: "autokauppa", G46: "tukkukauppa", G47: "vähittäiskauppa", H50: "merikuljetus", I: "majoitus ja ravitsemus" };
+          return ["DK", "FI"].flatMap((c) => ["G45", "G46", "G47", "H50", "I"].map((k) => ({ id: `${c}${k}`, label: `${c === "DK" ? "Tanska" : "Suomi"}: ${N[k]}`, fi: 0, se: 0, diff: gi[c]![k] ?? 0 }))); })()}
+        caption="kontribuutio arvonlisän kasvuun ilman lääketeollisuutta 2010 → 2023, %-yks." />}
       {h.id === "h66" && t.id === "maat" && <ContribBars highlight={["FI", "DK", "SE"]}
         rows={(t.detail as unknown as { rows: { geo: string; share: number; gdp: number }[] }).rows.map((r) => ({ id: r.geo, label: `${COUNTRY_FI[r.geo] ?? r.geo} · BKT ${r.gdp > 0 ? "+" : r.gdp < 0 ? "−" : ""}${Math.abs(r.gdp).toLocaleString("fi-FI")}`, fi: 0, se: 0, diff: r.share })).sort((a, b) => a.diff - b.diff)}
         caption="vientimarkkinaosuuden muutos 2010 → 2019, % · nimen perässä BKT:n kasvu asukasta kohden, %" />}
@@ -1371,7 +1375,7 @@ function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi m
   const lo = Math.min(-4, ...rows.map((r) => r.diff)) * 1.35, hi = Math.max(1, ...rows.map((r) => r.diff));
   const x = (v: number) => L + ((v - lo) / (hi - lo)) * (R - L);
   const H = TOP + rows.length * rh + 26;
-  const fmt = (v: number) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const fmt = (v: number) => { const r = Math.round(v * 10) / 10; return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toLocaleString("fi-FI", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   return (
     <div className="mt-2 overflow-x-auto">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px] max-w-2xl" role="img" aria-label={`Kontribuutioero Ruotsiin toimialoittain: ${rows.map((r) => `${r.label} ${fmt(r.diff)}`).join("; ")}`}>
