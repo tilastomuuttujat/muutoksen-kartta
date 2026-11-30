@@ -4694,6 +4694,87 @@ def h69():
     ], "predictions": []}
 
 
+def comext(params):
+    """Eurostat Comext DS-045409: {(reporter, partner, product): {vuosi: arvo}}."""
+    url = "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?format=JSON&lang=en&freq=A&flow=2&indicators=VALUE_IN_EUROS&" + params
+    for attempt in range(4):
+        try:
+            d = json.load(urllib.request.urlopen(url, timeout=300)); break
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(5)
+    ids, size = d["id"], d["size"]
+    cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    out = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        out.setdefault((k["reporter"], k["partner"], k["product"]), {})[int(k["time"])] = float(v)
+    return out
+
+
+def h70():
+    """H70–H70c: teollinen puurakentaminen vientinä (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    EU27 = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "GR", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+    PR = ["940610", "4418", "4412", "4407", "TOTAL"]; WOOD = ["940610", "4418", "4412"]
+    years = "&".join(f"time={y}" for y in range(2012, 2025))
+    X = {}
+    for pr in PR:
+        X.update(comext(f"partner=WORLD&product={pr}&{years}&" + "&".join(f"reporter={r}" for r in EU27)))
+    val = lambda r, prs, ys: sum(X.get((r, "WORLD", pr), {}).get(y, 0.0) for pr in prs for y in ys)
+    A, Z = (2012, 2013, 2014), (2022, 2023, 2024)
+    eu = lambda prs, ys: sum(val(r, prs, ys) for r in EU27)
+    rca = lambda r, ys: (val(r, WOOD, ys) / val(r, ["TOTAL"], ys)) / (eu(WOOD, ys) / eu(["TOTAL"], ys))
+    COMP = ["SE", "EE", "LV", "AT", "DE", "PL"]
+    R = {r: {"rcaA": round(rca(r, A), 2), "rcaZ": round(rca(r, Z), 2), "growth": round(100 * (val(r, WOOD, Z) / val(r, WOOD, A) - 1), 1),
+             "valueZ": round(val(r, WOOD, Z) / 3 / 1e6), "ratio": [round(val(r, WOOD, A) / val(r, ["4407"], A), 2), round(val(r, WOOD, Z) / val(r, ["4407"], Z), 2)]} for r in ["FI"] + COMP}
+    fi = R["FI"]
+    t1 = "tukee" if fi["rcaZ"] >= 1.5 else "kumoaa" if fi["rcaZ"] < 1.0 else "ei-ratkea"
+    ch = fi["rcaZ"] / fi["rcaA"] - 1
+    t2 = "tukee" if ch >= 0.10 else "kumoaa" if ch < 0 else "ei-ratkea"
+    med = float(np.median([R[c]["growth"] for c in COMP]))
+    t3 = "tukee" if fi["growth"] >= med else "kumoaa" if fi["growth"] < min(R[c]["growth"] for c in COMP) else "ei-ratkea"
+    rch = fi["ratio"][1] / fi["ratio"][0] - 1
+    t4 = "tukee" if rch >= 0.10 else "kumoaa" if rch < 0 else "ei-ratkea"
+    byp = {r: {pr: round(val(r, [pr], Z) / 3 / 1e6) for pr in WOOD} for r in ["FI"] + COMP}
+    # Kohdemaat
+    D = {}
+    for pr in WOOD:
+        D.update(comext(f"reporter=FI&product={pr}&" + "&".join(f"time={y}" for y in Z)))
+    dest = {}
+    for (r, pa, pr), v in D.items():
+        if pa in ("WORLD", "EU", "EU27_2020", "EXT_EU27_2020", "INT_EU27_2020", "EXTRA_EU", "INTRA_EU") or len(pa) != 2:
+            continue
+        dest[pa] = dest.get(pa, 0.0) + sum(v.get(y, 0.0) for y in Z)
+    totd = sum(dest.values())
+    top = sorted(dest.items(), key=lambda kv: -kv[1])[:10]
+    NEAR = {"SE", "NO", "DK", "DE", "NL", "BE", "GB", "UK", "PL", "EE", "LV", "LT", "FR"}
+    near = sum(v for k, v in dest.items() if k in NEAR) / totd
+    pf = {r: round(val(r, ["940610"], Z) / 3 / 1e6) for r in EU27}
+    pf_top = sorted(pf.items(), key=lambda kv: -kv[1])[:6]
+    detail = {"countries": R, "byProduct": byp, "dest": [[k, round(100 * v / totd, 1)] for k, v in top], "near": round(100 * near, 1), "prefabTop": pf_top}
+    fm = lambda v: f"{v:+.0f}"
+    h70 = {"tests": [
+        {"id": "rca", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Suomen suhteellinen etu puurakentamisen tuotteissa (RCA, EU27 = 1), 2022–2024: {fi['rcaZ']:.2f}. Vertailu: Viro {R['EE']['rcaZ']:.2f}, Latvia {R['LV']['rcaZ']:.2f}, Itävalta {R['AT']['rcaZ']:.2f}, Ruotsi {R['SE']['rcaZ']:.2f}.",
+         "detail": detail},
+        {"id": "rca-muutos", "design": "ajoitus", "result": t2, "date": today,
+         "summary": f"Suomen RCA 2012–2014 → 2022–2024: {fi['rcaA']:.2f} → {fi['rcaZ']:.2f} ({100*ch:+.0f} %).", "detail": {}},
+    ], "predictions": []}
+    h70b = {"tests": [
+        {"id": "kasvu", "design": "toisto", "result": t3, "date": today,
+         "summary": f"Puurakentamisviennin arvon kasvu 2012–2014 → 2022–2024 (käyvin hinnoin): Suomi {fm(fi['growth'])} %; Viro {fm(R['EE']['growth'])}, Latvia {fm(R['LV']['growth'])}, Itävalta {fm(R['AT']['growth'])}, Ruotsi {fm(R['SE']['growth'])}, Saksa {fm(R['DE']['growth'])}, Puola {fm(R['PL']['growth'])} %; vertailumaiden mediaani {med:+.0f} %.",
+         "detail": {"median": round(med, 1)}}], "predictions": []}
+    h70c = {"tests": [
+        {"id": "jalostus", "design": "tasmallisyys", "result": t4, "date": today,
+         "summary": f"Suomen puurakentamisvienti suhteessa sahatavaravientiin: {fi['ratio'][0]:.2f} → {fi['ratio'][1]:.2f} ({100*rch:+.0f} %).", "detail": {}}], "predictions": []}
+    return h70, h70b, h70c
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4757,6 +4838,7 @@ def main():
     out["hypotheses"]["h66"], out["hypotheses"]["h67"] = h66_67()
     out["hypotheses"]["h68"], out["hypotheses"]["h68b"] = h68()
     out["hypotheses"]["h69"] = h69()
+    out["hypotheses"]["h70"], out["hypotheses"]["h70b"], out["hypotheses"]["h70c"] = h70()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

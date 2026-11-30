@@ -4847,3 +4847,34 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - 940610 sisältää myös saunat, pihavarastot ja hirsitalot.
   - Arvot ovat käyvin hinnoin, joten hintojen nousu (2021–2022) näkyy kasvuna.
   - Kokonaisten kaupunginosien järjestelmätoimituksia ei voi erottaa tullitilastosta.
+
+## H70–H70c: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h70()`). Ei poikkeamia kirjauksesta. EU27
+  laskettiin jäsenmaiden summana.
+- **H70 T1 täsmällisyys: tukee.** Suomen RCA 2022–2024 = 5,36. Vertailu: Viro 25,47, Latvia
+  13,72, Itävalta 4,50, Puola 2,80, Ruotsi 1,12 ja Saksa 0,53.
+- **H70 T2 ajoitus: kumoaa.** Suomen RCA 6,34 → 5,36 (−15 %).
+- **H70 tila:** ristiriitainen.
+- **H70b T1 toisto: ei ratkea.** Kasvu 2012–2014 → 2022–2024: Suomi +32,7 %, Viro +329,8 %,
+  Latvia +117,6 %, Itävalta +56,1 %, Ruotsi +14,1 %, Saksa +53,3 % ja Puola +133,5 %; mediaani
+  +86,8 %.
+- **H70b tila:** oletus.
+- **H70c T1 täsmällisyys: kumoaa.** Suomen puurakentamisvienti / sahatavaravienti 0,49 → 0,43
+  (Viro 1,26 → 3,62).
+- **H70c tila:** oletus.
+- **Kuvaileva, vienti tuoteryhmittäin 2022–2024** (milj. € vuodessa; puurakennukset / 4418 /
+  vaneri ja LVL):
+  - Suomi 62 / 236 / 617
+  - Viro 419 / 422 / 238
+  - Ruotsi 65 / 348 / 46
+  - Itävalta 63 / 1 659 / 296.
+  - Valmiiden puurakennusten viennin kärki EU:ssa: Viro 419, Liettua 190, Puola 155, Saksa 100,
+    Belgia 98 ja Latvia 79.
+- **Kuvaileva, Suomen kohdemaat:** Japani 18,5 %, Saksa 13,7 %, Ruotsi 10,4 %, Iso-Britannia 9,3 %,
+  Alankomaat 6,4 % ja Yhdysvallat 6,2 %. Itämeren ja Pohjanmeren maiden osuus 57,1 %.
+- **Tulkinta:**
+  - Suomen etu puurakentamisen viennissä on todellinen mutta kaventuva, ja se on materiaaleissa
+    (vaneri, LVL), ei valmiissa rakennuksissa.
+  - Tehdasvalmisteisten puurakennusten vienti on kasvanut naapureissa, erityisesti Virossa.
+  - Jalostusaste ei ole noussut.

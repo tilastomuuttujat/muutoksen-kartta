@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h70" && t.id === "rca" && <ContribBars highlight={["FI940610", "FI4418", "FI4412"]}
+        rows={(() => { const b = (t.detail as unknown as { byProduct: Record<string, Record<string, number>> }).byProduct; const P: Record<string, string> = { "940610": "valmiit puurakennukset", "4418": "liimapuu, CLT, ikkunat, ovet", "4412": "vaneri ja LVL" };
+          return ["940610", "4418", "4412"].flatMap((pr) => ["FI", "EE", "SE", "AT"].map((c) => ({ id: `${c}${pr}`, label: `${COUNTRY_FI[c] ?? c}: ${P[pr]}`, fi: 0, se: 0, diff: b[c]![pr]! }))); })()}
+        caption="vienti maailmaan, milj. € vuodessa, keskiarvo 2022–2024 (Eurostat Comext)" />}
       {h.id === "h69" && t.id === "merchanting" && <LinesChart from={2010} to={2024} event={2010} eventLabel="" min={0}
         lines={Object.entries((t.detail as unknown as { countries: Record<string, { merchPctGdp: Record<string, number> }> }).countries).map(([c, v]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s: Object.entries(v.merchPctGdp).map(([y, x]) => [Number(y), x] as [number, number]), main: c === "DK" }))}
         caption="Merchanting-nettovienti (ulkomailla tapahtuva kauppa), % BKT:sta (Eurostat bop_c6_a)." />}

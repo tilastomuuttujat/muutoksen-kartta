@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H70–H70c numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h70.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    const [c] = NAYTTO.hypotheses.h70b.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    const [d] = NAYTTO.hypotheses.h70c.tests as unknown as { result: string }[];
+    expect([a!.result, b!.result, c!.result, d!.result]).toEqual(["tukee", "kumoaa", "ei-ratkea", "kumoaa"]);
+    expect(a!.detail).toMatchObject({ countries: { FI: { rcaA: 6.34, rcaZ: 5.36, growth: 32.7, valueZ: 915, ratio: [0.49, 0.43] }, EE: { rcaZ: 25.47, growth: 329.8, ratio: [1.26, 3.62] }, SE: { growth: 14.1 }, LV: { growth: 117.6 }, PL: { growth: 133.5 } },
+      byProduct: { FI: { "940610": 62, "4418": 236, "4412": 617 }, EE: { "940610": 419 } }, near: 57.1 });
+    expect(c!.detail).toMatchObject({ median: 86.8 });
+    expect(statusOfHypothesis(hypothesis("h70")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h70b")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h70c")!)).toBe("oletus");
+  });
   it("H69 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h69.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["tukee", "kumoaa"]);
