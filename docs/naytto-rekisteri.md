@@ -4267,3 +4267,52 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     ja kuolemassa on kuitenkin pieni. Tanskan nopeampi sopeutuminen syntyy pääosin muualla:
     jatkavien yritysten herkemmästä työvoiman sopeuttamisesta (H38) ja työttömien nopeammasta
     siirtymästä (H46, H53).
+
+## H58. Suomen valtion velkaero Tanskaan ja Ruotsiin syntyi perusjäämästä eikä koroista tai talouskasvusta
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Käyttäjän pyyntö: velkaantumisen vertailu valtion
+  velalla mitattuna. Kuvaileva tarkastelu (valtion velka 2008 → 2024: Suomi 31,0 → 68,7,
+  Tanska 27,0 → 21,4 ja Ruotsi 32,3 → 20,0 % BKT:sta) on tehty ennen kirjausta. Hajotelmaa
+  valtion tasolla ei ole laskettu.
+- **Aineisto:**
+  - Velka: gov_10q_ggdebt, keskushallinto (S1311), GD, % BKT:sta, Q4.
+  - Rahoitusjäämä (B9) ja korkomenot (D41PAY): gov_10a_main, S1311, % BKT:sta.
+  - Nimellinen BKT: nama_10_gdp, CP_MNAC.
+- **Hajotelma** vuosille 2009–2024, kertymänä: Δb = perusalijäämä + korot − b(t−1)·g/(1+g) + muu.
+  Verrataan Suomen ja vertailumaan eroja kussakin osassa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Perusalijäämän osuus velkasuhteen muutoksen erosta, Suomi − Tanska ja Suomi − Ruotsi | Tukee: ≥ 50 % molempiin. Kumoaa: < 25 % molempiin. Muuten: ei ratkea |
+| T2 Ajoitus | Valtion perusjäämä hyvinä vuosina 2017–2019 (työttömyys laski) | Tukee: Suomessa alijäämäinen vähintään kahtena vuotena, Tanskassa ja Ruotsissa ylijäämäinen vähintään kahtena. Kumoaa: Suomessa ylijäämäinen vähintään kahtena. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Sama hajotelma koko julkiselle taloudelle (S13).
+  - Valtio ja kunnat yhdessä, koska vuoden 2023 hyvinvointialueuudistus siirsi menoja valtion
+    rahoitettaviksi.
+
+## H59. Velka ylläpiti eikä rakentanut: Suomen julkisten menojen kasvu meni tulonsiirtoihin eikä tulevia tuloja kasvattaviin menoihin
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Artikkelin väite "velalla ylläpidettiin, ei
+  rakennettu".
+- **Aineisto:** Eurostat gov_10a_exp (COFOG, S13, TE, % BKT:sta) ja gov_10a_main (P51G, S13,
+  % BKT:sta).
+  - Ylläpitävät menot: sosiaaliturva ilman vanhuutta (GF10 − GF1002). Vanhuusmenot jätetään pois,
+    koska niiden kasvu johtuu pääosin väestön ikääntymisestä eikä vuosittaisista valinnoista.
+  - Rakentavat menot: julkiset investoinnit (P51G) + koulutus (GF09).
+  - Jakso 2008 → viimeisin molemmissa tauluissa yhteinen vuosi.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Suomi: ylläpitävien menojen muutos miinus rakentavien menojen muutos, %-yks. BKT:sta | Tukee: ≥ +1,0. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Sama erotus Suomi miinus Tanska ja Suomi miinus Ruotsi | Tukee: ≥ +1,0 molempiin. Kumoaa: ≤ 0 jompaankumpaan. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Vanhuusmenojen muutos.
+  - Työttömyysmenojen (GF1005) muutos.
+  - T&K-menot (GF0105, GF0x4 ja vastaavat, jos saatavilla).
+- **Rajaus:**
+  - BKT-osuudet nousevat, kun BKT supistuu. Siksi vertailu tehdään myös maiden kesken.
+  - Investoinneissa ja koulutusmenoissa on pientä päällekkäisyyttä (koulurakennukset).
+  - Menojen nimi ei kerro niiden vaikuttavuutta: kaikki koulutusmenot eivät kasvata tulevia
+    tuloja, ja jotkin sosiaalimenot (esimerkiksi kuntoutus) voivat kasvattaa.
