@@ -4172,3 +4172,55 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     työllistymistä.
   - Suomen aktiivimallin aikana työllistyminen nopeutui, mutta suhdanne voi selittää suuren osan.
   - Maavertailu ei erota toimien vaikutusta tulotasosta, joten H53 on ehdokas eikä tuettu.
+
+## H56. Suomen 2010-luvun työttömyys oli rakenteellista eikä suhdanteellista (Beveridge-käyrä siirtyi ulospäin)
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Lukijan kommentista: ymmärretäänkö tilanne suhdanteena
+  (Keynes) vai luovan tuhon murroksena (Schumpeter)?
+- **Väite:** jos työttömyys on rakenteellista, työttömiä ja avoimia paikkoja on samaan aikaan
+  aiempaa enemmän, eli Beveridge-käyrä siirtyy ulospäin. Suhdannetyöttömyydessä liikutaan käyrää
+  pitkin: kun työttömyys nousee, avoimet paikat vähenevät.
+- **Mittari:** sijaintiluku ln(u) + ln(v), jossa u on työttömyysaste ja v avointen paikkojen aste.
+  Käyrää pitkin liikuttaessa (u · v ≈ vakio) luku pysyy suunnilleen samana; ulospäin siirtyessä se
+  kasvaa.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Työnvälitystilasto (StatFin 12r5, koko maa): u = työttömät työnhakijat / työvoima, v = avoimet työpaikat / työvoima, vuosikeskiarvot; sijaintiluku 2015–2019 miinus 2009–2011 | Tukee: ≥ +0,15. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Eurostat: v = avointen työpaikkojen aste (jvs_q_nace2, B–S, kausitasoittamaton, kokoluokka TOTAL tai molemmille sama), u = työttömyysaste (une_rt_q, 15–74, kausitasoitettu); vuosikeskiarvot; muutos 2015–2019 vs. ensimmäiset kaksi yhteistä vuotta 2010-luvulla; Suomi miinus Tanska | Tukee: ≥ +0,15. Kumoaa: ≤ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Beveridge-käyrä vuosittain.
+  - Vuodet 2021–2025 erikseen: TE-palvelujen järjestelmä muuttui 2020, mikä voi katkaista
+    avointen paikkojen sarjan.
+- **Rajaus:**
+  - Sijaintiluku olettaa käyrän kulmakertoimeksi −1.
+  - Ilmoitettujen avoimien paikkojen kattavuus voi muuttua ajan myötä.
+
+## H57. Luova tuho on Tanskassa voimakkaampaa kuin Suomessa
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Lukijan kommentista: Tanska reagoi Schumpeterin
+  hengessä.
+- **Väite:** Tanskassa yrityksiä ja työpaikkoja syntyy ja kuolee enemmän. Työvoima siirtyy siksi
+  nopeammin supistuvasta toiminnasta uuteen.
+- **Aineisto:** Eurostat bd_9bd_sz_cl_r2 (yritysdemografia, 2008–2020), yrityssektori ilman
+  holdingyhtiöitä (B-N_X_K642), kokoluokka TOTAL. Jakso 2010–2019, molempien maiden yhteiset vuodet
+  (vähintään kuusi).
+- **Mittari:** työpaikkojen uudelleenkohdentuminen syntyvien ja kuolevien yritysten kautta =
+  (syntyneiden yritysten työlliset + kuolleiden yritysten työlliset) / aktiivisten yritysten
+  työlliset (V16920 + V16930) / V16910, %.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Uudelleenkohdentuminen koko yrityssektorilla, Tanska − Suomi | Tukee: ≥ +1 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| T2 Toisto | Sama mittari toimialoittain (C, F, G, H, I, J, M, N): monellako Tanska > Suomi | Tukee: ≥ 6/8. Kumoaa: ≤ 3/8. Muuten: ei ratkea |
+
+- **Kuvaileva:**
+  - Yritysten syntyvyys ja kuolleisuus.
+  - Työnantajayritysten (vähintään 1 työntekijä) vaihtuvuus.
+  - Uusien yritysten yhden vuoden eloonjäämisaste.
+- **Rajaus:**
+  - Mittari kattaa vain yritysten synnyn ja kuoleman. Olemassa olevien yritysten kasvu ja
+    supistuminen jäävät pois.
+  - Yritysrekisterien käytännöt (esimerkiksi yritysten lopettamisen kirjaaminen) voivat erota
+    maittain.
