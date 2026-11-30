@@ -960,6 +960,16 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H63 and H63b numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h63.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    const [c, d] = NAYTTO.hypotheses.h63b.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result, c!.result, d!.result]).toEqual(["tukee", "tukee", "ei-ratkea", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ groups: { FI: { growth: 9.9, unemp: { level: 0.055, growthShare: 0.367, ratio: 6.61, realChange: 65.6 }, age: { ratio: 1.19, realChange: 11.8 } }, DK: { unemp: { ratio: -1.07, realChange: -10.5 } }, SE: { unemp: { ratio: 3.57, realChange: 26.7 } } },
+      general: { FI: { unemp: { realChange: 22.3 }, age: { realChange: 38.1 }, edu: -0.6 }, DK: { unemp: { realChange: 1.8 }, age: { realChange: 20.6 }, edu: 12.4 }, SE: { unemp: { realChange: 14.4 }, age: { realChange: 16.7 }, edu: 18.4 } } });
+    expect(b!.detail).toMatchObject({ diff: { DK: 7.68, SE: 3.04 } });
+    expect(statusOfHypothesis(hypothesis("h63")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h63b")!)).toBe("oletus");
+  });
   it("H62 and H62b numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h62.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     const [c, d] = NAYTTO.hypotheses.h62b.tests as unknown as { result: string; detail: Record<string, unknown> }[];

@@ -403,6 +403,10 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h63" && t.id === "suomi" && <ContribBars highlight={["FIs", "FIg"]}
+        rows={(() => { const d = t.detail as unknown as { groups: Record<string, { unemp: { realChange: number } }>; general: Record<string, { unemp: { realChange: number } }> }; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" };
+          return ["FI", "DK", "SE"].flatMap((c) => [{ id: `${c}s`, label: `${N[c]}: valtio`, fi: 0, se: 0, diff: d.groups[c]!.unemp.realChange }, { id: `${c}g`, label: `${N[c]}: koko julkinen talous`, fi: 0, se: 0, diff: d.general[c]!.unemp.realChange }]); })()}
+        caption="työttömyyteen liittyvät menot, reaalimuutos asukasta kohden, %, 2007–2008 → 2018–2019" />}
       {h.id === "h62" && t.id === "suomi" && <ContribBars highlight={["FIexp", "FIrev"]}
         rows={(() => { const r = (t.detail as unknown as { real: Record<string, { gdp: number; rev: number; exp: number }> }).real; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" };
           return ["FI", "DK", "SE"].flatMap((c) => [{ id: `${c}gdp`, label: `${N[c]}: BKT/as.`, fi: 0, se: 0, diff: r[c]!.gdp }, { id: `${c}rev`, label: `${N[c]}: valtion tulot`, fi: 0, se: 0, diff: r[c]!.rev }, { id: `${c}exp`, label: `${N[c]}: valtion perusmenot`, fi: 0, se: 0, diff: r[c]!.exp }]); })()}

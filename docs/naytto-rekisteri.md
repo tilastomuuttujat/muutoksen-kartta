@@ -4530,3 +4530,35 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Valtion menot luokitellaan tehtäviin sen mukaan, mitä siirrot rahoittavat. Yleiset
     valtionosuudet (GF0108) eivät kohdistu mihinkään tehtävään.
   - Osuudet ovat pieniä lukuja, joten suhde voi heilahtaa paljon.
+
+## H63 ja H63b: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h63()`). Ei poikkeamia kirjauksesta.
+- **Valtio, reaalimuutos asukasta kohden 2007–2008 → 2018–2019:**
+  - menot ilman korkoja: Suomi +9,9 %, Tanska +9,7 % ja Ruotsi +7,5 %
+  - työttömyyteen liittyvät: Suomi +65,6 %, Tanska −10,5 % ja Ruotsi +26,7 %
+  - ikääntymiseen liittyvät: Suomi +11,8 %, Tanska +68,2 % ja Ruotsi +2,8 %.
+- **H63 T1 täsmällisyys: tukee.** Suomen työttömyyteen liittyvien menojen osuus 5,5 %, kasvuosuus
+  36,7 %; suhde 6,61.
+- **H63 T2 toisto: tukee.** Suhde Tanskassa −1,07 ja Ruotsissa 3,57; erot +7,68 ja +3,04.
+- **H63b T1: ei ratkea** (suhde 1,19). **H63b T2: ei ratkea** (Tanska 7,00 ja Ruotsi 0,38; erot
+  −5,81 ja +0,81). Tanskan valtion terveysmenojen hyppy (0,3 → 2,55 % BKT:sta) on luokittelun
+  muutos.
+- **Tilat:** H63 ehdokas ja H63b oletus.
+- **Kuvaileva tarkistus, koko julkinen talous (S13):** osasektorien väliset siirrot kumoutuvat.
+  Vuonna 2017 toimeentulotuki siirtyi kunnilta Kelaan ja opiskelijat yleiseen asumistukeen.
+  Reaalimuutos asukasta kohden:
+
+  | | Työttömyyteen liittyvät | Ikääntymiseen liittyvät | Koulutus |
+  |---|---|---|---|
+  | Suomi | +22,3 % | +38,1 % | −0,6 % |
+  | Tanska | +1,8 % | +20,6 % | +12,4 % |
+  | Ruotsi | +14,4 % | +16,7 % | +18,4 % |
+
+- **Tulkinta:**
+  - Työttömyyteen liittyvät menot kasvoivat Suomessa selvästi muita menoja ja vertailumaita
+    nopeammin. Valtion luvuissa kasvu näyttää osin luokittelun siirron takia suuremmalta kuin koko
+    julkisessa taloudessa.
+  - Sivuhavainto: koulutusmenot eivät kasvaneet Suomessa reaalisesti asukasta kohden, kun ne
+    kasvoivat Tanskassa ja Ruotsissa. Tämä tarkentaa H59:ää, jonka BKT-osuusmittarilla koulutusmenot
+    kasvoivat. Ei kirjattu testi; ehdotetaan omaksi hypoteesikseen.

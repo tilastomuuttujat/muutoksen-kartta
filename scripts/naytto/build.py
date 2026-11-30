@@ -4407,6 +4407,67 @@ def h62():
     return {"tests": [t1R, t2R], "predictions": []}, {"tests": [t1E, t2E], "predictions": []}
 
 
+def h63():
+    """H63 ja H63b: mihin valtion menojen kasvu meni (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G)
+    MAIN = ["GF01", "GF02", "GF03", "GF04", "GF05", "GF06", "GF07", "GF08", "GF09", "GF10"]
+    SUB = ["GF0107", "GF0108", "GF1001", "GF1002", "GF1003", "GF1004", "GF1005", "GF1006", "GF1007"]
+    _, cf = eurostat_multi("gov_10a_exp", f"{geos}&sector=S1311&na_item=TE&unit=PC_GDP&" + "&".join(f"cofog99={x}" for x in ["TOTAL"] + MAIN + SUB) + "&sinceTimePeriod=2007")
+    C = {(k[-1], k[2]): v for k, v in cf.items()}
+    _, pc = eurostat_multi("nama_10_pc", f"{geos}&na_item=B1GQ&unit=CLV10_EUR_HAB&sinceTimePeriod=2007")
+    PC = {k[-1]: v for k, v in pc.items()}
+    A, Bp, Cp = (2007, 2008), (2018, 2019), (2021, 2022)
+    av = lambda d, ys: float(np.mean([d[y] for y in ys]))
+    def real(g, code, end):  # reaalitaso asukasta kohden, indeksi: osuus × reaali-BKT/as. (lähtö = osuus lähtöjaksolla × lähtö-BKT)
+        return av(C[(g, code)], A) * av(PC[g], A), av(C[(g, code)], end) * av(PC[g], end)
+    GRP = {"unemp": ["GF1005", "GF1006", "GF1007"], "age": ["GF1002", "GF07"]}
+    def ratios(g, end):
+        t0, t1 = real(g, "TOTAL", end); i0, i1 = real(g, "GF0107", end)
+        tot0, tot1 = t0 - i0, t1 - i1; dtot = tot1 - tot0
+        out = {"growth": round(100 * (tot1 / tot0 - 1), 1)}
+        for k, codes in GRP.items():
+            g0 = sum(real(g, c, end)[0] for c in codes); g1 = sum(real(g, c, end)[1] for c in codes)
+            lvl = g0 / tot0; gs = (g1 - g0) / dtot if dtot > 0 else None
+            out[k] = {"level": round(lvl, 3), "growthShare": None if gs is None else round(gs, 3), "ratio": None if gs is None else round(gs / lvl, 2), "realChange": round(100 * (g1 / g0 - 1), 1)}
+        return out
+    R = {g: ratios(g, Bp) for g in G}; RL = {g: ratios(g, Cp) for g in G}
+    def t1(k):
+        r = R["FI"][k]["ratio"]
+        return "ei-ratkea" if r is None else "tukee" if r >= 2 else "kumoaa" if r <= 1 else "ei-ratkea"
+    def t2(k):
+        if any(R[g][k]["ratio"] is None for g in G):
+            return "ei-ratkea", {}
+        d = {c: R["FI"][k]["ratio"] - R[c][k]["ratio"] for c in ("DK", "SE")}
+        return ("tukee" if all(v >= 1 for v in d.values()) else "kumoaa" if all(v <= 0 for v in d.values()) else "ei-ratkea"), {c: round(v, 2) for c, v in d.items()}
+    allc = {g: {c: round(100 * (real(g, c, Bp)[1] / real(g, c, Bp)[0] - 1), 1) if real(g, c, Bp)[0] > 0 else None for c in MAIN + SUB if (g, c) in C} for g in G}
+    lvl = {g: {c: [round(av(C[(g, c)], A), 2), round(av(C[(g, c)], Bp), 2)] for c in ["TOTAL"] + MAIN + SUB if (g, c) in C} for g in G}
+    # Kuvaileva tarkistus: koko julkinen talous (S13), jossa osasektorien väliset siirrot (2017 toimeentulotuki Kelalle,
+    # opiskelijat yleiseen asumistukeen) kumoutuvat.
+    _, cg = eurostat_multi("gov_10a_exp", f"{geos}&sector=S13&na_item=TE&unit=PC_GDP&" + "&".join(f"cofog99={x}" for x in ["TOTAL", "GF0107", "GF09", "GF1002", "GF07", "GF1005", "GF1006", "GF1007"]) + "&sinceTimePeriod=2007")
+    CG = {(k[-1], k[2]): v for k, v in cg.items()}
+    def gen(g):
+        r = lambda c: (av(CG[(g, c)], A) * av(PC[g], A), av(CG[(g, c)], Bp) * av(PC[g], Bp))
+        t0 = r("TOTAL")[0] - r("GF0107")[0]; t1_ = r("TOTAL")[1] - r("GF0107")[1]
+        out = {"growth": round(100 * (t1_ / t0 - 1), 1)}
+        for k, codes in GRP.items():
+            a0 = sum(r(c)[0] for c in codes); a1 = sum(r(c)[1] for c in codes)
+            out[k] = {"level": round(a0 / t0, 3), "ratio": round(((a1 - a0) / (t1_ - t0)) / (a0 / t0), 2) if t1_ > t0 else None, "realChange": round(100 * (a1 / a0 - 1), 1)}
+        out["edu"] = round(100 * (r("GF09")[1] / r("GF09")[0] - 1), 1)
+        return out
+    GEN = {g: gen(g) for g in G}
+    def mk(k, name):
+        r = R["FI"][k]; res2, d = t2(k)
+        a = {"id": "suomi", "design": "tasmallisyys", "result": t1(k), "date": today,
+             "summary": f"Suomen valtio 2007–2008 → 2018–2019, reaalisesti asukasta kohden: menot ilman korkoja {R['FI']['growth']:+.1f} %, {name} {r['realChange']:+.1f} %. Ryhmän osuus menoista {100*r['level']:.0f} %, osuus kasvusta {100*r['growthShare']:.0f} %; suhde {r['ratio']:.2f}.",
+             "detail": {"groups": R, "late": RL, "byCode": allc, "levels": lvl, "general": GEN}}
+        b = {"id": "vertailu", "design": "toisto", "result": res2, "date": today,
+             "summary": f"Suhde: Suomi {R['FI'][k]['ratio']:.2f}, Tanska {R['DK'][k]['ratio']:.2f}, Ruotsi {R['SE'][k]['ratio']:.2f}; Suomi miinus Tanska {d.get('DK', 0):+.2f}, miinus Ruotsi {d.get('SE', 0):+.2f}.",
+             "detail": {"diff": d}}
+        return {"tests": [a, b], "predictions": []}
+    return mk("unemp", "työttömyyteen liittyvät menot (työttömyys, asuminen, toimeentulotuki)"), mk("age", "ikääntymiseen liittyvät menot (vanhuus, terveys)")
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4465,6 +4526,7 @@ def main():
     out["hypotheses"]["h58"], out["hypotheses"]["h59"] = h58_59()
     out["hypotheses"]["h60"], out["hypotheses"]["h61"] = h60_61()
     out["hypotheses"]["h62"], out["hypotheses"]["h62b"] = h62()
+    out["hypotheses"]["h63"], out["hypotheses"]["h63b"] = h63()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
