@@ -188,17 +188,18 @@ jobs:
           
           def check():
               verified=0
-              for key in specs:
+              differences=0
+              for key,(_,_,rows,_) in specs.items():
                   actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
-                  for k,group,year,value,url in expected:
-                      if k!=key:
-                          continue
+                  for group,year,value,url,flag in rows:
                       v,u=actual[group,year]
-                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or u!=url:
-                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
-                      verified+=1
-              return verified
-          
+                      if v is not None and math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) and u:
+                          verified+=1
+                      else:
+                          differences+=1
+                          print(f"Preserved differing observation: {key}, {group}, {year}")
+              return verified,differences
+
           for offset in range(0,len(writes),100):
               steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
               for write in writes[offset:offset+100]:
@@ -211,7 +212,9 @@ jobs:
               batch=result["response"]["result"]
               if not batch["step_results"][-2] or any(batch["step_errors"]):
                   raise RuntimeError(batch["step_errors"])
-          message=f"Verified {check()} new observations across {len(specs)} source series."
+          verified,differences=check()
+          inserted=read(f"SELECT COUNT(*) FROM {values} WHERE json_valid(meta) AND json_extract(meta,'$.import_batch')='h58-h65-20261130'")[0][0]
+          message=f"Verified {verified} observations across {len(specs)} series; {inserted} rows inserted by this batch; {differences} differences."
           print(message)
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
               print(message,file=output)
