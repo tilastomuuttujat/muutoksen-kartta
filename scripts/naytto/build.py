@@ -4538,6 +4538,71 @@ def h64_65():
     return h64, h65
 
 
+def h66_67():
+    """H66 (vientimarkkinaosuudet) ja H67 (Tanskan panostusalat) (docs/naytto-rekisteri.md, 30.11.2026)."""
+    today = str(date.today())
+    _, ms = eurostat_multi("tipsex10", "bop_item=GS&unit=PCH_WRL_3Y&sinceTimePeriod=2013&untilTimePeriod=2019")
+    MS = {k[-1]: v for k, v in ms.items()}
+    _, pc = eurostat_multi("nama_10_pc", "na_item=B1GQ&unit=CLV10_EUR_HAB&sinceTimePeriod=2010&untilTimePeriod=2019")
+    PC = {k[-1]: v for k, v in pc.items()}
+    EU = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "NO", "IS", "CH"]
+    rows = []
+    for g in EU:
+        if g in MS and all(y in MS[g] for y in (2013, 2016, 2019)) and g in PC and 2010 in PC[g] and 2019 in PC[g]:
+            share = 100 * (np.prod([1 + MS[g][y] / 100 for y in (2013, 2016, 2019)]) - 1)
+            rows.append({"geo": g, "share": round(float(share), 1), "gdp": round(100 * (PC[g][2019] / PC[g][2010] - 1), 1)})
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    x = [r["share"] for r in rows]; y_ = [r["gdp"] for r in rows]
+    rho = float(np.corrcoef(rk(x), rk(y_))[0, 1])
+    rng = np.random.default_rng(66); perm = [float(np.corrcoef(rk(x), rk(rng.permutation(y_)))[0, 1]) for _ in range(5000)]
+    pval = float(np.mean([q >= rho for q in perm]))
+    r1 = "tukee" if (rho >= 0.4 and pval < 0.05) else "kumoaa" if rho <= 0 else "ei-ratkea"
+    R = {r["geo"]: r for r in rows}
+    # Kuvaileva: vain vanhat EU-maat ja Pohjoismaat (kiinniottajamaat pois), ei vaikuta tulokseen.
+    OLD = {"AT", "BE", "DE", "DK", "EL", "ES", "FI", "FR", "IE", "IT", "LU", "NL", "PT", "SE", "NO", "IS", "CH"}
+    ro = [r for r in rows if r["geo"] in OLD]
+    rho_old = float(np.corrcoef(rk([r["share"] for r in ro]), rk([r["gdp"] for r in ro]))[0, 1])
+    fi, dk, se = R["FI"]["share"], R["DK"]["share"], R["SE"]["share"]
+    r2_ = "tukee" if (fi <= dk - 10 and fi <= se - 10) else "kumoaa" if (fi >= dk or fi >= se) else "ei-ratkea"
+    f1 = lambda v: f"{v:+.1f}"
+    h66 = {"tests": [
+        {"id": "maat", "design": "toisto", "result": r1, "date": today,
+         "summary": f"{len(rows)} Euroopan maata 2010 → 2019: vientimarkkinaosuuden muutos ja BKT:n kasvu asukasta kohden, Spearman ρ = {rho:+.2f} (permutaatio-p = {pval:.3f}).",
+         "detail": {"rho": round(rho, 2), "p": round(pval, 3), "n": len(rows), "rows": rows, "rhoOld": round(rho_old, 2), "nOld": len(ro)}},
+        {"id": "suomi", "design": "tasmallisyys", "result": r2_, "date": today,
+         "summary": f"Vientimarkkinaosuuden muutos 2010 → 2019: Suomi {f1(fi)} %, Tanska {f1(dk)} %, Ruotsi {f1(se)} %. BKT asukasta kohden: Suomi {f1(R['FI']['gdp'])} %, Tanska {f1(R['DK']['gdp'])} %, Ruotsi {f1(R['SE']['gdp'])} %.",
+         "detail": {"FI": R["FI"], "DK": R["DK"], "SE": R["SE"]}},
+    ], "predictions": []}
+    # ——— H67 ———
+    G = ("FI", "DK", "SE"); geos = "&".join(f"geo={g}" for g in G); SEC = ["C21", "C27", "C28"]
+    _, va = eurostat_multi("nama_10_a64", f"{geos}&na_item=B1G&unit=CLV15_MEUR&" + "&".join(f"nace_r2={x}" for x in SEC + ["TOTAL"]) + "&sinceTimePeriod=2010&untilTimePeriod=2023")
+    _, em = eurostat_multi("nama_10_a64_e", f"{geos}&na_item=EMP_DC&unit=THS_PER&" + "&".join(f"nace_r2={x}" for x in SEC) + "&sinceTimePeriod=2010&untilTimePeriod=2023")
+    VA = {(k[-1], k[1]): v for k, v in va.items()}; EM = {(k[-1], k[1]): v for k, v in em.items()}
+    def contrib(g, secs):
+        tot0 = VA[(g, "TOTAL")][2010]
+        return 100 * sum(VA[(g, s_)][2023] - VA[(g, s_)][2010] for s_ in secs) / tot0
+    def empch(g, secs):
+        a = sum(EM[(g, s_)][2010] for s_ in secs); b = sum(EM[(g, s_)][2023] for s_ in secs)
+        return 100 * (b / a - 1), a, b
+    c = {g: contrib(g, SEC) for g in ("FI", "DK")}
+    tot = {g: 100 * (VA[(g, "TOTAL")][2023] / VA[(g, "TOTAL")][2010] - 1) for g in G}
+    exC21 = {g: round(100 * ((VA[(g, "TOTAL")][2023] - VA[(g, "C21")][2023]) / (VA[(g, "TOTAL")][2010] - VA[(g, "C21")][2010]) - 1), 1) for g in ("FI", "DK")}
+    e = {g: empch(g, SEC) for g in ("FI", "DK")}
+    q1 = "tukee" if c["DK"] - c["FI"] >= 2 else "kumoaa" if c["DK"] - c["FI"] <= 0 else "ei-ratkea"
+    q2 = "tukee" if e["DK"][0] - e["FI"][0] >= 20 else "kumoaa" if e["DK"][0] - e["FI"][0] <= 0 else "ei-ratkea"
+    by = {g: {s_: {"va": round(100 * (VA[(g, s_)][2023] / VA[(g, s_)][2010] - 1), 1), "contrib": round(contrib(g, [s_]), 2),
+                   "emp": [round(EM[(g, s_)][2010], 1), round(EM[(g, s_)][2023], 1)]} for s_ in SEC if (g, s_) in VA and (g, s_) in EM} for g in G}
+    h67 = {"tests": [
+        {"id": "arvonlisa", "design": "tasmallisyys", "result": q1, "date": today,
+         "summary": f"Lääkkeiden, sähkölaitteiden ja koneiden kontribuutio arvonlisän kasvuun 2010 → 2023: Tanska {c['DK']:+.1f} %, Suomi {c['FI']:+.1f} % (koko arvonlisä kasvoi Tanskassa {tot['DK']:+.1f} %, Suomessa {tot['FI']:+.1f} %). Erotus {c['DK'] - c['FI']:+.1f} %-yks.",
+         "detail": {"contrib": {g: round(v, 2) for g, v in c.items()}, "total": {g: round(v, 1) for g, v in tot.items()}, "by": by, "exC21": exC21}},
+        {"id": "tyolliset", "design": "toisto", "result": q2, "date": today,
+         "summary": f"Alojen työlliset 2010 → 2023: Tanska {e['DK'][1]:.1f} → {e['DK'][2]:.1f} tuhatta ({e['DK'][0]:+.0f} %), Suomi {e['FI'][1]:.1f} → {e['FI'][2]:.1f} tuhatta ({e['FI'][0]:+.0f} %).",
+         "detail": {"emp": {g: {"from": round(v[1], 1), "to": round(v[2], 1), "pct": round(v[0], 1)} for g, v in e.items()}}},
+    ], "predictions": []}
+    return h66, h67
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4598,6 +4663,7 @@ def main():
     out["hypotheses"]["h62"], out["hypotheses"]["h62b"] = h62()
     out["hypotheses"]["h63"], out["hypotheses"]["h63b"] = h63()
     out["hypotheses"]["h64"], out["hypotheses"]["h65"] = h64_65()
+    out["hypotheses"]["h66"], out["hypotheses"]["h67"] = h66_67()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

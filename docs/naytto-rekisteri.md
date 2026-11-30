@@ -4679,3 +4679,30 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
 - **Rajaus:**
   - Testi mittaa alojen kehitystä, ei sitä, johtuiko se julkisista panostuksista.
   - Novo Nordiskin ulkomainen tuotanto ei näy Tanskan arvonlisässä.
+
+## H66 ja H67: tulokset
+
+- **Laskettu:** 30.11.2026 (scripts/naytto/build.py, `h66_67()`). Ei poikkeamia kirjauksesta.
+  H66:ssa on mukana 27 maata; Norjalta, Islannilta ja Sveitsiltä puuttui jokin tieto.
+- **H66 T1 toisto: tukee.** ρ = +0,66 (p < 0,001).
+  - Kuvaileva: vanhat EU-maat ja Pohjoismaat (14 maata) ρ = +0,22.
+- **H66 T2 täsmällisyys: ei ratkea.** Markkinaosuuden muutos 2010 → 2019: Suomi −14,4 %, Tanska
+  −5,6 % ja Ruotsi −10,4 %. BKT asukasta kohden: +5,4 / +11,5 / +9,9 %.
+- **H66 tila:** ehdokas.
+- **H67 T1 täsmällisyys: tukee.** Kontribuutio 2010 → 2023: Tanska +10,46 ja Suomi +0,76 %;
+  erotus +9,7.
+  - Tanskan lääketeollisuuden arvonlisä +414,7 % ja kontribuutio +10,24.
+  - Sähkölaitteet +0,08 ja koneet +0,14.
+  - Koko arvonlisä: Tanska +25,5 % ja Suomi +7,9 %.
+  - Ilman lääketeollisuutta: Tanska +15,7 % ja Suomi +7,8 %.
+- **H67 T2 toisto: ei ratkea.** Työlliset: Tanska 80,3 → 101,4 tuhatta (+26 %), Suomi
+  66,2 → 77,2 tuhatta (+17 %). Lääketeollisuudessa Tanska 17,6 → 33,9 tuhatta.
+- **H67 tila:** ehdokas.
+- **Tulkinta:**
+  - Vientimarkkinaosuus ja kasvu kulkevat Euroopassa yhdessä, mutta yhteys syntyy pääosin
+    kiinniottajamaista. Kaikki Pohjoismaat menettivät osuuttaan.
+  - Tanskan "panostusalojen" kasvu on käytännössä lääketeollisuutta (Novo Nordisk): noin
+    kaksi viidesosaa Tanskan arvonlisän kasvusta mutta vähän työpaikkoja. Tuulivoiman alat eivät
+    erotu.
+  - Ilman lääketeollisuuttakin Tanska kasvoi noin kaksi kertaa Suomen tahtia, joten Tanskan etu
+    ei ole yhden yrityksen varassa.

@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H66 and H67 numbers quoted in the register", () => {
+    const [a, b] = NAYTTO.hypotheses.h66.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([a!.result, b!.result]).toEqual(["tukee", "ei-ratkea"]);
+    expect(a!.detail).toMatchObject({ rho: 0.66, n: 27, rhoOld: 0.22, nOld: 14 });
+    expect(b!.detail).toMatchObject({ FI: { share: -14.4, gdp: 5.4 }, DK: { share: -5.6, gdp: 11.5 }, SE: { share: -10.4, gdp: 9.9 } });
+    const [c, d] = NAYTTO.hypotheses.h67.tests as unknown as { result: string; detail: Record<string, unknown> }[];
+    expect([c!.result, d!.result]).toEqual(["tukee", "ei-ratkea"]);
+    expect(c!.detail).toMatchObject({ contrib: { FI: 0.76, DK: 10.46 }, total: { FI: 7.9, DK: 25.5 }, exC21: { FI: 7.8, DK: 15.7 }, by: { DK: { C21: { va: 414.7, contrib: 10.24, emp: [17.6, 33.9] } } } });
+    expect(d!.detail).toMatchObject({ emp: { FI: { from: 66.2, to: 77.2, pct: 16.6 }, DK: { from: 80.3, to: 101.4, pct: 26.3 } } });
+    expect(statusOfHypothesis(hypothesis("h66")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h67")!)).toBe("ehdokas");
+  });
   it("H64 and H65 numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h64.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     expect([a!.result, b!.result]).toEqual(["ei-ratkea", "kumoaa"]);

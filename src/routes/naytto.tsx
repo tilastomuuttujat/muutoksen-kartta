@@ -403,6 +403,13 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
       {h.id === "h46" && t.id === "tyollisyysaste" && <LinesChart from={2005} to={2024} event={2008} eventLabel="2008" min={65}
         lines={Object.entries((t.detail as unknown as { series: Record<string, [number, number][]> }).series).map(([c, s]) => ({ label: { FI: "Suomi", SE: "Ruotsi", DK: "Tanska" }[c] ?? c, s, main: c === "FI" }))}
         caption="Työllisyysaste 20–64-vuotiaat, % (Eurostat lfsa_ergan)." />}
+      {h.id === "h66" && t.id === "maat" && <ContribBars highlight={["FI", "DK", "SE"]}
+        rows={(t.detail as unknown as { rows: { geo: string; share: number; gdp: number }[] }).rows.map((r) => ({ id: r.geo, label: `${COUNTRY_FI[r.geo] ?? r.geo} · BKT ${r.gdp > 0 ? "+" : r.gdp < 0 ? "−" : ""}${Math.abs(r.gdp).toLocaleString("fi-FI")}`, fi: 0, se: 0, diff: r.share })).sort((a, b) => a.diff - b.diff)}
+        caption="vientimarkkinaosuuden muutos 2010 → 2019, % · nimen perässä BKT:n kasvu asukasta kohden, %" />}
+      {h.id === "h67" && t.id === "arvonlisa" && <ContribBars highlight={["DKC21"]}
+        rows={(() => { const by = (t.detail as unknown as { by: Record<string, Record<string, { contrib: number }>> }).by; const N: Record<string, string> = { C21: "lääkkeet", C27: "sähkölaitteet", C28: "koneet" };
+          return ["DK", "FI"].flatMap((c) => ["C21", "C27", "C28"].map((sc) => ({ id: `${c}${sc}`, label: `${c === "DK" ? "Tanska" : "Suomi"}: ${N[sc]}`, fi: 0, se: 0, diff: by[c]![sc]!.contrib }))); })()}
+        caption="kontribuutio koko talouden arvonlisän kasvuun 2010 → 2023, %-yks." />}
       {h.id === "h64" && t.id === "oppilas" && <ContribBars highlight={["FIED5-8"]}
         rows={(() => { const L = (t.detail as unknown as { levels: Record<string, Record<string, number>> }).levels; const N: Record<string, string> = { FI: "Suomi", DK: "Tanska", SE: "Ruotsi" }, A: Record<string, string> = { ED1_2: "perusaste", ED3_4: "toinen aste", "ED5-8": "korkea-aste" };
           return ["ED1_2", "ED3_4", "ED5-8"].flatMap((lv) => ["FI", "DK", "SE"].map((c) => ({ id: `${c}${lv}`, label: `${N[c]}: ${A[lv]}`, fi: 0, se: 0, diff: L[c]![lv] ?? 0 }))); })()}
@@ -1389,5 +1396,5 @@ function ContribBars({ rows, highlight, caption = "kontribuutio kasvuun, Suomi m
 const COUNTRY_FI: Record<string, string> = {
   AT: "Itävalta", BE: "Belgia", DE: "Saksa", EE: "Viro", EL: "Kreikka", ES: "Espanja", FR: "Ranska", IE: "Irlanti", IT: "Italia", LT: "Liettua",
   LU: "Luxemburg", LV: "Latvia", MT: "Malta", NL: "Alankomaat", PT: "Portugali", SI: "Slovenia", CY: "Kypros", BG: "Bulgaria", UK: "Iso-Britannia",
-  PL: "Puola", CZ: "Tšekki", HR: "Kroatia", SK: "Slovakia", HU: "Unkari", RO: "Romania", NO: "Norja", IS: "Islanti", FI: "Suomi", SE: "Ruotsi", DK: "Tanska",
+  PL: "Puola", CZ: "Tšekki", HR: "Kroatia", SK: "Slovakia", CH: "Sveitsi", HU: "Unkari", RO: "Romania", NO: "Norja", IS: "Islanti", FI: "Suomi", SE: "Ruotsi", DK: "Tanska",
 };
