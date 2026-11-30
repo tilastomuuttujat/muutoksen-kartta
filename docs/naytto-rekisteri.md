@@ -4428,3 +4428,34 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
   - Suhdannekorjattuna valtion ja kuntien yhteenlaskettu perusjäämä oli Suomessa 2015–2019
     alijäämäinen, Tanskassa ja Ruotsissa ylijäämäinen. Alijäämä ei siis ollut pelkkä suhdanteen
     seuraus.
+
+## H62. Valtion perusjäämän heikkeneminen johtui tulojen jäämisestä jälkeen
+
+## H62b. Valtion perusjäämän heikkeneminen johtui menojen kasvusta
+
+- **Kirjattu:** 30.11.2026, ennen laskentaa. Kilpailevat selitykset. Jatkoa H58–H61:lle.
+- **Aineisto:** Eurostat gov_10a_main, valtio (S1311), % BKT:sta.
+  - Tulot: TR.
+  - Perusmenot: TE − D41PAY (menot ilman korkoja).
+- **Jaksot:** lähtö 2007–2008 (keskiarvo) ja loppu 2018–2019 (keskiarvo). Kumpikin on
+  noususuhdanteen vuosia ennen kriisiä tai koronaa.
+- **Hajotelma:** perusjäämän muutos = ΔTR − ΔPerusmenot.
+  - Tulojen osuus heikkenemisestä = −ΔTR / (−ΔPB).
+  - Menojen osuus = ΔPerusmenot / (−ΔPB).
+
+| Testi | Asetelma | H62 (tulot) | H62b (menot) |
+|---|---|---|---|
+| T1 Täsmällisyys | Suomen valtion perusjäämän heikkeneminen jaettuna tuloihin ja menoihin | Tukee: tulojen osuus ≥ 0,5. Kumoaa: < 0,25 | Tukee: menojen osuus ≥ 0,5. Kumoaa: < 0,25 |
+| T2 Toisto | Sama Suomen ja Tanskan sekä Suomen ja Ruotsin eroille (Suomen muutos − vertailumaan muutos) | Tukee: osuus ≥ 0,5 molempiin. Kumoaa: < 0,25 molempiin | Sama menoille |
+
+- Jos perusjäämä ei heikentynyt (−ΔPB ≤ 0), testi ei ratkea.
+- **Kuvaileva:**
+  - Erät tulo- ja menolajeittain: tuotannon ja tuonnin verot D2REC, tulo- ja varallisuusverot
+    D5REC, sosiaaliturvamaksut D61REC, palkat D1PAY, välituotekäyttö P2, sosiaalietuudet D62PAY,
+    tulonsiirrot muille julkisyhteisöille D73PAY, investoinnit P51G.
+  - Loppujakso 2021–2022.
+  - Reaalimuutos asukasta kohden.
+- **Rajaus:**
+  - BKT-osuudet muuttuvat myös, kun BKT muuttuu. Tulot seuraavat BKT:ta, menot eivät välttämättä,
+    joten heikko BKT näkyy menojen osuuden kasvuna.
+  - Valtion siirrot kunnille (D73PAY) kuuluvat valtion menoihin.
