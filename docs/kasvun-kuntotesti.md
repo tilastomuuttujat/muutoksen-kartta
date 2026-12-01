@@ -63,3 +63,45 @@ Säännöt ovat samat kuin velan kuntotestissä:
 - **Kohta 6b:** maankäyttösektorin nielu vaihtelee hakkuiden ja inventointimenetelmien mukaan.
 - **EU-vertailu:** nopeasti kasvavat uudet jäsenmaat vaikuttavat EU-mediaaneihin.
 - **Mittarit eivät ole syy-yhteyksiä.**
+
+## 1.12.2026: ensimmäinen laskenta
+
+Laskettu skriptillä scripts/kuntotesti/kasvu.py; tulokset ovat tiedostossa
+src/data/kasvun-kuntotesti.json.
+
+**Poikkeamat ja lisäykset:**
+- Norjalta puuttuu 4a (AMECOn rakenteellinen perusjäämä tai sosiaaliturvarahastojen jäämä).
+- Lisätty taustatieto, joka ei vaikuta tuloksiin: reaali-BKT asukasta kohden 2014 → 2024. Testi
+  mittaa kasvun laatua, ei määrää, ja ilman taustatietoa tulos voisi antaa väärän kuvan.
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Työ | 2. Tulot | 3. Jääminen | 4. Kestävyys | 5. Leveys | 6. Luonto | BKT/as. 2014 → 2024 |
+|---|---|---|---|---|---|---|---|
+| Suomi | huomio | kunnossa | huomio | huomio | kunnossa | huomio | +6,6 % |
+| Ruotsi | huomio | huomio | huomio | huomio | kunnossa | huomio | +10,0 % |
+| Tanska | huomio | huomio | huomio | kunnossa | heikko | huomio | +17,1 % |
+| Norja | kunnossa | heikko | heikko | huomio | heikko | huomio | +9,2 % |
+
+**Suomen mittarit:**
+- **1a:** työttömistä töihin neljänneksessä 30,1 % (2012–2014 → +5,1); Pohjoismaat 37,1 → huomio.
+- **1b:** pitkäaikaistyöttömiä 22,0 % (−4,5); Pohjoismaat 15,9 → huomio.
+- **1c:** työllisyysaste 77,9 % (+5,3); Pohjoismaat 80,4 → huomio.
+- **2a:** mediaanitulo miinus BKT −6,4 %-yks.; Pohjoismaat −11,1 → kunnossa.
+- **2b:** pienituloisimmat miinus mediaani +0,4; Pohjoismaat −1,8 → kunnossa.
+- **3a:** nettotulot ulkomailta 0,4 % BKT:sta; Pohjoismaat 2,7 → huomio.
+- **3b:** palkansaajakorvaukset 48,2 % (−1,5); Pohjoismaat 47,6 → huomio.
+- **4a:** rakenteellinen perusjäämä ilman rahastoja −1,3; Pohjoismaat 3,3 → huomio.
+- **4b:** työttömistä työvoiman ulkopuolelle 21,8 % (−5,3); Pohjoismaat 20,3 → huomio.
+- **5a:** suurimman toimialan osuus kasvusta 18,8 %; Pohjoismaat 29,5 → kunnossa.
+- **5b:** 14 toimialaa kattaa 80 %; Pohjoismaat 12 → kunnossa.
+- **6a:** päästöt ilman maankäyttöä −34,5 %; Pohjoismaat −19,9 → kunnossa.
+- **6b:** maankäyttösektorin nettonielu −16,6 % päästöistä, eli sektori on päästölähde (−56,6
+  vuodesta 2013); Pohjoismaat 26,5 → heikko.
+
+**Tulkinta:**
+- Suomen kasvu on laadultaan kohtalainen: laaja, tasaisesti jaettu ja päästöjä vähentävä. Se on
+  kuitenkin heikko työllistämään, ja metsien nielu on romahtanut.
+- Tanskan kasvu on määrältään suurin mutta kapein (lääketeollisuus).
+- Norjan kasvu nojaa harvaan alaan.
+- Suomen ongelma ei ole kasvun laatu vaan sen määrä (+6,6 % vs. Tanska +17,1 %).

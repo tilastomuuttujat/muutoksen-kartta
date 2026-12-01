@@ -1,0 +1,1163 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/kasvun-kuntotesti.md",
+ "context": {
+  "label": "Reaali-BKT asukasta kohden 2014 → 2024, % (taustatieto, ei osa testiä)",
+  "values": {
+   "DK": 17.1,
+   "FI": 6.6,
+   "NO": 9.2,
+   "SE": 10.0
+  }
+ },
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "high",
+   "name": "Työttömistä seuraavalla neljänneksellä töissä, % (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "1b": {
+   "dim": 1,
+   "better": "low",
+   "name": "Pitkäaikaistyöttömien osuus työttömistä, % (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "1c": {
+   "dim": 1,
+   "better": "high",
+   "name": "Työllisyysaste 20–64, % (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "high",
+   "name": "Mediaanitulon reaalikasvu miinus BKT:n kasvu asukasta kohden (2013–14 → 2023–24), %-yks.",
+   "trend": null,
+   "unit": "%-yks."
+  },
+  "2b": {
+   "dim": 2,
+   "better": "high",
+   "name": "Pienituloisimman kymmenyksen rajan kasvu miinus mediaanin kasvu (2013–14 → 2023–24), %-yks.",
+   "trend": null,
+   "unit": "%-yks."
+  },
+  "3a": {
+   "dim": 3,
+   "better": "high",
+   "name": "Nettotulot ulkomailta (ensitulo), % BKT:sta (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "high",
+   "name": "Palkansaajakorvaukset, % BKT:sta (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4a": {
+   "dim": 4,
+   "better": "high",
+   "name": "Rakenteellinen perusjäämä ilman sosiaaliturvarahastojen ylijäämää (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "low",
+   "name": "Työttömistä seuraavalla neljänneksellä työvoiman ulkopuolella, % (ka. 2022–2024)",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5a": {
+   "dim": 5,
+   "better": "low",
+   "name": "Suurimman toimialan osuus arvonlisän kasvusta, % (2014 → 2024)",
+   "trend": null,
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "high",
+   "name": "Toimialoja, joiden kasvu kattaa 80 % kasvusta (2014 → 2024)",
+   "trend": null,
+   "unit": "kpl"
+  },
+  "6a": {
+   "dim": 6,
+   "better": "low",
+   "name": "Kasvihuonepäästöjen muutos ilman maankäyttösektoria, % (2013 → 2023)",
+   "trend": null,
+   "unit": "%"
+  },
+  "6b": {
+   "dim": 6,
+   "better": "high",
+   "name": "Maankäyttösektorin nettonielu, % päästöistä (2023)",
+   "trend": "2013 → 2023, %-yks.",
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Työ",
+   "question": "Pääsevätkö ihmiset mukaan?"
+  },
+  "2": {
+   "name": "Tulot",
+   "question": "Kulkeeko kasvu kotitalouksiin?"
+  },
+  "3": {
+   "name": "Jääminen",
+   "question": "Jääkö arvo maahan?"
+  },
+  "4": {
+   "name": "Kestävyys",
+   "question": "Kantaako kasvu itsensä?"
+  },
+  "5": {
+   "name": "Leveys",
+   "question": "Nojaako kasvu moneen?"
+  },
+  "6": {
+   "name": "Luonto",
+   "question": "Säilyykö perusta?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Työ",
+    "question": "Pääsevätkö ihmiset mukaan?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 30.07,
+      "trend": 5.12,
+      "nordicMedian": 37.06,
+      "euMedian": 25.83,
+      "worsened": false,
+      "nEU": 26
+     },
+     "1b": {
+      "score": 1,
+      "level": 22.03,
+      "trend": -4.53,
+      "nordicMedian": 15.87,
+      "euMedian": 30.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "1c": {
+      "score": 1,
+      "level": 77.87,
+      "trend": 5.3,
+      "nordicMedian": 80.43,
+      "euMedian": 77.87,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Tulot",
+    "question": "Kulkeeko kasvu kotitalouksiin?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": -6.4,
+      "trend": null,
+      "nordicMedian": -11.09,
+      "euMedian": -4.59,
+      "worsened": null,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 2,
+      "level": 0.44,
+      "trend": null,
+      "nordicMedian": -1.79,
+      "euMedian": 0.47,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "3": {
+    "name": "Jääminen",
+    "question": "Jääkö arvo maahan?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 0.38,
+      "trend": -0.32,
+      "nordicMedian": 2.74,
+      "euMedian": -2.09,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 1,
+      "level": 48.15,
+      "trend": -1.51,
+      "nordicMedian": 47.63,
+      "euMedian": 47.08,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako kasvu itsensä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": -1.34,
+      "trend": 0.38,
+      "nordicMedian": 3.32,
+      "euMedian": -1.36,
+      "worsened": false,
+      "nEU": 25
+     },
+     "4b": {
+      "score": 1,
+      "level": 21.78,
+      "trend": -5.32,
+      "nordicMedian": 20.28,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Leveys",
+    "question": "Nojaako kasvu moneen?",
+    "score": 2,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 18.76,
+      "trend": null,
+      "nordicMedian": 29.45,
+      "euMedian": 14.29,
+      "worsened": null,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 2,
+      "level": 14.0,
+      "trend": null,
+      "nordicMedian": 12.0,
+      "euMedian": 17.0,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Luonto",
+    "question": "Säilyykö perusta?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": -34.49,
+      "trend": null,
+      "nordicMedian": -19.87,
+      "euMedian": -16.3,
+      "worsened": null,
+      "nEU": 27
+     },
+     "6b": {
+      "score": 0,
+      "level": -16.63,
+      "trend": -56.58,
+      "nordicMedian": 26.45,
+      "euMedian": 5.88,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Työ",
+    "question": "Pääsevätkö ihmiset mukaan?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 26.64,
+      "trend": 1.24,
+      "nordicMedian": 37.06,
+      "euMedian": 25.83,
+      "worsened": false,
+      "nEU": 26
+     },
+     "1b": {
+      "score": 1,
+      "level": 22.5,
+      "trend": 5.83,
+      "nordicMedian": 15.87,
+      "euMedian": 30.9,
+      "worsened": true,
+      "nEU": 27
+     },
+     "1c": {
+      "score": 2,
+      "level": 82.17,
+      "trend": 2.8,
+      "nordicMedian": 80.03,
+      "euMedian": 77.87,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Tulot",
+    "question": "Kulkeeko kasvu kotitalouksiin?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": -5.25,
+      "trend": null,
+      "nordicMedian": -11.09,
+      "euMedian": -4.59,
+      "worsened": null,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 1,
+      "level": -1.8,
+      "trend": null,
+      "nordicMedian": -0.03,
+      "euMedian": 0.47,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "3": {
+    "name": "Jääminen",
+    "question": "Jääkö arvo maahan?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 4.57,
+      "trend": 2.46,
+      "nordicMedian": 2.66,
+      "euMedian": -2.09,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 1,
+      "level": 47.63,
+      "trend": -0.86,
+      "nordicMedian": 48.15,
+      "euMedian": 47.08,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako kasvu itsensä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 0.37,
+      "trend": 0.19,
+      "nordicMedian": 2.47,
+      "euMedian": -1.36,
+      "worsened": false,
+      "nEU": 25
+     },
+     "4b": {
+      "score": 1,
+      "level": 20.28,
+      "trend": 1.88,
+      "nordicMedian": 21.78,
+      "euMedian": 21.25,
+      "worsened": true,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Leveys",
+    "question": "Nojaako kasvu moneen?",
+    "score": 2,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 18.97,
+      "trend": null,
+      "nordicMedian": 29.45,
+      "euMedian": 14.29,
+      "worsened": null,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 2,
+      "level": 15.0,
+      "trend": null,
+      "nordicMedian": 12.0,
+      "euMedian": 17.0,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Luonto",
+    "question": "Säilyykö perusta?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": -19.87,
+      "trend": null,
+      "nordicMedian": -31.63,
+      "euMedian": -16.3,
+      "worsened": null,
+      "nEU": 27
+     },
+     "6b": {
+      "score": 1,
+      "level": 104.11,
+      "trend": -3.8,
+      "nordicMedian": 1.9,
+      "euMedian": 5.88,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Työ",
+    "question": "Pääsevätkö ihmiset mukaan?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 43.2,
+      "trend": 11.22,
+      "nordicMedian": 30.07,
+      "euMedian": 25.83,
+      "worsened": false,
+      "nEU": 26
+     },
+     "1b": {
+      "score": 2,
+      "level": 11.43,
+      "trend": -13.7,
+      "nordicMedian": 22.03,
+      "euMedian": 30.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "1c": {
+      "score": 1,
+      "level": 80.03,
+      "trend": 5.6,
+      "nordicMedian": 80.43,
+      "euMedian": 77.87,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Tulot",
+    "question": "Kulkeeko kasvu kotitalouksiin?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": -11.09,
+      "trend": null,
+      "nordicMedian": -6.4,
+      "euMedian": -4.59,
+      "worsened": null,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 2,
+      "level": -0.03,
+      "trend": null,
+      "nordicMedian": -1.79,
+      "euMedian": 0.47,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "3": {
+    "name": "Jääminen",
+    "question": "Jääkö arvo maahan?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 2.74,
+      "trend": -0.28,
+      "nordicMedian": 2.66,
+      "euMedian": -2.09,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 1,
+      "level": 50.18,
+      "trend": -1.25,
+      "nordicMedian": 47.63,
+      "euMedian": 47.08,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako kasvu itsensä?",
+    "score": 2,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 6.28,
+      "trend": 4.81,
+      "nordicMedian": -0.48,
+      "euMedian": -1.36,
+      "worsened": false,
+      "nEU": 25
+     },
+     "4b": {
+      "score": 2,
+      "level": 20.18,
+      "trend": -1.74,
+      "nordicMedian": 21.78,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Leveys",
+    "question": "Nojaako kasvu moneen?",
+    "score": 0,
+    "indicators": {
+     "5a": {
+      "score": 0,
+      "level": 40.75,
+      "trend": null,
+      "nordicMedian": 18.97,
+      "euMedian": 14.29,
+      "worsened": null,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 0,
+      "level": 12.0,
+      "trend": null,
+      "nordicMedian": 14.0,
+      "euMedian": 17.0,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Luonto",
+    "question": "Säilyykö perusta?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": -31.63,
+      "trend": null,
+      "nordicMedian": -19.87,
+      "euMedian": -16.3,
+      "worsened": null,
+      "nEU": 27
+     },
+     "6b": {
+      "score": 1,
+      "level": 1.9,
+      "trend": 2.66,
+      "nordicMedian": 26.45,
+      "euMedian": 5.88,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Työ",
+    "question": "Pääsevätkö ihmiset mukaan?",
+    "score": 2,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 37.06,
+      "trend": 7.72,
+      "nordicMedian": 30.07,
+      "euMedian": 25.83,
+      "worsened": false,
+      "nEU": 26
+     },
+     "1b": {
+      "score": 2,
+      "level": 15.87,
+      "trend": -10.1,
+      "nordicMedian": 22.03,
+      "euMedian": 30.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "1c": {
+      "score": 2,
+      "level": 80.43,
+      "trend": 0.2,
+      "nordicMedian": 80.03,
+      "euMedian": 77.87,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Tulot",
+    "question": "Kulkeeko kasvu kotitalouksiin?",
+    "score": 0,
+    "indicators": {
+     "2a": {
+      "score": 0,
+      "level": -12.42,
+      "trend": null,
+      "nordicMedian": -6.4,
+      "euMedian": -4.59,
+      "worsened": null,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 1,
+      "level": -1.79,
+      "trend": null,
+      "nordicMedian": -0.03,
+      "euMedian": 0.47,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "3": {
+    "name": "Jääminen",
+    "question": "Jääkö arvo maahan?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 2.66,
+      "trend": 0.88,
+      "nordicMedian": 2.74,
+      "euMedian": -2.09,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 0,
+      "level": 38.39,
+      "trend": -4.68,
+      "nordicMedian": 48.15,
+      "euMedian": 47.08,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako kasvu itsensä?",
+    "score": 1,
+    "indicators": {
+     "4a": null,
+     "4b": {
+      "score": 1,
+      "level": 27.75,
+      "trend": -9.14,
+      "nordicMedian": 20.28,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Leveys",
+    "question": "Nojaako kasvu moneen?",
+    "score": 0,
+    "indicators": {
+     "5a": {
+      "score": 0,
+      "level": 29.45,
+      "trend": null,
+      "nordicMedian": 18.97,
+      "euMedian": 14.29,
+      "worsened": null,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 0,
+      "level": 5.0,
+      "trend": null,
+      "nordicMedian": 14.0,
+      "euMedian": 17.0,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Luonto",
+    "question": "Säilyykö perusta?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": -12.72,
+      "trend": null,
+      "nordicMedian": -31.63,
+      "euMedian": -16.3,
+      "worsened": null,
+      "nEU": 27
+     },
+     "6b": {
+      "score": 1,
+      "level": 26.45,
+      "trend": -11.04,
+      "nordicMedian": 1.9,
+      "euMedian": 5.88,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 36.29,
+   "BE": 22.34,
+   "BG": 10.69,
+   "CY": 22.8,
+   "CZ": 24.02,
+   "DE": 30.13,
+   "DK": 43.2,
+   "EE": 29.73,
+   "EL": 11.15,
+   "ES": 25.83,
+   "FI": 30.07,
+   "FR": 27.38,
+   "HR": 20.77,
+   "HU": 20.54,
+   "IE": 32.31,
+   "IT": 16.51,
+   "LT": 25.44,
+   "LU": 29.59,
+   "LV": 28.71,
+   "NL": 40.11,
+   "NO": 37.06,
+   "PL": 17.23,
+   "PT": 25.82,
+   "RO": 9.68,
+   "SE": 26.64,
+   "SI": 27.22,
+   "SK": 7.91
+  },
+  "1b": {
+   "AT": 23.1,
+   "BE": 38.67,
+   "BG": 52.5,
+   "CY": 30.9,
+   "CZ": 28.53,
+   "DE": 31.1,
+   "DK": 11.43,
+   "EE": 22.2,
+   "EL": 57.17,
+   "ES": 35.87,
+   "FI": 22.03,
+   "FR": 25.53,
+   "HR": 34.83,
+   "HU": 34.5,
+   "IE": 25.87,
+   "IT": 54.1,
+   "LT": 34.87,
+   "LU": 28.7,
+   "LV": 29.53,
+   "MT": 26.27,
+   "NL": 15.47,
+   "NO": 15.87,
+   "PL": 27.9,
+   "PT": 39.87,
+   "RO": 36.77,
+   "SE": 22.5,
+   "SI": 35.8,
+   "SK": 65.5
+  },
+  "1c": {
+   "AT": 77.3,
+   "BE": 72.1,
+   "BG": 76.3,
+   "CY": 79.5,
+   "CZ": 81.77,
+   "DE": 81.0,
+   "DK": 80.03,
+   "EE": 81.93,
+   "EL": 67.67,
+   "ES": 70.4,
+   "FI": 77.87,
+   "FR": 74.43,
+   "HR": 71.53,
+   "HU": 80.7,
+   "IE": 79.03,
+   "IT": 66.07,
+   "LT": 78.9,
+   "LU": 74.6,
+   "LV": 77.3,
+   "MT": 81.37,
+   "NL": 83.3,
+   "NO": 80.43,
+   "PL": 77.67,
+   "PT": 77.87,
+   "RO": 68.9,
+   "SE": 82.17,
+   "SI": 77.9,
+   "SK": 77.43
+  },
+  "2a": {
+   "AT": 0.44,
+   "BE": -5.54,
+   "BG": 29.63,
+   "CY": -33.07,
+   "CZ": -1.61,
+   "DE": -1.42,
+   "DK": -11.09,
+   "EE": 28.42,
+   "EL": -6.84,
+   "ES": -0.53,
+   "FI": -6.4,
+   "FR": -11.77,
+   "HR": -127.29,
+   "HU": 5.41,
+   "IE": -55.18,
+   "IT": -9.7,
+   "LT": -93.81,
+   "LU": 17.12,
+   "LV": 38.21,
+   "MT": -16.8,
+   "NL": -1.56,
+   "NO": -12.42,
+   "PL": 12.76,
+   "PT": 2.23,
+   "RO": 113.39,
+   "SE": -5.25,
+   "SI": -4.59,
+   "SK": -25.08
+  },
+  "2b": {
+   "AT": -1.57,
+   "BE": 10.85,
+   "BG": 26.52,
+   "CY": 1.83,
+   "CZ": -1.78,
+   "DE": 5.59,
+   "DK": -0.03,
+   "EE": 1.4,
+   "EL": 24.94,
+   "ES": 11.64,
+   "FI": 0.44,
+   "FR": -5.84,
+   "HR": -0.04,
+   "HU": 0.47,
+   "IE": 11.41,
+   "IT": 6.01,
+   "LT": -2.14,
+   "LU": -7.58,
+   "LV": -10.39,
+   "MT": -8.36,
+   "NL": -3.08,
+   "NO": -1.79,
+   "PL": 15.76,
+   "PT": 13.24,
+   "RO": 44.68,
+   "SE": -1.8,
+   "SI": 8.54,
+   "SK": -7.19
+  },
+  "3a": {
+   "AT": 0.64,
+   "BE": 1.48,
+   "BG": -5.57,
+   "CY": -11.13,
+   "CZ": -4.68,
+   "DE": 3.41,
+   "DK": 2.74,
+   "EE": -2.27,
+   "EL": -1.92,
+   "ES": -0.02,
+   "FI": 0.38,
+   "FR": 2.28,
+   "HR": -2.8,
+   "HU": -2.73,
+   "IE": -26.47,
+   "IT": 0.11,
+   "LT": -3.16,
+   "LU": -30.08,
+   "LV": -2.09,
+   "MT": -15.02,
+   "NL": -0.56,
+   "NO": 2.66,
+   "PL": -3.78,
+   "PT": -1.93,
+   "RO": -2.62,
+   "SE": 4.57,
+   "SI": -0.99,
+   "SK": -3.49
+  },
+  "3b": {
+   "AT": 49.29,
+   "BE": 48.33,
+   "BG": 43.47,
+   "CY": 43.33,
+   "CZ": 43.06,
+   "DE": 52.63,
+   "DK": 50.18,
+   "EE": 48.98,
+   "EL": 35.61,
+   "ES": 47.64,
+   "FI": 48.15,
+   "FR": 51.51,
+   "HR": 45.51,
+   "HU": 41.8,
+   "IE": 27.09,
+   "IT": 38.98,
+   "LT": 48.25,
+   "LU": 49.39,
+   "LV": 50.29,
+   "MT": 42.22,
+   "NL": 46.5,
+   "NO": 38.39,
+   "PL": 39.43,
+   "PT": 47.08,
+   "RO": 38.34,
+   "SE": 47.63,
+   "SI": 51.43,
+   "SK": 41.99
+  },
+  "4a": {
+   "BE": -2.36,
+   "BG": -2.47,
+   "CZ": -1.36,
+   "DK": 6.28,
+   "DE": -1.22,
+   "EE": -0.62,
+   "IE": 1.01,
+   "EL": 0.97,
+   "ES": -1.26,
+   "FR": -3.4,
+   "HR": -0.92,
+   "IT": -3.56,
+   "CY": -0.87,
+   "LV": -2.85,
+   "LT": -1.44,
+   "LU": 0.26,
+   "HU": -2.35,
+   "NL": -1.55,
+   "AT": -2.46,
+   "PL": -2.92,
+   "PT": 0.2,
+   "SI": -1.98,
+   "SK": -3.3,
+   "FI": -1.34,
+   "SE": 0.37
+  },
+  "4b": {
+   "AT": 20.8,
+   "BE": 26.57,
+   "BG": 10.07,
+   "CY": 6.57,
+   "CZ": 17.59,
+   "DE": 24.13,
+   "DK": 20.18,
+   "EE": 24.63,
+   "EL": 21.7,
+   "ES": 20.81,
+   "FI": 21.78,
+   "FR": 23.2,
+   "HR": 20.26,
+   "HU": 18.73,
+   "IE": 27.33,
+   "IT": 40.29,
+   "LT": 20.43,
+   "LU": 23.21,
+   "LV": 25.58,
+   "NL": 24.56,
+   "NO": 27.75,
+   "PL": 28.3,
+   "PT": 20.42,
+   "RO": 19.05,
+   "SE": 20.28,
+   "SI": 30.06,
+   "SK": 3.05
+  },
+  "5a": {
+   "AT": 8.82,
+   "BE": 15.8,
+   "BG": 11.88,
+   "CY": 14.37,
+   "CZ": 15.75,
+   "DE": 14.29,
+   "DK": 40.75,
+   "EE": 14.15,
+   "EL": 14.33,
+   "ES": 9.66,
+   "FI": 18.76,
+   "FR": 10.03,
+   "HR": 14.18,
+   "HU": 10.57,
+   "IE": 16.64,
+   "IT": 14.28,
+   "LT": 10.25,
+   "LU": 24.25,
+   "LV": 14.56,
+   "MT": 15.03,
+   "NL": 9.36,
+   "PL": 12.93,
+   "PT": 9.14,
+   "RO": 95.07,
+   "SE": 18.97,
+   "SI": 8.63,
+   "SK": 15.9,
+   "NO": 29.45
+  },
+  "5b": {
+   "AT": 21.0,
+   "BE": 13.0,
+   "BG": 18.0,
+   "CY": 14.0,
+   "CZ": 17.0,
+   "DE": 13.0,
+   "DK": 12.0,
+   "EE": 18.0,
+   "EL": 19.0,
+   "ES": 21.0,
+   "FI": 14.0,
+   "FR": 18.0,
+   "HR": 19.0,
+   "HU": 19.0,
+   "IE": 13.0,
+   "IT": 16.0,
+   "LT": 19.0,
+   "LU": 8.0,
+   "LV": 13.0,
+   "MT": 11.0,
+   "NL": 18.0,
+   "PL": 17.0,
+   "PT": 21.0,
+   "RO": 1.0,
+   "SE": 15.0,
+   "SI": 22.0,
+   "SK": 13.0,
+   "NO": 5.0
+  },
+  "6a": {
+   "AT": -15.04,
+   "BE": -18.41,
+   "BG": -16.19,
+   "CY": 10.76,
+   "CZ": -19.98,
+   "DE": -28.51,
+   "DK": -31.63,
+   "EE": -50.12,
+   "EL": -30.39,
+   "ES": -15.94,
+   "FI": -34.49,
+   "FR": -22.84,
+   "HR": 1.71,
+   "HU": -7.88,
+   "IE": -5.1,
+   "IT": -16.29,
+   "LT": -8.1,
+   "LU": -30.96,
+   "LV": -7.33,
+   "MT": -21.89,
+   "NL": -27.22,
+   "NO": -12.72,
+   "PL": -11.36,
+   "PT": -16.3,
+   "RO": -10.05,
+   "SE": -19.87,
+   "SI": -19.01,
+   "SK": -14.94
+  },
+  "6b": {
+   "AT": -9.75,
+   "BE": 0.38,
+   "BG": 16.74,
+   "CY": 1.89,
+   "CZ": 3.67,
+   "DE": -10.94,
+   "DK": 1.9,
+   "EE": -22.9,
+   "EL": 5.88,
+   "ES": 19.46,
+   "FI": -16.63,
+   "FR": 10.37,
+   "HR": 21.97,
+   "HU": 9.88,
+   "IE": -5.39,
+   "IT": 15.26,
+   "LT": 35.33,
+   "LU": 8.65,
+   "LV": -16.72,
+   "MT": 0.12,
+   "NL": -2.3,
+   "NO": 26.45,
+   "PL": 11.36,
+   "PT": 0.8,
+   "RO": 32.43,
+   "SE": 104.11,
+   "SI": 29.59,
+   "SK": 19.52
+  }
+ }
+}
