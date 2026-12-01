@@ -27,9 +27,9 @@ function arc(cx: number, cy: number, r0: number, r1: number, a0: number, a1: num
 
 /** Sormenjälki: kuusi sektoria (testit), kussakin kuusi viipaletta (kohdat). */
 function Fingerprint({ c, size = 190, labels = false }: { c: string; size?: number; labels?: boolean }) {
-  const cx = size / 2, R = size / 2 - (labels ? 52 : 4), r0 = R * 0.34, seg = (Math.PI * 2) / 6, gap = 0.05;
+  const cx = size / 2, R = size / 2 - (labels ? 30 : 4), r0 = R * 0.34, seg = (Math.PI * 2) / 6, gap = 0.05;
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} width="100%" role="img" aria-label={`${COUNTRY[c]}: kuuden kuntotestin profiili`}>
+    <svg viewBox={labels ? `-40 0 ${size + 80} ${size}` : `0 0 ${size} ${size}`} width="100%" role="img" aria-label={`${COUNTRY[c]}: kuuden kuntotestin profiili`}>
       {TESTS.map((t, ti) => {
         const dims = Object.keys(t.data.dims), w = (seg - gap) / dims.length;
         return (
@@ -46,7 +46,8 @@ function Fingerprint({ c, size = 190, labels = false }: { c: string; size?: numb
             })}
             {labels && (() => {
               const a = ti * seg + seg / 2, x = cx + (R + 14) * Math.sin(a), y = cx - (R + 14) * Math.cos(a);
-              return <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" className="fill-muted-foreground" style={{ fontSize: 10 }}>{t.name}</text>;
+              const anchor = Math.abs(Math.sin(a)) < 0.3 ? "middle" : Math.sin(a) > 0 ? "start" : "end";
+              return <text x={x} y={y} textAnchor={anchor} dominantBaseline="middle" className="fill-muted-foreground" style={{ fontSize: 10 }}>{t.name}</text>;
             })()}
           </g>
         );
@@ -77,18 +78,19 @@ function Mini({ items, empty }: { items: DimRef[]; empty: string }) {
 function CountryCard({ c, active, onPick }: { c: string; active: boolean; onPick: () => void }) {
   const strong = onlyOne(c, 2), weak = onlyOne(c, 0);
   return (
-    <button type="button" onClick={onPick} aria-pressed={active}
-      className={`flex min-w-0 flex-col rounded-xl border p-4 text-left transition ${active ? "border-foreground shadow-md" : "hover:border-foreground/40"}`}>
+    <div className={`flex min-w-0 flex-col rounded-xl border p-4 text-left transition ${active ? "border-foreground shadow-md" : ""}`}>
       <div className="flex items-baseline justify-between gap-2">
         <h3 className="font-display text-xl">{COUNTRY[c]}</h3>
-        {c !== "FI" && <span className="text-xs text-muted-foreground">{active ? "vertailussa" : "vertaa Suomeen"}</span>}
+        {c !== "FI" && (active
+          ? <span className="text-xs text-muted-foreground">vertailussa</span>
+          : <button type="button" onClick={onPick} className="text-xs underline underline-offset-4 hover:text-foreground">vertaa Suomeen</button>)}
       </div>
       <div className="mx-auto my-2 w-full max-w-[200px]"><Fingerprint c={c} /></div>
       <div className="mt-1 grid gap-3">
         <div><div className="mb-1 text-xs font-semibold" style={{ color: COLOR[2] }}>Ainoana kunnossa</div><Mini items={strong} empty="Ei kohtia, joissa vain tämä maa on kunnossa." /></div>
         <div><div className="mb-1 text-xs font-semibold" style={{ color: COLOR[0] }}>Ainoana heikko</div><Mini items={weak} empty="Ei kohtia, joissa vain tämä maa on heikko." /></div>
       </div>
-    </button>
+    </div>
   );
 }
 
@@ -115,9 +117,9 @@ function Duel({ b }: { b: string }) {
                 className="grid w-full grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-center gap-3 p-3 text-left sm:grid-cols-[12rem_minmax(0,1fr)]">
                 <span className="min-w-0"><span className="block font-semibold">{t.name}</span><span className="block truncate text-xs text-muted-foreground">{t.question}</span></span>
                 <span className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
-                  <span className="flex justify-end gap-1">{Array.from({ length: k.a }, (_, i) => <span key={i} className="h-5 w-5 rounded-sm" style={{ background: "#2a5fa8" }} />)}</span>
-                  <span className="w-14 text-center text-xs tabular-nums text-muted-foreground">{k.tasan} tasan</span>
-                  <span className="flex gap-1">{Array.from({ length: k.b }, (_, i) => <span key={i} className="h-5 w-5 rounded-sm" style={{ background: "#8a8f98" }} />)}</span>
+                  <span className="flex flex-wrap justify-end gap-1">{Array.from({ length: k.a }, (_, i) => <span key={i} className="h-3.5 w-3.5 shrink-0 rounded-sm sm:h-5 sm:w-5" style={{ background: "#2a5fa8" }} />)}</span>
+                  <span className="w-12 text-center text-xs sm:w-14 tabular-nums text-muted-foreground">{k.tasan} tasan</span>
+                  <span className="flex flex-wrap gap-1">{Array.from({ length: k.b }, (_, i) => <span key={i} className="h-3.5 w-3.5 shrink-0 rounded-sm sm:h-5 sm:w-5" style={{ background: "#8a8f98" }} />)}</span>
                 </span>
               </button>
               {isOpen && (
@@ -166,8 +168,8 @@ function Page() {
         {COUNTRIES.map((c) => <CountryCard key={c} c={c} active={c === b || c === "FI"} onPick={() => c !== "FI" && setB(c)} />)}
       </section>
 
-      <section className="mt-6 grid items-center gap-6 rounded-2xl border p-5 md:grid-cols-[300px_minmax(0,1fr)]">
-        <div className="mx-auto w-full max-w-[300px]"><Fingerprint c="FI" size={300} labels /></div>
+      <section className="mt-6 grid items-center gap-6 rounded-2xl border p-5 md:grid-cols-[340px_minmax(0,1fr)]">
+        <div className="mx-auto w-full max-w-[340px]"><Fingerprint c="FI" size={300} labels /></div>
         <div className="text-sm">
           <h2 className="font-display text-xl">Näin luet sormenjälkeä</h2>
           <p className="mt-1 text-muted-foreground">Sektorit kiertävät myötäpäivään ylhäältä: {TESTS.map((t) => t.name).join(", ")}. Mitä pidempi ja vihreämpi viipale, sitä paremmin kohta on kunnossa suhteessa muihin Pohjoismaihin ja EU:hun.</p>
