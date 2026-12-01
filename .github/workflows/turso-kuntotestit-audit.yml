@@ -1,0 +1,51 @@
+name: Turso kuntotestit readback audit
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-kuntotestit-audit.yml]
+permissions:
+  contents: read
+concurrency: turso-kuntotestit-audit-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 81aa80e27589b62ebe5c1267f10d1cfd476a876d
+      
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          counts=read("SELECT COUNT(*),COUNT(DISTINCT series_key),SUM(value_kind='projection') FROM public__indicator_values WHERE json_valid(meta) AND json_extract(meta,'$.import_batch')='kuntotestit-20261201'")
+          print(f"Coverage count: {counts}")
+          for row in read("SELECT series_key,MIN(year),MAX(year),COUNT(*),value_kind FROM public__indicator_values WHERE series_key LIKE 'eurostat.proj_25%' GROUP BY series_key,value_kind ORDER BY series_key LIMIT 12"):
+              print(f"Projection coverage: {row}")
+          PY
