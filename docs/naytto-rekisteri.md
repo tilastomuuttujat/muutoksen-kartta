@@ -4878,3 +4878,90 @@ vanhaa ei muokata. Tulokset: `src/data/naytto.json` (`scripts/naytto/build.py`),
     (vaneri, LVL), ei valmiissa rakennuksissa.
   - Tehdasvalmisteisten puurakennusten vienti on kasvanut naapureissa, erityisesti Virossa.
   - Jalostusaste ei ole noussut.
+
+## H71–H74b: rakenteet kuntotestien erojen takana (kirjattu 1.12.2026)
+
+Kuntotestit kertovat, missä Pohjoismaat eroavat, mutta neljä maata ei riitä rakenteen ja tuloksen
+erottamiseen. Nämä hypoteesit testaavat rakenteellisia selityksiä laajemmalla maajoukolla tai
+ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
+
+### H71: aktiiviset palvelut nopeuttavat paluuta töihin
+
+- **Väite:** kun työttömyysmenoista suurempi osa käytetään aktiivisiin palveluihin
+  (työnvälitys, koulutus, koulutustuki), työttömät siirtyvät nopeammin töihin.
+- **Suhde aiempaan:** H53 T2 testasi tasoja maiden välillä 2010–2019 (ei ratkea). Tämä testi
+  käyttää maiden sisäistä muutosta, joten maiden pysyvät erot eivät vaikuta.
+- **Aineisto:** spr_exp_fun (aktiiviset KND_PSJOB, KND_VT, CASH_P_VT_ALL, CASH_LUMP_VT_ALL;
+  passiiviset CASH_P_UNE_FULL, CASH_P_UNE_PART; MIO_PPS), lfsi_long_q UNE_EMP (vuosikeskiarvo
+  neljänneksistä), une_rt_a (15–74). Maat: EU27 + NO, IS, CH, joilla tiedot ovat saatavilla.
+- **Aktiivisten osuus** = aktiiviset / (aktiiviset + passiiviset) × 100.
+- **Jaksot:** 2010–2012 ja 2017–2019. Koronavuodet jätetään pois, koska lyhennetyn työajan
+  etuudet paisuttivat passiivisia menoja.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H71 T1 Annos | Maiden välillä: aktiivisten osuuden muutos vs. työhön siirtymisen muutos 2010–2012 → 2017–2019, osittainen Spearman (työttömyysasteen muutos vakioitu), permutaatio 5 000 | Tukee: ρ ≥ 0,3 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+| H71 T2 Ajoitus | Paneeli 2010–2019: aktiivisten osuuden vuosimuutos vuonna t vs. työhön siirtymisen vuosimuutos vuonna t+1, maa- ja vuosikeskiarvot poistettu, Pearson, permutaatio vuosien sisällä 5 000 | Tukee: r ≥ 0,15 ja p < 0,05. Kumoaa: r ≤ 0. Muuten: ei ratkea |
+
+### H72: sitova julkisen talouden kehikko pitää perusjäämän positiivisena
+
+- **Väite:** maat, jotka ottivat käyttöön sitovan nimellisen menokaton ja koko julkista taloutta
+  koskevan jäämätavoitteen, pitävät suhdanteen mukaan oikaistun perusjäämän parempana kuin Suomi,
+  myös hyvinä vuosina.
+- **Kirjatut käyttöönotot (ennen laskentaa):** Ruotsi 1997 (menokatto) ja 2000 (ylijäämätavoite);
+  Tanska 2014 (budjettilaki: menokatot ja rakenteellisen alijäämän raja 0,5 %). Suomen kehysmenettely
+  (2003) on reaalinen, eikä se kata koko julkista taloutta; Suomi on vertailukohta. Norja jätetään
+  pois, koska öljyrahaston sääntö koskee eri asiaa.
+- **Aineisto:** AMECO UBLGBP (suhdannekorjattu perusjäämä, % potentiaalisesta BKT:sta), AVGDGP
+  (tuotantokuilu). Pyynnöt EU:n ja IMF:n sääntötietokantoihin eivät onnistu tästä ympäristöstä,
+  joten maiden välistä sääntöindeksiä ei käytetä.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H72 T1 Luonnollinen koe | Tanskan budjettilaki 2014: suhdannekorjatun perusjäämän muutos 2010–2013 → 2015–2019, Tanska miinus Suomi | Tukee: ≥ +1,0 %-yks. Kumoaa: ≤ 0. Muuten: ei ratkea |
+| H72 T2 Täsmällisyys | Hyvät vuodet (tuotantokuilu > 0) 2001–2024: suhdannekorjatun perusjäämän keskiarvo Ruotsissa (sääntö voimassa koko jakson) ja Tanskassa (vuodesta 2014) vs. Suomi samoina hyvinä vuosina | Tukee: molemmat ≥ 1,0 %-yks. Suomea paremmat. Kumoaa: kumpikin enintään Suomen tasolla. Muuten: ei ratkea |
+
+- **Rajaus:** kaksi maata ja yksi kehikko kummassakin. Tanska vahvisti julkista talouttaan jo
+  ennen vuotta 2014, joten T1:n ennakkotrendi kirjataan kuvailevana.
+
+### H73: eläkejärjestelmän kirjaus selittää kotitalouksien varallisuuseron
+
+- **Väite (kirjanpidon tarkistus, ei syytesti):** Suomen kotitalouksien pieni
+  nettorahoitusvarallisuus (kotitalouksien kuntotesti 2b) johtuu suurelta osin siitä, että
+  työeläkevarat kirjataan sosiaaliturvarahastoille (S1314).
+- **Aineisto:** nasa_10_ki NFW_S14_S15 (% kotitalouksien tuloista), nasa_10_f_bs S1314 BF90
+  (sosiaaliturvarahastojen nettorahoitusvarallisuus, NCO, milj. €), nasa_10_nf_tr S14_S15 B6G
+  (milj. €). Kaikille maille sama oikaisu: NFW + 100 × S1314 BF90 / B6G. Taso 2022–2024.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H73 T1 Täsmällisyys | Suomen ero muiden Pohjoismaiden mediaaniin ennen ja jälkeen oikaisun | Tukee: ero kapenee vähintään puoleen. Kumoaa: ero kapenee alle neljänneksen. Muuten: ei ratkea |
+| H73 T2 Toisto | Suomen sija EU-maiden joukossa ennen ja jälkeen oikaisun | Tukee: Suomi nousee EU:n ylempään puoliskoon. Kumoaa: sija ei nouse. Muuten: ei ratkea |
+
+### H74: kotitaloudet säästivät, koska asuntoinvestoinnit vähenivät
+
+- **Havainto:** Suomen kotitalouksien bruttosäästämisaste nousi 2012–2014 → 2022–2024, vaikka
+  reaalitulot kasvoivat lähes naapurien tahtiin ja kulutus ei (kotitalouksien kuntotesti).
+- **Väite:** bruttosäästämisaste nousi, koska kotitaloudet investoivat vähemmän asuntoihin.
+- **Aineisto:** nasa_10_ki SRG_S14_S15 ja IRG_S14_S15 (bruttoinvestointiaste, % tuloista).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H74 T1 Täsmällisyys | Suomi 2012–2014 → 2022–2024: investointiasteen muutos verrattuna säästämisasteen muutokseen | Tukee: investointiaste laski vähintään puolet säästämisasteen noususta. Kumoaa: investointiaste nousi. Muuten: ei ratkea |
+| H74 T2 Toisto | EU-maat: säästämisasteen muutos vs. investointiasteen muutos samoilla jaksoilla, Spearman, permutaatio 5 000 | Tukee: ρ ≤ −0,3 ja p < 0,05. Kumoaa: ρ ≥ 0. Muuten: ei ratkea |
+
+### H74b: kotitaloudet säästivät varovaisuudesta (kilpaileva selitys)
+
+- **Väite:** säästämisaste seuraa kotitalouksien työttömyyspelkoa.
+- **Aineisto:** ei_bsco_m BS-UE-NY (kuluttajien työttömyysodotukset, saldoluku, kausitasoitettu,
+  vuosikeskiarvo), nasa_10_ki SRG_S14_S15. Vuodet 2000–2024 ilman vuosia 2020–2021, jolloin
+  sulut pakottivat säästämään.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H74b T1 Ajoitus | Suomi: vuosimuutokset, työttömyysodotukset vs. säästämisaste samana vuonna, Spearman, permutaatio 5 000 | Tukee: ρ ≥ 0,3 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+| H74b T2 Toisto | Sama Ruotsissa ja Tanskassa | Tukee: molemmissa ρ > 0 ja ainakin toisessa p < 0,05. Kumoaa: molemmissa ρ ≤ 0. Muuten: ei ratkea |
+
+- **Ei testata nyt:** vaihtuvakorkoisten asuntolainojen osuus (korkojen nousun nopea vaikutus
+  lyhennyksiin). Lainojen korkosidonnaisuudesta ei ole tässä ympäristössä saatavilla
+  maavertailukelpoista aineistoa.
