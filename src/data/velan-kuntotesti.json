@@ -1,0 +1,1047 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/velan-kuntotesti.md",
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "low",
+   "name": "Valtion velka, % BKT:sta (2024)",
+   "trend": "muutos 2014 → 2024, %-yks.",
+   "unit": "%"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "high",
+   "name": "Valtion perusjäämä, % BKT:sta (ka. 2015–2024)",
+   "trend": "2010–14 → 2020–24, %-yks.",
+   "unit": "%"
+  },
+  "2b": {
+   "dim": 2,
+   "better": "high",
+   "name": "Rakenteellinen perusjäämä ilman sosiaaliturvarahastojen ylijäämää (ka. 2015–2024)",
+   "trend": "2010–14 → 2020–24, %-yks.",
+   "unit": "%"
+  },
+  "3a": {
+   "dim": 3,
+   "better": "high",
+   "name": "Julkiset investoinnit, % BKT:sta (ka. 2015–2024)",
+   "trend": "2010–14 → 2020–24, %-yks.",
+   "unit": "%"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "high",
+   "name": "Koulutusmenot, reaalimuutos asukasta kohden (2013–14 → viimeisin)",
+   "trend": null,
+   "unit": "%"
+  },
+  "4a": {
+   "dim": 4,
+   "better": "low",
+   "name": "Korkomenot, % vero- ja maksutuloista (2024)",
+   "trend": "muutos 2021 → 2024, %-yks.",
+   "unit": "%"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "low",
+   "name": "Velan korko miinus nimellinen kasvu, r − g (ka. 2022–2024)",
+   "trend": "2015–19 → 2022–24, %-yks.",
+   "unit": "%-yks."
+  },
+  "5a": {
+   "dim": 5,
+   "better": "low",
+   "name": "Julkiset takaukset, % BKT:sta (2024)",
+   "trend": "muutos 2014 → 2024, %-yks.",
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "low",
+   "name": "Vanhushuoltosuhteen kasvu 2025 → 2050 (ennuste)",
+   "trend": null,
+   "unit": "%-yks."
+  },
+  "6a": {
+   "dim": 6,
+   "better": "low",
+   "name": "Enintään vuoden velan osuus julkisesta velasta (2024)",
+   "trend": "muutos 2022 → 2024, %-yks.",
+   "unit": "%"
+  },
+  "6b": {
+   "dim": 6,
+   "better": "low",
+   "name": "Ulkomaisten haltijoiden osuus julkisesta velasta (2024)",
+   "trend": "muutos 2022 → 2024, %-yks.",
+   "unit": "%"
+  },
+  "6c": {
+   "dim": 6,
+   "better": "high",
+   "name": "Työikäisten (20–64) määrän muutos 2025 → 2050 (ennuste)",
+   "trend": null,
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Määrä",
+   "question": "Paljonko velkaa on?"
+  },
+  "2": {
+   "name": "Syntytapa",
+   "question": "Syntyikö velka pysyvästä alijäämästä?"
+  },
+  "3": {
+   "name": "Käyttö",
+   "question": "Rakensiko velka tulevaa?"
+  },
+  "4": {
+   "name": "Kestävyys",
+   "question": "Kantaako talous velan?"
+  },
+  "5": {
+   "name": "Näkymätön",
+   "question": "Mitä velkaa ei näy?"
+  },
+  "6": {
+   "name": "Kantajat",
+   "question": "Kuka velan kantaa ja kuinka herkkä se on?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Määrä",
+    "question": "Paljonko velkaa on?",
+    "score": 0,
+    "indicators": {
+     "1a": {
+      "score": 0,
+      "level": 68.7,
+      "trend": 13.7,
+      "nordicMedian": 21.4,
+      "euMedian": 54.7,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Syntytapa",
+    "question": "Syntyikö velka pysyvästä alijäämästä?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": -1.85,
+      "trend": -0.1,
+      "nordicMedian": 1.54,
+      "euMedian": -0.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 1,
+      "level": -1.74,
+      "trend": -0.08,
+      "nordicMedian": 2.05,
+      "euMedian": -0.54,
+      "worsened": false,
+      "nEU": 25
+     }
+    }
+   },
+   "3": {
+    "name": "Käyttö",
+    "question": "Rakensiko velka tulevaa?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 4.26,
+      "trend": 0.38,
+      "nordicMedian": 5.07,
+      "euMedian": 3.69,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 0,
+      "level": 2.68,
+      "trend": null,
+      "nordicMedian": 3.78,
+      "euMedian": 18.23,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako talous velan?",
+    "score": 0,
+    "indicators": {
+     "4a": {
+      "score": 0,
+      "level": 3.78,
+      "trend": 2.63,
+      "nordicMedian": 1.78,
+      "euMedian": 3.69,
+      "worsened": true,
+      "nEU": 27
+     },
+     "4b": {
+      "score": 1,
+      "level": -2.07,
+      "trend": -0.69,
+      "nordicMedian": -4.0,
+      "euMedian": -6.58,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Näkymätön",
+    "question": "Mitä velkaa ei näy?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 16.99,
+      "trend": -8.78,
+      "nordicMedian": 9.88,
+      "euMedian": 4.57,
+      "worsened": false,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 2,
+      "level": 5.8,
+      "trend": null,
+      "nordicMedian": 8.5,
+      "euMedian": 15.2,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Kantajat",
+    "question": "Kuka velan kantaa ja kuinka herkkä se on?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": 16.29,
+      "trend": -2.1,
+      "nordicMedian": 36.76,
+      "euMedian": 13.59,
+      "worsened": false,
+      "nEU": 22
+     },
+     "6b": {
+      "score": 0,
+      "level": 56.29,
+      "trend": 7.33,
+      "nordicMedian": 42.92,
+      "euMedian": 52.0,
+      "worsened": true,
+      "nEU": 27
+     },
+     "6c": {
+      "score": 1,
+      "level": -0.49,
+      "trend": null,
+      "nordicMedian": 5.31,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Määrä",
+    "question": "Paljonko velkaa on?",
+    "score": 2,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 20.0,
+      "trend": -15.9,
+      "nordicMedian": 38.0,
+      "euMedian": 54.7,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Syntytapa",
+    "question": "Syntyikö velka pysyvästä alijäämästä?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 0.48,
+      "trend": -0.44,
+      "nordicMedian": 0.38,
+      "euMedian": -0.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 1,
+      "level": 0.34,
+      "trend": -0.5,
+      "nordicMedian": 1.0,
+      "euMedian": -0.54,
+      "worsened": false,
+      "nEU": 25
+     }
+    }
+   },
+   "3": {
+    "name": "Käyttö",
+    "question": "Rakensiko velka tulevaa?",
+    "score": 2,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 5.07,
+      "trend": 0.7,
+      "nordicMedian": 4.26,
+      "euMedian": 3.69,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 2,
+      "level": 9.79,
+      "trend": null,
+      "nordicMedian": 2.68,
+      "euMedian": 18.23,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako talous velan?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 1.68,
+      "trend": 1.22,
+      "nordicMedian": 3.78,
+      "euMedian": 3.69,
+      "worsened": true,
+      "nEU": 27
+     },
+     "4b": {
+      "score": 2,
+      "level": -4.0,
+      "trend": -0.26,
+      "nordicMedian": -3.33,
+      "euMedian": -6.58,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Näkymätön",
+    "question": "Mitä velkaa ei näy?",
+    "score": 2,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 11.37,
+      "trend": -0.6,
+      "nordicMedian": 12.68,
+      "euMedian": 4.57,
+      "worsened": false,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 2,
+      "level": 7.5,
+      "trend": null,
+      "nordicMedian": 8.5,
+      "euMedian": 15.2,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Kantajat",
+    "question": "Kuka velan kantaa ja kuinka herkkä se on?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 36.76,
+      "trend": -2.69,
+      "nordicMedian": 16.29,
+      "euMedian": 13.59,
+      "worsened": false,
+      "nEU": 22
+     },
+     "6b": {
+      "score": 1,
+      "level": 21.61,
+      "trend": 4.25,
+      "nordicMedian": 56.29,
+      "euMedian": 52.0,
+      "worsened": true,
+      "nEU": 27
+     },
+     "6c": {
+      "score": 2,
+      "level": 6.88,
+      "trend": null,
+      "nordicMedian": 0.73,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Määrä",
+    "question": "Paljonko velkaa on?",
+    "score": 2,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 21.4,
+      "trend": -16.0,
+      "nordicMedian": 38.0,
+      "euMedian": 54.7,
+      "worsened": false,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Syntytapa",
+    "question": "Syntyikö velka pysyvästä alijäämästä?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 2.6,
+      "trend": 3.46,
+      "nordicMedian": -0.69,
+      "euMedian": -0.9,
+      "worsened": false,
+      "nEU": 27
+     },
+     "2b": {
+      "score": 2,
+      "level": 3.75,
+      "trend": 3.74,
+      "nordicMedian": -0.7,
+      "euMedian": -0.54,
+      "worsened": false,
+      "nEU": 25
+     }
+    }
+   },
+   "3": {
+    "name": "Käyttö",
+    "question": "Rakensiko velka tulevaa?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 3.35,
+      "trend": -0.32,
+      "nordicMedian": 5.07,
+      "euMedian": 3.69,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 0,
+      "level": -6.85,
+      "trend": null,
+      "nordicMedian": 3.78,
+      "euMedian": 18.23,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako talous velan?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 1.78,
+      "trend": 0.75,
+      "nordicMedian": 3.78,
+      "euMedian": 3.69,
+      "worsened": true,
+      "nEU": 27
+     },
+     "4b": {
+      "score": 1,
+      "level": -3.33,
+      "trend": -2.46,
+      "nordicMedian": -4.0,
+      "euMedian": -6.58,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Näkymätön",
+    "question": "Mitä velkaa ei näy?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 8.38,
+      "trend": -1.13,
+      "nordicMedian": 14.18,
+      "euMedian": 4.57,
+      "worsened": false,
+      "nEU": 27
+     },
+     "5b": {
+      "score": 1,
+      "level": 8.5,
+      "trend": null,
+      "nordicMedian": 7.5,
+      "euMedian": 15.2,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Kantajat",
+    "question": "Kuka velan kantaa ja kuinka herkkä se on?",
+    "score": 1,
+    "indicators": {
+     "6a": null,
+     "6b": {
+      "score": 1,
+      "level": 42.92,
+      "trend": 2.77,
+      "nordicMedian": 56.29,
+      "euMedian": 52.0,
+      "worsened": true,
+      "nEU": 27
+     },
+     "6c": {
+      "score": 1,
+      "level": 0.73,
+      "trend": null,
+      "nordicMedian": 5.31,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Määrä",
+    "question": "Paljonko velkaa on?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 38.0,
+      "trend": 23.3,
+      "nordicMedian": 21.4,
+      "euMedian": 54.7,
+      "worsened": true,
+      "nEU": 27
+     }
+    }
+   },
+   "2": {
+    "name": "Syntytapa",
+    "question": "Syntyikö velka pysyvästä alijäämästä?",
+    "score": null,
+    "indicators": {
+     "2a": null,
+     "2b": null
+    }
+   },
+   "3": {
+    "name": "Käyttö",
+    "question": "Rakensiko velka tulevaa?",
+    "score": 2,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 5.09,
+      "trend": 0.94,
+      "nordicMedian": 4.26,
+      "euMedian": 3.69,
+      "worsened": false,
+      "nEU": 27
+     },
+     "3b": {
+      "score": 2,
+      "level": 3.78,
+      "trend": null,
+      "nordicMedian": 2.68,
+      "euMedian": 18.23,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "4": {
+    "name": "Kestävyys",
+    "question": "Kantaako talous velan?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 0,
+      "level": 3.84,
+      "trend": 3.09,
+      "nordicMedian": 1.78,
+      "euMedian": 3.69,
+      "worsened": true,
+      "nEU": 27
+     },
+     "4b": {
+      "score": 2,
+      "level": -5.23,
+      "trend": -4.19,
+      "nordicMedian": -3.33,
+      "euMedian": -6.58,
+      "worsened": false,
+      "nEU": 26
+     }
+    }
+   },
+   "5": {
+    "name": "Näkymätön",
+    "question": "Mitä velkaa ei näy?",
+    "score": 1,
+    "indicators": {
+     "5a": null,
+     "5b": {
+      "score": 1,
+      "level": 11.8,
+      "trend": null,
+      "nordicMedian": 7.5,
+      "euMedian": 15.2,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   },
+   "6": {
+    "name": "Kantajat",
+    "question": "Kuka velan kantaa ja kuinka herkkä se on?",
+    "score": 1,
+    "indicators": {
+     "6a": null,
+     "6b": {
+      "score": 0,
+      "level": 66.72,
+      "trend": 8.03,
+      "nordicMedian": 42.92,
+      "euMedian": 52.0,
+      "worsened": true,
+      "nEU": 27
+     },
+     "6c": {
+      "score": 2,
+      "level": 5.31,
+      "trend": null,
+      "nordicMedian": 0.73,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27
+     }
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 74.2,
+   "BE": 84.9,
+   "BG": 23.3,
+   "CY": 92.2,
+   "CZ": 43.4,
+   "DE": 43.2,
+   "DK": 21.4,
+   "EE": 22.8,
+   "EL": 164.5,
+   "ES": 93.2,
+   "FI": 68.7,
+   "FR": 97.4,
+   "HR": 55.4,
+   "HU": 73.5,
+   "IE": 40.3,
+   "IT": 131.4,
+   "LT": 37.2,
+   "LU": 24.1,
+   "LV": 51.1,
+   "MT": 46.0,
+   "NL": 46.8,
+   "NO": 38.0,
+   "PL": 54.2,
+   "PT": 99.5,
+   "RO": 54.7,
+   "SE": 20.0,
+   "SI": 64.9,
+   "SK": 59.1
+  },
+  "2a": {
+   "AT": -0.93,
+   "BE": -0.81,
+   "BG": -0.58,
+   "CY": 0.4,
+   "CZ": -1.53,
+   "DE": -0.5,
+   "DK": 2.6,
+   "EE": -1.24,
+   "EL": 0.14,
+   "ES": -0.98,
+   "FI": -1.85,
+   "FR": -2.99,
+   "HR": 0.43,
+   "HU": -1.25,
+   "IE": 1.05,
+   "IT": -1.42,
+   "LT": -1.84,
+   "LU": -0.42,
+   "LV": -2.1,
+   "MT": -0.9,
+   "NL": -0.38,
+   "PL": -1.77,
+   "PT": -0.0,
+   "RO": -3.82,
+   "SE": 0.48,
+   "SI": -0.38,
+   "SK": -2.03
+  },
+  "2b": {
+   "BE": -1.25,
+   "BG": -0.58,
+   "CZ": -0.81,
+   "DK": 3.75,
+   "DE": 0.16,
+   "EE": -1.44,
+   "IE": 0.66,
+   "EL": 3.79,
+   "ES": -0.12,
+   "FR": -2.07,
+   "HR": 0.47,
+   "IT": -0.54,
+   "CY": 1.25,
+   "LV": -2.32,
+   "LT": -2.1,
+   "LU": 0.15,
+   "HU": -1.78,
+   "MT": null,
+   "NL": -0.34,
+   "AT": -0.87,
+   "PL": -1.79,
+   "PT": 0.77,
+   "SI": -0.48,
+   "SK": -2.03,
+   "FI": -1.74,
+   "SE": 0.34
+  },
+  "3a": {
+   "AT": 3.32,
+   "BE": 2.69,
+   "BG": 3.34,
+   "CY": 2.89,
+   "CZ": 4.33,
+   "DE": 2.74,
+   "DK": 3.35,
+   "EE": 5.53,
+   "EL": 3.67,
+   "ES": 2.46,
+   "FI": 4.26,
+   "FR": 4.07,
+   "HR": 4.23,
+   "HU": 5.36,
+   "IE": 2.11,
+   "IT": 2.66,
+   "LT": 3.69,
+   "LU": 4.18,
+   "LV": 5.21,
+   "MT": 3.28,
+   "NL": 3.39,
+   "NO": 5.09,
+   "PL": 4.27,
+   "PT": 2.2,
+   "RO": 4.15,
+   "SE": 5.07,
+   "SI": 4.38,
+   "SK": 3.72
+  },
+  "3b": {
+   "AT": 6.86,
+   "BE": 11.51,
+   "BG": 53.43,
+   "CY": 23.79,
+   "CZ": 25.68,
+   "DE": 15.53,
+   "DK": -6.85,
+   "EE": 34.98,
+   "EL": 7.37,
+   "ES": 18.23,
+   "FI": 2.68,
+   "FR": 3.14,
+   "HR": 50.73,
+   "HU": 31.47,
+   "IE": 18.88,
+   "IT": 10.84,
+   "LT": 44.75,
+   "LU": 10.38,
+   "LV": 30.91,
+   "MT": 27.1,
+   "NL": 9.77,
+   "NO": 3.78,
+   "PL": 44.35,
+   "PT": -3.7,
+   "RO": 92.83,
+   "SE": 9.79,
+   "SI": 13.86,
+   "SK": 56.37
+  },
+  "4a": {
+   "AT": 3.47,
+   "BE": 4.93,
+   "BG": 1.66,
+   "CY": 3.06,
+   "CZ": 3.69,
+   "DE": 2.49,
+   "DK": 1.78,
+   "EE": 1.67,
+   "EL": 8.45,
+   "ES": 6.47,
+   "FI": 3.78,
+   "FR": 4.42,
+   "HR": 3.96,
+   "HU": 13.92,
+   "IE": 2.65,
+   "IT": 9.24,
+   "LT": 2.43,
+   "LU": 0.71,
+   "LV": 3.17,
+   "MT": 4.1,
+   "NL": 1.78,
+   "NO": 3.84,
+   "PL": 5.9,
+   "PT": 5.72,
+   "RO": 8.39,
+   "SE": 1.68,
+   "SI": 3.36,
+   "SK": 3.95
+  },
+  "4b": {
+   "BE": -5.09,
+   "BG": -11.63,
+   "CZ": -5.37,
+   "DK": -3.33,
+   "DE": -4.3,
+   "EE": -6.46,
+   "IE": -6.56,
+   "EL": -6.93,
+   "ES": -6.63,
+   "FR": -3.54,
+   "HR": -11.61,
+   "IT": -3.41,
+   "CY": -10.57,
+   "LV": -6.6,
+   "LT": -10.5,
+   "LU": -5.07,
+   "HU": -7.43,
+   "MT": -9.1,
+   "NL": -6.32,
+   "AT": -5.57,
+   "PL": -7.1,
+   "PT": -8.39,
+   "SI": -7.24,
+   "SK": -6.76,
+   "FI": -2.07,
+   "SE": -4.0,
+   "NO": -5.23
+  },
+  "5a": {
+   "AT": 12.88,
+   "BE": 4.73,
+   "BG": 0.52,
+   "CY": 2.35,
+   "CZ": 0.36,
+   "DE": 13.6,
+   "DK": 8.38,
+   "EE": 1.11,
+   "EL": 10.31,
+   "ES": 4.57,
+   "FI": 16.99,
+   "FR": 12.65,
+   "HR": 2.03,
+   "HU": 12.95,
+   "IE": 0.19,
+   "IT": 14.6,
+   "LT": 1.27,
+   "LU": 6.14,
+   "LV": 1.59,
+   "MT": 4.27,
+   "NL": 30.96,
+   "PL": 5.28,
+   "PT": 3.08,
+   "RO": 3.35,
+   "SE": 11.37,
+   "SI": 3.35,
+   "SK": 1.08
+  },
+  "5b": {
+   "AT": 15.2,
+   "BE": 10.0,
+   "BG": 16.2,
+   "CY": 18.9,
+   "CZ": 16.4,
+   "DE": 10.8,
+   "DK": 8.5,
+   "EE": 15.2,
+   "EL": 27.1,
+   "ES": 23.5,
+   "FI": 5.8,
+   "FR": 12.4,
+   "HR": 11.0,
+   "HU": 14.4,
+   "IE": 19.3,
+   "IT": 24.1,
+   "LT": 19.0,
+   "LU": 12.2,
+   "LV": 17.4,
+   "MT": 5.0,
+   "NL": 7.8,
+   "NO": 11.8,
+   "PL": 18.4,
+   "PT": 25.5,
+   "RO": 14.8,
+   "SE": 7.5,
+   "SI": 18.4,
+   "SK": 21.9
+  },
+  "6a": {
+   "AT": 13.33,
+   "BE": 12.78,
+   "BG": 8.03,
+   "CY": 8.78,
+   "CZ": 10.19,
+   "DE": 17.76,
+   "EL": 5.68,
+   "ES": 13.86,
+   "FI": 16.29,
+   "FR": 16.61,
+   "HR": 19.98,
+   "IE": 22.16,
+   "IT": 19.65,
+   "LT": 9.65,
+   "LV": 12.59,
+   "MT": 12.7,
+   "NL": 14.04,
+   "PL": 12.18,
+   "PT": 25.79,
+   "RO": 14.0,
+   "SE": 36.76,
+   "SK": 9.35,
+   "DK": null,
+   "EE": null,
+   "NO": null,
+   "SI": null
+  },
+  "6b": {
+   "AT": 65.56,
+   "BE": 60.67,
+   "BG": 52.0,
+   "CY": 89.52,
+   "CZ": 24.91,
+   "DE": 48.44,
+   "DK": 42.92,
+   "EE": 78.82,
+   "EL": 71.93,
+   "ES": 44.88,
+   "FI": 56.29,
+   "FR": 52.99,
+   "HR": 30.17,
+   "HU": 36.43,
+   "IE": 55.45,
+   "IT": 30.86,
+   "LT": 68.44,
+   "LU": 59.12,
+   "LV": 70.09,
+   "MT": 21.27,
+   "NL": 43.79,
+   "NO": 66.72,
+   "PL": 35.41,
+   "PT": 44.68,
+   "RO": 49.66,
+   "SE": 21.61,
+   "SI": 54.97,
+   "SK": 57.79
+  },
+  "6c": {
+   "AT": -5.73,
+   "BE": 1.63,
+   "BG": -25.4,
+   "CY": 6.05,
+   "CZ": -11.48,
+   "DE": -10.58,
+   "DK": 0.73,
+   "EE": -11.68,
+   "EL": -23.73,
+   "ES": -3.69,
+   "FI": -0.49,
+   "FR": -3.13,
+   "HR": -15.2,
+   "HU": -18.04,
+   "IE": 11.5,
+   "IT": -17.14,
+   "LT": -19.44,
+   "LU": 25.28,
+   "LV": -23.22,
+   "MT": 26.31,
+   "NL": 1.2,
+   "NO": 5.31,
+   "PL": -18.0,
+   "PT": -15.5,
+   "RO": -16.11,
+   "SE": 6.88,
+   "SI": -11.3,
+   "SK": -18.87
+  }
+ }
+}

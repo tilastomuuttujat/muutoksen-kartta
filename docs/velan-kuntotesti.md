@@ -63,3 +63,48 @@ puuttuvat kaikki mittarit, tulos on "ei tietoa".
 - **Kohta 5b** kuvaa väestörakennetta, ei menoja. Tulevat ikääntymismenot riippuvat myös
   eläkejärjestelmästä ja palveluista. Suomen työeläkkeet ovat osin rahastoituja.
 - **Mittarit eivät ole syy-yhteyksiä.** Kuntotesti kertoo tilan, ei sitä, miksi tila on tällainen.
+
+## 1.12.2026: ensimmäinen laskenta ja poikkeamat
+
+Laskettu skriptillä scripts/kuntotesti/velka.py; tulokset ovat tiedostossa
+src/data/velan-kuntotesti.json.
+
+**Poikkeamat kirjauksesta** (aineiston saatavuus, havaittu ennen tulosten tulkintaa):
+- **4a:** Ruotsilta puuttuvat pääomaverot (D91REC), joten ne laskettiin nollaksi. Erä on pieni.
+- **4b:** gov_10dd_acd alkaa vasta 2021, joten suuntaa (2015–2019) ei voinut laskea. Velan korko
+  on AMECOn implisiittinen korko (AYIGD) sekä tasossa että suunnassa.
+- **6a ja 6b:** gov_10dd_rmd ja gov_10dd_ggd alkavat 2021–2022, joten suunta on 2022 → 2024
+  kirjatun 2014 → 2024 sijaan.
+- **Puuttuva tieto:**
+  - Norjalta puuttuvat 2a, 2b, 5a ja 6a.
+  - Tanskalta puuttuu 6a.
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Määrä | 2. Syntytapa | 3. Käyttö | 4. Kestävyys | 5. Näkymätön | 6. Kantajat |
+|---|---|---|---|---|---|---|
+| Suomi | heikko | huomio | heikko | heikko | huomio | huomio |
+| Ruotsi | kunnossa | huomio | kunnossa | huomio | kunnossa | huomio |
+| Tanska | kunnossa | kunnossa | heikko | huomio | huomio | huomio |
+| Norja | huomio | ei tietoa | kunnossa | huomio | huomio | huomio |
+
+**Suomen mittarit:**
+- **1a:** valtion velka 68,7 % BKT:sta, +13,7 %-yks. vuodesta 2014. Muiden Pohjoismaiden mediaani
+  21,4 ja EU-mediaani 54,7 → heikko.
+- **2a:** valtion perusjäämä −1,85 (Pohjoismaat 1,54, EU −0,90) → huomio.
+- **2b:** rakenteellinen perusjäämä ilman rahastoja −1,74 (Pohjoismaat 2,05) → huomio.
+- **3a:** investoinnit 4,26 (Pohjoismaat 5,07, EU 3,69) → huomio.
+- **3b:** koulutusmenot +2,7 % (Pohjoismaat 3,8, EU 18,2; EU:n heikoin neljännes) → heikko.
+- **4a:** korkomenot 3,78 % vero- ja maksutuloista, +2,63 vuodesta 2021 (Pohjoismaat 1,78, EU 3,69)
+  → heikko.
+- **4b:** r − g −2,07 (Pohjoismaat −4,00, EU −6,58), ei heikentynyt → huomio.
+- **5a:** takaukset 16,99 % BKT:sta, −8,78 vuodesta 2014 (Pohjoismaat 9,88, EU 4,57) → huomio.
+- **5b:** vanhushuoltosuhteen kasvu +5,8 %-yks. (Pohjoismaat 8,5) → kunnossa.
+- **6a:** lyhyen velan osuus 16,3 % (Pohjoismaat 36,8) → kunnossa.
+- **6b:** ulkomaisten haltijoiden osuus 56,3 %, +7,3 vuodesta 2022 (Pohjoismaat 42,9, EU 52,0)
+  → heikko.
+- **6c:** työikäisten määrän muutos −0,5 % (Pohjoismaat +5,3, EU −11,3) → huomio.
+
+**Huomio tulkintaan:** EU-mediaaneissa ovat mukana myös nopeasti kasvavat uudet jäsenmaat. Tämä
+nostaa esimerkiksi koulutusmenojen kasvun mediaania (3b), ja siksi myös Tanska saa kohdasta 3
+tuloksen heikko.
