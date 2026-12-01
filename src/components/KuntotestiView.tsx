@@ -29,11 +29,12 @@ function IndicatorRow({ data, code, ind }: { data: KuntotestiData; code: string;
   );
 }
 
-type KTRoute = "/velan-kuntotesti" | "/kasvun-kuntotesti" | "/uudistuvuuden-kuntotesti" | "/siirtyman-kuntotesti";
+type KTRoute = "/velan-kuntotesti" | "/kasvun-kuntotesti" | "/uudistuvuuden-kuntotesti" | "/siirtyman-kuntotesti" | "/vaeston-kuntotesti";
 export const KUNTOTESTIT: { to: KTRoute; label: string }[] = [
   { to: "/kasvun-kuntotesti", label: "Kasvun kuntotesti" },
   { to: "/uudistuvuuden-kuntotesti", label: "Uudistuvuuden kuntotesti" },
   { to: "/siirtyman-kuntotesti", label: "Siirtymän kuntotesti" },
+  { to: "/vaeston-kuntotesti", label: "Väestön kuntotesti" },
   { to: "/velan-kuntotesti", label: "Velan kuntotesti" },
 ];
 

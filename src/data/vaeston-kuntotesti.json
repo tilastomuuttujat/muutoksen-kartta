@@ -1,0 +1,1180 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/vaeston-kuntotesti.md",
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "high",
+   "name": "Kokonaishedelmällisyys (lasta naista kohden)",
+   "trend": "2012–14 → 2022–24",
+   "unit": ""
+  },
+  "1b": {
+   "dim": 1,
+   "better": "high",
+   "name": "Luonnollinen väestönmuutos, ‰",
+   "trend": "2012–14 → 2022–24",
+   "unit": "‰"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "high",
+   "name": "Työikäisten (20–64) määrän muutos 2025 → 2050, % (ennuste)",
+   "trend": null,
+   "unit": "%"
+  },
+  "2b": {
+   "dim": 2,
+   "better": "low",
+   "name": "Vanhushuoltosuhde 2050, % (ennuste)",
+   "trend": null,
+   "unit": "%"
+  },
+  "3a": {
+   "dim": 3,
+   "better": "high",
+   "name": "Nettomaahanmuutto, ‰",
+   "trend": "2012–14 → 2022–24",
+   "unit": "‰"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "low",
+   "name": "Työllisyysero: maan kansalaiset − EU:n ulkopuoliset, %-yks.",
+   "trend": "2012–14 → 2022–24",
+   "unit": "%-yks."
+  },
+  "4a": {
+   "dim": 4,
+   "better": "high",
+   "name": "Terveet elinvuodet syntymähetkellä",
+   "trend": "2012–14 → 2022–24",
+   "unit": "v"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "high",
+   "name": "Työllisyysaste 55–64, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5a": {
+   "dim": 5,
+   "better": "high",
+   "name": "Työllisyysaste 25–29, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "low",
+   "name": "Asumiskustannusrasite 25–29-vuotiailla, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "6a": {
+   "dim": 6,
+   "better": "low",
+   "name": "Väestöosuus alueilla, joilla vanhushuoltosuhde ≥ 45 %, %",
+   "trend": "2014 → viimeisin, %-yks.",
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Syntyvyys",
+   "question": "Syntyykö lapsia?"
+  },
+  "2": {
+   "name": "Työikäiset",
+   "question": "Riittääkö työikäisiä?"
+  },
+  "3": {
+   "name": "Maahanmuutto ja kotoutuminen",
+   "question": "Vahvistaako maahanmuutto työvoimaa?"
+  },
+  "4": {
+   "name": "Terveys ja työura",
+   "question": "Jaksavatko ihmiset töissä?"
+  },
+  "5": {
+   "name": "Nuoret aikuiset",
+   "question": "Pääsevätkö nuoret kiinni elämään?"
+  },
+  "6": {
+   "name": "Alueet",
+   "question": "Kestävätkö alueet?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Syntyvyys",
+    "question": "Syntyykö lapsia?",
+    "score": 0,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 1.28,
+      "trend": -0.48,
+      "nordicMedian": 1.47,
+      "euMedian": 1.42,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 0,
+      "level": -3.03,
+      "trend": -4.2,
+      "nordicMedian": 0.73,
+      "euMedian": -2.5,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Työikäiset",
+    "question": "Riittääkö työikäisiä?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": -0.49,
+      "trend": null,
+      "nordicMedian": 5.31,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2025,
+       2050
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 43.9,
+      "trend": null,
+      "nordicMedian": 41.0,
+      "euMedian": 47.9,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2050,
+       2050
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Maahanmuutto ja kotoutuminen",
+    "question": "Vahvistaako maahanmuutto työvoimaa?",
+    "score": 2,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 8.27,
+      "trend": 5.13,
+      "nordicMedian": 6.83,
+      "euMedian": 6.83,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 2,
+      "level": 15.97,
+      "trend": -5.47,
+      "nordicMedian": 18.3,
+      "euMedian": 5.93,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Terveys ja työura",
+    "question": "Jaksavatko ihmiset töissä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 57.43,
+      "trend": -0.02,
+      "nordicMedian": 65.73,
+      "euMedian": 62.07,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 71.53,
+      "trend": 13.63,
+      "nordicMedian": 74.03,
+      "euMedian": 66.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Nuoret aikuiset",
+    "question": "Pääsevätkö nuoret kiinni elämään?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 74.97,
+      "trend": 0.83,
+      "nordicMedian": 79.27,
+      "euMedian": 79.27,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 9.33,
+      "trend": 1.87,
+      "nordicMedian": 22.9,
+      "euMedian": 9.33,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Alueet",
+    "question": "Kestävätkö alueet?",
+    "score": 0,
+    "indicators": {
+     "6a": {
+      "score": 0,
+      "level": 38.48,
+      "trend": 38.48,
+      "nordicMedian": 1.79,
+      "euMedian": 0.0,
+      "worsened": true,
+      "nEU": 23,
+      "years": [
+       2014,
+       2023
+      ]
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Syntyvyys",
+    "question": "Syntyykö lapsia?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 1.47,
+      "trend": -0.42,
+      "nordicMedian": 1.42,
+      "euMedian": 1.42,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 0.73,
+      "trend": -1.7,
+      "nordicMedian": -0.13,
+      "euMedian": -2.5,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Työikäiset",
+    "question": "Riittääkö työikäisiä?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 6.88,
+      "trend": null,
+      "nordicMedian": 0.73,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2025,
+       2050
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 40.9,
+      "trend": null,
+      "nordicMedian": 41.3,
+      "euMedian": 47.9,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2050,
+       2050
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Maahanmuutto ja kotoutuminen",
+    "question": "Vahvistaako maahanmuutto työvoimaa?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 0,
+      "level": 3.53,
+      "trend": -3.2,
+      "nordicMedian": 8.27,
+      "euMedian": 6.83,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 20.43,
+      "trend": -8.97,
+      "nordicMedian": 15.97,
+      "euMedian": 5.93,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Terveys ja työura",
+    "question": "Jaksavatko ihmiset töissä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 66.73,
+      "trend": -2.62,
+      "nordicMedian": 58.2,
+      "euMedian": 62.07,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 77.7,
+      "trend": 4.97,
+      "nordicMedian": 73.97,
+      "euMedian": 66.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Nuoret aikuiset",
+    "question": "Pääsevätkö nuoret kiinni elämään?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 79.27,
+      "trend": 1.7,
+      "nordicMedian": 77.6,
+      "euMedian": 79.27,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 0,
+      "level": 14.73,
+      "trend": 1.67,
+      "nordicMedian": 22.9,
+      "euMedian": 9.33,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Alueet",
+    "question": "Kestävätkö alueet?",
+    "score": 0,
+    "indicators": {
+     "6a": {
+      "score": 0,
+      "level": 2.92,
+      "trend": 2.92,
+      "nordicMedian": 19.57,
+      "euMedian": 0.0,
+      "worsened": true,
+      "nEU": 23,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Syntyvyys",
+    "question": "Syntyykö lapsia?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 1.51,
+      "trend": -0.19,
+      "nordicMedian": 1.42,
+      "euMedian": 1.42,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": -0.13,
+      "trend": -1.0,
+      "nordicMedian": 0.73,
+      "euMedian": -2.5,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Työikäiset",
+    "question": "Riittääkö työikäisiä?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 0.73,
+      "trend": null,
+      "nordicMedian": 5.31,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2025,
+       2050
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 41.3,
+      "trend": null,
+      "nordicMedian": 41.0,
+      "euMedian": 47.9,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2050,
+       2050
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Maahanmuutto ja kotoutuminen",
+    "question": "Vahvistaako maahanmuutto työvoimaa?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 6.83,
+      "trend": 2.97,
+      "nordicMedian": 8.27,
+      "euMedian": 6.83,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 18.3,
+      "trend": -3.4,
+      "nordicMedian": 15.97,
+      "euMedian": 5.93,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2018,
+       2020
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Terveys ja työura",
+    "question": "Jaksavatko ihmiset töissä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 0,
+      "level": 58.2,
+      "trend": -2.73,
+      "nordicMedian": 65.73,
+      "euMedian": 62.07,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 74.03,
+      "trend": 14.9,
+      "nordicMedian": 73.97,
+      "euMedian": 66.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Nuoret aikuiset",
+    "question": "Pääsevätkö nuoret kiinni elämään?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 77.6,
+      "trend": 6.63,
+      "nordicMedian": 79.27,
+      "euMedian": 79.27,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 28.23,
+      "trend": -0.07,
+      "nordicMedian": 14.73,
+      "euMedian": 9.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Alueet",
+    "question": "Kestävätkö alueet?",
+    "score": 0,
+    "indicators": {
+     "6a": {
+      "score": 0,
+      "level": 0.66,
+      "trend": 0.66,
+      "nordicMedian": 20.7,
+      "euMedian": 0.0,
+      "worsened": true,
+      "nEU": 23,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Syntyvyys",
+    "question": "Syntyykö lapsia?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 1.42,
+      "trend": -0.37,
+      "nordicMedian": 1.47,
+      "euMedian": 1.42,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 1.43,
+      "trend": -2.13,
+      "nordicMedian": -0.13,
+      "euMedian": -2.5,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Työikäiset",
+    "question": "Riittääkö työikäisiä?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 5.31,
+      "trend": null,
+      "nordicMedian": 0.73,
+      "euMedian": -11.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2025,
+       2050
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 41.0,
+      "trend": null,
+      "nordicMedian": 41.3,
+      "euMedian": 47.9,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2050,
+       2050
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Maahanmuutto ja kotoutuminen",
+    "question": "Vahvistaako maahanmuutto työvoimaa?",
+    "score": 2,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 8.8,
+      "trend": 0.57,
+      "nordicMedian": 6.83,
+      "euMedian": 6.83,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 2,
+      "level": 14.57,
+      "trend": -2.1,
+      "nordicMedian": 18.3,
+      "euMedian": 5.93,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Terveys ja työura",
+    "question": "Jaksavatko ihmiset töissä?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 65.73,
+      "trend": -5.07,
+      "nordicMedian": 58.2,
+      "euMedian": 62.07,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 73.97,
+      "trend": 1.9,
+      "nordicMedian": 74.03,
+      "euMedian": 66.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Nuoret aikuiset",
+    "question": "Pääsevätkö nuoret kiinni elämään?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 83.67,
+      "trend": 4.67,
+      "nordicMedian": 77.6,
+      "euMedian": 79.27,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 0,
+      "level": 22.9,
+      "trend": 4.5,
+      "nordicMedian": 14.73,
+      "euMedian": 9.33,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Alueet",
+    "question": "Kestävätkö alueet?",
+    "score": null,
+    "indicators": {
+     "6a": null
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 1.35,
+   "BE": 1.48,
+   "BG": 1.77,
+   "CY": 1.42,
+   "CZ": 1.49,
+   "DE": 1.4,
+   "DK": 1.51,
+   "EE": 1.3,
+   "EL": 1.27,
+   "ES": 1.13,
+   "FI": 1.28,
+   "FR": 1.68,
+   "HR": 1.49,
+   "HU": 1.51,
+   "IE": 1.49,
+   "IT": 1.21,
+   "LT": 1.19,
+   "LU": 1.27,
+   "LV": 1.35,
+   "MT": 1.05,
+   "NL": 1.45,
+   "NO": 1.42,
+   "PL": 1.21,
+   "PT": 1.31,
+   "RO": 1.56,
+   "SE": 1.47,
+   "SI": 1.53,
+   "SK": 1.51
+  },
+  "1b": {
+   "AT": -1.23,
+   "BE": -0.13,
+   "BG": -7.9,
+   "CY": 3.3,
+   "CZ": -2.13,
+   "DE": -3.97,
+   "DK": -0.13,
+   "EE": -4.1,
+   "EL": -5.67,
+   "ES": -2.5,
+   "FI": -3.03,
+   "FR": 0.57,
+   "HR": -5.3,
+   "HU": -4.77,
+   "IE": 3.6,
+   "IT": -5.07,
+   "LT": -6.5,
+   "LU": 2.93,
+   "LV": -7.47,
+   "MT": 0.4,
+   "NL": -0.23,
+   "NO": 1.43,
+   "PL": -3.97,
+   "PT": -3.23,
+   "RO": -4.83,
+   "SE": 0.73,
+   "SI": -2.2,
+   "SK": -1.23
+  },
+  "2a": {
+   "AT": -5.73,
+   "BE": 1.63,
+   "BG": -25.4,
+   "CY": 6.05,
+   "CZ": -11.48,
+   "DE": -10.58,
+   "DK": 0.73,
+   "EE": -11.68,
+   "EL": -23.73,
+   "ES": -3.69,
+   "FI": -0.49,
+   "FR": -3.13,
+   "HR": -15.2,
+   "HU": -18.04,
+   "IE": 11.5,
+   "IT": -17.14,
+   "LT": -19.44,
+   "LU": 25.28,
+   "LV": -23.22,
+   "MT": 26.31,
+   "NL": 1.2,
+   "NO": 5.31,
+   "PL": -18.0,
+   "PT": -15.5,
+   "RO": -16.11,
+   "SE": 6.88,
+   "SI": -11.3,
+   "SK": -18.87
+  },
+  "2b": {
+   "AT": 46.1,
+   "BE": 41.8,
+   "BG": 54.9,
+   "CY": 46.3,
+   "CZ": 48.8,
+   "DE": 46.7,
+   "DK": 41.3,
+   "EE": 48.1,
+   "EL": 64.5,
+   "ES": 54.7,
+   "FI": 43.9,
+   "FR": 47.9,
+   "HR": 48.0,
+   "HU": 46.6,
+   "IE": 43.1,
+   "IT": 63.1,
+   "LT": 51.1,
+   "LU": 34.2,
+   "LV": 52.1,
+   "MT": 31.6,
+   "NL": 40.2,
+   "NO": 41.0,
+   "PL": 50.5,
+   "PT": 64.1,
+   "RO": 46.4,
+   "SE": 40.9,
+   "SI": 53.3,
+   "SK": 50.1
+  },
+  "3a": {
+   "AT": 9.23,
+   "BE": 7.73,
+   "BG": 5.57,
+   "CY": 15.27,
+   "CZ": 14.33,
+   "DE": 5.33,
+   "DK": 6.83,
+   "EE": 13.53,
+   "EL": 2.83,
+   "ES": 13.83,
+   "FI": 8.27,
+   "FR": 3.3,
+   "HR": 6.3,
+   "HU": 5.0,
+   "IE": 14.4,
+   "IT": 4.57,
+   "LT": 16.4,
+   "LU": 15.4,
+   "LV": 4.17,
+   "MT": 32.53,
+   "NL": 8.73,
+   "NO": 8.8,
+   "PL": 0.4,
+   "PT": 27.17,
+   "RO": 4.83,
+   "SE": 3.53,
+   "SI": 5.9,
+   "SK": 0.3
+  },
+  "3b": {
+   "AT": 15.3,
+   "BE": 23.43,
+   "BG": 21.37,
+   "CY": 5.93,
+   "CZ": -1.43,
+   "DE": 21.77,
+   "DK": 18.3,
+   "EE": 7.73,
+   "EL": 5.6,
+   "ES": 8.9,
+   "FI": 15.97,
+   "FR": 18.7,
+   "HR": -6.93,
+   "HU": 17.13,
+   "IE": 1.9,
+   "IT": 2.07,
+   "LT": 1.13,
+   "LU": 1.6,
+   "LV": 7.5,
+   "MT": 4.8,
+   "NL": 21.1,
+   "NO": 14.57,
+   "PL": -4.9,
+   "PT": 3.17,
+   "RO": -0.47,
+   "SE": 20.43,
+   "SI": -0.03,
+   "SK": 0.4
+  },
+  "4a": {
+   "AT": 60.57,
+   "BE": 63.87,
+   "BG": 68.13,
+   "CY": 64.97,
+   "CZ": 62.07,
+   "DE": 62.0,
+   "DK": 58.2,
+   "EE": 58.67,
+   "EL": 67.83,
+   "ES": 63.97,
+   "FI": 57.43,
+   "FR": 63.93,
+   "HR": 61.6,
+   "HU": 63.17,
+   "IE": 66.33,
+   "IT": 69.97,
+   "LT": 61.83,
+   "LU": 61.83,
+   "LV": 53.13,
+   "MT": 70.73,
+   "NL": 59.0,
+   "NO": 65.73,
+   "PL": 63.4,
+   "PT": 61.17,
+   "RO": 61.07,
+   "SE": 66.73,
+   "SI": 66.93,
+   "SK": 57.3
+  },
+  "4b": {
+   "AT": 57.5,
+   "BE": 57.93,
+   "BG": 69.23,
+   "CY": 67.17,
+   "CZ": 74.63,
+   "DE": 74.27,
+   "DK": 74.03,
+   "EE": 75.13,
+   "EL": 54.43,
+   "ES": 59.43,
+   "FI": 71.53,
+   "FR": 58.57,
+   "HR": 52.27,
+   "HU": 68.43,
+   "IE": 67.57,
+   "IT": 57.1,
+   "LT": 69.33,
+   "LU": 47.43,
+   "LV": 70.77,
+   "MT": 55.53,
+   "NL": 74.47,
+   "NO": 73.97,
+   "PL": 57.87,
+   "PT": 66.33,
+   "RO": 50.37,
+   "SE": 77.7,
+   "SI": 55.23,
+   "SK": 65.57
+  },
+  "5a": {
+   "AT": 82.0,
+   "BE": 77.5,
+   "BG": 75.13,
+   "CY": 79.2,
+   "CZ": 78.17,
+   "DE": 82.23,
+   "DK": 77.6,
+   "EE": 84.93,
+   "EL": 66.3,
+   "ES": 70.8,
+   "FI": 74.97,
+   "FR": 78.53,
+   "HR": 74.77,
+   "HU": 82.57,
+   "IE": 82.43,
+   "IT": 62.17,
+   "LT": 83.73,
+   "LU": 82.1,
+   "LV": 79.67,
+   "MT": 90.07,
+   "NL": 86.63,
+   "NO": 83.67,
+   "PL": 82.83,
+   "PT": 80.9,
+   "RO": 71.57,
+   "SE": 79.27,
+   "SI": 83.37,
+   "SK": 78.77
+  },
+  "5b": {
+   "AT": 9.93,
+   "BE": 9.63,
+   "BG": 9.37,
+   "CY": 4.17,
+   "CZ": 11.13,
+   "DE": 13.37,
+   "DK": 28.23,
+   "EE": 9.57,
+   "EL": 28.53,
+   "ES": 10.43,
+   "FI": 9.33,
+   "FR": 7.33,
+   "HR": 2.67,
+   "HU": 9.17,
+   "IE": 6.33,
+   "IT": 6.5,
+   "LT": 3.8,
+   "LU": 16.03,
+   "LV": 7.37,
+   "MT": 4.27,
+   "NL": 18.7,
+   "NO": 22.9,
+   "PL": 5.1,
+   "PT": 7.77,
+   "RO": 9.43,
+   "SE": 14.73,
+   "SI": 4.37,
+   "SK": 5.7
+  },
+  "6a": {
+   "AT": 0.0,
+   "BG": 18.84,
+   "CY": 0.0,
+   "CZ": 0.0,
+   "DE": 9.72,
+   "DK": 0.66,
+   "EL": 9.55,
+   "ES": 5.63,
+   "FI": 38.48,
+   "FR": 18.3,
+   "HU": 0.0,
+   "IE": 0.0,
+   "IT": 9.06,
+   "LT": 0.0,
+   "LU": 0.0,
+   "LV": 0.0,
+   "MT": 0.0,
+   "NL": 0.0,
+   "PL": 0.0,
+   "RO": 0.0,
+   "SE": 2.92,
+   "SI": 0.0,
+   "SK": 0.0
+  }
+ }
+}

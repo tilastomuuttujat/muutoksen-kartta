@@ -60,3 +60,57 @@ Säännöt ovat samat kuin muissa kuntotesteissä:
   lapsella ei vielä täytä heikentymisen määritelmää. Raja on sama kaikissa kuntotesteissä, eikä
   sitä muuteta tässä.
 - **Mittarit eivät ole syy-yhteyksiä.**
+
+## 1.12.2026: ensimmäinen laskenta
+
+Laskettu skriptillä scripts/kuntotesti/vaesto.py; tulokset ovat tiedostossa
+src/data/vaeston-kuntotesti.json.
+
+**Poikkeamat ja puuttuva tieto:**
+- **Norjalta puuttuu 6a.** NUTS3-alueiden väestö tai vanhushuoltosuhde ei ollut saatavilla
+  vertailukelpoisesti.
+- **Tanskan 3b** on vuosilta 2018–2020, koska uudempia vuosia ei ollut.
+- **Suomen 6a:n** viimeisin vuosi on 2023.
+
+**Havainto säännöstä (ei muutosta):**
+- Kohdan 6a EU-mediaani on 0,0, koska useimmissa EU-maissa ei ole yhtään NUTS3-aluetta, jossa
+  vanhushuoltosuhde olisi vähintään 45 %.
+- Siksi mikä tahansa kasvu tasosta nolla täyttää heikon määritelmän. Esimerkiksi Ruotsin
+  2,9 %:n ja Tanskan 0,7 %:n osuudet luokittuvat heikoiksi.
+- Sääntöä ei muuteta jälkikäteen. Tulkinnassa ratkaisevaa on tason suuruus.
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Syntyvyys | 2. Työikäiset | 3. Maahanmuutto | 4. Terveys ja työura | 5. Nuoret aikuiset | 6. Alueet |
+|---|---|---|---|---|---|---|
+| Suomi | heikko | huomio | kunnossa | huomio | huomio | heikko |
+| Ruotsi | huomio | kunnossa | heikko | huomio | huomio | heikko* |
+| Tanska | huomio | huomio | huomio | huomio | huomio | heikko* |
+| Norja | huomio | kunnossa | kunnossa | huomio | huomio | ei tietoa |
+
+\* Säännön ominaisuus, ks. yllä.
+
+**Suomen mittarit** (muiden Pohjoismaiden mediaani / EU-mediaani):
+- **1a:** kokonaishedelmällisyys 1,28 (−0,48 vuodesta 2012–2014); 1,47 / 1,42.
+- **1b:** luonnollinen väestönmuutos −3,0 ‰ (−4,2); 0,7 / −2,5 → heikko.
+- **2a:** työikäisten muutos 2025 → 2050 −0,5 %; +5,3 / −11,3.
+- **2b:** vanhushuoltosuhde 2050 43,9 %; 41,0 / 47,9.
+- **3a:** nettomaahanmuutto 8,3 ‰ (+5,1); 6,8 / 6,8 → kunnossa.
+- **3b:** työllisyysero 16,0 %-yks. (−5,5); 18,3 / 5,9 → kunnossa.
+- **4a:** terveet elinvuodet 57,4 (0,0); 65,7 / 62,1.
+- **4b:** työllisyysaste 55–64 71,5 % (+13,6); 74,0 / 66,3.
+- **5a:** työllisyysaste 25–29 75,0 % (+0,8); 79,3 / 79,3.
+- **5b:** asumiskustannusrasite 25–29 9,3 % (+1,9); 22,9 / 9,3.
+- **6a:** väestöosuus alueilla, joilla vanhushuoltosuhde ≥ 45 %, 38,5 % (2014: 0,0); 1,8 / 0,0 →
+  heikko.
+
+**Tulkinta:**
+- Suomen väestön kestävyyden heikot kohdat ovat syntyvyys ja alueet.
+  - Kuolleita on enemmän kuin syntyneitä (−3 ‰), ja hedelmällisyys on laskenut lähes puolella
+    lapsella kymmenessä vuodessa.
+  - Lähes 40 % suomalaisista asuu alueilla, joilla on enintään noin 2,2 työikäistä (15–64)
+    jokaista 65 vuotta täyttänyttä kohden. Vuonna 2014 tällaisia alueita ei ollut.
+- Maahanmuutto on Suomen vahvuus: nettomaahanmuutto on Pohjoismaiden suurin, ja työllisyysero on
+  kaventunut.
+- Terveet elinvuodet ovat noin kahdeksan vuotta naapureita vähemmän, mutta mittari perustuu
+  itsearvioon, ja maiden vastaustavat eroavat.
