@@ -63,3 +63,47 @@ Säännöt ovat samat kuin velan ja kasvun kuntotesteissä:
 - **Digitaitojen ja tekoälyn mittarit (2b, 4b)** alkavat vasta 2021, joten niillä ei ole suuntaa.
 - **EU-vertailu:** nopeasti kasvavat uudet jäsenmaat vaikuttavat EU-mediaaneihin.
 - **Mittarit eivät ole syy-yhteyksiä.**
+
+## 1.12.2026: ensimmäinen laskenta
+
+Laskettu skriptillä scripts/kuntotesti/uudistuvuus.py; tulokset ovat tiedostossa
+src/data/uudistuvuuden-kuntotesti.json.
+
+**Poikkeamat:**
+- **5a ja 5b:** kasvuyritysten taulusta (bd_hg) ei saatu perusjakson 2012–2014 arvoja, joten
+  suuntaa ei voitu laskea. Tulos määräytyi tason perusteella samoin kuin mittareilla, joilla ei ole
+  suuntaa.
+- **2b ja 4b:** taso on viimeisimpien kahden saatavilla olevan vuoden keskiarvo (2b 2023 ja 2025,
+  4b 2024–2025).
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Uusi osaaminen | 2. Päivitys | 3. Uusi tieto | 4. Käyttöönotto | 5. Uudet rakenteet | 6. Tulos |
+|---|---|---|---|---|---|---|
+| Suomi | huomio | huomio | huomio | kunnossa | huomio | huomio |
+| Ruotsi | huomio | huomio | kunnossa | huomio | kunnossa | kunnossa |
+| Tanska | huomio | huomio | huomio | huomio | huomio | kunnossa |
+| Norja | huomio | huomio | huomio | huomio | huomio | huomio |
+
+**Suomen mittarit:**
+- **1a:** korkea-asteen tutkinto 25–34-vuotiailla 39,7 % (−0,3 vuodesta 2012–2014); Pohjoismaat
+  53,6 ja EU 44,6 → huomio.
+- **1b:** STEM-tutkinnot 29,4 ‰ (+6,7); Pohjoismaat 21,3 → kunnossa.
+- **2a:** aikuiskoulutus 26,8 % (+2,0); Pohjoismaat 29,9 → huomio.
+- **2b:** digitaidot 81,5 %; Pohjoismaat 75,5 → kunnossa.
+- **3a:** T&K 3,03 % BKT:sta (−0,41); Pohjoismaat 2,90 → kunnossa.
+- **3b:** tutkijat 1,66 % työvoimasta (+0,13); Pohjoismaat 1,67 → huomio.
+- **4a:** ICT-asiantuntijat 7,7 % työllisistä (+1,4); Pohjoismaat 5,8 → kunnossa.
+- **4b:** tekoälyä käyttävät yritykset 31,1 %; Pohjoismaat 30,1 → kunnossa.
+- **5a:** kasvuyritysten osuus 12,9 %; Pohjoismaat 14,0 → huomio.
+- **5b:** kasvuyritysten työllisten osuus 19,1 %; Pohjoismaat 18,5 → kunnossa.
+- **6a:** tuottavuuden kasvu tuntia kohden 2014 → 2024 4,0 %; Pohjoismaat 8,9 ja EU 14,1 → huomio.
+
+**Tulkinta:**
+- Suomessa osaamisen ketju on vahva keskeltä: uutta tietoa tuotetaan, digitaidot ovat hyvät ja
+  teknologia otetaan käyttöön (ICT-asiantuntijat, tekoäly).
+- Ketju on heikko alusta ja lopusta:
+  - nuorten aikuisten korkeakoulutus on jäänyt alle sekä Pohjoismaiden että EU:n mediaanin eikä
+    ole kasvanut
+  - tuottavuus kasvaa noin puolta hitaammin kuin naapureissa.
+- Osaaminen ei näytä muuttuvan tuotokseksi: pöhinä ei näy luvuissa. Testi ei kerro, miksi.

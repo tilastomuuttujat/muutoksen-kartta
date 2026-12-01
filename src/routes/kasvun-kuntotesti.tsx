@@ -17,7 +17,7 @@ export const Route = createFileRoute("/kasvun-kuntotesti")({
       data={KK}
       title="Kasvun kuntotesti"
       docs="https://github.com/tilastomuuttujat/muutoksen-kartta/blob/main/docs/kasvun-kuntotesti.md"
-      sibling={{ to: "/velan-kuntotesti", label: "Velan kuntotesti" }}
+      self="/kasvun-kuntotesti"
       intro={<p>BKT:n kasvu on yksi luku. Kuntotesti kysyy, onko kasvu yhteiskunnalle hyödyllistä: pääsevätkö ihmiset mukaan, kulkeeko kasvu
         kotitalouksiin, jääkö arvo maahan, kantaako kasvu itsensä, nojaako se moneen ja säilyykö sen perusta. Testi mittaa kasvun laatua, ei määrää –
         kasvun määrä näkyy taulukon alarivillä taustatietona.</p>}

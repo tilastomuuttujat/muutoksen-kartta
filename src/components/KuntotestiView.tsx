@@ -29,14 +29,21 @@ function IndicatorRow({ data, code, ind }: { data: KuntotestiData; code: string;
   );
 }
 
-export function KuntotestiView({ data, title, intro, docs, limits, sibling }: { data: KuntotestiData; title: string; intro: ReactNode; docs: string; limits: string[]; sibling?: { to: "/velan-kuntotesti" | "/kasvun-kuntotesti"; label: string } }) {
+type KTRoute = "/velan-kuntotesti" | "/kasvun-kuntotesti" | "/uudistuvuuden-kuntotesti";
+export const KUNTOTESTIT: { to: KTRoute; label: string }[] = [
+  { to: "/kasvun-kuntotesti", label: "Kasvun kuntotesti" },
+  { to: "/uudistuvuuden-kuntotesti", label: "Uudistuvuuden kuntotesti" },
+  { to: "/velan-kuntotesti", label: "Velan kuntotesti" },
+];
+
+export function KuntotestiView({ data, title, intro, docs, limits, self }: { data: KuntotestiData; title: string; intro: ReactNode; docs: string; limits: string[]; self: KTRoute }) {
   const dims = Object.keys(data.dims);
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
       <header className="mb-5">
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <Link to="/" className="text-muted-foreground underline-offset-4 hover:underline">← Murrosmatriisi</Link>
-          {sibling && <Link to={sibling.to} className="font-medium underline-offset-4 hover:underline">{sibling.label} →</Link>}
+          {KUNTOTESTIT.filter((k) => k.to !== self).map((k) => <Link key={k.to} to={k.to} className="font-medium underline-offset-4 hover:underline">{k.label} →</Link>)}
         </div>
         <h1 className="mt-2 font-display text-3xl">{title}</h1>
         <div className="mt-2 max-w-3xl text-muted-foreground">{intro}</div>

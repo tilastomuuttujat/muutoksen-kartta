@@ -1,0 +1,1197 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/uudistuvuuden-kuntotesti.md",
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "high",
+   "name": "Korkea-asteen tutkinnon suorittaneet 25–34-vuotiaista, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "1b": {
+   "dim": 1,
+   "better": "high",
+   "name": "STEM-tutkinnot tuhatta 20–29-vuotiasta kohden",
+   "trend": "2013–15 → 2022–24",
+   "unit": "‰"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "high",
+   "name": "Koulutukseen osallistuneet 25–64-vuotiaista (4 viikkoa), %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "2b": {
+   "dim": 2,
+   "better": "high",
+   "name": "Vähintään perustason digitaidot, % väestöstä",
+   "trend": null,
+   "unit": "%"
+  },
+  "3a": {
+   "dim": 3,
+   "better": "high",
+   "name": "T&K-menot, % BKT:sta (ka. 2021–2023)",
+   "trend": "2011–13 → 2021–23, %-yks.",
+   "unit": "%"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "high",
+   "name": "Tutkijat, % työvoimasta (kokoaikaisiksi muutettuna)",
+   "trend": "2011–13 → 2021–23, %-yks.",
+   "unit": "%"
+  },
+  "4a": {
+   "dim": 4,
+   "better": "high",
+   "name": "ICT-asiantuntijat, % työllisistä",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "high",
+   "name": "Tekoälyä käyttävät yritykset (vähintään 10 työllistä), %",
+   "trend": null,
+   "unit": "%"
+  },
+  "5a": {
+   "dim": 5,
+   "better": "high",
+   "name": "Kasvuyritysten osuus aktiivisista yrityksistä, %",
+   "trend": "2012–14 → 2021–23, %-yks.",
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "high",
+   "name": "Kasvuyritysten työllisten osuus, %",
+   "trend": "2012–14 → 2021–23, %-yks.",
+   "unit": "%"
+  },
+  "6a": {
+   "dim": 6,
+   "better": "high",
+   "name": "Työn tuottavuuden kasvu tehtyä tuntia kohden, % (2014 → 2024)",
+   "trend": null,
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Uusi osaaminen",
+   "question": "Tuleeko työelämään uutta osaamista?"
+  },
+  "2": {
+   "name": "Osaamisen päivitys",
+   "question": "Uudistuvatko jo työssä olevat?"
+  },
+  "3": {
+   "name": "Uuden tiedon tuottaminen",
+   "question": "Syntyykö uutta tietoa?"
+  },
+  "4": {
+   "name": "Käyttöönotto",
+   "question": "Otetaanko uusi tieto käyttöön?"
+  },
+  "5": {
+   "name": "Uudet rakenteet",
+   "question": "Syntyykö uusia yrityksiä ja tehtäviä?"
+  },
+  "6": {
+   "name": "Tulos",
+   "question": "Näkyykö uudistuminen tuottavuutena?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Uusi osaaminen",
+    "question": "Tuleeko työelämään uutta osaamista?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 39.67,
+      "trend": -0.33,
+      "nordicMedian": 53.63,
+      "euMedian": 44.57,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 2,
+      "level": 29.4,
+      "trend": 6.73,
+      "nordicMedian": 21.33,
+      "euMedian": 19.53,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Osaamisen päivitys",
+    "question": "Uudistuvatko jo työssä olevat?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 26.8,
+      "trend": 1.97,
+      "nordicMedian": 29.87,
+      "euMedian": 12.1,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 81.48,
+      "trend": null,
+      "nordicMedian": 75.53,
+      "euMedian": 60.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2023,
+       2025
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Uuden tiedon tuottaminen",
+    "question": "Syntyykö uutta tietoa?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 3.03,
+      "trend": -0.41,
+      "nordicMedian": 2.9,
+      "euMedian": 1.47,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 1.66,
+      "trend": 0.13,
+      "nordicMedian": 1.67,
+      "euMedian": 0.95,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Käyttöönotto",
+    "question": "Otetaanko uusi tieto käyttöön?",
+    "score": 2,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 7.67,
+      "trend": 1.43,
+      "nordicMedian": 5.8,
+      "euMedian": 4.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 31.09,
+      "trend": null,
+      "nordicMedian": 30.06,
+      "euMedian": 15.03,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2024,
+       2025
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Uudet rakenteet",
+    "question": "Syntyykö uusia yrityksiä ja tehtäviä?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 12.87,
+      "trend": null,
+      "nordicMedian": 13.97,
+      "euMedian": 10.67,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 19.1,
+      "trend": null,
+      "nordicMedian": 18.48,
+      "euMedian": 14.24,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Tulos",
+    "question": "Näkyykö uudistuminen tuottavuutena?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 4.0,
+      "trend": null,
+      "nordicMedian": 8.88,
+      "euMedian": 14.08,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Uusi osaaminen",
+    "question": "Tuleeko työelämään uutta osaamista?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 53.63,
+      "trend": 8.83,
+      "nordicMedian": 49.73,
+      "euMedian": 44.57,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 21.33,
+      "trend": 6.43,
+      "nordicMedian": 26.27,
+      "euMedian": 19.53,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Osaamisen päivitys",
+    "question": "Uudistuvatko jo työssä olevat?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 37.5,
+      "trend": 9.3,
+      "nordicMedian": 26.8,
+      "euMedian": 12.1,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 68.22,
+      "trend": null,
+      "nordicMedian": 80.44,
+      "euMedian": 60.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2023,
+       2025
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Uuden tiedon tuottaminen",
+    "question": "Syntyykö uutta tietoa?",
+    "score": 2,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 3.53,
+      "trend": 0.28,
+      "nordicMedian": 2.9,
+      "euMedian": 1.47,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "3b": {
+      "score": 2,
+      "level": 1.93,
+      "trend": 0.83,
+      "nordicMedian": 1.66,
+      "euMedian": 0.95,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Käyttöönotto",
+    "question": "Otetaanko uusi tieto käyttöön?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 8.63,
+      "trend": 2.87,
+      "nordicMedian": 5.8,
+      "euMedian": 4.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 30.06,
+      "trend": null,
+      "nordicMedian": 31.09,
+      "euMedian": 15.03,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2024,
+       2025
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Uudet rakenteet",
+    "question": "Syntyykö uusia yrityksiä ja tehtäviä?",
+    "score": 2,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 17.26,
+      "trend": null,
+      "nordicMedian": 12.87,
+      "euMedian": 10.67,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 22.89,
+      "trend": null,
+      "nordicMedian": 18.48,
+      "euMedian": 14.24,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Tulos",
+    "question": "Näkyykö uudistuminen tuottavuutena?",
+    "score": 2,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": 8.88,
+      "trend": null,
+      "nordicMedian": 8.62,
+      "euMedian": 14.08,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Uusi osaaminen",
+    "question": "Tuleeko työelämään uutta osaamista?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 49.73,
+      "trend": 8.83,
+      "nordicMedian": 53.63,
+      "euMedian": 44.57,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 2,
+      "level": 26.27,
+      "trend": 5.97,
+      "nordicMedian": 21.33,
+      "euMedian": 19.53,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Osaamisen päivitys",
+    "question": "Uudistuvatko jo työssä olevat?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 29.87,
+      "trend": -1.8,
+      "nordicMedian": 26.8,
+      "euMedian": 12.1,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 75.53,
+      "trend": null,
+      "nordicMedian": 80.44,
+      "euMedian": 60.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2023,
+       2025
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Uuden tiedon tuottaminen",
+    "question": "Syntyykö uutta tietoa?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 2.9,
+      "trend": -0.06,
+      "nordicMedian": 3.03,
+      "euMedian": 1.47,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "3b": {
+      "score": 2,
+      "level": 1.67,
+      "trend": 0.25,
+      "nordicMedian": 1.66,
+      "euMedian": 0.95,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Käyttöönotto",
+    "question": "Otetaanko uusi tieto käyttöön?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 5.8,
+      "trend": 1.1,
+      "nordicMedian": 7.67,
+      "euMedian": 4.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 34.8,
+      "trend": null,
+      "nordicMedian": 30.06,
+      "euMedian": 15.03,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2024,
+       2025
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Uudet rakenteet",
+    "question": "Syntyykö uusia yrityksiä ja tehtäviä?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 13.97,
+      "trend": null,
+      "nordicMedian": 12.87,
+      "euMedian": 10.67,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 18.48,
+      "trend": null,
+      "nordicMedian": 19.1,
+      "euMedian": 14.24,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Tulos",
+    "question": "Näkyykö uudistuminen tuottavuutena?",
+    "score": 2,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": 11.21,
+      "trend": null,
+      "nordicMedian": 8.62,
+      "euMedian": 14.08,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Uusi osaaminen",
+    "question": "Tuleeko työelämään uutta osaamista?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 55.93,
+      "trend": 8.63,
+      "nordicMedian": 49.73,
+      "euMedian": 44.57,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 19.83,
+      "trend": 5.7,
+      "nordicMedian": 26.27,
+      "euMedian": 19.53,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Osaamisen päivitys",
+    "question": "Uudistuvatko jo työssä olevat?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 21.83,
+      "trend": 1.4,
+      "nordicMedian": 29.87,
+      "euMedian": 12.1,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 80.44,
+      "trend": null,
+      "nordicMedian": 75.53,
+      "euMedian": 60.3,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2023,
+       2025
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Uuden tiedon tuottaminen",
+    "question": "Syntyykö uutta tietoa?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 1.7,
+      "trend": 0.12,
+      "nordicMedian": 3.03,
+      "euMedian": 1.47,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 1.42,
+      "trend": 0.36,
+      "nordicMedian": 1.67,
+      "euMedian": 0.95,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Käyttöönotto",
+    "question": "Otetaanko uusi tieto käyttöön?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 5.3,
+      "trend": 0.83,
+      "nordicMedian": 7.67,
+      "euMedian": 4.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 24.83,
+      "trend": null,
+      "nordicMedian": 31.09,
+      "euMedian": 15.03,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2024,
+       2025
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Uudet rakenteet",
+    "question": "Syntyykö uusia yrityksiä ja tehtäviä?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 10.87,
+      "trend": null,
+      "nordicMedian": 13.97,
+      "euMedian": 10.67,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 17.5,
+      "trend": null,
+      "nordicMedian": 19.1,
+      "euMedian": 14.24,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2021,
+       2023
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Tulos",
+    "question": "Näkyykö uudistuminen tuottavuutena?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 8.62,
+      "trend": null,
+      "nordicMedian": 8.88,
+      "euMedian": 14.08,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 43.57,
+   "BE": 50.7,
+   "BG": 36.77,
+   "CY": 60.4,
+   "CZ": 33.93,
+   "DE": 37.93,
+   "DK": 49.73,
+   "EE": 43.37,
+   "EL": 44.73,
+   "ES": 51.6,
+   "FI": 39.67,
+   "FR": 51.8,
+   "HR": 38.07,
+   "HU": 31.63,
+   "IE": 63.63,
+   "IT": 30.47,
+   "LT": 57.93,
+   "LU": 61.67,
+   "LV": 45.33,
+   "MT": 45.27,
+   "NL": 55.33,
+   "NO": 55.93,
+   "PL": 44.57,
+   "PT": 42.53,
+   "RO": 23.47,
+   "SE": 53.63,
+   "SI": 43.7,
+   "SK": 38.7
+  },
+  "1b": {
+   "AT": 24.8,
+   "BE": 17.03,
+   "BG": 16.73,
+   "CY": 11.87,
+   "CZ": 16.33,
+   "DE": 24.3,
+   "DK": 26.27,
+   "EE": 18.03,
+   "EL": 22.13,
+   "ES": 23.8,
+   "FI": 29.4,
+   "FR": 28.47,
+   "HR": 21.8,
+   "HU": 14.47,
+   "IE": 39.93,
+   "IT": 19.93,
+   "LT": 17.77,
+   "LU": 5.77,
+   "LV": 15.27,
+   "MT": 10.7,
+   "NL": 16.2,
+   "NO": 19.83,
+   "PL": 19.53,
+   "PT": 23.6,
+   "RO": 18.87,
+   "SE": 21.33,
+   "SI": 23.0,
+   "SK": 13.37
+  },
+  "2a": {
+   "AT": 16.83,
+   "BE": 12.1,
+   "BG": 1.6,
+   "CY": 10.87,
+   "CZ": 10.03,
+   "DE": 8.5,
+   "DK": 29.87,
+   "EE": 22.53,
+   "EL": 3.77,
+   "ES": 15.67,
+   "FI": 26.8,
+   "FR": 14.43,
+   "HR": 5.97,
+   "HU": 9.77,
+   "IE": 12.93,
+   "IT": 10.53,
+   "LT": 9.67,
+   "LU": 17.23,
+   "LV": 10.47,
+   "MT": 16.0,
+   "NL": 26.43,
+   "NO": 21.83,
+   "PL": 8.83,
+   "PT": 14.27,
+   "RO": 7.0,
+   "SE": 37.5,
+   "SI": 21.77,
+   "SK": 12.03
+  },
+  "2b": {
+   "AT": 67.22,
+   "BE": 60.3,
+   "BG": 36.89,
+   "CY": 52.61,
+   "CZ": 69.78,
+   "DE": 55.88,
+   "DK": 75.53,
+   "EE": 62.56,
+   "EL": 51.68,
+   "ES": 66.34,
+   "FI": 81.48,
+   "FR": 62.7,
+   "HR": 61.17,
+   "HU": 58.11,
+   "IE": 77.86,
+   "IT": 50.01,
+   "LT": 53.35,
+   "LU": 61.27,
+   "LV": 46.89,
+   "MT": 64.79,
+   "NL": 83.16,
+   "NO": 80.44,
+   "PL": 47.36,
+   "PT": 57.56,
+   "RO": 29.79,
+   "SE": 68.22,
+   "SI": 46.6,
+   "SK": 52.44
+  },
+  "3a": {
+   "AT": 3.22,
+   "BE": 3.29,
+   "BG": 0.77,
+   "CY": 0.71,
+   "CZ": 1.88,
+   "DE": 3.06,
+   "DK": 2.9,
+   "EE": 1.78,
+   "EL": 1.47,
+   "ES": 1.43,
+   "FI": 3.03,
+   "FR": 2.2,
+   "HR": 1.34,
+   "HU": 1.47,
+   "IE": 1.39,
+   "IT": 1.38,
+   "LT": 1.07,
+   "LU": 1.05,
+   "LV": 0.8,
+   "MT": 0.59,
+   "NL": 2.23,
+   "NO": 1.7,
+   "PL": 1.47,
+   "PT": 1.68,
+   "RO": 0.48,
+   "SE": 3.53,
+   "SI": 2.12,
+   "SK": 0.97
+  },
+  "3b": {
+   "AT": 1.29,
+   "BE": 1.49,
+   "BG": 0.56,
+   "CY": 0.33,
+   "CZ": 0.95,
+   "DE": 1.16,
+   "DK": 1.67,
+   "EE": 0.89,
+   "EL": 1.11,
+   "ES": 0.7,
+   "FI": 1.66,
+   "FR": 1.15,
+   "HR": 0.57,
+   "HU": 0.94,
+   "IE": 1.08,
+   "IT": 0.68,
+   "LT": 0.76,
+   "LU": 1.03,
+   "LV": 0.48,
+   "MT": 0.41,
+   "NL": 1.17,
+   "NO": 1.42,
+   "PL": 0.81,
+   "PT": 1.17,
+   "RO": 0.24,
+   "SE": 1.93,
+   "SI": 1.14,
+   "SK": 0.68
+  },
+  "4a": {
+   "AT": 5.2,
+   "BE": 5.57,
+   "BG": 4.23,
+   "CY": 5.0,
+   "CZ": 4.43,
+   "DE": 5.0,
+   "DK": 5.8,
+   "EE": 6.83,
+   "EL": 2.47,
+   "ES": 4.47,
+   "FI": 7.67,
+   "FR": 4.6,
+   "HR": 4.37,
+   "HU": 4.3,
+   "IE": 6.27,
+   "IT": 4.0,
+   "LT": 4.87,
+   "LU": 7.9,
+   "LV": 4.57,
+   "MT": 5.0,
+   "NL": 7.03,
+   "NO": 5.3,
+   "PL": 4.17,
+   "PT": 4.77,
+   "RO": 2.73,
+   "SE": 8.63,
+   "SI": 4.2,
+   "SK": 4.37
+  },
+  "4b": {
+   "AT": 25.11,
+   "BE": 29.62,
+   "BG": 7.51,
+   "CY": 8.59,
+   "CZ": 14.43,
+   "DE": 22.86,
+   "DK": 34.8,
+   "EE": 18.64,
+   "EL": 9.37,
+   "ES": 15.79,
+   "FI": 31.09,
+   "FR": 14.04,
+   "HR": 13.47,
+   "HU": 8.89,
+   "IE": 17.27,
+   "IT": 12.3,
+   "LT": 15.03,
+   "LU": 28.67,
+   "LV": 10.52,
+   "MT": 19.41,
+   "NL": 28.13,
+   "NO": 24.83,
+   "PL": 7.13,
+   "PT": 10.09,
+   "RO": 4.14,
+   "SE": 30.06,
+   "SI": 21.25,
+   "SK": 14.39
+  },
+  "5a": {
+   "AT": 8.67,
+   "BE": 6.37,
+   "BG": 9.33,
+   "CY": 2.08,
+   "CZ": 8.87,
+   "DE": 8.74,
+   "DK": 13.97,
+   "EE": 10.67,
+   "EL": 14.39,
+   "ES": 9.94,
+   "FI": 12.87,
+   "FR": 7.08,
+   "HR": 11.13,
+   "HU": 11.33,
+   "IE": 15.03,
+   "IT": 7.93,
+   "LT": 11.22,
+   "LU": 11.89,
+   "LV": 10.68,
+   "MT": 13.65,
+   "NL": 11.44,
+   "NO": 10.87,
+   "PL": 9.57,
+   "PT": 11.29,
+   "RO": 9.76,
+   "SE": 17.26,
+   "SI": 9.47,
+   "SK": 9.19
+  },
+  "5b": {
+   "AT": 8.04,
+   "BE": 4.78,
+   "BG": 14.24,
+   "CY": 4.15,
+   "CZ": 11.08,
+   "DE": 13.01,
+   "DK": 18.48,
+   "EE": 15.96,
+   "EL": 22.9,
+   "ES": 14.11,
+   "FI": 19.1,
+   "FR": 5.09,
+   "HR": 12.12,
+   "HU": 16.76,
+   "IE": 23.94,
+   "IT": 9.99,
+   "LT": 16.24,
+   "LU": 12.96,
+   "LV": 13.64,
+   "MT": 22.19,
+   "NL": 14.34,
+   "NO": 17.5,
+   "PL": 14.36,
+   "PT": 16.99,
+   "RO": 15.79,
+   "SE": 22.89,
+   "SI": 9.06,
+   "SK": 11.46
+  },
+  "6a": {
+   "AT": 8.5,
+   "BE": 5.09,
+   "BG": 28.88,
+   "CY": 21.89,
+   "CZ": 14.08,
+   "DE": 6.79,
+   "DK": 11.21,
+   "EE": 18.21,
+   "EL": 0.39,
+   "ES": 3.72,
+   "FI": 4.0,
+   "FR": 1.0,
+   "HR": 29.56,
+   "HU": 19.98,
+   "IE": 58.17,
+   "IT": 1.09,
+   "LT": 21.39,
+   "LU": -3.72,
+   "LV": 20.83,
+   "MT": 15.08,
+   "NL": 1.6,
+   "NO": 8.62,
+   "PL": 32.19,
+   "PT": 3.07,
+   "RO": 40.3,
+   "SE": 8.88,
+   "SI": 17.56,
+   "SK": 26.3
+  }
+ }
+}

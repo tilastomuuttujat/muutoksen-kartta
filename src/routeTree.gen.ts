@@ -25,6 +25,7 @@ import { Route as SkanneriRouteImport } from './routes/skanneri'
 import { Route as SukupolvetRouteImport } from './routes/sukupolvet'
 import { Route as TahtikarttaRouteImport } from './routes/tahtikartta'
 import { Route as TutkaRouteImport } from './routes/tutka'
+import { Route as UudistuvuudenKuntotestiRouteImport } from './routes/uudistuvuuden-kuntotesti'
 import { Route as VelanKuntotestiRouteImport } from './routes/velan-kuntotesti'
 import { Route as VertailuRouteImport } from './routes/vertailu'
 
@@ -108,6 +109,11 @@ const TutkaRoute = TutkaRouteImport.update({
   path: '/tutka',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UudistuvuudenKuntotestiRoute = UudistuvuudenKuntotestiRouteImport.update({
+  id: '/uudistuvuuden-kuntotesti',
+  path: '/uudistuvuuden-kuntotesti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VelanKuntotestiRoute = VelanKuntotestiRouteImport.update({
   id: '/velan-kuntotesti',
   path: '/velan-kuntotesti',
@@ -136,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -177,6 +185,7 @@ export interface FileRoutesById {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistuvuuden-kuntotesti'
     | '/velan-kuntotesti'
     | '/vertailu'
   fileRoutesByTo: FileRoutesByTo
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistuvuuden-kuntotesti'
     | '/velan-kuntotesti'
     | '/vertailu'
   id:
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistuvuuden-kuntotesti'
     | '/velan-kuntotesti'
     | '/vertailu'
   fileRoutesById: FileRoutesById
@@ -260,6 +272,7 @@ export interface RootRouteChildren {
   SukupolvetRoute: typeof SukupolvetRoute
   TahtikarttaRoute: typeof TahtikarttaRoute
   TutkaRoute: typeof TutkaRoute
+  UudistuvuudenKuntotestiRoute: typeof UudistuvuudenKuntotestiRoute
   VelanKuntotestiRoute: typeof VelanKuntotestiRoute
   VertailuRoute: typeof VertailuRoute
 }
@@ -378,6 +391,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutkaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uudistuvuuden-kuntotesti': {
+      id: '/uudistuvuuden-kuntotesti'
+      path: '/uudistuvuuden-kuntotesti'
+      fullPath: '/uudistuvuuden-kuntotesti'
+      preLoaderRoute: typeof UudistuvuudenKuntotestiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/velan-kuntotesti': {
       id: '/velan-kuntotesti'
       path: '/velan-kuntotesti'
@@ -412,6 +432,7 @@ const rootRouteChildren: RootRouteChildren = {
   SukupolvetRoute: SukupolvetRoute,
   TahtikarttaRoute: TahtikarttaRoute,
   TutkaRoute: TutkaRoute,
+  UudistuvuudenKuntotestiRoute: UudistuvuudenKuntotestiRoute,
   VelanKuntotestiRoute: VelanKuntotestiRoute,
   VertailuRoute: VertailuRoute,
 }

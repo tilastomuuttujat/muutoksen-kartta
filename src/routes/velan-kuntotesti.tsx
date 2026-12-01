@@ -17,7 +17,7 @@ export const Route = createFileRoute("/velan-kuntotesti")({
       data={VK}
       title="Velan kuntotesti"
       docs="https://github.com/tilastomuuttujat/muutoksen-kartta/blob/main/docs/velan-kuntotesti.md"
-      sibling={{ to: "/kasvun-kuntotesti", label: "Kasvun kuntotesti" }}
+      self="/velan-kuntotesti"
       intro={<p>Velkasuhde on yksi luku. Kuntotesti kysyy velasta kuusi asiaa: paljonko sitä on, mistä se syntyi, mihin se käytettiin, kantaako talous sen,
         mitä velkaa ei näy ja kuka sen kantaa. Jokainen kohta saa tuloksen <em>kunnossa</em>, <em>huomio</em> tai <em>heikko</em> säännöillä, jotka kirjattiin
         ennen ensimmäistä laskentaa.</p>}
