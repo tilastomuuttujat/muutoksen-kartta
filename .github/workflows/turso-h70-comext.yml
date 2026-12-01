@@ -1,0 +1,163 @@
+name: Turso H70 Comext
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h70-comext.yml]
+permissions:
+  contents: read
+concurrency: turso-h70-comext-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          from urllib.parse import urlencode
+          from collections import defaultdict
+          def eurostat(dataset, filters):
+              url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset+"?"+urlencode(filters,doseq=True)
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  d=json.load(response)
+              cats=[{v:k for k,v in d["dimension"][dim]["category"]["index"].items()} for dim in d["id"]]
+              for i,v in d.get("value",{}).items():
+                  p=int(i)
+                  coords=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      p,index=divmod(p,size)
+                      coords.append(cat[index])
+                  yield dict(zip(d["id"],reversed(coords))),v,url,d.get("status",{}).get(i)
+          import math
+          specs={}
+          countries="AT BE BG CY CZ DE DK EE GR ES FI FR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split()
+          products={"940610":"Puiset tehdasvalmisteiset rakennukset","4418":"Rakennuspuusepäntuotteet",
+                    "4412":"Vaneri ja vastaavat levyt","4407":"Sahatavara","TOTAL":"Kokonaisvienti"}
+          def collect(product,reporters,years,world):
+              filters={"format":"JSON","lang":"en","freq":"A","flow":"2","indicators":"VALUE_IN_EUROS",
+                       "reporter":reporters,"product":product,"time":list(years)}
+              if world:
+                  filters["partner"]="WORLD"
+              url="https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409?"+urlencode(filters,doseq=True)
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(url,timeout=120) as response:
+                          data=json.load(response)
+                      break
+                  except (OSError,ValueError):
+                      if attempt==2:
+                          raise
+                      import time
+                      time.sleep(4)
+              indices=[{v:k for k,v in data["dimension"][dim]["category"]["index"].items()} for dim in data["id"]]
+              rows=[]
+              for index,value in data["value"].items():
+                  pos=int(index)
+                  coords=[]
+                  for size,index_map in reversed(list(zip(data["size"],indices))):
+                      pos,i=divmod(pos,size)
+                      coords.append(index_map[i])
+                  row=dict(zip(data["id"],reversed(coords)))
+                  partner=row["partner"]
+                  if not world and (len(partner)!=2 or not partner.isalpha() or partner=="EU"):
+                      continue
+                  group=row["reporter"] if world else row["reporter"]+":"+partner
+                  rows.append((group,int(row["time"]),value,url,data.get("status",{}).get(index)))
+              assert rows, product
+              target="world" if world else "destination"
+              title=products[product]+(" · vienti maailmaan" if world else " · Suomen vienti kohdemaittain")
+              specs[f"eurostat.comext.ds045409.exports.{product.lower()}.{target}"]=(title,"euroa",rows,"annual")
+          for product in products:
+              collect(product,countries,range(2012,2025),True)
+          for product in ("940610","4418","4412"):
+              collect(product,["FI"],range(2022,2025),False)
+          assert len(specs)==8
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          writes,expected=[],[]
+          for key,(title,unit,rows,frequency) in specs.items():
+              identities={(g,y) for g,y,*_ in rows}
+              if len(identities)!=len(rows):
+                  raise RuntimeError(f'Duplicate source dimensions: {key}')
+              url=rows[0][3]
+              note="Comext DS-045409. Vuosittainen vientiarvo käyvin hinnoin. Ryhmätunniste on viejämaa tai viejämaa:kohdemaa."
+              record=dict(zip(fields,template))
+              record.update(series_key=key,title=title,unit=unit,geography="Europe",frequency=frequency,
+                            _migration_key=f"20261129:{key}",source_url=url,source="Eurostat",source_name="Eurostat",
+                            description=note,notes=note,meta=json.dumps({"definition":note,"year_basis":"calendar"}))
+              writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                 *(record[f] for f in fields)))
+              existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
+              for group,year,value,url,flag in rows:
+                  if (group,year) in existing:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
+                      continue
+                  validation=note+(f" Eurostat: {flag}." if flag else "")
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,'observed',?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,url,validation,f"20261129:{key}:{group}:{year}",'{"import_batch":"h70-comext-20261201"}'))
+          
+          def check():
+              verified=0
+              for key in specs:
+                  actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
+                  for k,group,year,value,url in expected:
+                      if k!=key:
+                          continue
+                      v,u=actual[group,year]
+                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or u!=url:
+                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
+                      verified+=1
+              return verified
+          
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          message=f"Verified {check()} new observations across {len(specs)} source series."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
+              print(message,file=output)
+          PY
