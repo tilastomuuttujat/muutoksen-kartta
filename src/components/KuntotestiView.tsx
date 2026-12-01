@@ -46,6 +46,7 @@ export function KuntotestiView({ data, title, intro, docs, limits, self }: { dat
       <header className="mb-5">
         <div className="flex flex-wrap items-center gap-4 text-sm">
           <Link to="/" className="text-muted-foreground underline-offset-4 hover:underline">← Murrosmatriisi</Link>
+          <Link to="/kuntotestit" className="font-medium underline-offset-4 hover:underline">Kaikki kuntotestit →</Link>
           {KUNTOTESTIT.filter((k) => k.to !== self).map((k) => <Link key={k.to} to={k.to} className="font-medium underline-offset-4 hover:underline">{k.label} →</Link>)}
         </div>
         <h1 className="mt-2 font-display text-3xl">{title}</h1>

@@ -14,6 +14,7 @@ import { Route as ErkaantuminenRouteImport } from './routes/erkaantuminen'
 import { Route as HeijastuksetRouteImport } from './routes/heijastukset'
 import { Route as KasvunKuntotestiRouteImport } from './routes/kasvun-kuntotesti'
 import { Route as KotitalouksienKuntotestiRouteImport } from './routes/kotitalouksien-kuntotesti'
+import { Route as KuntotestitRouteImport } from './routes/kuntotestit'
 import { Route as LampokarttaRouteImport } from './routes/lampokartta'
 import { Route as MitajosRouteImport } from './routes/mitajos'
 import { Route as NayttoRouteImport } from './routes/naytto'
@@ -58,6 +59,11 @@ const KotitalouksienKuntotestiRoute =
     path: '/kotitalouksien-kuntotesti',
     getParentRoute: () => rootRouteImport,
   } as any)
+const KuntotestitRoute = KuntotestitRouteImport.update({
+  id: '/kuntotestit',
+  path: '/kuntotestit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LampokarttaRoute = LampokarttaRouteImport.update({
   id: '/lampokartta',
   path: '/lampokartta',
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
+  '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
+  '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
+  '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/heijastukset'
     | '/kasvun-kuntotesti'
     | '/kotitalouksien-kuntotesti'
+    | '/kuntotestit'
     | '/lampokartta'
     | '/mitajos'
     | '/naytto'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/heijastukset'
     | '/kasvun-kuntotesti'
     | '/kotitalouksien-kuntotesti'
+    | '/kuntotestit'
     | '/lampokartta'
     | '/mitajos'
     | '/naytto'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/heijastukset'
     | '/kasvun-kuntotesti'
     | '/kotitalouksien-kuntotesti'
+    | '/kuntotestit'
     | '/lampokartta'
     | '/mitajos'
     | '/naytto'
@@ -298,6 +310,7 @@ export interface RootRouteChildren {
   HeijastuksetRoute: typeof HeijastuksetRoute
   KasvunKuntotestiRoute: typeof KasvunKuntotestiRoute
   KotitalouksienKuntotestiRoute: typeof KotitalouksienKuntotestiRoute
+  KuntotestitRoute: typeof KuntotestitRoute
   LampokarttaRoute: typeof LampokarttaRoute
   MitajosRoute: typeof MitajosRoute
   NayttoRoute: typeof NayttoRoute
@@ -352,6 +365,13 @@ declare module '@tanstack/react-router' {
       path: '/kotitalouksien-kuntotesti'
       fullPath: '/kotitalouksien-kuntotesti'
       preLoaderRoute: typeof KotitalouksienKuntotestiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kuntotestit': {
+      id: '/kuntotestit'
+      path: '/kuntotestit'
+      fullPath: '/kuntotestit'
+      preLoaderRoute: typeof KuntotestitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lampokartta': {
@@ -482,6 +502,7 @@ const rootRouteChildren: RootRouteChildren = {
   HeijastuksetRoute: HeijastuksetRoute,
   KasvunKuntotestiRoute: KasvunKuntotestiRoute,
   KotitalouksienKuntotestiRoute: KotitalouksienKuntotestiRoute,
+  KuntotestitRoute: KuntotestitRoute,
   LampokarttaRoute: LampokarttaRoute,
   MitajosRoute: MitajosRoute,
   NayttoRoute: NayttoRoute,
