@@ -1,0 +1,1220 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/kotitalouksien-kuntotesti.md",
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "low",
+   "name": "Velka, % käytettävissä olevista tuloista",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "1b": {
+   "dim": 1,
+   "better": "low",
+   "name": "Maksetut korot, % käytettävissä olevista tuloista",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "high",
+   "name": "Bruttosäästämisaste, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "2b": {
+   "dim": 2,
+   "better": "high",
+   "name": "Nettorahoitusvarallisuus, % käytettävissä olevista tuloista",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "3a": {
+   "dim": 3,
+   "better": "low",
+   "name": "Asumiskustannusrasite (yli 40 % tuloista), % väestöstä",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "low",
+   "name": "Asumiskulujen osuus käytettävissä olevista tuloista, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4a": {
+   "dim": 4,
+   "better": "low",
+   "name": "Vaikeuksia tai suuria vaikeuksia selviytyä menoista, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "low",
+   "name": "Ei pysty selviytymään yllättävästä menosta, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5a": {
+   "dim": 5,
+   "better": "low",
+   "name": "Maksuvaikeudet (laina, vuokra, laskut, osamaksut), %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "low",
+   "name": "Vakava aineellinen ja sosiaalinen puute, % väestöstä",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "6a": {
+   "dim": 6,
+   "better": "high",
+   "name": "Käytettävissä olevien tulojen reaalikasvu asukasta kohden, % (2014 → 2024)",
+   "trend": null,
+   "unit": "%"
+  },
+  "6b": {
+   "dim": 6,
+   "better": "high",
+   "name": "Kulutuksen reaalikasvu asukasta kohden, % (2014 → 2024)",
+   "trend": null,
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Velka",
+   "question": "Kuinka velkaisia kotitaloudet ovat?"
+  },
+  "2": {
+   "name": "Puskurit",
+   "question": "Onko pahan päivän varaa?"
+  },
+  "3": {
+   "name": "Asuminen",
+   "question": "Kuinka raskasta asuminen on?"
+  },
+  "4": {
+   "name": "Selviytyminen",
+   "question": "Riittävätkö tulot arkeen?"
+  },
+  "5": {
+   "name": "Maksukyky",
+   "question": "Pysyvätkö maksut hallinnassa?"
+  },
+  "6": {
+   "name": "Kysyntä",
+   "question": "Kantavatko kotitaloudet kysyntää?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Velka",
+    "question": "Kuinka velkaisia kotitaloudet ovat?",
+    "score": 0,
+    "indicators": {
+     "1a": {
+      "score": 0,
+      "level": 113.18,
+      "trend": 8.61,
+      "nordicMedian": 162.81,
+      "euMedian": 72.44,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 0,
+      "level": 2.37,
+      "trend": 1.47,
+      "nordicMedian": 4.16,
+      "euMedian": 1.98,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Puskurit",
+    "question": "Onko pahan päivän varaa?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 11.16,
+      "trend": 2.41,
+      "nordicMedian": 15.38,
+      "euMedian": 11.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 127.92,
+      "trend": 15.9,
+      "nordicMedian": 493.38,
+      "euMedian": 187.23,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Asuminen",
+    "question": "Kuinka raskasta asuminen on?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 5.43,
+      "trend": 0.6,
+      "nordicMedian": 13.9,
+      "euMedian": 6.67,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 0,
+      "level": 19.7,
+      "trend": 1.67,
+      "nordicMedian": 25.1,
+      "euMedian": 17.77,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Selviytyminen",
+    "question": "Riittävätkö tulot arkeen?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 7.5,
+      "trend": 0.37,
+      "nordicMedian": 8.8,
+      "euMedian": 17.13,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 25.5,
+      "trend": -2.03,
+      "nordicMedian": 21.77,
+      "euMedian": 30.07,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Maksukyky",
+    "question": "Pysyvätkö maksut hallinnassa?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 9.47,
+      "trend": -1.43,
+      "nordicMedian": 7.13,
+      "euMedian": 7.4,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 2.8,
+      "trend": null,
+      "nordicMedian": 2.6,
+      "euMedian": 4.6,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Kysyntä",
+    "question": "Kantavatko kotitaloudet kysyntää?",
+    "score": 0,
+    "indicators": {
+     "6a": {
+      "score": 0,
+      "level": 10.33,
+      "trend": null,
+      "nordicMedian": 10.92,
+      "euMedian": 28.36,
+      "worsened": null,
+      "nEU": 26,
+      "years": [
+       2014,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 0,
+      "level": 2.91,
+      "trend": null,
+      "nordicMedian": 8.96,
+      "euMedian": 19.52,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Velka",
+    "question": "Kuinka velkaisia kotitaloudet ovat?",
+    "score": 0,
+    "indicators": {
+     "1a": {
+      "score": 0,
+      "level": 156.02,
+      "trend": 12.37,
+      "nordicMedian": 141.39,
+      "euMedian": 72.44,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 0,
+      "level": 4.79,
+      "trend": 1.88,
+      "nordicMedian": 2.94,
+      "euMedian": 1.98,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Puskurit",
+    "question": "Onko pahan päivän varaa?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 17.35,
+      "trend": 1.82,
+      "nordicMedian": 12.29,
+      "euMedian": 11.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 445.5,
+      "trend": 136.14,
+      "nordicMedian": 334.6,
+      "euMedian": 187.23,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Asuminen",
+    "question": "Kuinka raskasta asuminen on?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 0,
+      "level": 10.2,
+      "trend": 1.43,
+      "nordicMedian": 13.9,
+      "euMedian": 6.67,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 2,
+      "level": 23.57,
+      "trend": 0.37,
+      "nordicMedian": 25.1,
+      "euMedian": 17.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Selviytyminen",
+    "question": "Riittävätkö tulot arkeen?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 8.8,
+      "trend": 0.8,
+      "nordicMedian": 8.8,
+      "euMedian": 17.13,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 21.77,
+      "trend": 1.07,
+      "nordicMedian": 23.27,
+      "euMedian": 30.07,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Maksukyky",
+    "question": "Pysyvätkö maksut hallinnassa?",
+    "score": 2,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 6.73,
+      "trend": -0.23,
+      "nordicMedian": 7.6,
+      "euMedian": 7.4,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 2.6,
+      "trend": null,
+      "nordicMedian": 2.8,
+      "euMedian": 4.6,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Kysyntä",
+    "question": "Kantavatko kotitaloudet kysyntää?",
+    "score": 0,
+    "indicators": {
+     "6a": {
+      "score": 0,
+      "level": 6.1,
+      "trend": null,
+      "nordicMedian": 13.03,
+      "euMedian": 28.36,
+      "worsened": null,
+      "nEU": 26,
+      "years": [
+       2014,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 0,
+      "level": 7.37,
+      "trend": null,
+      "nordicMedian": 8.96,
+      "euMedian": 19.52,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Velka",
+    "question": "Kuinka velkaisia kotitaloudet ovat?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 169.6,
+      "trend": -77.14,
+      "nordicMedian": 134.6,
+      "euMedian": 72.44,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 2,
+      "level": 3.52,
+      "trend": -2.31,
+      "nordicMedian": 3.58,
+      "euMedian": 1.98,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Puskurit",
+    "question": "Onko pahan päivän varaa?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 13.41,
+      "trend": 9.6,
+      "nordicMedian": 14.26,
+      "euMedian": 11.33,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 541.27,
+      "trend": 169.87,
+      "nordicMedian": 286.71,
+      "euMedian": 187.23,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Asuminen",
+    "question": "Kuinka raskasta asuminen on?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 14.9,
+      "trend": -1.83,
+      "nordicMedian": 10.2,
+      "euMedian": 6.67,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 25.87,
+      "trend": -3.37,
+      "nordicMedian": 23.57,
+      "euMedian": 17.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Selviytyminen",
+    "question": "Riittävätkö tulot arkeen?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 12.1,
+      "trend": 0.7,
+      "nordicMedian": 8.8,
+      "euMedian": 17.13,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 21.47,
+      "trend": -6.13,
+      "nordicMedian": 23.27,
+      "euMedian": 30.07,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Maksukyky",
+    "question": "Pysyvätkö maksut hallinnassa?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 7.13,
+      "trend": -0.2,
+      "nordicMedian": 7.6,
+      "euMedian": 7.4,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 4.03,
+      "trend": null,
+      "nordicMedian": 2.6,
+      "euMedian": 4.6,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Kysyntä",
+    "question": "Kantavatko kotitaloudet kysyntää?",
+    "score": 2,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": 15.74,
+      "trend": null,
+      "nordicMedian": 8.22,
+      "euMedian": 28.36,
+      "worsened": null,
+      "nEU": 26,
+      "years": [
+       2014,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 2,
+      "level": 8.96,
+      "trend": null,
+      "nordicMedian": 7.37,
+      "euMedian": 19.52,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Velka",
+    "question": "Kuinka velkaisia kotitaloudet ovat?",
+    "score": null,
+    "indicators": {
+     "1a": null,
+     "1b": null
+    }
+   },
+   "2": {
+    "name": "Puskurit",
+    "question": "Onko pahan päivän varaa?",
+    "score": null,
+    "indicators": {
+     "2a": null,
+     "2b": null
+    }
+   },
+   "3": {
+    "name": "Asuminen",
+    "question": "Kuinka raskasta asuminen on?",
+    "score": 0,
+    "indicators": {
+     "3a": {
+      "score": 0,
+      "level": 13.9,
+      "trend": 4.73,
+      "nordicMedian": 10.2,
+      "euMedian": 6.67,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 0,
+      "level": 25.1,
+      "trend": 4.67,
+      "nordicMedian": 23.57,
+      "euMedian": 17.77,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Selviytyminen",
+    "question": "Riittävätkö tulot arkeen?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 8.8,
+      "trend": 2.9,
+      "nordicMedian": 8.8,
+      "euMedian": 17.13,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 23.27,
+      "trend": 10.77,
+      "nordicMedian": 21.77,
+      "euMedian": 30.07,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Maksukyky",
+    "question": "Pysyvätkö maksut hallinnassa?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 0,
+      "level": 7.6,
+      "trend": 1.37,
+      "nordicMedian": 7.13,
+      "euMedian": 7.4,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 2.43,
+      "trend": null,
+      "nordicMedian": 2.8,
+      "euMedian": 4.6,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Kysyntä",
+    "question": "Kantavatko kotitaloudet kysyntää?",
+    "score": 2,
+    "indicators": {
+     "6a": null,
+     "6b": {
+      "score": 2,
+      "level": 14.96,
+      "trend": null,
+      "nordicMedian": 7.37,
+      "euMedian": 19.52,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2014,
+       2024
+      ]
+     }
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 72.44,
+   "BE": 96.88,
+   "BG": 42.19,
+   "CY": 101.26,
+   "CZ": 52.52,
+   "DE": 76.72,
+   "DK": 169.6,
+   "EE": 65.82,
+   "EL": 61.61,
+   "ES": 75.12,
+   "FI": 113.18,
+   "FR": 95.84,
+   "HR": 48.28,
+   "HU": 28.49,
+   "IE": 80.98,
+   "IT": 57.96,
+   "LT": 36.49,
+   "LU": 172.93,
+   "LV": 31.32,
+   "MT": 91.64,
+   "NL": 186.92,
+   "PL": 39.85,
+   "PT": 80.96,
+   "RO": 22.11,
+   "SE": 156.02,
+   "SI": 40.42,
+   "SK": 69.58
+  },
+  "1b": {
+   "AT": 1.24,
+   "BE": 2.42,
+   "BG": 2.25,
+   "CY": 1.92,
+   "CZ": 1.61,
+   "DE": 1.22,
+   "DK": 3.52,
+   "EE": 1.27,
+   "EL": 1.31,
+   "ES": 1.9,
+   "FI": 2.37,
+   "FR": 2.53,
+   "HR": 0.69,
+   "HU": 1.98,
+   "IE": 1.98,
+   "IT": 1.04,
+   "LT": 1.03,
+   "LU": 3.73,
+   "LV": 3.27,
+   "MT": 2.28,
+   "NL": 4.77,
+   "PL": 2.19,
+   "PT": 0.8,
+   "RO": 1.42,
+   "SE": 4.79,
+   "SI": 0.97,
+   "SK": 2.04
+  },
+  "2a": {
+   "AT": 15.87,
+   "BE": 13.77,
+   "BG": -4.43,
+   "CY": 5.77,
+   "CZ": 19.48,
+   "DE": 19.01,
+   "DK": 13.41,
+   "EE": 5.5,
+   "EL": -3.24,
+   "ES": 11.04,
+   "FI": 11.16,
+   "FR": 17.1,
+   "HR": 8.7,
+   "HU": 18.87,
+   "IE": 17.8,
+   "IT": 11.33,
+   "LT": 6.51,
+   "LU": 13.53,
+   "LV": 0.14,
+   "MT": 16.9,
+   "NL": 15.45,
+   "PL": 4.96,
+   "PT": 9.71,
+   "RO": -3.65,
+   "SE": 17.35,
+   "SI": 14.4,
+   "SK": 7.15
+  },
+  "2b": {
+   "AT": 228.07,
+   "BE": 342.03,
+   "BG": 187.23,
+   "CY": 167.38,
+   "CZ": 184.85,
+   "DE": 240.07,
+   "DK": 541.27,
+   "EE": 180.11,
+   "EL": 146.43,
+   "ES": 235.52,
+   "FI": 127.92,
+   "FR": 260.5,
+   "HR": 167.91,
+   "HU": 183.27,
+   "IE": 223.67,
+   "IT": 337.63,
+   "LT": 125.15,
+   "LU": 226.63,
+   "LV": 143.14,
+   "MT": 288.44,
+   "NL": 378.88,
+   "PL": 112.52,
+   "PT": 195.65,
+   "RO": 96.05,
+   "SE": 445.5,
+   "SI": 164.34,
+   "SK": 69.25
+  },
+  "3a": {
+   "AT": 6.57,
+   "BE": 7.33,
+   "BG": 11.4,
+   "CY": 2.53,
+   "CZ": 8.4,
+   "DE": 12.3,
+   "DK": 14.9,
+   "EE": 7.03,
+   "EL": 28.03,
+   "ES": 8.4,
+   "FI": 5.43,
+   "FR": 6.67,
+   "HR": 3.83,
+   "HU": 8.13,
+   "IE": 4.3,
+   "IT": 5.8,
+   "LT": 4.97,
+   "LU": 9.5,
+   "LV": 6.43,
+   "MT": 4.93,
+   "NL": 8.73,
+   "NO": 13.9,
+   "PL": 5.57,
+   "PT": 5.6,
+   "RO": 7.43,
+   "SE": 10.2,
+   "SI": 3.87,
+   "SK": 4.93
+  },
+  "3b": {
+   "AT": 18.67,
+   "BE": 18.17,
+   "BG": 21.27,
+   "CY": 11.33,
+   "CZ": 21.3,
+   "DE": 24.73,
+   "DK": 25.87,
+   "EE": 17.33,
+   "EL": 34.97,
+   "ES": 17.23,
+   "FI": 19.7,
+   "FR": 18.17,
+   "HR": 14.17,
+   "HU": 18.83,
+   "IE": 16.23,
+   "IT": 14.53,
+   "LT": 14.3,
+   "LU": 19.23,
+   "LV": 16.73,
+   "MT": 11.13,
+   "NL": 22.0,
+   "NO": 25.1,
+   "PL": 17.3,
+   "PT": 15.03,
+   "RO": 17.7,
+   "SE": 23.57,
+   "SI": 14.03,
+   "SK": 17.77
+  },
+  "4a": {
+   "AT": 12.87,
+   "BE": 16.43,
+   "BG": 36.97,
+   "CY": 24.87,
+   "CZ": 13.3,
+   "DE": 8.5,
+   "DK": 12.1,
+   "EE": 10.33,
+   "EL": 67.37,
+   "ES": 22.2,
+   "FI": 7.5,
+   "FR": 21.87,
+   "HR": 22.8,
+   "HU": 21.47,
+   "IE": 17.13,
+   "IT": 19.9,
+   "LT": 12.47,
+   "LU": 6.8,
+   "LV": 23.73,
+   "MT": 18.43,
+   "NL": 7.17,
+   "NO": 8.8,
+   "PL": 13.97,
+   "PT": 22.9,
+   "RO": 25.83,
+   "SE": 8.8,
+   "SI": 14.1,
+   "SK": 28.9
+  },
+  "4b": {
+   "AT": 20.9,
+   "BE": 21.97,
+   "BG": 44.9,
+   "CY": 37.53,
+   "CZ": 18.8,
+   "DE": 33.7,
+   "DK": 21.47,
+   "EE": 32.1,
+   "EL": 43.93,
+   "ES": 36.2,
+   "FI": 25.5,
+   "FR": 30.07,
+   "HR": 40.37,
+   "HU": 31.2,
+   "IE": 33.0,
+   "IT": 30.53,
+   "LT": 40.37,
+   "LU": 21.8,
+   "LV": 44.73,
+   "MT": 16.53,
+   "NL": 15.8,
+   "NO": 23.27,
+   "PL": 25.2,
+   "PT": 29.7,
+   "RO": 44.77,
+   "SE": 21.77,
+   "SI": 23.5,
+   "SK": 28.17
+  },
+  "5a": {
+   "AT": 6.37,
+   "BE": 4.63,
+   "BG": 19.13,
+   "CY": 13.43,
+   "CZ": 3.0,
+   "DE": 7.13,
+   "DK": 7.13,
+   "EE": 6.23,
+   "EL": 45.2,
+   "ES": 13.67,
+   "FI": 9.47,
+   "FR": 10.27,
+   "HR": 12.6,
+   "HU": 10.13,
+   "IE": 11.9,
+   "IT": 5.5,
+   "LT": 6.03,
+   "LU": 8.13,
+   "LV": 7.43,
+   "MT": 5.9,
+   "NL": 3.13,
+   "NO": 7.6,
+   "PL": 5.1,
+   "PT": 5.67,
+   "RO": 16.03,
+   "SE": 6.73,
+   "SI": 7.4,
+   "SK": 8.5
+  },
+  "5b": {
+   "AT": 3.23,
+   "BE": 6.0,
+   "BG": 17.77,
+   "CY": 2.53,
+   "CZ": 2.47,
+   "DE": 6.43,
+   "DK": 4.03,
+   "EE": 2.97,
+   "EL": 13.8,
+   "ES": 8.33,
+   "FI": 2.8,
+   "FR": 6.73,
+   "HR": 2.93,
+   "HU": 9.57,
+   "IE": 5.27,
+   "IT": 4.6,
+   "LT": 6.07,
+   "LU": 2.27,
+   "LV": 6.43,
+   "MT": 4.43,
+   "NL": 2.77,
+   "NO": 2.43,
+   "PL": 2.7,
+   "PT": 4.83,
+   "RO": 20.43,
+   "SE": 2.6,
+   "SI": 1.73,
+   "SK": 6.97
+  },
+  "6a": {
+   "AT": 8.24,
+   "BE": 9.52,
+   "CY": 43.55,
+   "CZ": 25.99,
+   "DE": 15.95,
+   "DK": 15.74,
+   "EE": 32.04,
+   "EL": 28.39,
+   "ES": 19.0,
+   "FI": 10.33,
+   "FR": 11.48,
+   "HR": 51.36,
+   "HU": 57.47,
+   "IE": 36.49,
+   "IT": 8.4,
+   "LT": 37.45,
+   "LU": 9.51,
+   "LV": 31.98,
+   "MT": 47.85,
+   "NL": 14.4,
+   "PL": 43.09,
+   "PT": 28.34,
+   "RO": 82.12,
+   "SE": 6.1,
+   "SI": 32.7,
+   "SK": 32.36
+  },
+  "6b": {
+   "AT": 3.23,
+   "BE": 6.72,
+   "BG": 48.32,
+   "CY": 34.66,
+   "CZ": 12.84,
+   "DE": 10.19,
+   "DK": 8.96,
+   "EE": 28.37,
+   "EL": 27.88,
+   "ES": 10.57,
+   "FI": 2.91,
+   "FR": 6.95,
+   "HR": 53.27,
+   "HU": 53.25,
+   "IE": 19.52,
+   "IT": 8.6,
+   "LT": 31.18,
+   "LU": 7.44,
+   "LV": 32.07,
+   "MT": 27.12,
+   "NL": 9.31,
+   "NO": 14.96,
+   "PL": 39.08,
+   "PT": 19.37,
+   "RO": 81.69,
+   "SE": 7.37,
+   "SI": 29.32,
+   "SK": 31.73
+  }
+ }
+}

@@ -59,3 +59,57 @@ Säännöt ovat samat kuin muissa kuntotesteissä:
 - **EU-vertailu:** nopeasti kasvavat uudet jäsenmaat vaikuttavat EU-mediaaneihin, erityisesti
   kohdissa 6a ja 6b.
 - **Mittarit eivät ole syy-yhteyksiä.**
+
+## 1.12.2026: ensimmäinen laskenta
+
+Laskettu skriptillä scripts/kuntotesti/kotitalous.py; tulokset ovat tiedostossa
+src/data/kotitalouksien-kuntotesti.json.
+
+**Poikkeamat ja puuttuva tieto:**
+- **Norjalta puuttuvat 1a, 1b, 2a, 2b ja 6a** (sektoritilinpidon kotitaloussarjat). Norjan kohdat 1
+  ja 2 ovat siksi "ei tietoa", ja kohta 6 perustuu vain mittariin 6b.
+- **Mittarille 5b** (ilc_mdsd11) ei ole perusjakson 2012–2014 arvoja yhdellekään maalle, koska
+  sarja alkaa myöhemmin. Tulos määräytyi tason perusteella (EU:n heikoin neljännes).
+
+**Havainto säännöstä (ei muutosta):**
+- Suomen velka (1a) ja asumiskulujen osuus (3b) luokittuvat heikoiksi, vaikka Suomi on niissä
+  parempi kuin muiden Pohjoismaiden mediaani. Syy on se, että taso on EU-mediaania heikompi ja
+  suunta on heikentynyt. Sääntöä ei muuteta; tulkinnassa vertailu naapureihin kerrotaan erikseen.
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Velka | 2. Puskurit | 3. Asuminen | 4. Selviytyminen | 5. Maksukyky | 6. Kysyntä |
+|---|---|---|---|---|---|---|
+| Suomi | heikko | huomio | heikko | huomio | huomio | heikko |
+| Ruotsi | heikko | kunnossa | huomio | huomio | kunnossa | heikko |
+| Tanska | huomio | huomio | huomio | huomio | huomio | kunnossa |
+| Norja | ei tietoa | ei tietoa | heikko | huomio | huomio | kunnossa |
+
+**Suomen mittarit** (muiden Pohjoismaiden mediaani / EU-mediaani):
+- **1a:** velka 113,2 % käytettävissä olevista tuloista (+8,6); 162,8 / 72,4 → heikko.
+- **1b:** korkomenot 2,4 % tuloista (+1,5); 4,2 / 2,0 → heikko.
+- **2a:** bruttosäästämisaste 11,2 % (+2,4); 15,4 / 11,3.
+- **2b:** nettorahoitusvarallisuus 127,9 % tuloista (+15,9); 493,4 / 187,2.
+- **3a:** asumiskustannusrasite 5,4 % (+0,6); 13,9 / 6,7.
+- **3b:** asumiskulujen osuus tuloista 19,7 % (+1,7); 25,1 / 17,8 → heikko.
+- **4a:** vaikeuksia selviytyä menoista 7,5 % (+0,4); 8,8 / 17,1 → kunnossa.
+- **4b:** ei selviä yllättävästä menosta 25,5 % (−2,0); 21,8 / 30,1.
+- **5a:** maksuvaikeuksia 9,5 % (−1,4); 7,1 / 7,4.
+- **5b:** vakava aineellinen ja sosiaalinen puute 2,8 %; 2,6 / 4,6.
+- **6a:** käytettävissä olevien tulojen reaalikasvu asukasta kohden 2014–2024 +10,3 %; 10,9 / 28,4 → heikko.
+- **6b:** kulutuksen reaalikasvu asukasta kohden 2014–2024 +2,9 %; 9,0 / 19,5 → heikko.
+
+**Tulkinta:**
+- Suomen kotitaloudet ovat arjessa melko hyvässä kunnossa: menoista selviytyminen on Pohjoismaiden
+  parasta tasoa, ja asumiskustannusrasite on pieni.
+- Heikot kohdat ovat kysyntä ja velan suunta. Kulutus asukasta kohden kasvoi kymmenessä vuodessa
+  vain noin 3 %, kun muissa Pohjoismaissa kasvu oli noin 9 % ja EU:ssa noin 20 %.
+- Velka on naapureita pienempi, mutta se on kasvanut, ja korkomenot ovat nousseet.
+- Rahoitusvarallisuuden ero naapureihin johtuu osin eläkejärjestelmästä: Suomen työeläkevarat
+  kirjataan julkiselle sektorille.
+- Tulot (6a) kasvoivat lähes muiden Pohjoismaiden mediaanin tahtiin, mutta kulutus (6b) ei, ja
+  säästämisaste nousi. Tämä poikkeaa hypoteesin H29 havainnosta vuosilta 2007–2015, jolloin
+  kulutuksen hitaus seurasi tulojen hitautta. Mittarit eivät ole täysin vertailukelpoisia: 6a
+  sisältää julkiset palvelut (oikaistu tulo), 6b ei. Ero on ehdokas uudeksi Näyttöverkon
+  hypoteesiksi, ei syy.
+- Testi kuvaa tilaa, ei syitä.
