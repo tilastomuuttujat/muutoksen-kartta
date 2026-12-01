@@ -1,0 +1,1284 @@
+{
+ "generated": "2026-12-01",
+ "rules": "docs/siirtyman-kuntotesti.md",
+ "meta": {
+  "1a": {
+   "dim": 1,
+   "better": "high",
+   "name": "Työttömistä seuraavalla neljänneksellä töissä, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "1b": {
+   "dim": 1,
+   "better": "low",
+   "name": "Yli kaksi vuotta työttömänä olleiden osuus työttömistä, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "2a": {
+   "dim": 2,
+   "better": "low",
+   "name": "Beveridge-sijaintiluku ln(työttömyysaste) + ln(avointen paikkojen aste)",
+   "trend": "2012–14 → 2022–24",
+   "unit": ""
+  },
+  "2b": {
+   "dim": 2,
+   "better": "low",
+   "name": "Korkeasti koulutettujen pitkäaikaistyöttömien osuus työttömistä, %",
+   "trend": null,
+   "unit": "%"
+  },
+  "3a": {
+   "dim": 3,
+   "better": "high",
+   "name": "Työnvälityksen ja koulutuksen osuus työttömyysmenoista, %",
+   "trend": "2012–14 → viimeisimmät, %-yks.",
+   "unit": "%"
+  },
+  "3b": {
+   "dim": 3,
+   "better": "high",
+   "name": "Työnvälitys ja koulutus työtöntä kohden, PPS",
+   "trend": "2012–14 → viimeisimmät",
+   "unit": "PPS"
+  },
+  "4a": {
+   "dim": 4,
+   "better": "high",
+   "name": "Työttömien osallistuminen koulutukseen (4 viikkoa), 25–64, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "4b": {
+   "dim": 4,
+   "better": "high",
+   "name": "Perusasteen varassa olevien osallistuminen koulutukseen, 25–64, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5a": {
+   "dim": 5,
+   "better": "low",
+   "name": "Työttömyysloukku: osuus ansiosta veroihin ja menetettyihin etuuksiin, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "5b": {
+   "dim": 5,
+   "better": "low",
+   "name": "Matalapalkkaloukku, yksin asuva (33 → 67 % keskiansiosta), %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "6a": {
+   "dim": 6,
+   "better": "low",
+   "name": "Työttömistä seuraavalla neljänneksellä työvoiman ulkopuolella, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  },
+  "6b": {
+   "dim": 6,
+   "better": "low",
+   "name": "Nuoret ilman työtä tai koulutusta (NEET), 15–29, %",
+   "trend": "2012–14 → 2022–24, %-yks.",
+   "unit": "%"
+  }
+ },
+ "dims": {
+  "1": {
+   "name": "Nopeus",
+   "question": "Kuinka nopeasti työttömyydestä pääsee pois?"
+  },
+  "2": {
+   "name": "Kohtaanto",
+   "question": "Kohtaavatko työttömät ja avoimet paikat?"
+  },
+  "3": {
+   "name": "Palvelut",
+   "question": "Auttaako julkinen raha paluuta?"
+  },
+  "4": {
+   "name": "Osaamisen päivitys reunalla",
+   "question": "Päivitetäänkö niiden osaamista, joiden osaaminen vanhenee nopeimmin?"
+  },
+  "5": {
+   "name": "Kannustimet",
+   "question": "Kannattaako työn vastaanottaminen?"
+  },
+  "6": {
+   "name": "Ulkopuolelle jääminen",
+   "question": "Jääkö osa kokonaan pois?"
+  }
+ },
+ "countries": [
+  "FI",
+  "SE",
+  "DK",
+  "NO"
+ ],
+ "results": {
+  "FI": {
+   "1": {
+    "name": "Nopeus",
+    "question": "Kuinka nopeasti työttömyydestä pääsee pois?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 30.07,
+      "trend": 5.12,
+      "nordicMedian": 37.06,
+      "euMedian": 25.82,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 12.6,
+      "trend": null,
+      "nordicMedian": 5.77,
+      "euMedian": 15.33,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Kohtaanto",
+    "question": "Kohtaavatko työttömät ja avoimet paikat?",
+    "score": 1,
+    "indicators": {
+     "2a": {
+      "score": 1,
+      "level": 2.89,
+      "trend": 0.27,
+      "nordicMedian": 2.7,
+      "euMedian": 2.51,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 27.57,
+      "trend": null,
+      "nordicMedian": 20.67,
+      "euMedian": 28.1,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Palvelut",
+    "question": "Auttaako julkinen raha paluuta?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 11.68,
+      "trend": -2.87,
+      "nordicMedian": 44.02,
+      "euMedian": 10.27,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 1861.58,
+      "trend": -511.18,
+      "nordicMedian": 5211.2,
+      "euMedian": 684.41,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Osaamisen päivitys reunalla",
+    "question": "Päivitetäänkö niiden osaamista, joiden osaaminen vanhenee nopeimmin?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 26.3,
+      "trend": 8.03,
+      "nordicMedian": 34.0,
+      "euMedian": 14.63,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 18.87,
+      "trend": 7.03,
+      "nordicMedian": 19.7,
+      "euMedian": 4.43,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Kannustimet",
+    "question": "Kannattaako työn vastaanottaminen?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 2,
+      "level": 72.1,
+      "trend": -5.33,
+      "nordicMedian": 80.95,
+      "euMedian": 75.39,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 53.95,
+      "trend": -1.25,
+      "nordicMedian": 52.05,
+      "euMedian": 43.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Ulkopuolelle jääminen",
+    "question": "Jääkö osa kokonaan pois?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 21.77,
+      "trend": -5.32,
+      "nordicMedian": 20.28,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 1,
+      "level": 9.63,
+      "trend": -1.4,
+      "nordicMedian": 6.67,
+      "euMedian": 10.03,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "SE": {
+   "1": {
+    "name": "Nopeus",
+    "question": "Kuinka nopeasti työttömyydestä pääsee pois?",
+    "score": 1,
+    "indicators": {
+     "1a": {
+      "score": 1,
+      "level": 26.64,
+      "trend": 1.24,
+      "nordicMedian": 37.06,
+      "euMedian": 25.82,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 1,
+      "level": 9.13,
+      "trend": null,
+      "nordicMedian": 5.77,
+      "euMedian": 15.33,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Kohtaanto",
+    "question": "Kohtaavatko työttömät ja avoimet paikat?",
+    "score": 0,
+    "indicators": {
+     "2a": {
+      "score": 0,
+      "level": 3.09,
+      "trend": 0.51,
+      "nordicMedian": 2.7,
+      "euMedian": 2.51,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 1,
+      "level": 22.83,
+      "trend": null,
+      "nordicMedian": 20.67,
+      "euMedian": 28.1,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Palvelut",
+    "question": "Auttaako julkinen raha paluuta?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 58.88,
+      "trend": -4.78,
+      "nordicMedian": 38.99,
+      "euMedian": 10.27,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 3871.97,
+      "trend": -1028.09,
+      "nordicMedian": 5211.2,
+      "euMedian": 684.41,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Osaamisen päivitys reunalla",
+    "question": "Päivitetäänkö niiden osaamista, joiden osaaminen vanhenee nopeimmin?",
+    "score": 2,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 49.23,
+      "trend": 5.23,
+      "nordicMedian": 28.9,
+      "euMedian": 14.63,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 2,
+      "level": 25.83,
+      "trend": 6.47,
+      "nordicMedian": 18.87,
+      "euMedian": 4.43,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Kannustimet",
+    "question": "Kannattaako työn vastaanottaminen?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 0,
+      "level": 77.83,
+      "trend": 6.13,
+      "nordicMedian": 80.95,
+      "euMedian": 75.39,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 38.96,
+      "trend": -0.94,
+      "nordicMedian": 53.95,
+      "euMedian": 43.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Ulkopuolelle jääminen",
+    "question": "Jääkö osa kokonaan pois?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 20.28,
+      "trend": 1.88,
+      "nordicMedian": 21.77,
+      "euMedian": 21.25,
+      "worsened": true,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 2,
+      "level": 5.87,
+      "trend": -2.17,
+      "nordicMedian": 8.17,
+      "euMedian": 10.03,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "DK": {
+   "1": {
+    "name": "Nopeus",
+    "question": "Kuinka nopeasti työttömyydestä pääsee pois?",
+    "score": 2,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 43.2,
+      "trend": 11.22,
+      "nordicMedian": 30.07,
+      "euMedian": 25.82,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 2,
+      "level": 3.93,
+      "trend": null,
+      "nordicMedian": 9.13,
+      "euMedian": 15.33,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Kohtaanto",
+    "question": "Kohtaavatko työttömät ja avoimet paikat?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 2.7,
+      "trend": 0.44,
+      "nordicMedian": 2.89,
+      "euMedian": 2.51,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 14.4,
+      "trend": null,
+      "nordicMedian": 22.83,
+      "euMedian": 28.1,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Palvelut",
+    "question": "Auttaako julkinen raha paluuta?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 1,
+      "level": 38.99,
+      "trend": -5.73,
+      "nordicMedian": 44.02,
+      "euMedian": 10.27,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 5211.2,
+      "trend": -1605.51,
+      "nordicMedian": 3871.97,
+      "euMedian": 684.41,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Osaamisen päivitys reunalla",
+    "question": "Päivitetäänkö niiden osaamista, joiden osaaminen vanhenee nopeimmin?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 2,
+      "level": 34.0,
+      "trend": 1.37,
+      "nordicMedian": 28.9,
+      "euMedian": 14.63,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 19.7,
+      "trend": -3.07,
+      "nordicMedian": 18.87,
+      "euMedian": 4.43,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Kannustimet",
+    "question": "Kannattaako työn vastaanottaminen?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 1,
+      "level": 84.03,
+      "trend": -4.74,
+      "nordicMedian": 77.83,
+      "euMedian": 75.39,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 1,
+      "level": 62.97,
+      "trend": -14.3,
+      "nordicMedian": 52.05,
+      "euMedian": 43.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Ulkopuolelle jääminen",
+    "question": "Jääkö osa kokonaan pois?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 2,
+      "level": 20.18,
+      "trend": -1.74,
+      "nordicMedian": 21.77,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 1,
+      "level": 8.17,
+      "trend": -0.23,
+      "nordicMedian": 6.67,
+      "euMedian": 10.03,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   }
+  },
+  "NO": {
+   "1": {
+    "name": "Nopeus",
+    "question": "Kuinka nopeasti työttömyydestä pääsee pois?",
+    "score": 2,
+    "indicators": {
+     "1a": {
+      "score": 2,
+      "level": 37.06,
+      "trend": 7.72,
+      "nordicMedian": 30.07,
+      "euMedian": 25.82,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "1b": {
+      "score": 2,
+      "level": 5.77,
+      "trend": null,
+      "nordicMedian": 9.13,
+      "euMedian": 15.33,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "2": {
+    "name": "Kohtaanto",
+    "question": "Kohtaavatko työttömät ja avoimet paikat?",
+    "score": 2,
+    "indicators": {
+     "2a": {
+      "score": 2,
+      "level": 2.54,
+      "trend": 0.36,
+      "nordicMedian": 2.89,
+      "euMedian": 2.51,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "2b": {
+      "score": 2,
+      "level": 20.67,
+      "trend": null,
+      "nordicMedian": 22.83,
+      "euMedian": 28.1,
+      "worsened": null,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "3": {
+    "name": "Palvelut",
+    "question": "Auttaako julkinen raha paluuta?",
+    "score": 1,
+    "indicators": {
+     "3a": {
+      "score": 2,
+      "level": 44.02,
+      "trend": 5.3,
+      "nordicMedian": 38.99,
+      "euMedian": 10.27,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "3b": {
+      "score": 1,
+      "level": 5511.77,
+      "trend": -111.28,
+      "nordicMedian": 3871.97,
+      "euMedian": 684.41,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "4": {
+    "name": "Osaamisen päivitys reunalla",
+    "question": "Päivitetäänkö niiden osaamista, joiden osaaminen vanhenee nopeimmin?",
+    "score": 1,
+    "indicators": {
+     "4a": {
+      "score": 1,
+      "level": 28.9,
+      "trend": 5.5,
+      "nordicMedian": 34.0,
+      "euMedian": 14.63,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "4b": {
+      "score": 1,
+      "level": 14.67,
+      "trend": 2.13,
+      "nordicMedian": 19.7,
+      "euMedian": 4.43,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "5": {
+    "name": "Kannustimet",
+    "question": "Kannattaako työn vastaanottaminen?",
+    "score": 1,
+    "indicators": {
+     "5a": {
+      "score": 0,
+      "level": 80.95,
+      "trend": 4.32,
+      "nordicMedian": 77.83,
+      "euMedian": 75.39,
+      "worsened": true,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "5b": {
+      "score": 2,
+      "level": 52.05,
+      "trend": -1.32,
+      "nordicMedian": 53.95,
+      "euMedian": 43.77,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   },
+   "6": {
+    "name": "Ulkopuolelle jääminen",
+    "question": "Jääkö osa kokonaan pois?",
+    "score": 1,
+    "indicators": {
+     "6a": {
+      "score": 1,
+      "level": 27.75,
+      "trend": -9.14,
+      "nordicMedian": 20.28,
+      "euMedian": 21.25,
+      "worsened": false,
+      "nEU": 26,
+      "years": [
+       2022,
+       2024
+      ]
+     },
+     "6b": {
+      "score": 2,
+      "level": 6.67,
+      "trend": -0.17,
+      "nordicMedian": 8.17,
+      "euMedian": 10.03,
+      "worsened": false,
+      "nEU": 27,
+      "years": [
+       2022,
+       2024
+      ]
+     }
+    }
+   }
+  }
+ },
+ "euValues": {
+  "1a": {
+   "AT": 36.29,
+   "BE": 22.34,
+   "BG": 10.69,
+   "CY": 22.8,
+   "CZ": 24.02,
+   "DE": 30.13,
+   "DK": 43.2,
+   "EE": 29.73,
+   "EL": 11.15,
+   "ES": 25.82,
+   "FI": 30.07,
+   "FR": 27.38,
+   "HR": 20.77,
+   "HU": 20.54,
+   "IE": 32.31,
+   "IT": 16.51,
+   "LT": 25.44,
+   "LU": 29.59,
+   "LV": 28.71,
+   "NL": 40.11,
+   "NO": 37.06,
+   "PL": 17.23,
+   "PT": 25.82,
+   "RO": 9.67,
+   "SE": 26.64,
+   "SI": 27.22,
+   "SK": 7.91
+  },
+  "1b": {
+   "AT": 11.6,
+   "BE": 23.07,
+   "BG": 31.57,
+   "CY": 14.67,
+   "CZ": 14.43,
+   "DE": 17.87,
+   "DK": 3.93,
+   "EE": 9.43,
+   "EL": 36.67,
+   "ES": 22.03,
+   "FI": 12.6,
+   "FR": 11.27,
+   "HR": 18.0,
+   "HU": 16.47,
+   "IE": 15.33,
+   "IT": 36.43,
+   "LT": 17.87,
+   "LU": 13.8,
+   "LV": 15.1,
+   "MT": 7.7,
+   "NL": 9.63,
+   "NO": 5.77,
+   "PL": 10.07,
+   "PT": 24.53,
+   "RO": 16.5,
+   "SE": 9.13,
+   "SI": 16.3,
+   "SK": 46.67
+  },
+  "2a": {
+   "AT": 3.32,
+   "BE": 3.42,
+   "BG": 1.09,
+   "CY": 2.85,
+   "CZ": 2.48,
+   "DE": 2.59,
+   "DK": 2.7,
+   "EE": 2.29,
+   "EL": 3.07,
+   "ES": 2.14,
+   "FI": 2.89,
+   "FR": 3.07,
+   "HR": 2.14,
+   "HU": 2.22,
+   "IE": 1.61,
+   "IT": 2.79,
+   "LT": 2.57,
+   "LU": 2.51,
+   "LV": 2.78,
+   "MT": 2.39,
+   "NL": 2.87,
+   "NO": 2.54,
+   "PL": 1.04,
+   "PT": 2.48,
+   "RO": 1.48,
+   "SE": 3.09,
+   "SI": 2.48,
+   "SK": 1.64
+  },
+  "2b": {
+   "AT": 20.03,
+   "BE": 30.03,
+   "BG": 44.83,
+   "CY": 29.47,
+   "CZ": 14.83,
+   "DE": 23.23,
+   "DK": 14.4,
+   "EE": 26.43,
+   "EL": 55.47,
+   "ES": 31.53,
+   "FI": 27.57,
+   "FR": 21.1,
+   "HR": 28.1,
+   "HU": 26.03,
+   "IE": 20.57,
+   "IT": 39.6,
+   "LT": 29.9,
+   "LU": 32.13,
+   "LV": 22.97,
+   "MT": 35.2,
+   "NL": 16.3,
+   "NO": 20.67,
+   "PL": 20.17,
+   "PT": 31.1,
+   "RO": 36.57,
+   "SE": 22.83,
+   "SI": 29.0,
+   "SK": 45.63
+  },
+  "3a": {
+   "BE": 7.14,
+   "BG": 6.93,
+   "CY": 1.06,
+   "CZ": 8.94,
+   "DE": 10.27,
+   "DK": 38.99,
+   "EE": 30.73,
+   "ES": 12.6,
+   "FI": 11.68,
+   "FR": 11.68,
+   "HR": 22.37,
+   "HU": 0.44,
+   "IE": 3.53,
+   "IT": 0.91,
+   "LT": 10.27,
+   "LU": 4.51,
+   "LV": 8.58,
+   "MT": 23.28,
+   "PL": 53.17,
+   "PT": 12.67,
+   "RO": 6.65,
+   "SI": 18.28,
+   "SK": 0.0,
+   "AT": 37.58,
+   "EL": 12.6,
+   "NL": 3.04,
+   "NO": 44.02,
+   "SE": 58.88
+  },
+  "3b": {
+   "BE": 999.02,
+   "BG": 296.11,
+   "CY": 27.86,
+   "CZ": 430.84,
+   "DE": 2373.66,
+   "DK": 5211.2,
+   "EE": 1584.54,
+   "ES": 837.76,
+   "FI": 1861.58,
+   "FR": 1871.05,
+   "HR": 490.46,
+   "HU": 12.03,
+   "IE": 497.49,
+   "IT": 79.07,
+   "LT": 540.37,
+   "LU": 684.41,
+   "LV": 305.9,
+   "MT": 720.12,
+   "PL": 1696.71,
+   "PT": 694.76,
+   "RO": 31.79,
+   "SI": 1111.61,
+   "SK": 0.06,
+   "AT": 7279.73,
+   "EL": 436.56,
+   "NL": 384.26,
+   "NO": 5511.77,
+   "SE": 3871.97
+  },
+  "4a": {
+   "AT": 20.63,
+   "BE": 14.63,
+   "BG": 2.4,
+   "CY": 10.07,
+   "CZ": 5.33,
+   "DE": 11.93,
+   "DK": 34.0,
+   "EE": 23.03,
+   "EL": 4.9,
+   "ES": 18.27,
+   "FI": 26.3,
+   "FR": 15.1,
+   "HR": 5.83,
+   "HU": 2.87,
+   "IE": 19.33,
+   "IT": 6.83,
+   "LT": 6.77,
+   "LU": 29.57,
+   "LV": 8.5,
+   "MT": 15.73,
+   "NL": 29.93,
+   "NO": 28.9,
+   "PL": 7.0,
+   "PT": 18.17,
+   "RO": 2.37,
+   "SE": 49.23,
+   "SI": 19.63,
+   "SK": 2.2
+  },
+  "4b": {
+   "AT": 6.2,
+   "BE": 4.93,
+   "BG": 0.67,
+   "CY": 1.5,
+   "CZ": 2.87,
+   "DE": 3.47,
+   "DK": 19.7,
+   "EE": 10.47,
+   "EL": 0.37,
+   "ES": 6.1,
+   "FI": 18.87,
+   "FR": 5.63,
+   "HR": 0.6,
+   "HU": 3.87,
+   "IE": 4.43,
+   "IT": 2.87,
+   "LT": 3.0,
+   "LU": 6.83,
+   "LV": 3.05,
+   "MT": 5.83,
+   "NL": 14.33,
+   "NO": 14.67,
+   "PL": 2.3,
+   "PT": 5.83,
+   "RO": 1.57,
+   "SE": 25.83,
+   "SI": 6.43,
+   "SK": 2.9
+  },
+  "5a": {
+   "AT": 69.27,
+   "BE": 85.58,
+   "BG": 82.4,
+   "CY": 66.42,
+   "CZ": 83.21,
+   "DE": 73.95,
+   "DK": 84.03,
+   "EE": 70.55,
+   "EL": 52.74,
+   "ES": 80.08,
+   "FI": 72.1,
+   "FR": 73.84,
+   "HR": 86.3,
+   "HU": 76.16,
+   "IE": 58.46,
+   "IT": 75.39,
+   "LT": 97.67,
+   "LU": 91.53,
+   "LV": 83.93,
+   "MT": 72.56,
+   "NL": 79.21,
+   "NO": 80.95,
+   "PL": 63.15,
+   "PT": 80.02,
+   "RO": 55.23,
+   "SE": 77.83,
+   "SI": 73.66,
+   "SK": 72.07
+  },
+  "5b": {
+   "AT": 48.45,
+   "BE": 59.5,
+   "BG": 22.4,
+   "CY": 11.18,
+   "CZ": 47.58,
+   "DE": 49.53,
+   "DK": 62.97,
+   "EE": 23.23,
+   "EL": 33.83,
+   "ES": 32.11,
+   "FI": 53.95,
+   "FR": 52.07,
+   "HR": 34.77,
+   "HU": 33.5,
+   "IE": 40.48,
+   "IT": 39.2,
+   "LT": 68.11,
+   "LU": 58.1,
+   "LV": 42.93,
+   "MT": 61.28,
+   "NL": 55.37,
+   "NO": 52.05,
+   "PL": 58.42,
+   "PT": 33.37,
+   "RO": 43.77,
+   "SE": 38.96,
+   "SI": 50.77,
+   "SK": 30.95
+  },
+  "6a": {
+   "AT": 20.8,
+   "BE": 26.57,
+   "BG": 10.07,
+   "CY": 6.58,
+   "CZ": 17.59,
+   "DE": 24.13,
+   "DK": 20.18,
+   "EE": 24.62,
+   "EL": 21.7,
+   "ES": 20.81,
+   "FI": 21.77,
+   "FR": 23.2,
+   "HR": 20.26,
+   "HU": 18.72,
+   "IE": 27.32,
+   "IT": 40.29,
+   "LT": 20.43,
+   "LU": 23.06,
+   "LV": 25.58,
+   "NL": 24.56,
+   "NO": 27.75,
+   "PL": 28.3,
+   "PT": 20.42,
+   "RO": 19.05,
+   "SE": 20.28,
+   "SI": 30.06,
+   "SK": 3.14
+  },
+  "6b": {
+   "AT": 9.23,
+   "BE": 9.57,
+   "BG": 13.77,
+   "CY": 13.6,
+   "CZ": 10.03,
+   "DE": 8.77,
+   "DK": 8.17,
+   "EE": 10.4,
+   "EL": 15.2,
+   "ES": 12.33,
+   "FI": 9.63,
+   "FR": 12.33,
+   "HR": 11.83,
+   "HU": 10.83,
+   "IE": 8.23,
+   "IT": 16.77,
+   "LT": 12.97,
+   "LU": 8.6,
+   "LV": 10.67,
+   "MT": 7.47,
+   "NL": 4.6,
+   "NO": 6.67,
+   "PL": 9.73,
+   "PT": 8.7,
+   "RO": 19.5,
+   "SE": 5.87,
+   "SI": 7.93,
+   "SK": 11.4
+  }
+ }
+}

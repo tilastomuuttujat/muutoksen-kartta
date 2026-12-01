@@ -21,6 +21,7 @@ import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
 import { Route as SelittamatonRouteImport } from './routes/selittamaton'
 import { Route as SelityksetRouteImport } from './routes/selitykset'
 import { Route as SeulaRouteImport } from './routes/seula'
+import { Route as SiirtymanKuntotestiRouteImport } from './routes/siirtyman-kuntotesti'
 import { Route as SkanneriRouteImport } from './routes/skanneri'
 import { Route as SukupolvetRouteImport } from './routes/sukupolvet'
 import { Route as TahtikarttaRouteImport } from './routes/tahtikartta'
@@ -89,6 +90,11 @@ const SeulaRoute = SeulaRouteImport.update({
   path: '/seula',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiirtymanKuntotestiRoute = SiirtymanKuntotestiRouteImport.update({
+  id: '/siirtyman-kuntotesti',
+  path: '/siirtyman-kuntotesti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkanneriRoute = SkanneriRouteImport.update({
   id: '/skanneri',
   path: '/skanneri',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
+  '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
+  '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
+  '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
+    | '/siirtyman-kuntotesti'
     | '/skanneri'
     | '/sukupolvet'
     | '/tahtikartta'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
+    | '/siirtyman-kuntotesti'
     | '/skanneri'
     | '/sukupolvet'
     | '/tahtikartta'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
+    | '/siirtyman-kuntotesti'
     | '/skanneri'
     | '/sukupolvet'
     | '/tahtikartta'
@@ -268,6 +280,7 @@ export interface RootRouteChildren {
   SelittamatonRoute: typeof SelittamatonRoute
   SelityksetRoute: typeof SelityksetRoute
   SeulaRoute: typeof SeulaRoute
+  SiirtymanKuntotestiRoute: typeof SiirtymanKuntotestiRoute
   SkanneriRoute: typeof SkanneriRoute
   SukupolvetRoute: typeof SukupolvetRoute
   TahtikarttaRoute: typeof TahtikarttaRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeulaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/siirtyman-kuntotesti': {
+      id: '/siirtyman-kuntotesti'
+      path: '/siirtyman-kuntotesti'
+      fullPath: '/siirtyman-kuntotesti'
+      preLoaderRoute: typeof SiirtymanKuntotestiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skanneri': {
       id: '/skanneri'
       path: '/skanneri'
@@ -428,6 +448,7 @@ const rootRouteChildren: RootRouteChildren = {
   SelittamatonRoute: SelittamatonRoute,
   SelityksetRoute: SelityksetRoute,
   SeulaRoute: SeulaRoute,
+  SiirtymanKuntotestiRoute: SiirtymanKuntotestiRoute,
   SkanneriRoute: SkanneriRoute,
   SukupolvetRoute: SukupolvetRoute,
   TahtikarttaRoute: TahtikarttaRoute,

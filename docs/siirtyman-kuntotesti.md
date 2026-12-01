@@ -65,3 +65,44 @@ Säännöt ovat samat kuin muissa kuntotesteissä:
   sen.
 - **EU-vertailu:** nopeasti kasvavat uudet jäsenmaat vaikuttavat EU-mediaaneihin.
 - **Mittarit eivät ole syy-yhteyksiä.**
+
+## 1.12.2026: ensimmäinen laskenta
+
+Laskettu skriptillä scripts/kuntotesti/siirtyma.py; tulokset ovat tiedostossa
+src/data/siirtyman-kuntotesti.json.
+
+**Poikkeama:** mittarille 1b (yli kaksi vuotta kestänyt työttömyys, une_ltu_a VLTU) ei saatu
+perusjakson 2012–2014 arvoja, joten suuntaa ei voitu laskea. Tulos määräytyi tason perusteella.
+
+**Tulokset** (kohdat 1–6):
+
+| | 1. Nopeus | 2. Kohtaanto | 3. Palvelut | 4. Päivitys reunalla | 5. Kannustimet | 6. Ulkopuolelle jääminen |
+|---|---|---|---|---|---|---|
+| Suomi | huomio | huomio | huomio | huomio | huomio | huomio |
+| Ruotsi | huomio | heikko | huomio | kunnossa | huomio | huomio |
+| Tanska | kunnossa | kunnossa | huomio | huomio | huomio | huomio |
+| Norja | kunnossa | kunnossa | huomio | huomio | huomio | huomio |
+
+**Suomen mittarit** (muiden Pohjoismaiden mediaani / EU-mediaani):
+- **1a:** työttömistä töihin neljänneksessä 30,1 % (+5,1); 37,1 / 25,8.
+- **1b:** yli kaksi vuotta työttömänä olleita 12,6 % työttömistä; 5,8 / 15,3.
+- **2a:** Beveridge-sijaintiluku 2,89 (+0,27); 2,70 / 2,51.
+- **2b:** korkeasti koulutettujen pitkäaikaistyöttömiä 27,6 %; 20,7 / 28,1.
+- **3a:** palvelujen osuus työttömyysmenoista 11,7 % (−2,9, heikkeni); 44,0 / 10,3.
+- **3b:** palvelut työtöntä kohden 1 862 PPS (−511, heikkeni); 5 211 / 684.
+- **4a:** työttömien koulutukseen osallistuminen 26,3 % (+8,0); 34,0 / 14,6.
+- **4b:** perusasteen varassa olevien koulutus 18,9 % (+7,0); 19,7 / 4,4.
+- **5a:** työttömyysloukku 72,1 % (−5,3); 81,0 / 75,4 → kunnossa.
+- **5b:** matalapalkkaloukku 54,0 % (−1,3); 52,1 / 43,8.
+- **6a:** työttömistä työvoiman ulkopuolelle 21,8 % (−5,3); 20,3 / 21,3.
+- **6b:** NEET 15–29 9,6 % (−1,4); 6,7 / 10,0.
+
+**Tulkinta:**
+- Suomi on jokaisessa kohdassa muiden Pohjoismaiden ja EU:n välissä. Missään kohdassa se ei ole
+  heikko, mutta ei myöskään kunnossa.
+- Selvimmät erot Pohjoismaihin ovat:
+  - yli kaksi vuotta kestänyt työttömyys (kaksinkertainen)
+  - palvelujen osuus työttömyysmenoista (noin neljäsosa muiden mediaanista, ja laskussa).
+- Kannustimissa Suomi on Pohjoismaiden parhaasta päästä: työttömyysloukku on pienempi kuin
+  naapureissa. Kannustimet eivät siis selitä hitaampaa siirtymää.
+- Tanska ja Norja ovat kunnossa nopeudessa ja kohtaannossa.
