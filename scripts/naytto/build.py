@@ -4775,6 +4775,244 @@ def h70():
     return h70, h70b, h70c
 
 
+def h71_74():
+    """H71–H74b: rakenteet kuntotestien erojen takana (docs/naytto-rekisteri.md, 1.12.2026)."""
+    today = str(date.today())
+    EUR = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+    EXT = EUR + ["NO", "IS", "CH"]
+    NORD = ["FI", "SE", "DK", "NO"]
+
+    def named(dataset, params):
+        ids, d = eurostat_multi(dataset, params)
+        keys = [i for i in ids if i not in ("time", "freq")]
+        return [(dict(zip(keys, k)), v) for k, v in d.items()]
+
+    def mean_y(d, ys):
+        v = [d[y] for y in ys if y in d]
+        return float(np.mean(v)) if len(v) >= max(1, len(list(ys)) - 1) else None
+
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    def spear(x, y):
+        return float(np.corrcoef(rk(x), rk(y))[0, 1])
+    def partial(xv, yv, zv):
+        X, Y, Z = rk(xv), rk(yv), rk(zv)
+        A = np.column_stack([np.ones(len(Z)), Z])
+        rx = X - A @ np.linalg.lstsq(A, X, rcond=None)[0]; ry = Y - A @ np.linalg.lstsq(A, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+
+    # ——— H71 ———
+    ACT = ["KND_PSJOB", "KND_VT", "CASH_P_VT_ALL", "CASH_LUMP_VT_ALL"]; PAS = ["CASH_P_UNE_FULL", "CASH_P_UNE_PART"]
+    q = "&".join(f"spdep={x}" for x in ACT + PAS)
+    E = {}
+    for k, v in named("spr_exp_fun", f"{q}&spscheme=TOTAL&spdepm=TOTAL&unit=MIO_PPS&sinceTimePeriod=2009&untilTimePeriod=2019"):
+        E.setdefault(k["geo"], {})[k["spdep"]] = v
+    def share(g, y):
+        if g not in E:
+            return None
+        a = [E[g][i][y] for i in ACT if i in E[g] and y in E[g][i]]; p = [E[g][i][y] for i in PAS if i in E[g] and y in E[g][i]]
+        if not a or not p or (sum(a) + sum(p)) <= 0:
+            return None
+        return 100 * sum(a) / (sum(a) + sum(p))
+    UEq = lfs_flows("UNE_EMP")
+    UE = {g: {y: float(np.mean(vs)) for y in range(2009, 2021) if len(vs := [v for qq, v in d.items() if qq.startswith(str(y))]) >= 3} for g, d in UEq.items()}
+    UR = {k["geo"]: v for k, v in named("une_rt_a", "age=Y15-74&sex=T&unit=PC_ACT&sinceTimePeriod=2009&untilTimePeriod=2019")}
+    P0, P1 = range(2010, 2013), range(2017, 2020)
+    rows = []
+    for g in EXT:
+        s0 = [share(g, y) for y in P0]; s1 = [share(g, y) for y in P1]
+        s0 = [x for x in s0 if x is not None]; s1 = [x for x in s1 if x is not None]
+        if len(s0) < 2 or len(s1) < 2 or g not in UE or g not in UR:
+            continue
+        u0, u1, r0, r1_ = mean_y(UE[g], P0), mean_y(UE[g], P1), mean_y(UR[g], P0), mean_y(UR[g], P1)
+        if None in (u0, u1, r0, r1_):
+            continue
+        rows.append({"geo": g, "share0": round(float(np.mean(s0)), 1), "share1": round(float(np.mean(s1)), 1), "dShare": float(np.mean(s1) - np.mean(s0)),
+                     "ue0": round(u0, 1), "ue1": round(u1, 1), "dUe": u1 - u0, "dUr": r1_ - r0})
+    xs, ys, zs = [r["dShare"] for r in rows], [r["dUe"] for r in rows], [r["dUr"] for r in rows]
+    rho = partial(xs, ys, zs); rho_raw = spear(xs, ys)
+    rng = np.random.default_rng(71)
+    pval = float(np.mean([partial(xs, list(rng.permutation(ys)), zs) >= rho for _ in range(5000)]))
+    t1 = "tukee" if rho >= 0.3 and pval < 0.05 else "kumoaa" if rho <= 0 else "ei-ratkea"
+    # T2: paneeli, Δosuus(t) vs ΔUE(t+1), maa- ja vuosikeskiarvot poistettu
+    pan = []
+    for g in EXT:
+        for y in range(2010, 2019):
+            a0, a1 = share(g, y - 1), share(g, y)
+            if a0 is None or a1 is None or g not in UE or not all(t in UE[g] for t in (y, y + 1)):
+                continue
+            pan.append((g, y, a1 - a0, UE[g][y + 1] - UE[g][y]))
+    def demean(vals):
+        v = np.array([p[2] for p in vals]), np.array([p[3] for p in vals])
+        out = []
+        for arr in v:
+            a = arr.copy()
+            for _ in range(20):
+                for key in (0, 1):
+                    grp = {}
+                    for i, p in enumerate(vals):
+                        grp.setdefault(p[key], []).append(i)
+                    for idx in grp.values():
+                        a[idx] -= a[idx].mean()
+            out.append(a)
+        return out
+    dx, dy = demean(pan); r_pan = float(np.corrcoef(dx, dy)[0, 1])
+    years = {}
+    for i, p in enumerate(pan):
+        years.setdefault(p[1], []).append(i)
+    perm = []
+    for _ in range(5000):
+        yy = dy.copy()
+        for idx in years.values():
+            yy[idx] = dy[rng.permutation(idx)]
+        perm.append(float(np.corrcoef(dx, yy)[0, 1]))
+    p_pan = float(np.mean([x >= r_pan for x in perm]))
+    t2 = "tukee" if r_pan >= 0.15 and p_pan < 0.05 else "kumoaa" if r_pan <= 0 else "ei-ratkea"
+    nr = {r["geo"]: r for r in rows if r["geo"] in NORD}
+    h71 = {"tests": [
+        {"id": "muutos", "design": "annos", "result": t1, "date": today,
+         "summary": f"{len(rows)} Euroopan maata, 2010–2012 → 2017–2019: aktiivisten palvelujen osuuden muutos ja työttömistä töihin siirtyneiden osuuden muutos, osittainen Spearman (työttömyysasteen muutos vakioitu) ρ = {rho:+.2f} (permutaatio-p = {pval:.2f}); ilman vakiointia ρ = {rho_raw:+.2f}. " +
+                    "; ".join(f"{g}: osuus {nr[g]['share0']:.1f} → {nr[g]['share1']:.1f} %, töihin {nr[g]['ue0']:.1f} → {nr[g]['ue1']:.1f} %" for g in NORD if g in nr) + ".",
+         "detail": {"rho": round(rho, 2), "p": round(pval, 3), "rhoRaw": round(rho_raw, 2), "n": len(rows),
+                    "rows": [{"geo": r["geo"], "share0": r["share0"], "share1": r["share1"], "dShare": round(r["dShare"], 1), "ue0": r["ue0"], "ue1": r["ue1"], "dUe": round(r["dUe"], 1), "dUr": round(r["dUr"], 1)} for r in rows]}},
+        {"id": "paneeli", "design": "ajoitus", "result": t2, "date": today,
+         "summary": f"Paneeli 2010–2019, {len(pan)} maa-vuotta, {len({p[0] for p in pan})} maata: aktiivisten osuuden vuosimuutos ja seuraavan vuoden muutos töihin siirtymisessä (maa- ja vuosikeskiarvot poistettu) r = {r_pan:+.2f} (permutaatio-p = {p_pan:.2f}).",
+         "detail": {"r": round(r_pan, 2), "p": round(p_pan, 3), "n": len(pan)}},
+    ], "predictions": []}
+
+    # ——— H72 ———
+    def ameco_n(var, ctry=("FIN", "DNK", "SWE")):
+        return ameco(var, ctry, range(1995, 2025))
+    CAPB, GAP = ameco_n("1.0.319.0.UBLGBP"), ameco_n("1.0.0.0.AVGDGP")
+    m = lambda g, ys: float(np.mean([CAPB[g][y] for y in ys if y in CAPB[g]]))
+    pre, post = range(2010, 2014), range(2015, 2020)
+    dDK, dFI = m("DK", post) - m("DK", pre), m("FI", post) - m("FI", pre)
+    did = dDK - dFI
+    t72a = "tukee" if did >= 1.0 else "kumoaa" if did <= 0 else "ei-ratkea"
+    pretrend = (m("DK", range(2010, 2014)) - m("DK", range(2006, 2010))) - (m("FI", range(2010, 2014)) - m("FI", range(2006, 2010)))
+    good = {g: [y for y in range(2001, 2025) if GAP[g].get(y, -1) > 0 and y in CAPB[g]] for g in ("FI", "SE", "DK")}
+    def goodgap(g, since):
+        ys = [y for y in good[g] if y >= since and y in good["FI"]]
+        if not ys:
+            return None, []
+        return float(np.mean([CAPB[g][y] - CAPB["FI"][y] for y in ys])), ys
+    gSE, ysSE = goodgap("SE", 2001); gDK, ysDK = goodgap("DK", 2014)
+    lvl = lambda g, ys: round(float(np.mean([CAPB[g][y] for y in ys])), 2) if ys else None
+    t72b = ("tukee" if gSE is not None and gDK is not None and gSE >= 1 and gDK >= 1 else
+            "kumoaa" if (gSE is None or gSE <= 0) and (gDK is None or gDK <= 0) else "ei-ratkea")
+    h72 = {"tests": [
+        {"id": "tanska2014", "design": "luonnollinen", "result": t72a, "date": today,
+         "summary": f"Suhdannekorjattu perusjäämä (% potentiaalisesta BKT:sta), 2010–2013 → 2015–2019: Tanska {m('DK', pre):+.1f} → {m('DK', post):+.1f}, Suomi {m('FI', pre):+.1f} → {m('FI', post):+.1f}; Tanskan muutos miinus Suomen {did:+.1f} %-yks. Ennakkotrendi (2006–2009 → 2010–2013, Tanska miinus Suomi) {pretrend:+.1f} %-yks.",
+         "detail": {"did": round(did, 2), "pretrend": round(pretrend, 2), "series": {g: {y: round(v, 2) for y, v in CAPB[g].items() if y >= 2000} for g in ("FI", "SE", "DK")}}},
+        {"id": "hyvat", "design": "tasmallisyys", "result": t72b, "date": today,
+         "summary": f"Hyvät vuodet (tuotantokuilu > 0 sekä vertailumaassa että Suomessa): Ruotsi 2001– ({len(ysSE)} {'vuosi' if len(ysSE) == 1 else 'vuotta'}) keskimäärin {gSE:+.1f} %-yks. Suomea parempi (Ruotsi {lvl('SE', ysSE):+.1f}, Suomi {lvl('FI', ysSE):+.1f}); Tanska 2014– ({len(ysDK)} {'vuosi' if len(ysDK) == 1 else 'vuotta'}) {gDK:+.1f} %-yks. (Tanska {lvl('DK', ysDK):+.1f}, Suomi {lvl('FI', ysDK):+.1f}).",
+         "detail": {"SE": {"gap": round(gSE, 2), "years": ysSE}, "DK": {"gap": round(gDK, 2), "years": ysDK}, "goodFI": good["FI"]}},
+    ], "predictions": []}
+
+    # ——— H73 ———
+    Z = range(2022, 2025)
+    NFW = {k["geo"]: v for k, v in named("nasa_10_ki", "na_item=NFW_S14_S15&sinceTimePeriod=2022")}
+    SS = {}
+    for k, v in named("nasa_10_f_bs", "sector=S1314&na_item=BF90&co_nco=NCO&unit=MIO_EUR&sinceTimePeriod=2022"):
+        SS.setdefault(k["geo"], {}).setdefault(k["finpos"], v)
+    B6 = {k["geo"]: v for k, v in named("nasa_10_nf_tr", "sector=S14_S15&na_item=B6G&direct=PAID&unit=CP_MEUR&sinceTimePeriod=2022")}
+    if not B6:
+        B6 = {k["geo"]: v for k, v in named("nasa_10_nf_tr", "sector=S14_S15&na_item=B6G&direct=RECV&unit=CP_MEUR&sinceTimePeriod=2022")}
+    adj = {}
+    for g in EUR + ["NO"]:
+        if g not in NFW or g not in B6:
+            continue
+        ss = SS.get(g, {})
+        bf = ss.get("ASS") or ss.get("LIAB") or next(iter(ss.values()), None)
+        n0 = mean_y(NFW[g], Z)
+        if n0 is None:
+            continue
+        a = None
+        if bf is not None:
+            ys = [y for y in Z if y in bf and y in B6[g]]
+            if ys:
+                a = n0 + float(np.mean([100 * bf[y] / B6[g][y] for y in ys]))
+        adj[g] = (n0, a)
+    peers0 = [adj[g][0] for g in ("SE", "DK", "NO") if g in adj]; peers1 = [adj[g][1] for g in ("SE", "DK", "NO") if g in adj and adj[g][1] is not None]
+    gap0 = float(np.median(peers0)) - adj["FI"][0]; gap1 = float(np.median(peers1)) - adj["FI"][1]
+    narrowed = 1 - gap1 / gap0 if gap0 else 0.0
+    t73a = "tukee" if narrowed >= 0.5 else "kumoaa" if narrowed < 0.25 else "ei-ratkea"
+    eu0 = sorted([(adj[g][0], g) for g in EUR if g in adj], reverse=True); eu1 = sorted([(adj[g][1], g) for g in EUR if g in adj and adj[g][1] is not None], reverse=True)
+    rank0 = [g for _, g in eu0].index("FI") + 1; rank1 = [g for _, g in eu1].index("FI") + 1
+    t73b = "tukee" if rank1 <= len(eu1) / 2 else "kumoaa" if rank1 >= rank0 else "ei-ratkea"
+    h73 = {"tests": [
+        {"id": "pohjoismaat", "design": "tasmallisyys", "result": t73a, "date": today,
+         "summary": f"Kotitalouksien nettorahoitusvarallisuus, % tuloista, 2022–2024: Suomi {adj['FI'][0]:.0f} → oikaistuna {adj['FI'][1]:.0f}; muiden Pohjoismaiden mediaani {np.median(peers0):.0f} → {np.median(peers1):.0f}. Ero kapeni {100 * narrowed:.0f} %. " +
+                    ", ".join(f"{g} {adj[g][0]:.0f} → {adj[g][1]:.0f}" for g in ("SE", "DK", "NO") if g in adj and adj[g][1] is not None) + ".",
+         "detail": {g: [round(adj[g][0], 1), None if adj[g][1] is None else round(adj[g][1], 1)] for g in adj}},
+        {"id": "eu", "design": "toisto", "result": t73b, "date": today,
+         "summary": f"Suomen sija EU-maiden joukossa: ennen oikaisua {rank0}./{len(eu0)}, oikaistuna {rank1}./{len(eu1)}.",
+         "detail": {"rank0": rank0, "n0": len(eu0), "rank1": rank1, "n1": len(eu1)}},
+    ], "predictions": []}
+
+    # ——— H74 ———
+    A0, A1 = range(2012, 2015), range(2022, 2025)
+    KI = {}
+    for k, v in named("nasa_10_ki", "na_item=SRG_S14_S15&na_item=IRG_S14_S15&sinceTimePeriod=1999"):
+        KI.setdefault(k["na_item"], {})[k["geo"]] = v
+    ch = {}
+    for g in EUR:
+        s, i = KI["SRG_S14_S15"].get(g), KI["IRG_S14_S15"].get(g)
+        if not s or not i:
+            continue
+        vals = [mean_y(s, A0), mean_y(s, A1), mean_y(i, A0), mean_y(i, A1)]
+        if None in vals:
+            continue
+        ch[g] = (vals[1] - vals[0], vals[3] - vals[2], vals)
+    dS, dI, fv = ch["FI"][0], ch["FI"][1], ch["FI"][2]
+    t74a = "tukee" if dS > 0 and -dI >= 0.5 * dS else "kumoaa" if dI > 0 else "ei-ratkea"
+    gs = sorted(ch); xs4, ys4 = [ch[g][0] for g in gs], [ch[g][1] for g in gs]
+    r74 = spear(xs4, ys4); p74 = float(np.mean([spear(xs4, list(rng.permutation(ys4))) <= r74 for _ in range(5000)]))
+    t74b = "tukee" if r74 <= -0.3 and p74 < 0.05 else "kumoaa" if r74 >= 0 else "ei-ratkea"
+    h74 = {"tests": [
+        {"id": "suomi", "design": "tasmallisyys", "result": t74a, "date": today,
+         "summary": f"Suomi 2012–2014 → 2022–2024: bruttosäästämisaste {fv[0]:.1f} → {fv[1]:.1f} % ({dS:+.1f}), bruttoinvestointiaste {fv[2]:.1f} → {fv[3]:.1f} % ({dI:+.1f}).",
+         "detail": {"saving": [round(fv[0], 2), round(fv[1], 2)], "invest": [round(fv[2], 2), round(fv[3], 2)]}},
+        {"id": "eu", "design": "toisto", "result": t74b, "date": today,
+         "summary": f"{len(gs)} EU-maata: säästämisasteen ja investointiasteen muutos 2012–2014 → 2022–2024, Spearman ρ = {r74:+.2f} (permutaatio-p = {p74:.2f}).",
+         "detail": {"rho": round(r74, 2), "p": round(p74, 3), "rows": {g: [round(ch[g][0], 1), round(ch[g][1], 1)] for g in gs}}},
+    ], "predictions": []}
+
+    # ——— H74b ———
+    BS = {}
+    url = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsco_m?indic=BS-UE-NY&s_adj=SA&unit=BAL&geo=FI&geo=SE&geo=DK&sinceTimePeriod=1999-01&format=JSON&lang=en"
+    d = json.load(urllib.request.urlopen(url, timeout=120))
+    ids, size = d["id"], d["size"]; cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    mon = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        mon.setdefault(k["geo"], {}).setdefault(int(k["time"][:4]), []).append(float(v))
+    for g, yy in mon.items():
+        BS[g] = {y: float(np.mean(v)) for y, v in yy.items() if len(v) >= 10}
+    def tb(g, seed):
+        s = KI["SRG_S14_S15"][g]; u = BS[g]
+        yrs = [y for y in range(2000, 2025) if y not in (2020, 2021, 2022) and all(t in s and t in u for t in (y, y - 1)) and (y - 1) not in (2020, 2021)]
+        a = [u[y] - u[y - 1] for y in yrs]; b = [s[y] - s[y - 1] for y in yrs]
+        r = spear(a, b); rg = np.random.default_rng(seed)
+        p = float(np.mean([spear(a, list(rg.permutation(b))) >= r for _ in range(5000)]))
+        return r, p, len(yrs)
+    rFI, pFI, nFI = tb("FI", 741); rSE, pSE, nSE = tb("SE", 742); rDK, pDK, nDK = tb("DK", 743)
+    t74c = "tukee" if rFI >= 0.3 and pFI < 0.05 else "kumoaa" if rFI <= 0 else "ei-ratkea"
+    t74d = "tukee" if rSE > 0 and rDK > 0 and min(pSE, pDK) < 0.05 else "kumoaa" if rSE <= 0 and rDK <= 0 else "ei-ratkea"
+    h74b = {"tests": [
+        {"id": "suomi", "design": "ajoitus", "result": t74c, "date": today,
+         "summary": f"Suomi, {nFI} vuosimuutosta 2000–2024 (muutokset, joissa vuosi 2020 tai 2021 on mukana, jätetty pois): kuluttajien työttömyysodotukset ja kotitalouksien säästämisaste samana vuonna, Spearman ρ = {rFI:+.2f} (permutaatio-p = {pFI:.2f}).",
+         "detail": {"rho": round(rFI, 2), "p": round(pFI, 3), "n": nFI}},
+        {"id": "naapurit", "design": "toisto", "result": t74d, "date": today,
+         "summary": f"Ruotsi ρ = {rSE:+.2f} (p = {pSE:.2f}, n = {nSE}), Tanska ρ = {rDK:+.2f} (p = {pDK:.2f}, n = {nDK}).",
+         "detail": {"SE": [round(rSE, 2), round(pSE, 3)], "DK": [round(rDK, 2), round(pDK, 3)]}},
+    ], "predictions": []}
+    return h71, h72, h73, h74, h74b
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -4839,6 +5077,7 @@ def main():
     out["hypotheses"]["h68"], out["hypotheses"]["h68b"] = h68()
     out["hypotheses"]["h69"] = h69()
     out["hypotheses"]["h70"], out["hypotheses"]["h70b"], out["hypotheses"]["h70c"] = h70()
+    out["hypotheses"]["h71"], out["hypotheses"]["h72"], out["hypotheses"]["h73"], out["hypotheses"]["h74"], out["hypotheses"]["h74b"] = h71_74()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

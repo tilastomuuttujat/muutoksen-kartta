@@ -4965,3 +4965,52 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
 - **Ei testata nyt:** vaihtuvakorkoisten asuntolainojen osuus (korkojen nousun nopea vaikutus
   lyhennyksiin). Lainojen korkosidonnaisuudesta ei ole tässä ympäristössä saatavilla
   maavertailukelpoista aineistoa.
+
+## H71–H74b: tulokset
+
+- **Laskettu:** 1.12.2026 (scripts/naytto/build.py, `h71_74()`).
+- **Tulkinnat ja poikkeamat:**
+  - **H71:** mukana 26 maata (T1) ja 28 maata (T2). Islanti on mukana, vaikka sen aktiiviset
+    menot ovat ESSPROS:ssa lähes nolla (vrt. H53). Kroatian osuus nousi 8 prosentista 37
+    prosenttiin, mikä voi olla luokitusmuutos. Kumpaakaan ei poistettu.
+  - **H72 T2:** "hyvät vuodet" tulkittiin vuosiksi, joina tuotantokuilu on positiivinen sekä
+    vertailumaassa että Suomessa. Herkkyystarkistus (vertailumaan omat hyvät vuodet): Ruotsi −0,1
+    %-yks. (13 vuotta), Tanska +4,4 %-yks. (2017 ja 2021). Tulos ei muutu.
+  - **H73:** Norjalta puuttuu kotitalouksien nettorahoitusvarallisuus ja Maltalta
+    sosiaaliturvarahastojen tase. Muiden Pohjoismaiden mediaani on siksi Ruotsin ja Tanskan
+    keskiarvo.
+- **H71 T1 annos: ei ratkea.** Osittainen ρ = +0,26 (p = 0,10); ilman vakiointia ρ = +0,18.
+  Aktiivisten palvelujen osuus ja työhön siirtyminen 2010–2012 → 2017–2019:
+  - Suomi 17,6 → 9,2 %, töihin 26,9 → 29,5 %
+  - Ruotsi 60,1 → 62,5 %, 26,1 → 27,0 %
+  - Tanska 47,1 → 43,7 %, 32,6 → 36,6 %
+  - Norja 40,1 → 40,5 %, 30,7 → 26,9 %.
+- **H71 T2 ajoitus: kumoaa.** r = −0,06 (p = 0,81), 237 maa-vuotta.
+- **H71 tila:** oletus.
+- **H72 T1 luonnollinen koe: tukee.** Suhdannekorjattu perusjäämä 2010–2013 → 2015–2019: Tanska
+  +1,5 → +2,6, Suomi +0,3 → −0,1; ero +1,4 %-yks. Ennakkotrendi 2006–2009 → 2010–2013 (Tanska
+  miinus Suomi) +1,1 %-yks.
+- **H72 T2 täsmällisyys: ei ratkea.** Yhteiset hyvät vuodet: Ruotsi −0,1 %-yks. Suomea parempi
+  (8 vuotta; Ruotsi +2,1, Suomi +2,2), Tanska +2,5 %-yks. (vain 2017).
+- **H72 tila:** ehdokas.
+- **H73 T1 täsmällisyys: ei ratkea.** Nettorahoitusvarallisuus, % kotitalouksien tuloista: Suomi
+  128 → oikaistuna 289; Ruotsi 445 → 510; Tanska 541 → 541. Ero muiden Pohjoismaiden mediaaniin
+  kapeni 35 %.
+- **H73 T2 toisto: tukee.** Suomen sija EU:ssa 22./26 → 7./25.
+- **H73 tila:** ehdokas.
+- **H74 T1 täsmällisyys: tukee.** Suomi: säästämisaste 8,8 → 11,2 % (+2,4), investointiaste
+  11,6 → 10,0 % (−1,7).
+- **H74 T2 toisto: kumoaa.** 26 EU-maata, ρ = +0,26 (p = 0,90).
+- **H74 tila:** ristiriitainen.
+- **H74b T1 ajoitus: ei ratkea.** Suomi ρ = +0,13 (p = 0,26), 22 vuosimuutosta.
+- **H74b T2 toisto: ei ratkea.** Ruotsi ρ = +0,03 (p = 0,44), Tanska ρ = +0,18 (p = 0,21).
+- **H74b tila:** oletus.
+- **Tulkinta:**
+  - Aktiivisten palvelujen osuus ei tässä aineistossa selitä työhön siirtymisen eroja. Ero
+    naapureihin on todellinen, mutta sen vaikutusta ei voitu osoittaa.
+  - Ruotsin kehikko ei näy hyvinä vuosina: Suomen perusjäämä oli yhtä hyvä. Ero syntyy huonojen
+    vuosien jälkeen (vrt. H58). Tanskan tulos sopii budjettilakiin, mutta ennakkotrendi heikentää
+    sitä.
+  - Eläkekirjaus selittää Suomen aseman EU:ssa mutta vain kolmanneksen erosta naapureihin.
+  - Suomen säästämisen nousu kulki yhdessä asuntoinvestointien laskun kanssa, mutta kuvio ei
+    toistu muissa maissa. Työttömyyspelko ei näy säästämisessä.

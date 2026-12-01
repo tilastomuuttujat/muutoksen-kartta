@@ -960,6 +960,28 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H71–H74b numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const g = (k: keyof typeof NAYTTO.hypotheses) => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;
+    expect(g("h71").map((t) => t.result)).toEqual(["ei-ratkea", "kumoaa"]);
+    expect(g("h71")[0]!.detail).toMatchObject({ rho: 0.26, rhoRaw: 0.18, n: 26 });
+    expect((g("h71")[0]!.detail["rows"] as { geo: string }[]).find((r) => r.geo === "FI")).toMatchObject({ share0: 17.6, share1: 9.2, ue0: 26.9, ue1: 29.5 });
+    expect(g("h71")[1]!.detail).toMatchObject({ r: -0.06 });
+    expect(g("h72").map((t) => t.result)).toEqual(["tukee", "ei-ratkea"]);
+    expect(g("h72")[0]!.detail).toMatchObject({ pretrend: 1.07, did: 1.38 });
+    expect(g("h73").map((t) => t.result)).toEqual(["ei-ratkea", "tukee"]);
+    expect(g("h73")[0]!.detail).toMatchObject({ FI: [127.9, 289.1], SE: [445.5, 509.8], DK: [541.3, 541.4] });
+    expect(g("h73")[1]!.detail).toMatchObject({ rank0: 22, rank1: 7 });
+    expect(g("h74").map((t) => t.result)).toEqual(["tukee", "kumoaa"]);
+    expect(g("h74")[1]!.detail).toMatchObject({ rho: 0.26 });
+    expect(g("h74b").map((t) => t.result)).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(g("h74b")[0]!.detail).toMatchObject({ rho: 0.13 });
+    expect(statusOfHypothesis(hypothesis("h71")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h72")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h73")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h74")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h74b")!)).toBe("oletus");
+  });
   it("H70–H70c numbers quoted in the register", () => {
     const [a, b] = NAYTTO.hypotheses.h70.tests as unknown as { result: string; detail: Record<string, unknown> }[];
     const [c] = NAYTTO.hypotheses.h70b.tests as unknown as { result: string; detail: Record<string, unknown> }[];
