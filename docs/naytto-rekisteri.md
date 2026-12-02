@@ -5650,3 +5650,23 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Päätösten kohteena olivat työttömät ja pienituloiset. Koko maan syntyvyys laimentaa
     vaikutusta.
   - Muut samanaikaiset tapahtumat (esimerkiksi koronapandemia 2020–2021) voivat vaikuttaa.
+
+## H89: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h89()`). Ei poikkeamia kirjauksesta.
+- **T1 täsmällisyys: tukee.** Kokonaishedelmällisyyden ero naapureihin, muutos kahdessa
+  vuodessa: heikennykset 2016 −0,049 ja 2017 −0,057 (keskiarvo −0,053); parannukset 2020 +0,035
+  ja 2022 −0,024 (keskiarvo +0,006); S = +0,058.
+- **T2 luonnollinen koe: ei ratkea.** Vähintään yhtä suuri S 6 %:ssa kaikista vuosivalinnoista
+  2001–2022.
+- **T3 toisto: tukee.** Esikoisten hedelmällisyys: S = +0,059 (heikennykset −0,041, parannukset
+  +0,018).
+- **Tila:** ehdokas.
+- **Huomio (ei muuta tulosta):** suurimmat kahden vuoden heikentymiset alkoivat vuosina 2014
+  (−0,092) ja 2015 (−0,077), ennen ensimmäistä heikennystä. Vuoden 2020 parannuksen vasteeseen
+  sisältyy koronavuoden 2021 syntyvyyspiikki.
+- **Tulkinta:**
+  - Ajoitus sopii osittain: syntyvyys heikkeni naapureihin nähden heikennysten jälkeen, mutta
+    sitä ei voi erottaa sattumasta eikä jo alkaneesta kehityksestä.
+  - Selitykset-sivulla selityksen arvio muutettiin "ei testattu" → "selittää osan" tämän tuloksen
+    perusteella.

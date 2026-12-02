@@ -5767,6 +5767,56 @@ def h88():
 
 
 
+def h89():
+    """H89: turvan heikennykset ja syntyvyys (docs/naytto-rekisteri.md, 2.12.2026)."""
+    from itertools import combinations
+    today = str(date.today())
+    ids, fd = eurostat_multi("demo_find", "indic_de=TOTFERRT&indic_de=LBIRTHR1PC&geo=FI&geo=SE&geo=DK&geo=NO&sinceTimePeriod=1999")
+    keys = [i for i in ids if i not in ("time", "freq")]; F = {}
+    for k, v in fd.items():
+        d = dict(zip(keys, k)); F[(d["geo"], d["indic_de"])] = v
+    NB = ("SE", "DK", "NO")
+    def gap(series):
+        ys = sorted(set.intersection(*[set(series[g]) for g in ("FI",) + NB]))
+        return {y: math.log(series["FI"][y]) - float(np.mean([math.log(series[g][y]) for g in NB])) for y in ys}
+    tfr = {g: F[(g, "TOTFERRT")] for g in ("FI",) + NB}
+    first = {g: {y: F[(g, "TOTFERRT")][y] * F[(g, "LBIRTHR1PC")][y] / 100 for y in F[(g, "TOTFERRT")] if y in F.get((g, "LBIRTHR1PC"), {})} for g in ("FI",) + NB}
+    DOWN, UP = (2016, 2017), (2020, 2022)
+    def stat(G):
+        resp = {y: G[y + 2] - G[y] for y in G if y + 2 in G}
+        dn = float(np.mean([resp[y] for y in DOWN])); up = float(np.mean([resp[y] for y in UP]))
+        return resp, dn, up, up - dn
+    out = {}
+    for name, ser in (("tfr", tfr), ("first", first)):
+        G = gap(ser); resp, dn, up, S = stat(G)
+        pool = [y for y in range(2001, 2023) if y in resp]
+        cnt = tot = 0
+        for u in combinations(pool, 2):
+            rest = [y for y in pool if y not in u]
+            mu = (resp[u[0]] + resp[u[1]]) / 2
+            for dd in combinations(rest, 2):
+                tot += 1
+                if mu - (resp[dd[0]] + resp[dd[1]]) / 2 >= S - 1e-12:
+                    cnt += 1
+        out[name] = {"S": S, "down": dn, "up": up, "p": cnt / tot, "resp": {y: round(v, 4) for y, v in sorted(resp.items())},
+                     "gap": {y: round(v, 4) for y, v in sorted(G.items())}, "last": max(G)}
+    v1 = lambda o: "tukee" if o["S"] >= 0.03 and o["down"] < 0 and o["up"] > 0 else "kumoaa" if o["S"] <= 0 else "ei-ratkea"
+    t2 = "tukee" if out["tfr"]["p"] < 0.05 else "kumoaa" if out["tfr"]["p"] >= 0.5 else "ei-ratkea"
+    f = lambda x: f"{x:+.3f}"
+    def summ(o, lab):
+        return (f"{lab}: Suomen ero naapureihin (ln) muuttui kahdessa vuodessa heikennysten jälkeen keskimäärin {f(o['down'])} (2016: {f(o['resp'][2016])}, 2017: {f(o['resp'][2017])}) "
+                f"ja parannusten jälkeen {f(o['up'])} (2020: {f(o['resp'][2020])}, 2022: {f(o['resp'][2022])}); S = {f(o['S'])}.")
+    det = lambda o: {"S": round(o["S"], 4), "down": round(o["down"], 4), "up": round(o["up"], 4), "p": round(o["p"], 3), "resp": o["resp"], "gap": o["gap"]}
+    return {"tests": [
+        {"id": "tfr", "design": "tasmallisyys", "result": v1(out["tfr"]), "date": today, "summary": summ(out["tfr"], "Kokonaishedelmällisyys"), "detail": det(out["tfr"])},
+        {"id": "plasebo", "design": "luonnollinen", "result": t2, "date": today,
+         "summary": f"S verrattuna kaikkiin tapoihin valita kaksi parannus- ja kaksi heikennysvuotta vuosista 2001–2022: vähintään yhtä suuri S {100 * out['tfr']['p']:.0f} %:ssa valinnoista.",
+         "detail": {"p": round(out["tfr"]["p"], 3)}},
+        {"id": "esikoiset", "design": "toisto", "result": v1(out["first"]), "date": today, "summary": summ(out["first"], "Esikoisten hedelmällisyys"), "detail": det(out["first"])},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5842,6 +5892,7 @@ def main():
     out["hypotheses"]["h86"] = h86()
     out["hypotheses"]["h87"], out["hypotheses"]["h87b"] = h87()
     out["hypotheses"]["h88"] = h88()
+    out["hypotheses"]["h89"] = h89()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

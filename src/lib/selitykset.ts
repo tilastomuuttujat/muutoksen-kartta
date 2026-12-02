@@ -154,8 +154,8 @@ export const PHENOMENA: Phenomenon[] = [
         title: "Työn ja toimeentulon turvan heikentyminen",
         predicts: "Syntyvyys laskee nopeimmin, kun nuorten aikuisten turvaa heikennetään, ja kääntyy, kun turvaa parannetaan.",
         observed: "Heikennyksiä tehtiin vuosina 2016–2019 ja 2024, jolloin syntyvyys laski. Myös parannusten jälkeen (2020, 2022) lasku jatkui pienen nousun jälkeen.",
-        verdict: "ei-testattu",
-        caveat: "Ajoitus ei osoita syy-yhteyttä, eikä sille ole vertailuryhmää. Testaamiseen tarvittaisiin tutkimus, joka vertaa muutosten kohteena olleita muihin.",
+        verdict: "osittain",
+        caveat: "Näyttöverkon H89: Suomen syntyvyys heikkeni naapureihin nähden heikennysten jälkeen, mutta ero ei erotu sattumasta, ja suurin heikentyminen alkoi jo ennen ensimmäisiä heikennyksiä. Testaamiseen tarvittaisiin vertailu, jossa muutosten kohteena olleita verrataan muihin.",
         evidence: "decisions",
         sources: [
           { label: "HE 113/2016", url: "https://www.edilex.fi/he/20160113" },
