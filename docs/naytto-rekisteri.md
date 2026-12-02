@@ -5904,3 +5904,51 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Luottamus kulkee työllisyyden kanssa odotettuun suuntaan, mutta heikosti.
   - Suomessa polarisaatio on Pohjoismaiden pienin ja luottamus niiden tasoa, mutta julkinen talous
     ja syntyvyys heikoimmat. Yhtenäisyys ei selitä Suomen eroja naapureihin.
+
+## H93: hallituksen vasemmisto–oikeisto-kallistuma ja yhteiskunnan kehitys (kirjattu 2.12.2026)
+
+- **Kysymys:** millaisia vaikutuksia vasemmisto- ja oikeistohallitukset tuottavat
+  yhteiskuntaan? Testi on kaksisuuntainen: kumpaakaan suuntaa ei oleteta paremmaksi, ja
+  tulokset raportoidaan molempiin suuntiin.
+- **Aineisto:** Comparative Political Data Set 1960–2024 (Armingeon ym., päivitys 2026), 36
+  OECD- ja EU-maata. Raakatiedosto on hakemistossa $CPDS_EXTRACT (oletus scan-data/cpds/, ei
+  versionhallinnassa); vain lasketut tulokset julkaistaan. Ennen kirjausta aineistosta on katsottu
+  vain sarakkeiden nimet, maat ja vuodet.
+- **Kallistuma:** L = `gov_left1` − `gov_right1`, eli vasemmistopuolueiden ja
+  oikeistopuolueiden osuus hallituksen paikoista (prosenttia, päivillä painotettu). Vaihteluväli
+  −100 (täysin oikeistohallitus) … +100 (täysin vasemmistohallitus). Keskustapuolueet eivät vaikuta.
+- **Jaksot:** neljän vuoden jaksot 1961–1964, 1965–1968, …, 2021–2024. Kallistuma on jakson
+  vuosien keskiarvo.
+- **Tulokset** (CPDS:n omat muuttujat):
+
+  | Muuttuja | Mittari jaksolla | Käytännöllinen raja |
+  |---|---|---|
+  | `realgdpgr` | BKT:n reaalikasvun keskiarvo, % | 0,5 %-yks. |
+  | `unemp` | Työttömyysasteen muutos jakson aikana, %-yks. | 1,0 |
+  | `empratio` | Työllisyysasteen muutos, %-yks. | 1,0 |
+  | `debt` | Julkisen velan muutos, % BKT | 5,0 |
+  | `pbal` | Perusjäämän keskiarvo, % BKT | 1,0 |
+  | `inflation` | Inflaation keskiarvo, % | 1,0 |
+  | `postfisc_gini` | Tulonjaon Gini-kertoimen muutos, pistettä (0–100) | 1,0 |
+  | `socexp_t_pmp` | Sosiaalimenojen muutos, % BKT | 1,0 |
+
+  - **Muutokset:** jakson viimeisen vuoden arvo miinus edellisen jakson viimeisen vuoden arvo.
+- **Malli:** tulos ~ L + muuttujan taso edellisen jakson lopussa + maan ja jakson kiinteät
+  vaikutukset. Vaikutus = kerroin × 200 eli täyden vasemmistohallituksen ja täyden
+  oikeistohallituksen ero yhden neljän vuoden jakson aikana.
+- **Epävarmuus:** maaklusteroitu bootstrap, 1 000 toistoa; kaksisuuntainen p;
+  Benjamini–Hochberg kahdeksan tuloksen yli.
+- **Selvä vaikutus:** q < 0,1 ja vaikutuksen itseisarvo vähintään käytännöllinen raja.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Kaikki maat ja jaksot | Tukee: selvä vaikutus vähintään kahdessa tuloksessa (kumpaan suuntaan tahansa). Kumoaa: yhdessäkään tuloksessa vaikutuksen 90 %:n väli ei sulje pois nollaa. Muuten: ei ratkea |
+| T2 Toisto | T1:n selvät vaikutukset erikseen jaksoilla 1961–1992 ja 1993–2024 | Tukee: kaikki selvät vaikutukset samansuuntaisia molemmilla puoliskoilla. Kumoaa: jokin selvä vaikutus vaihtaa suuntaa. Muuten (T1:ssä ei selviä vaikutuksia): ei ratkea |
+
+- **Kuvaileva:** Pohjoismaat erikseen sekä Suomen hallitusten kallistuma jaksoittain.
+- **Rajaus:**
+  - Hallituksen väri ei ole satunnainen. Kiinteät vaikutukset ja lähtötaso vähentävät, mutta eivät
+    poista, sitä että vasemmisto ja oikeisto nousevat valtaan erilaisissa tilanteissa. Tulos on
+    yhteys, ei puhdas vaikutus.
+  - Suomen hallitukset ovat usein laajoja koalitioita, joissa kallistuma on pieni.
+  - Neljän vuoden jakso ei tavoita pitkän aikavälin vaikutuksia.
