@@ -5136,3 +5136,33 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Verotuloja Suomi kerää naapureita vähemmän; ero on suurin tulo- ja varallisuusveroissa.
   - Ero muutti luonnettaan vuoden 2009 jälkeen: ennen kriisiä se oli tulopuolella, nyt
     vanhuusmenoissa, jotka nousivat Suomessa noin 6 % BKT:sta.
+
+## H77–H77c: miksi vanhuusmenot kasvoivat Suomessa (kirjattu 2.12.2026)
+
+- **Tausta:** H76:n mukaan vanhuusmenot (COFOG GF1002) nousivat Suomessa 8,3 prosentista 14,7
+  prosenttiin BKT:sta (2005–2007 → 2022–2024), Ruotsissa ja Tanskassa alle prosenttiyksikön.
+- **Hajotelma** (logaritmeina, joten tekijät summautuvat):
+  ln(vanhuusmenot / BKT) = ln(65+ / 15–64) + ln((vanhuusmenot / 65+) / keskiansio)
+  + ln(keskiansio × 15–64 / BKT).
+  - **Väestötekijä** = vanhushuoltosuhde 65+ / 15–64 (demo_pjanbroad).
+  - **Tasotekijä** = vanhuusmenot 65 vuotta täyttänyttä kohden suhteessa keskiansioon
+    (AMECO HWCDW, palkansaajakorvaus palkansaajaa kohden).
+  - **Jakajatekijä** = keskiansio × työikäiset / BKT. Se kasvaa, kun BKT työikäistä kohden kasvaa
+    hitaammin kuin keskiansio (palkkojen osuus BKT:sta kasvaa tai työllisyys heikkenee).
+  - Vanhuusmenot = GF1002 (% BKT:sta) × BKT (nama_10_gdp B1GQ, CP_MNAC).
+- **Jaksot:** 2005–2007 → 2022–2024 (keskiarvot).
+- **H77 (väestö):** väestötekijä selittää vähintään puolet.
+- **H77b (eläkkeiden taso, kilpaileva):** tasotekijä selittää vähintään puolet.
+- **H77c (BKT jakajana, kilpaileva):** jakajatekijä selittää vähintään puolet.
+
+| Testi | Asetelma | Tukee / kumoaa (kullekin tekijälle) |
+|---|---|---|
+| T1 Täsmällisyys | Suomen oma muutos: tekijän osuus ln-muutoksesta | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+| T2 Toisto | Suomen muutos miinus Ruotsin ja Tanskan keskiarvo: tekijän osuus ylimääräisestä kasvusta | Tukee: ≥ 50 %. Kumoaa: < 25 %. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - GF1002 sisältää eläkkeiden lisäksi vanhusten hoivapalvelut sekä alle 65-vuotiaille
+    maksettavat vanhuuseläkkeet. 65+ on likiarvo eläkeläisten määrälle.
+  - Tasotekijä kertoo menoista henkeä kohden, ei yksittäisen eläkkeen tasosta: se kasvaa myös,
+    kun uudet eläkeläiset ovat tehneet pidemmän työuran tai kun hoivan käyttö kasvaa.
+  - Hajotelma kertoo, mistä kasvu koostuu, ei sitä, mikä sen aiheutti.
