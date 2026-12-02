@@ -6581,7 +6581,8 @@ def h96b(prev=None):
         p90 = float(np.percentile(plac, 90)) if plac else None
         res.append({"id": r, "name": name, "year": T, "measure": lab, "sign": sgn, "E": None if e is None else round(e, 3), "p90": None if p90 is None else round(p90, 3),
                     "nPlacebo": len(plac), "share": None if (e is None or not plac) else round(float(np.mean([x < sgn * e for x in plac])), 2),
-                    "hit": bool(e is not None and p90 is not None and sgn * e > 0 and sgn * e > p90), "wrong": bool(e is not None and sgn * e < 0)})
+                    "hit": bool(e is not None and p90 is not None and sgn * e > 0 and sgn * e > p90), "wrong": bool(e is not None and sgn * e < 0),
+                    "gap": [[y, round(v, 4)] for y, v in sorted(gp.items())], "placebo": [round(x, 4) for x in plac]})
     nh = sum(x["hit"] for x in res); new = [x for x in res if x["id"] in ("R5", "R6", "R7", "R8", "R9")]; nhn = sum(x["hit"] for x in new)
     t1 = "tukee" if nh >= 4 else "kumoaa" if nh <= 1 else "ei-ratkea"
     t3 = "tukee" if nhn >= 2 else "kumoaa" if nhn == 0 else "ei-ratkea"

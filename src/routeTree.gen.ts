@@ -29,6 +29,7 @@ import { Route as SkanneriRouteImport } from './routes/skanneri'
 import { Route as SukupolvetRouteImport } from './routes/sukupolvet'
 import { Route as TahtikarttaRouteImport } from './routes/tahtikartta'
 import { Route as TutkaRouteImport } from './routes/tutka'
+import { Route as UudistuksetRouteImport } from './routes/uudistukset'
 import { Route as UudistuvuudenKuntotestiRouteImport } from './routes/uudistuvuuden-kuntotesti'
 import { Route as VaestonKuntotestiRouteImport } from './routes/vaeston-kuntotesti'
 import { Route as VelanKuntotestiRouteImport } from './routes/velan-kuntotesti'
@@ -135,6 +136,11 @@ const TutkaRoute = TutkaRouteImport.update({
   path: '/tutka',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UudistuksetRoute = UudistuksetRouteImport.update({
+  id: '/uudistukset',
+  path: '/uudistukset',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UudistuvuudenKuntotestiRoute = UudistuvuudenKuntotestiRouteImport.update({
   id: '/uudistuvuuden-kuntotesti',
   path: '/uudistuvuuden-kuntotesti',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
@@ -203,6 +210,7 @@ export interface FileRoutesByTo {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
@@ -230,6 +238,7 @@ export interface FileRoutesById {
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
+  '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
@@ -258,6 +267,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
     | '/velan-kuntotesti'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
     | '/velan-kuntotesti'
@@ -310,6 +321,7 @@ export interface FileRouteTypes {
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
+    | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
     | '/velan-kuntotesti'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   SukupolvetRoute: typeof SukupolvetRoute
   TahtikarttaRoute: typeof TahtikarttaRoute
   TutkaRoute: typeof TutkaRoute
+  UudistuksetRoute: typeof UudistuksetRoute
   UudistuvuudenKuntotestiRoute: typeof UudistuvuudenKuntotestiRoute
   VaestonKuntotestiRoute: typeof VaestonKuntotestiRoute
   VelanKuntotestiRoute: typeof VelanKuntotestiRoute
@@ -485,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutkaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uudistukset': {
+      id: '/uudistukset'
+      path: '/uudistukset'
+      fullPath: '/uudistukset'
+      preLoaderRoute: typeof UudistuksetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/uudistuvuuden-kuntotesti': {
       id: '/uudistuvuuden-kuntotesti'
       path: '/uudistuvuuden-kuntotesti'
@@ -537,6 +557,7 @@ const rootRouteChildren: RootRouteChildren = {
   SukupolvetRoute: SukupolvetRoute,
   TahtikarttaRoute: TahtikarttaRoute,
   TutkaRoute: TutkaRoute,
+  UudistuksetRoute: UudistuksetRoute,
   UudistuvuudenKuntotestiRoute: UudistuvuudenKuntotestiRoute,
   VaestonKuntotestiRoute: VaestonKuntotestiRoute,
   VelanKuntotestiRoute: VelanKuntotestiRoute,
