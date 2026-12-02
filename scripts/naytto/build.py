@@ -5,7 +5,7 @@ Tilastokeskuksen PxWeb (12dt, 12du, 115w, 13u5, 11ay) sekä aiemmin tehdyt testi
 (scripts/skannauskoe/h1990_test.py, src/data/mitajos.json). Ajo:
 SKANNAUS_DIR=scan-data/ H1990_RESULT=scan-data/h1990_result.json python3 scripts/naytto/build.py
 """
-import json, math, os, random, re, time, urllib.request
+import json, math, os, random, re, sys, time, urllib.request
 from datetime import date
 import numpy as np
 
@@ -5013,6 +5013,66 @@ def h71_74():
 
 
 
+def h75():
+    """H75: jääkö kriisin alijäämä pysyväksi (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kuntotesti"))
+    from velka import ameco_all  # noqa: E402
+    EU = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+    CAPB = ameco_all("1.0.319.0.UBLGBP", years=range(2000, 2025))
+    ids, mm = eurostat_multi("gov_10a_main", "na_item=B9&na_item=TR&na_item=TE&na_item=D41PAY&sector=S13&sector=S1314&unit=PC_GDP&sinceTimePeriod=2000")
+    keys = [i for i in ids if i not in ("time", "freq")]
+    G = {}
+    for k, v in mm.items():
+        d = dict(zip(keys, k)); G[(d["geo"], d["sector"], d["na_item"])] = v
+    avg = lambda d, ys: float(np.mean([d[y] for y in ys])) if d and all(y in d for y in ys) else None
+    def ex(g):
+        c, s = CAPB.get(g, {}), G.get((g, "S1314", "B9"), {})
+        return {y: c[y] - s[y] for y in c if y in s}
+    W = {"2009": (range(2005, 2008), range(2014, 2017)), "2020": (range(2017, 2020), range(2023, 2025))}
+    def loss(series, w):
+        a, b = avg(series, W[w][0]), avg(series, W[w][1])
+        return None if a is None or b is None else b - a
+    L = {w: {g: loss(ex(g), w) for g in EU} for w in W}
+    Lall = {w: {g: loss(CAPB.get(g, {}), w) for g in ("FI", "SE", "DK")} for w in W}
+    def verdict(w):
+        fi, se, dk = L[w]["FI"], L[w]["SE"], L[w]["DK"]
+        # menetys = heikkeneminen = negatiivinen muutos; "suurempi menetys" = pienempi luku
+        if fi <= se - 1.0 and fi <= dk - 1.0:
+            return "tukee"
+        if fi >= se or fi >= dk:
+            return "kumoaa"
+        return "ei-ratkea"
+    v1, v2 = verdict("2009"), verdict("2020")
+    rows = sorted([(v, g) for g, v in L["2009"].items() if v is not None])
+    rank = [g for _, g in rows].index("FI") + 1; n = len(rows)
+    v3 = "tukee" if rank <= n / 4 else "kumoaa" if rank > n / 2 else "ei-ratkea"
+    def lv(g, w, i):
+        return round(avg(ex(g), W[w][i]), 2)
+    def rev_exp(g, w):
+        tr, te, ip = G.get((g, "S13", "TR"), {}), G.get((g, "S13", "TE"), {}), G.get((g, "S13", "D41PAY"), {})
+        pe = {y: te[y] - ip[y] for y in te if y in ip}
+        r1 = lambda d, ys: None if avg(d, ys) is None else round(avg(d, ys), 1)
+        return {"tr": [r1(tr, W[w][0]), r1(tr, W[w][1])], "pe": [r1(pe, W[w][0]), r1(pe, W[w][1])]}
+    NO = ("FI", "SE", "DK")
+    f = lambda x: f"{x:+.1f}"
+    def summ(w):
+        return (f"Suhdannekorjattu perusjäämä ilman sosiaaliturvarahastoja, % BKT:sta, {W[w][0][0]}–{W[w][0][-1]} → {W[w][1][0]}–{W[w][1][-1]}: " +
+                ", ".join(f"{dict(FI='Suomi', SE='Ruotsi', DK='Tanska')[g]} {f(lv(g, w, 0))} → {f(lv(g, w, 1))} (muutos {f(L[w][g])})" for g in NO) +
+                ". Koko julkinen talous: " + ", ".join(f"{g} {f(Lall[w][g])}" for g in NO) + ".")
+    det = lambda w: {"loss": {g: round(L[w][g], 2) for g in NO}, "lossAll": {g: round(Lall[w][g], 2) for g in NO},
+                     "levels": {g: [lv(g, w, 0), lv(g, w, 1)] for g in NO}, "revExp": {g: rev_exp(g, w) for g in NO}}
+    h = {"tests": [
+        {"id": "k2009", "design": "tasmallisyys", "result": v1, "date": today, "summary": summ("2009"), "detail": det("2009")},
+        {"id": "k2020", "design": "toisto", "result": v2, "date": today, "summary": summ("2020"), "detail": det("2020")},
+        {"id": "eu", "design": "toisto", "result": v3, "date": today,
+         "summary": f"Kriisi 2009, {n} EU-maata: Suomen menetys {f(L['2009']['FI'])} %-yks. on {rank}. suurin. Mediaani {f(float(np.median([v for v, _ in rows])))}; suurimmat: " + ", ".join(f"{g} {f(v)}" for v, g in rows[:5]) + ".",
+         "detail": {"rank": rank, "n": n, "median": round(float(np.median([v for v, _ in rows])), 2), "rows": {g: round(v, 2) for v, g in rows}}},
+    ], "predictions": []}
+    return h
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5078,6 +5138,7 @@ def main():
     out["hypotheses"]["h69"] = h69()
     out["hypotheses"]["h70"], out["hypotheses"]["h70b"], out["hypotheses"]["h70c"] = h70()
     out["hypotheses"]["h71"], out["hypotheses"]["h72"], out["hypotheses"]["h73"], out["hypotheses"]["h74"], out["hypotheses"]["h74b"] = h71_74()
+    out["hypotheses"]["h75"] = h75()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

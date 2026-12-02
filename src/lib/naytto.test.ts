@@ -960,6 +960,15 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H75 numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const [a, b, c] = (NAYTTO.hypotheses.h75 as unknown as { tests: T[] }).tests;
+    expect([a!.result, b!.result, c!.result]).toEqual(["kumoaa", "kumoaa", "tukee"]);
+    expect(a!.detail).toMatchObject({ loss: { FI: -1.13, SE: -2.09, DK: -1.89 }, lossAll: { FI: -3.87, SE: -2.89, DK: -1.89 }, levels: { FI: [0.13, -1.0], SE: [2.11, 0.01], DK: [4.63, 2.75] } });
+    expect(b!.detail).toMatchObject({ loss: { FI: 0.06, SE: -0.91, DK: 3.43 } });
+    expect(c!.detail).toMatchObject({ rank: 6, n: 25 });
+    expect(statusOfHypothesis(hypothesis("h75")!)).toBe("kumottu");
+  });
   it("H71–H74b numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const g = (k: keyof typeof NAYTTO.hypotheses) => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;

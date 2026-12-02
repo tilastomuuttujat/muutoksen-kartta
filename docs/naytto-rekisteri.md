@@ -5041,3 +5041,30 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   TE miinus D41PAY, S13) samoilla jaksoilla.
 - **Rajaus:** suhdannekorjaus perustuu komission potentiaalisen tuotannon arvioon, jota
   tarkistetaan jälkikäteen. Vuoden 2020 kriisin jälkeen on vain kaksi vuotta.
+
+## H75: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h75()`). Ei poikkeamia kirjauksesta. T3:ssa
+  mukana 25 EU-maata (Maltalta ja Romanialta puuttui tieto).
+- **H75 T1 täsmällisyys: kumoaa.** Suhdannekorjattu perusjäämä ilman sosiaaliturvarahastoja,
+  2005–2007 → 2014–2016: Suomi +0,1 → −1,0 (−1,1), Ruotsi +2,1 → 0,0 (−2,1), Tanska +4,6 → +2,8
+  (−1,9).
+- **H75 T2 toisto: kumoaa.** 2017–2019 → 2023–2024: Suomi −1,7 → −1,6 (+0,1), Ruotsi +0,9 → 0,0
+  (−0,9), Tanska +3,0 → +6,5 (+3,4).
+- **H75 T3 toisto: tukee.** Suomen menetys 2009 oli 6. suurin 25 EU-maasta (−1,1; mediaani
+  +1,9). Ruotsi (2.) ja Tanska (3.) olivat Suomen edellä.
+- **H75 tila:** kumottu (kaksi kumoavaa testiä).
+- **Kuvaileva:**
+  - Koko julkinen talous (sosiaaliturvarahastot mukana), kriisi 2009: Suomi −3,9, Ruotsi −2,9,
+    Tanska −1,9 %-yks.
+  - Tulot ja perusmenot, % BKT:sta, 2005–2007 → 2014–2016: Suomi tulot 51,8 → 53,8, perusmenot
+    46,4 → 54,9; Ruotsi 53,5 → 50,5 ja 49,2 → 50,4; Tanska 55,4 → 54,2 ja 48,4 → 52,7.
+- **Tulkinta:**
+  - Suomen valtion ja kuntien perusjäämä ei heikentynyt kriiseissä naapureita enemmän. Ero on
+    tasossa, ja se oli olemassa jo ennen vuotta 2009.
+  - Koko julkisen talouden luvuissa Suomen menetys näyttää suurimmalta, koska työeläkerahastojen
+    ylijäämä pieneni samaan aikaan. Hyvien vuosien ylijäämä (H72) oli Suomessa pääosin
+    eläkerahastojen ylijäämää.
+  - Perusmenojen osuus BKT:sta nousi Suomessa 8,5 prosenttiyksikköä, Ruotsissa 1,2 ja Tanskassa
+    4,3. H62:n mukaan menot asukasta kohden kasvoivat naapurien tahtia, joten nousu johtuu
+    pääosin BKT:n hitaasta kasvusta.
