@@ -5521,3 +5521,36 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     sattumasta 28 maan aineistossa.
   - Pohjoismaat muodostavat oman ryhmänsä (varhainen lähtö, pitkä välivaihe), jonka sisällä Suomi
     on ääripäässä.
+
+## H87 ja H87b: välivaiheen sisältö (kirjattu 2.12.2026)
+
+- **Tausta:** H86:n mukaan Suomessa naisten kotoa lähdön ja esikoisen välinen välivaihe on EU:n
+  pisin (9,3 vuotta). Testi kysyy, mitä välivaiheessa tapahtuu ja liittyykö sen sisältö
+  esikoisten syntyvyyteen.
+- **Mittarit** (Eurostat, keskiarvo 2022–2024, molemmat sukupuolet; mitään näistä ei ole katsottu
+  ennen kirjausta):
+
+  | D | Mittari | Aineisto |
+  |---|---|---|
+  | D1 | Koulutukseen osallistuminen 25–29 (neljän viikon aikana) | edat_lfse_18, Y25-29, FE_NFE, POP |
+  | D2 | Määräaikaisten osuus palkansaajista 25–34 | lfsa_etpgan, Y25-34, citizen TOTAL |
+  | D3 | Ei työssä eikä koulutuksessa (NEET) 25–29 | edat_lfse_20, Y25-29, NEMP |
+  | D4 | Markkinavuokralla asuvat 25–34 | ilc_lvps05, RENT_MKT, Y25-34 |
+  | D5 | Vanhempien luona asuvat 25–34 | ilc_lvps08, Y25-34 |
+
+- **D5** on mukana vertailukohtana: se kuvaa Etelä-Euroopan tyyppistä välivaihetta.
+- **H87 (Suomen välivaihe on epävarmempi):** Suomi on D1–D4:ssä heikompi kuin Ruotsi, Tanska ja
+  Norja. Heikompi tarkoittaa suurempaa arvoa: enemmän opiskelua, määräaikaisuutta, NEET-nuoria ja
+  vuokra-asumista.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H87 T1 Täsmällisyys | Missä D1–D4:stä Suomi on suurempi kuin kaikki kolme naapuria | Tukee: vähintään kolmessa. Kumoaa: enintään yhdessä. Muuten: ei ratkea |
+| H87b T1 Toisto | EU-maat + Norja, Islanti ja Sveitsi: D1–D5 vs. esikoisten hedelmällisyys (H86:n Y, 2022–2024), Spearman, permutaatio 5 000, Benjamini–Hochberg | Tukee: vähintään yksi D1–D4 q < 0,1 negatiivisena. Kumoaa: kaikki D1–D4 ρ ≥ 0. Muuten: ei ratkea |
+
+- **H87b** väittää, että välivaiheen epävarmuus vähentää esikoisia. D5:n tulos raportoidaan, mutta
+  se ei vaikuta ratkaisuun.
+- **Rajaus:**
+  - Parisuhteessa asumisesta iän mukaan ei löytynyt Eurostatin valmista taulukkoa, joten
+    parisuhteet jäävät pois.
+  - Maiden välinen yhteys ei ole syy-yhteys.
