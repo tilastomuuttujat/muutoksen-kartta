@@ -5975,3 +5975,46 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   (1969–1972); 2009–2020 se oli oikealla (−15 … −21).
 - **Tulkinta:** puolueväri ei tässä aineistossa ennusta yhteiskunnan kehitystä neljän vuoden
   kaudella. Erot ovat pieniä ja epävarmoja kumpaankin suuntaan.
+
+## H94: hallituksen sijainti, tiukat vaalit ja pitkä aikaväli (kirjattu 2.12.2026)
+
+- **Tausta:** H93 ei löytänyt puoluevärin vaikutusta CPDS:n kolmen puolueryhmän jaolla. H94
+  käyttää tarkempaa hallituksen sijaintia, tiukkojen vaalien asetelmaa ja pidempää aikaväliä.
+  Testi on kaksisuuntainen.
+- **Aineistot:** ParlGov (Döring & Manow, vakaa versio 12.8.2024; $PARLGOV_EXTRACT, oletus
+  scan-data/parlgov/) ja CPDS 1960–2024 kuten H93. Raakatiedostot eivät ole repositoriossa.
+  ParlGovista on katsottu ennen kirjausta vain taulukot, kattavuus ja Suomen viimeisten
+  hallitusten sijainnit.
+- **Hallituksen sijainti:** hallituspuolueiden ParlGov-sijaintien (`left_right`, 0–10)
+  paikkamäärillä painotettu keskiarvo. Vuoden arvo on vuoden aikana toimineiden hallitusten
+  päivillä painotettu keskiarvo; hallitus toimii alkupäivästään seuraavan hallituksen
+  alkupäivään.
+- **Vaikutuksen yksikkö:** vasemmistohallituksen (sijainti 3,5) ja oikeistohallituksen (6,5) ero.
+  Positiivinen = suurempi vasemmistohallituksen aikana.
+- **Tulokset, käytännölliset rajat, mallit ja epävarmuus** kuten H93 (kahdeksan CPDS-muuttujaa,
+  maan ja jakson kiinteät vaikutukset, lähtötaso vakioitu, maaklusteroitu bootstrap 1 000,
+  Benjamini–Hochberg).
+- **Tiukat vaalit (T2):**
+  - Eduskuntavaalit 1960–2019 maissa, jotka ovat sekä ParlGovissa että CPDS:ssä.
+  - Vasemmistoblokki = puolueet, joiden sijainti on alle 5; oikeistoblokki = yli 5.
+  - Ero M = vasemmistoblokin ääniosuus miinus oikeistoblokin ääniosuus (%-yks.).
+  - Tiukat vaalit: |M| < 5. Vasemmisto "voittaa", jos M > 0.
+  - Tulos: muutos vaalivuodesta neljä vuotta eteenpäin (kasvussa, perusjäämässä ja inflaatiossa
+    vuosien t+1…t+4 keskiarvo).
+  - Malli: tulos ~ voitto + M + voitto × M (paikallinen lineaarinen); vaikutus = voiton kerroin.
+  - Ensimmäinen vaihe raportoidaan: kuinka paljon niukka voitto siirtää seuraavan neljän vuoden
+    hallituksen sijaintia.
+- **Pitkä aikaväli (T3):** kahdeksan vuoden jaksot (1961–1968 … 2017–2024), muuten kuten T1.
+  Muutosmuuttujien käytännölliset rajat kaksinkertaistetaan; keskiarvomuuttujien rajat pysyvät.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Neljän vuoden jaksot, ParlGov-sijainti | Tukee: selvä vaikutus (q < 0,1 ja vähintään käytännöllinen raja) vähintään kahdessa tuloksessa. Kumoaa: yhdessäkään tuloksessa 90 %:n väli ei sulje pois nollaa. Muuten: ei ratkea |
+| T2 Luonnollinen koe | Tiukat vaalit | Sama sääntö |
+| T3 Toisto | Kahdeksan vuoden jaksot | Sama sääntö |
+
+- **Rajaus:**
+  - Koalitiomaissa niukka voitto siirtää hallitusta vain osittain, joten T2:n vaikutus on
+    laimea; ensimmäinen vaihe kertoo, kuinka laimea.
+  - Puolueiden sijainti on kiinteä koko ajalle.
+  - Puolueet, joilta puuttuu sijainti, jäävät blokkien ulkopuolelle.
