@@ -5145,6 +5145,58 @@ def h76():
 
 
 
+def h77():
+    """H77–H77c: vanhuusmenojen kasvun hajotelma (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    C3 = ("FI", "SE", "DK"); geos = "&".join(f"geo={g}" for g in C3)
+    _, xs = eurostat_multi("gov_10a_exp", f"{geos}&na_item=TE&sector=S13&unit=PC_GDP&cofog99=GF1002&sinceTimePeriod=2004")
+    OA = {k[-1]: v for k, v in xs.items()}
+    _, gd = eurostat_multi("nama_10_gdp", f"{geos}&na_item=B1GQ&unit=CP_MNAC&sinceTimePeriod=2004")
+    GDP = {k[-1]: v for k, v in gd.items()}
+    ids, pp = eurostat_multi("demo_pjanbroad", f"{geos}&sex=T&unit=NR&age=Y15-64&age=Y_GE65&sinceTimePeriod=2004")
+    keys = [i for i in ids if i not in ("time", "freq")]; POP = {}
+    for k, v in pp.items():
+        d = dict(zip(keys, k)); POP[(d["geo"], d["age"])] = v
+    W = ameco("1.0.0.0.HWCDW", ("FIN", "DNK", "SWE"), range(2004, 2025))
+    P0, P1 = range(2005, 2008), range(2022, 2025)
+    def factors(g, ys):
+        f = {"dep": [], "lvl": [], "den": [], "ratio": []}
+        for y in ys:
+            S = OA[g][y] / 100 * GDP[g][y] * 1e6; o, w = POP[(g, "Y_GE65")][y], POP[(g, "Y15-64")][y]
+            f["dep"].append(math.log(o / w)); f["lvl"].append(math.log(S / o / (W[g][y] * 1000))); f["den"].append(math.log(W[g][y] * 1000 * w / (GDP[g][y] * 1e6)))
+            f["ratio"].append(math.log(OA[g][y] / 100))
+        return {k: float(np.mean(v)) for k, v in f.items()}
+    ch = {}
+    for g in C3:
+        a, b = factors(g, P0), factors(g, P1)
+        ch[g] = {k: b[k] - a[k] for k in a}
+        ch[g]["levels"] = {"oa": [round(float(np.mean([OA[g][y] for y in P0])), 2), round(float(np.mean([OA[g][y] for y in P1])), 2)],
+                           "dep": [round(100 * math.exp(a["dep"]), 1), round(100 * math.exp(b["dep"]), 1)]}
+    for g in C3:
+        tot = ch[g]["dep"] + ch[g]["lvl"] + ch[g]["den"]
+        assert abs(tot - ch[g]["ratio"]) < 1e-9, (g, tot, ch[g]["ratio"])
+    ex = {k: ch["FI"][k] - (ch["SE"][k] + ch["DK"][k]) / 2 for k in ("dep", "lvl", "den", "ratio")}
+    v = lambda sh: "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+    NM = {"dep": "väestötekijä", "lvl": "tasotekijä", "den": "jakajatekijä"}
+    pct = lambda x: f"{100 * x:+.0f} %"
+    s1 = (f"Suomi 2005–2007 → 2022–2024: vanhuusmenot {ch['FI']['levels']['oa'][0]:.1f} → {ch['FI']['levels']['oa'][1]:.1f} % BKT:sta (ln-muutos {ch['FI']['ratio']:+.3f}), "
+          f"vanhushuoltosuhde {ch['FI']['levels']['dep'][0]:.1f} → {ch['FI']['levels']['dep'][1]:.1f}. Osuudet muutoksesta: " +
+          ", ".join(f"{NM[k]} {pct(ch['FI'][k] / ch['FI']['ratio'])}" for k in NM) + ".")
+    s2 = (f"Suomen ylimääräinen kasvu Ruotsin ja Tanskan keskiarvoon nähden (ln {ex['ratio']:+.3f}). Osuudet: " +
+          ", ".join(f"{NM[k]} {pct(ex[k] / ex['ratio'])}" for k in NM) + ". Ruotsi: " +
+          ", ".join(f"{NM[k]} {ch['SE'][k]:+.3f}" for k in NM) + "; Tanska: " + ", ".join(f"{NM[k]} {ch['DK'][k]:+.3f}" for k in NM) + ".")
+    det = {"ch": {g: {k: (round(x, 3) if isinstance(x, float) else x) for k, x in ch[g].items()} for g in C3}, "excess": {k: round(x, 3) for k, x in ex.items()},
+           "shareFI": {k: round(ch["FI"][k] / ch["FI"]["ratio"], 3) for k in NM}, "shareEx": {k: round(ex[k] / ex["ratio"], 3) for k in NM}}
+    out = []
+    for k in ("dep", "lvl", "den"):
+        out.append({"tests": [
+            {"id": "suomi", "design": "tasmallisyys", "result": v(ch["FI"][k] / ch["FI"]["ratio"]), "date": today, "summary": s1, "detail": det},
+            {"id": "ero", "design": "toisto", "result": v(ex[k] / ex["ratio"]), "date": today, "summary": s2, "detail": det},
+        ], "predictions": []})
+    return tuple(out)
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5212,6 +5264,7 @@ def main():
     out["hypotheses"]["h71"], out["hypotheses"]["h72"], out["hypotheses"]["h73"], out["hypotheses"]["h74"], out["hypotheses"]["h74b"] = h71_74()
     out["hypotheses"]["h75"] = h75()
     out["hypotheses"]["h76"], out["hypotheses"]["h76b"] = h76()
+    out["hypotheses"]["h77"], out["hypotheses"]["h77b"], out["hypotheses"]["h77c"] = h77()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

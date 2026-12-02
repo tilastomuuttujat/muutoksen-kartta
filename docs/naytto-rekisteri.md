@@ -5166,3 +5166,28 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Tasotekijä kertoo menoista henkeä kohden, ei yksittäisen eläkkeen tasosta: se kasvaa myös,
     kun uudet eläkeläiset ovat tehneet pidemmän työuran tai kun hoivan käyttö kasvaa.
   - Hajotelma kertoo, mistä kasvu koostuu, ei sitä, mikä sen aiheutti.
+
+## H77–H77c: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h77()`). Ei poikkeamia kirjauksesta.
+- **Lähtötiedot:** vanhuusmenot, % BKT:sta, 2005–2007 → 2022–2024: Suomi 8,3 → 14,7, Ruotsi
+  10,1 → 10,7, Tanska 6,1 → 7,0. Vanhushuoltosuhde (65+ / 15–64): Suomi 24,2 → 37,7, Ruotsi
+  26,4 → 32,8, Tanska 22,9 → 32,2.
+- **Logaritmiset muutokset** (väestö / taso / jakaja / yhteensä):
+  - Suomi +0,443 / +0,239 / −0,111 / +0,572
+  - Ruotsi +0,216 / −0,101 / −0,061 / +0,055
+  - Tanska +0,340 / −0,112 / −0,095 / +0,132.
+- **T1 (Suomen oma muutos), osuudet:** väestö 77 %, taso 42 %, jakaja −19 %.
+- **T2 (ero Ruotsin ja Tanskan keskiarvoon, ln +0,479), osuudet:** väestö 34 %, taso 72 %,
+  jakaja −7 %.
+- **H77 (väestö):** T1 tukee, T2 ei ratkea. **Tila:** ehdokas.
+- **H77b (taso):** T1 ei ratkea, T2 tukee. **Tila:** ehdokas.
+- **H77c (jakaja):** T1 kumoaa, T2 kumoaa. **Tila:** kumottu.
+- **Tulkinta:**
+  - Ikääntyminen selittää suurimman osan Suomen omasta kasvusta, mutta naapurit ikääntyivät myös.
+  - Ero naapureihin syntyy menoista henkeä kohden: Suomessa ne kasvoivat noin 27 % keskiansiota
+    nopeammin, Ruotsissa ja Tanskassa ne jäivät noin 10 % jälkeen.
+  - BKT:n hidas kasvu ei selitä vanhuusmenojen nousua suhteessa palkkoihin. Tämä tarkentaa H75:n
+    ja H76:n tulkintaa, jonka mukaan perusmenojen osuuden nousu johtui pääosin BKT:n hitaasta
+    kasvusta: vanhuusmenoissa näin ei ole.
+  - Mittari ei erota järjestelmän kypsymistä, indeksoinnin vaikutusta ja hoivan kasvua toisistaan.
