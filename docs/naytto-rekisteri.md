@@ -5191,3 +5191,41 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     ja H76:n tulkintaa, jonka mukaan perusmenojen osuuden nousu johtui pääosin BKT:n hitaasta
     kasvusta: vanhuusmenoissa näin ei ole.
   - Mittari ei erota järjestelmän kypsymistä, indeksoinnin vaikutusta ja hoivan kasvua toisistaan.
+
+## H78–H78c: miksi vanhuusmenot eläkeikäistä kohden kasvoivat Suomessa (kirjattu 2.12.2026)
+
+- **Tausta:** H77b:n mukaan Suomen vanhuusmenot 65 vuotta täyttänyttä kohden kasvoivat noin 27 %
+  keskiansiota nopeammin, kun ne Ruotsissa ja Tanskassa jäivät noin 10 % jälkeen. Tämä selitti
+  noin kolme neljännestä Suomen ylimääräisestä kasvusta.
+- **Aineisto:**
+  - ESSPROS, vanhuustoiminto (spr_exp_fol, MIO_NAC, kaikki järjestelmät):
+    - eläkkeet P = vanhuuseläke (CASH_P_OLD_PEN) + varhennettu vanhuuseläke (CASH_P_AOLD_PEN) +
+      osittainen eläke (CASH_P_PART_PEN)
+    - hoiva K = luontoisetuudet (KND)
+    - muut O = kaikki etuudet (SPR) − P − K.
+  - Vanhuuseläkkeen saajat B (spr_pns_ben OLD_TOT, henkilöä; alkaa 2006).
+  - 65 vuotta täyttäneet N65 (demo_pjanbroad), keskiansio W (AMECO HWCDW), kuluttajahinnat
+    (prc_hicp_aind CP00, vuosikeskiarvo).
+- **Huom.:** ESSPROS kattaa myös työmarkkinaeläkkeitä, joita COFOG GF1002 ei sisällä. Luvut
+  eroavat siksi H77:stä, eritoten Tanskassa.
+- **Jaksot:** 2006–2008 → 2022–2024 (keskiarvot).
+- **Hajotelma:** X = menot / N65 / W = (P / B / W) × (B / N65) + K / N65 / W + O / N65 / W.
+  Muutos ΔX jaetaan neljään osaan: eläke saajaa kohden (P/B/W), saajien osuus (B/N65), hoiva ja
+  muut. Tulon kahden tekijän muutos jaetaan keskipistemenetelmällä, joten osat summautuvat.
+- **Ylimäärä** = Suomen ΔX miinus Ruotsin ja Tanskan ΔX:n keskiarvo; osat samoin.
+
+| Hypoteesi | Väite | T1 Täsmällisyys: osuus ylimäärästä | T2 Toisto: osuus Suomen omasta ΔX:stä |
+|---|---|---|---|
+| H78 | Eläke saajaa kohden kasvoi palkkoja nopeammin (järjestelmän kypsyminen) | Tukee ≥ 50 %, kumoaa < 25 % | Tukee ≥ 50 %, kumoaa < 25 % |
+| H78b | Eläkkeensaajien osuus 65 vuotta täyttäneistä kasvoi (kilpaileva) | Sama | Sama |
+| H78c | Hoivamenot kasvoivat (kilpaileva) | Sama | Sama |
+
+- **H78 T3 Täsmällisyys (kypsyminen vai indeksointi):** jos kaikki eläkkeet olisivat vain
+  seuranneet työeläkeindeksiä (80 % hinnat, 20 % palkat), eläke saajaa kohden suhteessa
+  keskiansioon olisi muuttunut 0,8 × (Δln hinnat − Δln keskiansio). Tukee: Suomen toteutunut
+  Δln(P/B/W) ylittää tämän vähintään 0,10:llä. Kumoaa: ei ylitä lainkaan. Muuten: ei ratkea.
+  Ylitys kertoo, että uudet eläkkeet ovat poistuvia suurempia (kypsyminen) tai että eläkkeitä on
+  korotettu indeksin lisäksi.
+- **Rajaus:** kansaneläke ja takuueläke seuraavat kansaneläkeindeksiä (hinnat), joten laskelma on
+  likiarvo. HICP ja palkansaajakorvaus ovat likiarvoja kuluttajahintaindeksille ja
+  ansiotasoindeksille.
