@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H96 numbers quoted in the register", () => {
+    type R = { id: string; E: number; share: number; hit: boolean; wrong: boolean };
+    const h = (NAYTTO.hypotheses.h96 as unknown as { tests: { result: string; detail: { reforms?: R[]; shareReforms?: number; shareColour?: number; colour?: { hit: boolean }[] } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["tukee", "tukee"]);
+    const r = h[0]!.detail.reforms!;
+    expect(r.map((x) => [x.id, x.hit, x.wrong])).toEqual([["R1", false, true], ["R2", true, false], ["R3", true, false], ["R4", false, true]]);
+    expect(r.find((x) => x.id === "R2")).toMatchObject({ share: 0.94 });
+    expect(h[1]!.detail).toMatchObject({ shareReforms: 0.5, shareColour: 0.11 });
+    expect(h[1]!.detail.colour!.filter((c) => c.hit)).toHaveLength(1);
+    expect(h[1]!.detail.colour!).toHaveLength(9);
+    expect(statusOfHypothesis(hypothesis("h96")!)).toBe("tuettu");
+  });
   it("H95 numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const h = (NAYTTO.hypotheses.h95 as unknown as { tests: T[] }).tests;

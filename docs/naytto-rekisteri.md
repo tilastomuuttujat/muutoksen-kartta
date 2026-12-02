@@ -6134,3 +6134,31 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     vaikutuksia on tutkittu, mikä voi suosia väitettä.
   - Naapurimaiden omat uudistukset ja kriisit (2008–2009, 2020) vaikuttavat eroon.
   - Vuoden 2017 eläkeuudistus testattiin jo H23:ssa toisella asetelmalla (ikäryhmittäinen annos).
+
+## H96: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h96()`).
+- **Poikkeamat:**
+  - R1: lfsi_emp_a alkaa Suomelle vasta 2009, joten 55–64-vuotiaiden työllisyysaste otettiin
+    samasta työvoimatutkimuksesta taulukosta lfsa_ergan (citizen TOTAL), kuten R2.
+  - R3: Norjalta puuttuu yritysinvestointien suhde; vertailukohta on Ruotsin ja Tanskan
+    keskiarvo.
+  - R4: AMECO-muuttujan tarkka koodi on 3.1.0.0.PLCD (indeksi kansallisessa valuutassa).
+- **T1 luonnollinen koe: tukee.** E (suunnan muutos, odotettuun suuntaan positiivinen) ja
+  tavallisen vaihtelun 90. persentiili:
+  - R1 eläkeuudistus 2005: E = −4,67 (raja +4,91) → väärä suunta
+  - R2 eläkeuudistus 2017: E = +8,23 (raja +6,09; suurempi kuin 94 % muista vuosista) → vaikutti
+  - R3 yhteisöveron alennus 2014: E = +3,04 (raja +0,79; suurempi kuin kaikki muut vuodet) →
+    vaikutti
+  - R4 kilpailukykysopimus 2017: E = +0,076 eli yksikkötyökustannukset nousivat suhteessa
+    (odotettu suunta alas) → väärä suunta.
+- **T2 täsmällisyys: tukee.** Hallituksen värin vaihdokset 1995, 2019, 2020, 2023 ja 2024; niistä
+  laskettavissa olleista 9 mittari-vuodesta 1 ylitti tavallisen vaihtelun (11 %), uudistuksista
+  2/4 (50 %).
+- **Tila:** tuettu.
+- **Tulkinta:**
+  - Suuret uudistukset voivat muuttaa suuntaa, hallituksen väri ei juuri muuta.
+  - Tulos on kaksijakoinen: kaksi uudistusta muutti suuntaa selvästi, kaksi meni väärään
+    suuntaan. Vuoden 2005 eläkeuudistusta edelsi jo alkanut nousu, ja kilpailukykysopimuksen
+    palkkamaltti ajoittui osin sopimusta edeltäviin vuosiin.
+  - Investointien käänne 2015–2019 osui myös talouden yleiseen elpymiseen.
