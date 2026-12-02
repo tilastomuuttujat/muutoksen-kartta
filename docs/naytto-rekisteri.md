@@ -5107,3 +5107,32 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
 - **Rajaus:** hajotelma kertoo, missä erissä ero on, ei miksi. Suurempi meno voi olla valinta
   (esimerkiksi laajempi julkinen palvelu), ja jakajana oleva BKT vaikuttaa kaikkiin osuuksiin
   (vrt. H62).
+
+## H76 ja H76b: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h76()`).
+- **Poikkeama:** Tanskan julkisen talouden kokonaistulot (S13 TR) puuttuivat vuodelta 2024, joten
+  Tanskan tulojen taso 2022–2024 on vuosien 2022–2023 keskiarvo. Muut erät ovat kolmen vuoden
+  keskiarvoja.
+- **Hajotelma, 2022–2024** (Suomi miinus Ruotsin ja Tanskan keskiarvo, % BKT:sta):
+  - G = −4,5; tulot R = +3,4; perusmenot E = −6,8; sosiaaliturvarahastot S = −0,8; suhdanne
+    C = −0,1; jäännös −0,4.
+  - Tulot: tuotannon ja tuonnin verot −3,6, tulo- ja varallisuusverot −7,3,
+    sosiaaliturvamaksut +10,1, muut +4,3.
+  - Menot: sosiaaliturva −6,2 (josta vanhuus −5,8), yleinen hallinto ilman korkoja −0,9,
+    elinkeinoelämä −0,7; terveys +0,2, koulutus +0,3, puolustus +0,3.
+- **Hajotelma, 2005–2007:** G = −3,2; R = −2,6; E = +2,4; S = −3,6; C = +0,5.
+- **Ilman vanhuusmenoja ja sosiaaliturvamaksuja, 2022–2024:** G′ = −8,8; R′ = −6,6; E′ = −0,9.
+- **Vanhuusmenot (GF1002), % BKT:sta, 2005–2007 → 2022–2024:** Suomi 8,3 → 14,7, Ruotsi
+  10,1 → 10,7, Tanska 6,1 → 7,0.
+- **H76 (menot):** T1 tukee, T2 kumoaa, T3 ei ratkea. **Tila:** ristiriitainen.
+- **H76b (tulot):** T1 kumoaa, T2 tukee, T3 tukee. **Tila:** ristiriitainen.
+- **Tulkinta:**
+  - Kumpikaan selitys ei päde yksin. Tulojen ja menojen jako riippuu siitä, miten eläkkeet
+    kirjataan: Suomen työeläkemaksut ja -menot kulkevat julkisen talouden kautta, Tanskan
+    työmarkkinaeläkkeet eivät.
+  - Vuosina 2022–2024 menoero on lähes kokonaan vanhuusmenoissa. Muissa pääluokissa Suomi on
+    lähellä naapureita.
+  - Verotuloja Suomi kerää naapureita vähemmän; ero on suurin tulo- ja varallisuusveroissa.
+  - Ero muutti luonnettaan vuoden 2009 jälkeen: ennen kriisiä se oli tulopuolella, nyt
+    vanhuusmenoissa, jotka nousivat Suomessa noin 6 % BKT:sta.

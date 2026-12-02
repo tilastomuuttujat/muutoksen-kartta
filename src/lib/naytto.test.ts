@@ -960,6 +960,20 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H76 and H76b numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const a = (NAYTTO.hypotheses.h76 as unknown as { tests: T[] }).tests;
+    const b = (NAYTTO.hypotheses.h76b as unknown as { tests: T[] }).tests;
+    expect(a.map((t) => t.result)).toEqual(["tukee", "kumoaa", "ei-ratkea"]);
+    expect(b.map((t) => t.result)).toEqual(["kumoaa", "tukee", "tukee"]);
+    expect(a[0]!.detail).toMatchObject({ G: -4.54, R: 3.44, E: -6.75, S: -0.77, C: -0.09, rev: { D2: -3.6, D5: -7.33, D61: 10.07 }, exp: { GF10: -6.15 }, gf10: { GF1002: -5.83 } });
+    expect(a[0]!.detail["levels"]).toMatchObject({ FI: { GF1002: 14.67, D61: 12.17 }, SE: { D61: 3.5 }, DK: { D61: 0.7 } });
+    expect(a[1]!.detail).toMatchObject({ G: -3.24, R: -2.6, E: 2.4, S: -3.58 });
+    expect(a[1]!.detail["levels"]).toMatchObject({ FI: { GF1002: 8.27 } });
+    expect(a[2]!.detail).toMatchObject({ Gp: -8.77, Ep: -0.92, Rp: -6.63 });
+    expect(statusOfHypothesis(hypothesis("h76")!)).toBe("ristiriita");
+    expect(statusOfHypothesis(hypothesis("h76b")!)).toBe("ristiriita");
+  });
   it("H75 numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const [a, b, c] = (NAYTTO.hypotheses.h75 as unknown as { tests: T[] }).tests;

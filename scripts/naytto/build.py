@@ -5073,6 +5073,78 @@ def h75():
 
 
 
+def h76():
+    """H76 ja H76b: menot vai tulot (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    C3 = ("FI", "SE", "DK"); geos = "&".join(f"geo={g}" for g in C3)
+    amc = lambda v: ameco(v, ("FIN", "DNK", "SWE"), range(2000, 2025))
+    CAPB, PB = amc("1.0.319.0.UBLGBP"), amc("1.0.319.0.UBLGIE")
+    ids, mm = eurostat_multi("gov_10a_main", f"{geos}&na_item=B9&na_item=TR&na_item=D2REC&na_item=D5REC&na_item=D61REC&sector=S13&sector=S1314&unit=PC_GDP&sinceTimePeriod=2000")
+    keys = [i for i in ids if i not in ("time", "freq")]; M = {}
+    for k, v in mm.items():
+        d = dict(zip(keys, k)); M[(d["geo"], d["sector"], d["na_item"])] = v
+    COF = [f"GF{i:02d}" for i in range(1, 11)] + ["GF0107"] + [f"GF10{i:02d}" for i in range(1, 10)]
+    ids, xx = eurostat_multi("gov_10a_exp", f"{geos}&na_item=TE&sector=S13&unit=PC_GDP&sinceTimePeriod=2000&" + "&".join(f"cofog99={c}" for c in COF))
+    keys = [i for i in ids if i not in ("time", "freq")]; X = {}
+    for k, v in xx.items():
+        d = dict(zip(keys, k)); X[(d["geo"], d["cofog99"])] = v
+    P = {"2022–2024": range(2022, 2025), "2005–2007": range(2005, 2008)}
+    MISSING = []
+    def val(g, ys):
+        def a(d):
+            got = [d[y] for y in ys if y in d]
+            if len(got) < len(ys):
+                MISSING.append(f"{g}:{len(got)}/{len(ys)}")
+            return float(np.mean(got))
+        v = {"capbEx": a(CAPB[g]) - a(M[(g, "S1314", "B9")]), "s1314": a(M[(g, "S1314", "B9")]), "cyc": a(PB[g]) - a(CAPB[g]),
+             "TR": a(M[(g, "S13", "TR")]), "D2": a(M[(g, "S13", "D2REC")]), "D5": a(M[(g, "S13", "D5REC")]), "D61": a(M[(g, "S13", "D61REC")])}
+        v["muut"] = v["TR"] - v["D2"] - v["D5"] - v["D61"]
+        for c in COF:
+            v[c] = a(X[(g, c)])
+        v["GF01p"] = v["GF01"] - v["GF0107"]
+        v["PE"] = sum(v[f"GF{i:02d}"] for i in range(1, 11)) - v["GF0107"]
+        return v
+    res = {}
+    for per, ys in P.items():
+        V = {g: val(g, ys) for g in C3}
+        d = lambda k: V["FI"][k] - (V["SE"][k] + V["DK"][k]) / 2
+        G = d("capbEx"); R = d("TR"); E = -d("PE"); S = -d("s1314"); C = -d("cyc")
+        res[per] = {"G": G, "R": R, "E": E, "S": S, "C": C, "resid": G - (R + E + S + C),
+                    "rev": {k: d(k) for k in ("D2", "D5", "D61", "muut")},
+                    "exp": {k: -d(k) for k in ["GF01p"] + [f"GF{i:02d}" for i in range(2, 11)]},
+                    "gf10": {k: -d(k) for k in [f"GF10{i:02d}" for i in range(1, 10)]},
+                    "Gp": G + d("GF1002") - d("D61"), "Ep": E + d("GF1002"), "Rp": R - d("D61"),
+                    "levels": {g: {k: round(V[g][k], 2) for k in ("capbEx", "TR", "PE", "D61", "GF1002", "s1314")} for g in C3}}
+    def v(part, G):
+        if G >= 0:
+            return "ei-ratkea"
+        return "tukee" if part <= 0.5 * G else "kumoaa" if part >= 0 else "ei-ratkea"
+    a, b = res["2022–2024"], res["2005–2007"]
+    tE = [v(a["E"], a["G"]), v(b["E"], b["G"]), v(a["Ep"], a["Gp"])]
+    tR = [v(a["R"], a["G"]), v(b["R"], b["G"]), v(a["Rp"], a["Gp"])]
+    f = lambda x: f"{x:+.1f}"
+    NM = {"GF01p": "yleinen hallinto (ilman korkoja)", "GF02": "puolustus", "GF03": "järjestys ja turvallisuus", "GF04": "elinkeinoelämä", "GF05": "ympäristö",
+          "GF06": "asuminen ja yhdyskunnat", "GF07": "terveys", "GF08": "kulttuuri ja vapaa-aika", "GF09": "koulutus", "GF10": "sosiaaliturva",
+          "GF1001": "sairaus ja työkyvyttömyys", "GF1002": "vanhuus", "GF1003": "leskeys", "GF1004": "perhe ja lapset", "GF1005": "työttömyys", "GF1006": "asuminen",
+          "GF1007": "muu syrjäytymisen ehkäisy", "GF1008": "T&K", "GF1009": "muu sosiaaliturva", "D2": "tuotannon ja tuonnin verot", "D5": "tulo- ja varallisuusverot",
+          "D61": "sosiaaliturvamaksut", "muut": "muut tulot"}
+    def summ(r, per):
+        top = sorted(r["exp"].items(), key=lambda kv: kv[1])[:3]
+        return (f"{per}, Suomi miinus Ruotsin ja Tanskan keskiarvo, % BKT:sta: perusjäämän ero ilman sosiaaliturvarahastoja G = {f(r['G'])}. "
+                f"Tulot R = {f(r['R'])}, perusmenot E = {f(r['E'])}, sosiaaliturvarahastot S = {f(r['S'])}, suhdanne C = {f(r['C'])}, jäännös {f(r['resid'])}. "
+                f"Suurimmat menoerät: " + ", ".join(f"{NM[k]} {f(x)}" for k, x in top) + ".")
+    def summ3(r):
+        return f"2022–2024 ilman vanhuusmenoja ja sosiaaliturvamaksuja: G′ = {f(r['Gp'])}, tulot R′ = {f(r['Rp'])}, menot E′ = {f(r['Ep'])}."
+    rnd = lambda r: {k: (round(x, 2) if isinstance(x, float) else {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in x.items()}) for k, x in r.items() if k != "levels"} | {"levels": r["levels"]}
+    det = [rnd(a), rnd(b), {"Gp": round(a["Gp"], 2), "Ep": round(a["Ep"], 2), "Rp": round(a["Rp"], 2)}]
+    sums = [summ(a, "2022–2024"), summ(b, "2005–2007"), summ3(a)]
+    ids_ = ["k2224", "k0507", "ilman-elakkeita"]; des = ["tasmallisyys", "toisto", "toisto"]
+    h = {"tests": [{"id": ids_[i], "design": des[i], "result": tE[i], "date": today, "summary": sums[i], "detail": det[i]} for i in range(3)], "predictions": []}
+    hb = {"tests": [{"id": ids_[i], "design": des[i], "result": tR[i], "date": today, "summary": sums[i], "detail": det[i]} for i in range(3)], "predictions": []}
+    return h, hb
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5139,6 +5211,7 @@ def main():
     out["hypotheses"]["h70"], out["hypotheses"]["h70b"], out["hypotheses"]["h70c"] = h70()
     out["hypotheses"]["h71"], out["hypotheses"]["h72"], out["hypotheses"]["h73"], out["hypotheses"]["h74"], out["hypotheses"]["h74b"] = h71_74()
     out["hypotheses"]["h75"] = h75()
+    out["hypotheses"]["h76"], out["hypotheses"]["h76b"] = h76()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
