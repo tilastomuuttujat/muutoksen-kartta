@@ -6040,3 +6040,44 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     tai kahdeksan vuoden aikana.
   - Tiukat vaalit eivät koalitiomaissa ratkaise hallituksen väriä (ensimmäinen vaihe puuttuu),
     joten tiukkojen vaalien erot työllisyydessä eivät kerro hallituksen vaikutuksesta.
+
+## H95: rakenteelliset uudistukset vai hallituksen väri (kirjattu 2.12.2026)
+
+- **Tausta:** H93–H94:n mukaan hallituksen puolueväri ei ennusta yhteiskunnan kehitystä.
+  Kysymys: vaikuttavatko lakiuudistukset enemmän kuin hallituksen väri?
+- **Ennen kirjausta tiedossa:** Erkaantumiskartan luokituksessa yksikään Suomen kymmenestä
+  erkaantumisesta ei ylittänyt lakiuudistusten 90. persentiilin rajaa, ja kahdeksan osui
+  kirjatun ulkoisen iskun kohdalle. Siksi testi tehdään kaikilla sarjoilla ja vuosilla, ei vain
+  erkaantumisilla. Sarjojen ja hallitusten sijainnin välisiä yhteyksiä ei ole laskettu.
+- **Aineistot:**
+  - Erkaantumiskartan 69 sarjaa: Suomen ero muihin Pohjoismaihin vuosittain
+    (src/data/erkaantuminen.json, `countries.FI.gap`).
+  - Finlexin hallituksen esitysten otsikot 1996–2019 ($FINLEX_EXTRACT).
+  - ParlGov: Suomen hallituksen sijainti vuosittain (kuten H94).
+- **Lakiuudistusten osuma:** otsikko sisältää jonkin sarjan aihepiirin hakusanoista.
+  Aihepiirit:
+  - Työ → `tyo`; Koulutus → `koulutus`; Talous ja Julkinen talous → `talous`; Terveys →
+    `terveys`; Toimeentulo → `sosiaaliturva` (hakusanat kuten Erkaantumiskartassa).
+  - Uudet ryhmät, kirjattu nyt: Asuminen ja velka → `asuminen` (asunto, asumistu, vuokra,
+    kiinteistö, laina); Väestö ja perhe → `perhe` (lapsilisä, vanhempain, äitiys, isyys,
+    päivähoi, varhaiskasvatu, kotihoidon tu, perhe).
+- **Muuttujat** vuosille t = 1999–2016 (jotta t+3 ≤ 2019):
+  - **R** (uudistusten määrä) = aihepiirin hallituksen esitykset vuosina t−3…t.
+  - **C** (hallituksen värin muutos) = |hallituksen sijainti(t) − sijainti(t−4)|.
+  - **Y** (eron liike) = |ero(t+3) − ero(t)| jaettuna sarjan kolmen vuoden muutosten
+    keskihajonnalla.
+- **Tunnusluvut:** ρ_R ja ρ_C = Spearman-korrelaatio sarjan sisällä järjestettyjen arvojen
+  välillä (sarjan omat sijaluvut), kaikki sarjat yhdessä.
+- **p-arvot:** Y:n vuosia siirretään sarjan sisällä kehämäisesti (2 000 kierrosta).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Ajoitus | Ennustavatko aihepiirin lakiuudistukset eron liikettä seuraavien kolmen vuoden aikana? | Tukee: ρ_R > 0 ja p < 0,05. Kumoaa: ρ_R ≤ 0. Muuten: ei ratkea |
+| T2 Täsmällisyys | Ennustavatko uudistukset enemmän kuin hallituksen värin muutos? | Tukee: ρ_R − ρ_C ≥ 0,1 ja erotuksen p < 0,05. Kumoaa: ρ_R ≤ ρ_C. Muuten: ei ratkea |
+
+- **Kuvaileva:** ρ_C erikseen sekä aihepiireittäin ρ_R.
+- **Rajaus:**
+  - Hallituksen esitysten määrä mittaa lainsäädännön aktiivisuutta, ei uudistusten suuruutta.
+  - Liike voi olla kumpaan suuntaan tahansa; testi ei kerro, paransivatko uudistukset vai
+    heikensivät.
+  - Suomessa on vain yksi hallituksen sijainnin sarja, joten C vaihtelee vain ajassa.
