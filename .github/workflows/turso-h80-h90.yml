@@ -1,0 +1,223 @@
+name: Turso h80-h90 source data
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h80-h90.yml]
+permissions:
+  contents: read
+concurrency: turso-h80-h90-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b9648f4318564614d82b3943d94c27f8fbb31c7
+      - run: python3 -m pip install numpy pandas scipy openpyxl
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          FUNCTIONS=["h80_84","h85","h86","h87","h88","h89","h89b","h90"]
+          import io
+          import math
+          import re
+          import runpy
+          import hashlib
+          from urllib.parse import urlsplit
+          specs={}
+          source_metadata={}
+          def put(key,title,unit,group,year,value,url,flag=None,frequency="annual"):
+              if value is None or not math.isfinite(float(value)) or not 1850<=year<=(2030 if key.startswith('ameco.') else 2025):
+                  return
+              if key not in specs:
+                  specs[key]=(title,unit,{},frequency)
+              rows=specs[key][2]
+              if (group,year) in rows and not math.isclose(float(rows[group,year][2]),float(value),rel_tol=1e-12,abs_tol=1e-12):
+                  raise RuntimeError(f"Conflicting source rows: {key} {group} {year}")
+              rows.setdefault((group,year),(group,year,value,url,flag))
+          units={"PC_GDP":"% BKT:sta","PC":"%","PC_ACT":"% työvoimasta","PC_UNE":"% työttömistä",
+                 "MIO_PPS":"milj. ostovoimastandardia","THS_PER":"1 000 henkilöä","CP_PPS_EU27_2020_HAB":"ostovoimastandardia/asukas",
+                 "CLV10_EUR_HAB":"euroa/asukas, 2010","CP_MEUR":"milj. euroa","CLV15_MEUR":"milj. euroa, 2015",
+                 "CP_MNAC":"milj. kansallista valuuttaa","MIO_EUR":"milj. euroa","NAC":"kansallista valuuttaa"}
+          titles={"spr_exp_fun":"Työttömyyteen liittyvät sosiaalimenot","lfsa_ugad":"Työttömät työttömyyden keston mukaan",
+                  "lfsa_ugadra":"Työttömyysetuuden saajat keston mukaan","lfsi_long_q":"Työmarkkinasiirtymät",
+                  "jvs_q_nace2":"Avoimet työpaikat toimialoittain","une_rt_q":"Työttömyysaste",
+                  "bd_9bd_sz_cl_r2":"Yritysdemografia","gov_10q_ggdebt":"Julkisyhteisöjen velka",
+                  "gov_10a_main":"Julkisyhteisöjen tulot ja menot","gov_10dd_edpt1":"Julkisyhteisöjen rahoitusasema",
+                  "gov_10a_exp":"Julkiset menot tehtävittäin","nama_10_pc":"BKT asukasta kohden",
+                  "educ_uoe_fine09":"Oppilaitosten menot oppilasta kohden","prc_hicp_aind":"Yhdenmukaistettu kuluttajahintaindeksi",
+                  "une_ltu_a":"Pitkäaikaistyöttömät","tipsex10":"Viennin maailmanmarkkinaosuuden kolmen vuoden muutos",
+                  "nama_10_a64":"Bruttoarvonlisä toimialoittain","nama_10_a64_e":"Työlliset toimialoittain",
+                  "nama_10_gdp":"Bruttokansantuote","bop_c6_a":"Maksutase"}
+          def ingest(ds,d,url,statfin=False):
+              cats=[]
+              for dim in d["id"]:
+                  idx=d["dimension"][dim]["category"]["index"]
+                  cats.append(dict(enumerate(idx)) if isinstance(idx,list) else {v:k for k,v in idx.items()})
+              vals=d.get("value",{})
+              flags=d.get("status",{})
+              for index,value in (vals.items() if isinstance(vals,dict) else enumerate(vals)):
+                  if value is None: continue
+                  pos=int(index)
+                  coordinates=[]
+                  for size,cat in reversed(list(zip(d["size"],cats))):
+                      pos,i=divmod(pos,size)
+                      coordinates.append(cat[i])
+                  row=dict(zip(d["id"],reversed(coordinates)))
+                  flag=flags.get(str(index)) if isinstance(flags,dict) else flags[int(index)] if flags else None
+                  if statfin:
+                      domain,table=urlsplit(url).path.split("/")[-2:]
+                      dim=next(k for k in row if "timeperiod" in k.lower() or k.lower()=="vuosi")
+                      tm=row[dim]
+                      geo_key=next((k for k in row if "alue" in k.lower()),None)
+                      parts=[v.lower() for k,v in sorted(row.items()) if k not in {dim,geo_key}]
+                      group="FI"+(":"+row[geo_key] if geo_key and row[geo_key]!="SSS" else "")
+                      title={"velk":"Asuntovelka ja asuntokunnat","synt":"Syntyvyys alueittain","tjt":"Tulonjako ja perusturva alueittain"}[domain]
+                      unit={"tfr":"lasta naista kohden","tfr4":"lasta naista kohden","pt3_henkiloita":"henkilöä","tjt-henkiloita":"henkilöä"}.get(row.get("contentscode"),"StatFinin lähdeyksikkö")
+                      put(f"statfin.{domain}.{table.removesuffix('.px')}."+ ".".join(parts),title+" · "+"/".join(parts),unit,
+                          group,int(tm[:4]),value,f"https://pxdata.stat.fi/PxWeb/pxweb/fi/StatFin/StatFin__{domain}/{table}/",flag)
+                      continue
+                  g=row["geo"]
+                  if not re.fullmatch("[A-Z]{2}",g) or g=="EU": continue
+                  tm=row["time"]; period=tm[4:].lstrip("-")
+                  part=[v.lower() for k,v in sorted(row.items()) if k not in {"geo","time","freq"}]
+                  key="eurostat."+ds+"."+".".join(part)
+                  unit=row.get("unit","Eurostatin lähdeyksikkö")
+                  if ds in ("nama_10_a64","nama_10_a64_e"):
+                      key=f"eurostat.{ds}.{unit.lower()}.{row['nace_r2'].lower()}"
+                  if ds=="nama_10_gdp":
+                      key=f"eurostat.{ds}.{unit.lower()}.{row['na_item'].lower()}"
+                  if ds=="lfsi_long_q" and row["wstatus"] in ("UNE_EMP","EMP_UNE"):
+                      key=f"eurostat.{ds}.{row['wstatus'].lower()}"
+                  title=titles.get(ds,ds)+" · "+"/".join(v for k,v in sorted(row.items()) if k not in {"geo","time","freq","unit"})
+                  put(key,title,units.get(unit,unit),g+(":"+("M"+period if period.isdigit() else period) if period else ""),int(tm[:4]),value,url,flag,("quarterly" if period.startswith("Q") else "monthly") if period else "annual")
+          base_urlopen=urllib.request.urlopen
+          cache={}
+          def capture(request,*args,**kwargs):
+              url=request if isinstance(request,str) else request.full_url
+              euro="/api/dissemination/statistics/" in url and "ec.europa.eu/" in url
+              fin=not isinstance(request,str) and request.get_method()=="POST" and any(x in url for x in ("/velk/","/synt/","/tjt/"))
+              if not (euro or fin):
+                  return base_urlopen(request,*args,**kwargs)
+              ident=(url,None if isinstance(request,str) else request.data)
+              if ident not in cache:
+                  with base_urlopen(request,*args,**kwargs) as response:
+                      buf=response.read()
+                  ingest(urlsplit(url).path.split("/")[-1],json.loads(buf),url,fin)
+                  cache[ident]=buf
+              return io.BytesIO(cache[ident])
+          code=runpy.run_path("scripts/naytto/build.py")
+          raw_ameco=code["ameco"]
+          def ameco_capture(var,countries=("FIN","DNK","SWE"),years=range(2008,2026)):
+              data=raw_ameco(var,countries,years)
+              url=f"https://ec.europa.eu/economy_finance/ameco/wq/series?fullVariable={var}&countries={','.join(countries)}&years={','.join(map(str,years))}&Lastyear=0&Yearorder=ASC"
+              digest=hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()[:12]
+              key=f"ameco.{var.lower()}.{digest}"
+              source_metadata[key]={"retrieved_on":os.environ.get("SOURCE_DATE","2026-12-02"),"source_snapshot":digest}
+              label={"UBLGBPS":"Rakenteellinen perusjäämä","UBLGAPS":"Rakenteellinen rahoitusjäämä","AVGDGP":"Tuotantokuilu","HWCDW":"Nimelliset palkansaajakorvaukset palkansaajaa kohden"} .get(var.rsplit(".",1)[1],var)
+              for g,points in data.items():
+                  for y,v in points.items():
+                      put(key,label,"AMECO:n lähdeyksikkö",g,y,v,url)
+              return data
+          code["h76"].__globals__["ameco"]=ameco_capture
+          urllib.request.urlopen=capture
+          for name in FUNCTIONS:
+              print(f"Collecting {name}",flush=True)
+              try:
+                  code[name]()
+              except (KeyError,ZeroDivisionError,IndexError,ValueError,TypeError) as e:
+                  print(f"Analysis recomputation stopped for {name}: {type(e).__name__}: {e}",flush=True)
+          urllib.request.urlopen=base_urlopen
+          assert len(specs)>5
+          specs={k:(t,u,list(rows.values()),freq) for k,(t,u,rows,freq) in specs.items()}
+          allowed = {"series_key","title","unit","geography","frequency","theme","pressure_domain","data_class",
+                     "status","published","_migration_key","source_url","source","source_name","description","notes","meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          field_sql = ",".join(fields)
+          template, = read(f"SELECT {field_sql} FROM {series} WHERE series_key=?" , "statfin.tjt12g9.young_single_renter_income_after_costs")
+          writes,expected=[],[]
+          for key,(title,unit,rows,frequency) in specs.items():
+              identities={(g,y) for g,y,*_ in rows}
+              if len(identities)!=len(rows):
+                  raise RuntimeError(f'Duplicate source dimensions: {key}')
+              url=rows[0][3]
+              provider={"ameco":"AMECO","statfin":"StatFin","eurostat":"Eurostat"}[key.split(".")[0]]
+              note="Ryhmätunniste sisältää maan ja tarvittaessa alueen, neljänneksen tai kuukauden."
+              record=dict(zip(fields,template))
+              record.update(series_key=key,title=title,unit=unit,geography="Europe",frequency=frequency,
+                            _migration_key=f"20261129:{key}",source_url=url,source=provider,source_name=provider,
+                            description=note,notes=note,meta=json.dumps({"definition":note,"year_basis":"calendar",**source_metadata.get(key,{})}))
+              writes.append(stmt(f"INSERT INTO {series} ({field_sql}) VALUES ({','.join('?' for _ in fields)}) ON CONFLICT(series_key) DO NOTHING",
+                                 *(record[f] for f in fields)))
+              existing={(g,int(y)):v for g,y,v in read(f"SELECT group_key,year,value FROM {values} WHERE series_key=?",key)}
+              for group,year,value,url,flag in rows:
+                  if (group,year) in existing:
+                      if existing[group,year] is None or not math.isclose(float(existing[group,year]),value,rel_tol=1e-12,abs_tol=1e-12):
+                          print(f"Säilytetty olemassa oleva havainto: {key}, {group}, {year}")
+                      continue
+                  kind="projection" if provider=="AMECO" and year>2025 else "estimate" if provider=="AMECO" else "observed"
+                  validation=note+(f" Lähdemerkintä: {flag}." if flag else "")
+                  expected.append((key,group,year,value,url))
+                  writes.append(stmt(f"""INSERT INTO {values}
+                      (series_key,group_key,year,value,value_kind,source_url,validation_note,_migration_key,is_published,imported_at,meta)
+                      VALUES (?,?,?,?,?,?,?,?,1,datetime('now'),?)
+                      ON CONFLICT(series_key,year,group_key) DO NOTHING""",
+                      key,group,year,value,kind,url,validation,f"20261129:{key}:{group}:{year}",'{"import_batch":"h80-h90-20261202"}'))
+          
+          def check():
+              verified=0
+              for key in specs:
+                  actual={(g,int(y)):(v,u) for g,y,v,u in read(f"SELECT group_key,year,value,source_url FROM {values} WHERE series_key=?",key)}
+                  for k,group,year,value,url in expected:
+                      if k!=key:
+                          continue
+                      v,u=actual[group,year]
+                      if not math.isclose(float(v),value,rel_tol=1e-12,abs_tol=1e-12) or not u:
+                          raise RuntimeError(f"Verification failed: {key}, {group}, {year}")
+                      verified+=1
+              return verified
+          
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          message=f"Verified {check()} new observations across {len(specs)} source series."
+          print(message)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as output:
+              print(message,file=output)
+          PY
