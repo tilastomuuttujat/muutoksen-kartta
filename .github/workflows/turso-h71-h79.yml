@@ -1,5 +1,6 @@
 name: Turso h71-h79 source data
 on:
+  workflow_dispatch:
   push:
     branches: [turso-kattavuus-20261129]
     paths: [.github/workflows/turso-h71-h79.yml]
