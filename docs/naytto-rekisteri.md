@@ -5014,3 +5014,30 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Eläkekirjaus selittää Suomen aseman EU:ssa mutta vain kolmanneksen erosta naapureihin.
   - Suomen säästämisen nousu kulki yhdessä asuntoinvestointien laskun kanssa, mutta kuvio ei
     toistu muissa maissa. Työttömyyspelko ei näy säästämisessä.
+
+## H75: Suomessa kriisin alijäämä jää pysyväksi (kirjattu 2.12.2026)
+
+- **Tausta:** H72:ssa Suomen suhdannekorjattu perusjäämä oli hyvinä vuosina yhtä hyvä kuin
+  Ruotsin. H58:ssa valtion velka kasvoi perusalijäämistä. Jäljelle jää selitys, että ero syntyy
+  kriisien jälkeen: alijäämä ei palaa kriisiä edeltävälle tasolle.
+- **Väite:** suhdannekorjattu perusjäämä heikkeni Suomessa kriisin jälkeen pysyvästi enemmän kuin
+  Ruotsissa ja Tanskassa.
+- **Mittari:** suhdannekorjattu perusjäämä ilman sosiaaliturvarahastoja, % BKT:sta = AMECO UBLGBP
+  miinus sosiaaliturvarahastojen nettoluotonanto (Eurostat gov_10a_main S1314 B9, % BKT:sta), kuten
+  H61:ssä. Työeläkerahastojen ylijäämän pieneneminen väestön ikääntyessä ei siis näy Suomen
+  heikkenemisenä.
+- **Pysyvä menetys:**
+  - kriisi 2009: keskiarvo 2014–2016 miinus keskiarvo 2005–2007
+  - kriisi 2020: keskiarvo 2023–2024 miinus keskiarvo 2017–2019.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| H75 T1 Täsmällisyys | Kriisi 2009: Suomen pysyvä menetys vs. Ruotsi ja Tanska | Tukee: Suomen menetys on vähintään 1,0 %-yks. suurempi kuin kummankin. Kumoaa: Suomen menetys on enintään toisen maan menetyksen suuruinen. Muuten: ei ratkea |
+| H75 T2 Toisto | Kriisi 2020, sama vertailu | Sama sääntö |
+| H75 T3 Toisto | Kriisi 2009: Suomen menetyksen sija EU27-maiden joukossa (suurin menetys = 1.) | Tukee: Suomi suurimman menetyksen neljänneksessä. Kumoaa: Suomi mediaanin alapuolella (pienempi menetys kuin puolella maista). Muuten: ei ratkea |
+
+- **Kuvaileva (ei vaikuta tulokseen):** sama laskelma koko julkiselle taloudelle
+  (sosiaaliturvarahastot mukana) sekä tulojen ja perusmenojen osuus BKT:sta (gov_10a_main TR ja
+  TE miinus D41PAY, S13) samoilla jaksoilla.
+- **Rajaus:** suhdannekorjaus perustuu komission potentiaalisen tuotannon arvioon, jota
+  tarkistetaan jälkikäteen. Vuoden 2020 kriisin jälkeen on vain kaksi vuotta.
