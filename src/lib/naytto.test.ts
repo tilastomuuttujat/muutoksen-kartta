@@ -960,6 +960,22 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H78–H78c numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const g = (k: "h78" | "h78b" | "h78c") => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;
+    expect(g("h78").map((t) => t.result)).toEqual(["ei-ratkea", "tukee", "tukee"]);
+    expect(g("h78b").map((t) => t.result)).toEqual(["ei-ratkea", "kumoaa"]);
+    expect(g("h78c").map((t) => t.result)).toEqual(["ei-ratkea", "kumoaa"]);
+    const d = g("h78")[0]!.detail;
+    expect(d["levels"]).toMatchObject({ FI: { pbPct: [34.5, 42.1], cov: [118.6, 111.8], kPct: [5.2, 7.1], X: [46.3, 54.2] }, SE: { pbPct: [41.2, 42.3], kPct: [13.3, 12.4] }, DK: { pbPct: [44.5, 46.5], cov: [125.0, 93.6], kPct: [11.6, 8.7] } });
+    expect(d["excess"]).toMatchObject({ pb: 7.07, c: 4.61, k: 3.8, X: 15.12 });
+    expect(d["parts"]).toMatchObject({ FI: { pb: 8.85, c: -2.61, k: 1.92, X: 7.94 }, SE: { pb: 1.35, X: 0.36 } });
+    expect(g("h78")[2]!.detail).toMatchObject({ act: 0.201, idx: 0.005, dlnp: 0.32, dlnw: 0.314 });
+    expect(Math.round(100 * (Math.exp(0.196) - 1))).toBe(22);
+    expect(statusOfHypothesis(hypothesis("h78")!)).toBe("ehdokas");
+    expect(statusOfHypothesis(hypothesis("h78b")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h78c")!)).toBe("oletus");
+  });
   it("H77–H77c numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const g = (k: "h77" | "h77b" | "h77c") => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;

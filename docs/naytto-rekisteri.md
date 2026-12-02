@@ -5229,3 +5229,37 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
 - **Rajaus:** kansaneläke ja takuueläke seuraavat kansaneläkeindeksiä (hinnat), joten laskelma on
   likiarvo. HICP ja palkansaajakorvaus ovat likiarvoja kuluttajahintaindeksille ja
   ansiotasoindeksille.
+
+## H78–H78c: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h78()`). Ei poikkeamia kirjauksesta; kaikki
+  vuodet olivat saatavilla.
+- **Vanhuusmenot 65 vuotta täyttänyttä kohden, % keskiansiosta** (ESSPROS), 2006–2008 →
+  2022–2024: Suomi 46 → 54, Ruotsi 62 → 62, Tanska 67 → 52.
+- **Osat:**
+  - Eläke saajaa kohden, % keskiansiosta: Suomi 34,5 → 42,1, Ruotsi 41,2 → 42,3, Tanska
+    44,5 → 46,5.
+  - Saajien osuus 65 vuotta täyttäneistä: Suomi 118,6 → 111,8 %, Ruotsi 117,9 → 117,5 %, Tanska
+    125,0 → 93,6 %.
+  - Hoiva 65 vuotta täyttänyttä kohden, % keskiansiosta: Suomi 5,2 → 7,1, Ruotsi 13,3 → 12,4,
+    Tanska 11,6 → 8,7.
+- **T1 (Suomen ylimääräinen kasvu +15,1 %-yks.), osuudet:** eläke saajaa kohden 47 %, saajien
+  osuus 31 %, hoiva 25 %, muut −2 %.
+- **T2 (Suomen oma muutos +7,9 %-yks.), osuudet:** eläke saajaa kohden 111 %, saajien osuus
+  −33 %, hoiva 24 %, muut −3 %.
+- **H78 T3 (indeksointi): tukee.** Toteutunut Δln(eläke saajaa kohden / keskiansio) +0,201;
+  pelkän työeläkeindeksin mukainen +0,005 (hinnat +0,320, keskiansio +0,314); ylitys +0,196.
+- **H78:** T1 ei ratkea, T2 tukee, T3 tukee. **Tila:** ehdokas.
+- **H78b:** T1 ei ratkea, T2 kumoaa. **Tila:** oletus.
+- **H78c:** T1 ei ratkea, T2 kumoaa. **Tila:** oletus.
+- **Huomio (ei muuta tulosta):** Tanskan eläkkeensaajien osuuden jyrkkä lasku (125 → 94 %) voi
+  osin olla tilastomuutos. Jos vertailukohtana on pelkkä Ruotsi, eläke saajaa kohden selittää
+  lähes koko Suomen ylimääräisen kasvun (7,5 / 7,6 %-yks.).
+- **Tulkinta:**
+  - Suomen vanhuusmenojen kasvu eläkeikäistä kohden johtuu keskimääräisen eläkkeen kasvusta. Se
+    nousi 34 prosentista 42 prosenttiin keskiansiosta.
+  - Työeläkeindeksi ei selitä nousua, koska hinnat ja keskiansio nousivat jaksolla lähes yhtä
+    paljon. Nousu syntyy uusien eläkkeiden suuremmasta tasosta (työeläkejärjestelmän
+    kypsyminen) ja osin kansaneläkkeen ja takuueläkkeen korotuksista.
+  - Eläkkeensaajien osuus laski Suomessa eläkeiän noustessa, mikä hillitsi menoja.
+  - Hoivamenot selittävät noin neljänneksen, mutta ovat edelleen naapureita pienemmät.

@@ -5197,6 +5197,79 @@ def h77():
 
 
 
+def h78():
+    """H78–H78c: eläke saajaa kohden, saajien osuus vai hoiva (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    C3 = ("FI", "SE", "DK"); geos = "&".join(f"geo={g}" for g in C3)
+    def by(ds, params, dim):
+        ids, xx = eurostat_multi(ds, f"{geos}&{params}")
+        keys = [i for i in ids if i not in ("time", "freq")]; out = {}
+        for k, v in xx.items():
+            d = dict(zip(keys, k)); out[(d["geo"], d[dim]) if dim else d["geo"]] = v
+        return out
+    SP = by("spr_exp_fol", "spscheme=TOTAL&spdepm=TOTAL&unit=MIO_NAC&sinceTimePeriod=2005&" + "&".join(f"spdep={x}" for x in ("SPR", "CASH_P_OLD_PEN", "CASH_P_AOLD_PEN", "CASH_P_PART_PEN", "KND")), "spdep")
+    BEN = by("spr_pns_ben", "spdepb=OLD_TOT&spdepm=TOTAL&spscheme=TOTAL&sex=T&unit=PER&sinceTimePeriod=2005", None)
+    POP = by("demo_pjanbroad", "sex=T&unit=NR&age=Y_GE65&sinceTimePeriod=2005", None)
+    HI = by("prc_hicp_aind", "unit=INX_A_AVG&coicop=CP00&sinceTimePeriod=2005", None)
+    W = ameco("1.0.0.0.HWCDW", ("FIN", "DNK", "SWE"), range(2005, 2025))
+    P0, P1 = range(2006, 2009), range(2022, 2025)
+    miss = []
+    def m(d, ys, tag):
+        got = [d[y] for y in ys if y in d]
+        if len(got) < len(ys):
+            miss.append(f"{tag}:{len(got)}/{len(ys)}")
+        return float(np.mean(got))
+    def comp(g, ys):
+        def per(y):
+            if not all(y in SP.get((g, k), {}) for k in ("SPR", "CASH_P_OLD_PEN", "KND")) or y not in BEN.get(g, {}):
+                return None
+            p = sum(SP.get((g, k), {}).get(y, 0.0) for k in ("CASH_P_OLD_PEN", "CASH_P_AOLD_PEN", "CASH_P_PART_PEN")) * 1e6
+            kk, tot = SP[(g, "KND")][y] * 1e6, SP[(g, "SPR")][y] * 1e6
+            n, w, b = POP[g][y], W[g][y] * 1000, BEN[g][y]
+            return {"pb": p / b / w, "c": b / n, "k": kk / n / w, "o": (tot - p - kk) / n / w, "lnpb": math.log(p / b / w)}
+        rows = [r for y in ys if (r := per(y)) is not None]
+        if len(rows) < len(ys):
+            miss.append(f"{g}:{len(rows)}/{len(ys)}")
+        return {k: float(np.mean([r[k] for r in rows])) for k in rows[0]}
+    R = {g: (comp(g, P0), comp(g, P1)) for g in C3}
+    parts = {}
+    for g in C3:
+        a, b = R[g]
+        mc, mp = (a["c"] + b["c"]) / 2, (a["pb"] + b["pb"]) / 2
+        parts[g] = {"pb": (b["pb"] - a["pb"]) * mc, "c": (b["c"] - a["c"]) * mp, "k": b["k"] - a["k"], "o": b["o"] - a["o"]}
+        parts[g]["X"] = sum(parts[g].values())
+        x0, x1 = a["pb"] * a["c"] + a["k"] + a["o"], b["pb"] * b["c"] + b["k"] + b["o"]
+        assert abs((x1 - x0) - parts[g]["X"]) < 1e-9
+        parts[g]["X0"], parts[g]["X1"] = x0, x1
+    ex = {k: parts["FI"][k] - (parts["SE"][k] + parts["DK"][k]) / 2 for k in ("pb", "c", "k", "o", "X")}
+    v = lambda sh: "tukee" if sh >= 0.5 else "kumoaa" if sh < 0.25 else "ei-ratkea"
+    # T3: indeksointi
+    dlnp = math.log(m(HI["FI"], P1, "hicp")) - math.log(m(HI["FI"], P0, "hicp"))
+    dlnw = math.log(m(W["FI"], P1, "w")) - math.log(m(W["FI"], P0, "w"))
+    idx = 0.8 * (dlnp - dlnw); act = R["FI"][1]["lnpb"] - R["FI"][0]["lnpb"]
+    t3 = "tukee" if act - idx >= 0.10 else "kumoaa" if act - idx <= 0 else "ei-ratkea"
+    NM = {"pb": "eläke saajaa kohden", "c": "saajien osuus", "k": "hoiva", "o": "muut"}
+    pc = lambda x, t: f"{100 * x / t:+.0f} %"
+    lv = {g: {"pbPct": [round(100 * R[g][0]["pb"], 1), round(100 * R[g][1]["pb"], 1)], "cov": [round(100 * R[g][0]["c"], 1), round(100 * R[g][1]["c"], 1)],
+              "kPct": [round(100 * R[g][0]["k"], 1), round(100 * R[g][1]["k"], 1)], "X": [round(100 * parts[g]["X0"], 1), round(100 * parts[g]["X1"], 1)]} for g in C3}
+    s1 = (f"Vanhuusmenot 65 vuotta täyttänyttä kohden, % keskiansiosta, 2006–2008 → 2022–2024: " +
+          ", ".join(f"{dict(FI='Suomi', SE='Ruotsi', DK='Tanska')[g]} {lv[g]['X'][0]:.0f} → {lv[g]['X'][1]:.0f}" for g in C3) +
+          f". Suomen ylimääräinen kasvu {100 * ex['X']:+.1f} %-yks.; osuudet: " + ", ".join(f"{NM[k]} {pc(ex[k], ex['X'])}" for k in NM) + ".")
+    s2 = (f"Suomen oma muutos {100 * parts['FI']['X']:+.1f} %-yks.; osuudet: " + ", ".join(f"{NM[k]} {pc(parts['FI'][k], parts['FI']['X'])}" for k in NM) +
+          f". Eläke saajaa kohden, % keskiansiosta: Suomi {lv['FI']['pbPct'][0]:.0f} → {lv['FI']['pbPct'][1]:.0f}, Ruotsi {lv['SE']['pbPct'][0]:.0f} → {lv['SE']['pbPct'][1]:.0f}, Tanska {lv['DK']['pbPct'][0]:.0f} → {lv['DK']['pbPct'][1]:.0f}." +
+          f" Saajien osuus 65 vuotta täyttäneistä: Suomi {lv['FI']['cov'][0]:.0f} → {lv['FI']['cov'][1]:.0f} %.")
+    s3 = (f"Suomi: eläke saajaa kohden suhteessa keskiansioon, toteutunut Δln {act:+.3f}; pelkän työeläkeindeksin mukainen {idx:+.3f} "
+          f"(hinnat Δln {dlnp:+.3f}, keskiansio Δln {dlnw:+.3f}); ylitys {act - idx:+.3f}.")
+    det = {"parts": {g: {k: round(100 * x, 2) for k, x in parts[g].items()} for g in C3}, "excess": {k: round(100 * x, 2) for k, x in ex.items()}, "levels": lv,
+           "index": {"act": round(act, 3), "idx": round(idx, 3), "dlnp": round(dlnp, 3), "dlnw": round(dlnw, 3)}, "missing": sorted(set(miss))}
+    mk = lambda k, extra=None: {"tests": [
+        {"id": "ylimaara", "design": "tasmallisyys", "result": v(ex[k] / ex["X"]), "date": today, "summary": s1, "detail": det},
+        {"id": "suomi", "design": "toisto", "result": v(parts["FI"][k] / parts["FI"]["X"]), "date": today, "summary": s2, "detail": det},
+    ] + ([extra] if extra else []), "predictions": []}
+    return (mk("pb", {"id": "indeksi", "design": "tasmallisyys", "result": t3, "date": today, "summary": s3, "detail": det["index"]}), mk("c"), mk("k"))
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5265,6 +5338,7 @@ def main():
     out["hypotheses"]["h75"] = h75()
     out["hypotheses"]["h76"], out["hypotheses"]["h76b"] = h76()
     out["hypotheses"]["h77"], out["hypotheses"]["h77b"], out["hypotheses"]["h77c"] = h77()
+    out["hypotheses"]["h78"], out["hypotheses"]["h78b"], out["hypotheses"]["h78c"] = h78()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
