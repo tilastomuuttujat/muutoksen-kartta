@@ -960,6 +960,22 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H92 and H92b numbers quoted in the register", () => {
+    type P = { s: string; o: string; ok?: boolean; rho?: number; q?: number; dirOk?: boolean };
+    const a = (NAYTTO.hypotheses.h92 as unknown as { tests: { result: string; detail: { pairs: P[]; nordic: Record<string, Record<string, number | null>> } }[] }).tests[0]!;
+    const b = (NAYTTO.hypotheses.h92b as unknown as { tests: { result: string; detail: { pairs: P[] } }[] }).tests[0]!;
+    expect([a.result, b.result]).toEqual(["kumoaa", "ei-ratkea"]);
+    expect(a.detail.pairs.filter((p) => p.ok).map((p) => `${p.s}${p.o}`)).toEqual(["S3O1"]);
+    expect(b.detail.pairs.filter((p) => p.dirOk)).toHaveLength(7);
+    expect(b.detail.pairs.filter((p) => (p.q as number) < 0.1)).toHaveLength(0);
+    expect(b.detail.pairs.find((p) => p.s === "P2" && p.o === "O3")).toMatchObject({ rho: 0.3 });
+    expect(b.detail.pairs.find((p) => p.s === "P3" && p.o === "O3")).toMatchObject({ rho: 0.29 });
+    const n = a.detail.nordic;
+    expect(Math.min(...["FI", "SE", "NO", "DK"].map((c) => n[c]!["P1"] as number))).toBe(n["FI"]!["P1"]);
+    expect(n["FI"]!["O2"]).toBe(1.35);
+    expect(statusOfHypothesis(hypothesis("h92")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h92b")!)).toBe("oletus");
+  });
   it("H91 numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const h = (NAYTTO.hypotheses.h91 as unknown as { tests: T[] }).tests;

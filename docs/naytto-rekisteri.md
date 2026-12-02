@@ -5876,3 +5876,31 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Noin 30 maata: maatason testin voima on heikko.
   - Yhteys ei ole syy-yhteys. Toimiva yhteiskunta voi myös lisätä luottamusta ja muuttaa arvoja.
   - Arvot ovat ihmisten omia arvoja, eivät yhteisön ulkoista kontrollia.
+
+## H92 ja H92b: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h92()`).
+- **Poikkeamat:**
+  - Maita on 24–29: rahoitusjäämä puuttuu Norjalta, Islannilta, Sveitsiltä ja muutamalta muulta
+    (gov_10dd_edpt1). Iso-Britannia, Israel, Montenegro, Pohjois-Makedonia, Serbia ja Ukraina
+    puuttuvat Eurostat-tietojen vuoksi. ESS:n maakoodi GR muutettiin Eurostatin EL:ksi.
+  - S1 perustuu kierroksiin 9–10 (arvokysymysten puute, ks. H91).
+- **H92 T1 täsmällisyys: kumoaa.** Kohtuuden ehto täyttyi yhdessä parissa kahdestatoista:
+  vasemmisto–oikeisto-sijainti × rahoitusjäämä (lakipiste 5,24; maiden 10.–90. persentiili
+  4,71–5,60).
+- **H92b T1 toisto: ei ratkea.** Ennustettuun suuntaan 7 paria 12:sta; yksikään ei q < 0,1.
+  Suurimmat: luottamus muihin × työllisyys ρ = +0,30 (q = 0,85), luottamus instituutioihin ×
+  työllisyys ρ = +0,29 (q = 0,85).
+- **Tilat:** H92 oletus (yksi kumoava testi heikolla asetelmalla ei säännön mukaan riitä kumottuun), H92b oletus.
+- **Kuvaileva, Pohjoismaat** (S1 / S2 / S3 / polarisaatio / luottamus muihin / luottamus
+  instituutioihin / rahoitusjäämä / TFR / työllisyys / Gini):
+  - Suomi 3,95 / 4,51 / 5,54 / 2,22 / 6,85 / 7,25 / −2,51 / 1,35 / 76,8 / 24,1
+  - Ruotsi 3,77 / 2,79 / 5,09 / 2,42 / 5,90 / 6,41 / −0,59 / 1,60 / 81,5 / 25,5
+  - Norja 4,20 / 3,20 / 5,06 / 2,38 / 6,60 / 7,23 / – / 1,48 / 80,2 / 22,8
+  - Tanska 4,33 / 3,91 / 5,04 / 2,28 / 6,93 / 7,16 / +2,94 / 1,62 / 79,0 / 23,9
+- **Tulkinta:**
+  - Ohjauksen voimakkuus (arvot, uskonnollisuus, poliittinen sijainti) ei maatasolla selitä
+    yhteiskunnan toimivuutta, ei kohtuuden käyränä eikä suoraviivaisesti.
+  - Luottamus kulkee työllisyyden kanssa odotettuun suuntaan, mutta heikosti.
+  - Suomessa polarisaatio on Pohjoismaiden pienin ja luottamus niiden tasoa, mutta julkinen talous
+    ja syntyvyys heikoimmat. Yhtenäisyys ei selitä Suomen eroja naapureihin.

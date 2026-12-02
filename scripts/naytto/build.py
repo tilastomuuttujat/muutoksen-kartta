@@ -6019,6 +6019,101 @@ def h91(prev=None):
 
 
 
+def h92(prev=None):
+    """H92 ja H92b: ohjaus ja yhteiskunnan toimivuus maatasolla (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import glob
+    import pandas as pd
+    d_ = os.environ.get("ESS_EXTRACT", os.path.join(ROOT, "scan-data", "ess"))
+    files = sorted(glob.glob(os.path.join(d_, "*.sav")))
+    if not files:
+        print("H92: ESS-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev if prev else (None, None)
+    import pyreadstat
+    k = ["idno", "cntry", "essround"]; df = None
+    for f in files:
+        x, _ = pyreadstat.read_sav(f)
+        df = x if df is None else df.merge(x[[c for c in x.columns if c not in df.columns or c in k]], on=k, validate="one_to_one")
+    today = str(date.today())
+    def rng_(s, lo, hi):
+        s = pd.to_numeric(s, errors="coerce"); return s.where((s >= lo) & (s <= hi))
+    D = pd.DataFrame({"cntry": df["cntry"].astype(str), "w": pd.to_numeric(df["anweight"], errors="coerce")})
+    rev = lambda v: 7 - rng_(df[v], 1, 6)
+    D["S1"] = pd.concat([rev("ipfrule"), rev("imptrad"), rev("ipbhprp")], axis=1).mean(axis=1, skipna=False)
+    D["S2"] = rng_(df["rlgdgr"], 0, 10); D["S3"] = rng_(df["lrscale"], 0, 10)
+    D["P2"] = rng_(df["ppltrst"], 0, 10)
+    D["P3"] = pd.concat([rng_(df[v], 0, 10) for v in ("trstprl", "trstlgl", "trstplc")], axis=1).mean(axis=1, skipna=False)
+    agg = {}
+    for c, g in D.groupby("cntry"):
+        row = {}
+        for v in ("S1", "S2", "S3", "P2", "P3"):
+            s = g[[v, "w"]].dropna()
+            row[v] = float(np.average(s[v], weights=s["w"])) if len(s) > 300 else None
+        s = g[["S3", "w"]].dropna()
+        row["P1"] = float(np.sqrt(np.average((s["S3"] - np.average(s["S3"], weights=s["w"])) ** 2, weights=s["w"]))) if len(s) > 300 else None
+        agg[c] = row
+    CC = sorted(c if c != "GR" else "EL" for c in agg)
+    agg = {("EL" if c == "GR" else c): v for c, v in agg.items()}
+    geos = "&".join(f"geo={g}" for g in CC)
+    m = lambda d: {k_[-1]: float(np.mean([v[y] for y in range(2018, 2025) if y in v])) for k_, v in d.items() if any(y in v for y in range(2018, 2025))}
+    O = {"O1": ("Julkisen talouden rahoitusjäämä, % BKT", m(eurostat_multi("gov_10dd_edpt1", f"na_item=B9&sector=S13&unit=PC_GDP&{geos}&sinceTimePeriod=2018")[1]), +1),
+         "O2": ("Kokonaishedelmällisyys", m(eurostat_multi("demo_find", f"indic_de=TOTFERRT&{geos}&sinceTimePeriod=2018")[1]), +1),
+         "O3": ("Työllisyysaste 20–64, %", m(eurostat_multi("lfsi_emp_a", f"indic_em=EMP_LFS&sex=T&age=Y20-64&unit=PC_POP&{geos}&sinceTimePeriod=2018")[1]), +1),
+         "O4": ("Tuloerot (Gini)", m(eurostat_multi("ilc_di12", f"{geos}&sinceTimePeriod=2018")[1]), -1)}
+    GDP = {g: math.log(v) for g, v in m(eurostat_multi("nama_10_pc", f"na_item=B1GQ&unit=CP_PPS_EU27_2020_HAB&{geos}&sinceTimePeriod=2018")[1]).items()}
+    SL = {"S1": "Sääntöjen ja perinteiden arvostus", "S2": "Uskonnollisuus", "S3": "Vasemmisto–oikeisto-sijainti",
+          "P1": "Poliittinen polarisaatio", "P2": "Luottamus muihin", "P3": "Luottamus instituutioihin"}
+    def ols(X, y):
+        return np.linalg.lstsq(X, y, rcond=None)[0]
+    pairs = []
+    for s in ("S1", "S2", "S3"):
+        for o, (olab, ov, good) in O.items():
+            cs = [c for c in CC if agg.get(c, {}).get(s) is not None and c in ov and c in GDP]
+            x = np.array([agg[c][s] for c in cs]); y = np.array([ov[c] for c in cs]); z = np.array([GDP[c] for c in cs])
+            Xq = np.column_stack([np.ones(len(x)), x, x ** 2, z]); Xl = np.column_stack([np.ones(len(x)), x, z])
+            b = ols(Xq, y); c2 = float(b[2]); vx = -float(b[1]) / (2 * c2) if c2 != 0 else None
+            def loo(X):
+                e = [y[i] - X[i] @ ols(np.delete(X, i, 0), np.delete(y, i)) for i in range(len(y))]
+                return float(np.sqrt(np.mean(np.square(e))))
+            rq, rl = loo(Xq), loo(Xl)
+            p10, p90 = (float(v) for v in np.percentile(x, [10, 90]))
+            ok = (c2 * good < 0) and vx is not None and p10 <= vx <= p90 and rq < rl
+            pairs.append({"s": s, "o": o, "n": len(cs), "c2": round(c2, 5), "vertex": None if vx is None else round(vx, 2), "p10": round(p10, 2), "p90": round(p90, 2),
+                          "rmseQ": round(rq, 4), "rmseL": round(rl, 4), "ok": bool(ok)})
+    nok = sum(p["ok"] for p in pairs)
+    t1 = "tukee" if nok >= 4 else "kumoaa" if nok <= 1 else "ei-ratkea"
+    rk = lambda v: np.argsort(np.argsort(np.array(v))).astype(float)
+    def partial(xv, yv, zv):
+        X, Y, Zr = rk(xv), rk(yv), rk(zv); M_ = np.column_stack([np.ones(len(Zr)), Zr])
+        rx = X - M_ @ np.linalg.lstsq(M_, X, rcond=None)[0]; ry = Y - M_ @ np.linalg.lstsq(M_, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+    rng = np.random.default_rng(92); pb = []
+    for s, sgn in (("P1", -1), ("P2", +1), ("P3", +1)):
+        for o, (olab, ov, good) in O.items():
+            cs = [c for c in CC if agg.get(c, {}).get(s) is not None and c in ov and c in GDP]
+            x = [agg[c][s] for c in cs]; y = [ov[c] for c in cs]; z = [GDP[c] for c in cs]
+            r = partial(x, y, z); pred = sgn * good
+            p = float(np.mean([abs(partial(x, list(rng.permutation(y)), z)) >= abs(r) - 1e-12 for _ in range(5000)]))
+            pb.append({"s": s, "o": o, "n": len(cs), "rho": round(r, 2), "p": round(p, 4), "predSign": pred, "dirOk": bool(r * pred > 0)})
+    ps = [x["p"] for x in pb]; order = np.argsort(ps); q = [0.0] * len(ps); prev_ = 1.0
+    for rank_, i in reversed(list(enumerate(order, 1))):
+        prev_ = min(prev_, ps[i] * len(ps) / rank_); q[i] = prev_
+    for x, qq in zip(pb, q):
+        x["q"] = round(qq, 4)
+    nsup = sum(1 for x in pb if x["q"] < 0.1 and x["dirOk"])
+    t2 = "tukee" if nsup >= 2 else "kumoaa" if not any(x["dirOk"] for x in pb) else "ei-ratkea"
+    NB = ("FI", "SE", "NO", "DK")
+    desc = {c: {**{v: (None if agg[c].get(v) is None else round(agg[c][v], 2)) for v in ("S1", "S2", "S3", "P1", "P2", "P3")},
+                **{o: (None if c not in O[o][1] else round(O[o][1][c], 2)) for o in O}} for c in NB if c in agg}
+    okl = [f"{SL[p['s']]} × {O[p['o']][0]}" for p in pairs if p["ok"]]
+    s1 = (f"{len(pairs)} paria, {min(p['n'] for p in pairs)}–{max(p['n'] for p in pairs)} maata: kohtuuden käyrä (paras kohta keskellä ja ennustaa suoraa paremmin) löytyi {nok} parista"
+          + (": " + "; ".join(okl) if okl else "") + ".")
+    sigl = [f"{SL[x['s']]} × {O[x['o']][0]} ρ = {x['rho']:+.2f} (q = {x['q']:.2f})" for x in pb if x["q"] < 0.1]
+    s2 = (f"{len(pb)} paria: ennustettuun suuntaan {sum(x['dirOk'] for x in pb)}, joista q < 0,1: {nsup}. " + ("; ".join(sigl) if sigl else "Yksikään pari ei erotu (q < 0,1)") + ".")
+    h = {"tests": [{"id": "kayrat", "design": "tasmallisyys", "result": t1, "date": today, "summary": s1, "detail": {"pairs": pairs, "nordic": desc, "labels": SL, "outcomes": {o: O[o][0] for o in O}}}], "predictions": []}
+    hb = {"tests": [{"id": "luottamus", "design": "toisto", "result": t2, "date": today, "summary": s2, "detail": {"pairs": pb}}], "predictions": []}
+    return h, hb
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6098,6 +6193,8 @@ def main():
     out["hypotheses"]["h89b"] = h89b()
     out["hypotheses"]["h90"] = h90()
     out["hypotheses"]["h91"] = h91(json.load(open(OUT))["hypotheses"].get("h91") if os.path.exists(OUT) else None)
+    _old = json.load(open(OUT))["hypotheses"] if os.path.exists(OUT) else {}
+    out["hypotheses"]["h92"], out["hypotheses"]["h92b"] = h92((_old.get("h92"), _old.get("h92b")))
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
