@@ -6,7 +6,8 @@ on:
     paths: [.github/workflows/turso-h92-h97.yml]
 permissions:
   contents: read
-concurrency: turso-h92-h97-import
+concurrency:
+  group: turso-h92-h97-import
 jobs:
   import:
     runs-on: ubuntu-latest
