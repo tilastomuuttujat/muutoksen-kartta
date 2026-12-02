@@ -6162,3 +6162,35 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     suuntaan. Vuoden 2005 eläkeuudistusta edelsi jo alkanut nousu, ja kilpailukykysopimuksen
     palkkamaltti ajoittui osin sopimusta edeltäviin vuosiin.
   - Investointien käänne 2015–2019 osui myös talouden yleiseen elpymiseen.
+
+## H96b: suurten uudistusten testi laajennettuna (kirjattu 2.12.2026)
+
+- **Tausta:** H96 (tuettu) kattoi neljä uudistusta. Laajennus lisää viisi uudistusta, joilla on
+  selvä tavoitemittari ja riittävä aineisto (viisi vuotta ennen, vähintään kolme vuotta jälkeen).
+  Uusien uudistusten arvoja ei ole katsottu ennen kirjausta.
+- **Lisätyt uudistukset:**
+
+  | R | Uudistus | Vuosi | Tavoitemittari (Suomi miinus Ruotsin, Tanskan ja Norjan keskiarvo) | Odotettu suunta |
+  |---|---|---|---|---|
+  | R5 | Subjektiivisen varhaiskasvatusoikeuden rajaus | 2016 | Varhaiskasvatuksessa olevat alle 3-vuotiaat, % (ilc_caindformal, Y_LT3, H1-29 + H_GE30) | alas |
+  | R6 | Varhaiskasvatusoikeuden palautus | 2020 | Sama | ylös |
+  | R7 | Takuueläke | 2011 | Köyhyys- tai syrjäytymisriski 65+, % (ilc_peps01, Y_GE65) | alas |
+  | R8 | Nuorisotakuu | 2013 | Ei työssä eikä koulutuksessa 15–24, % (edat_lfse_20) | alas |
+  | R9 | Oppivelvollisuuden laajennus | 2021 | Koulutuksen keskeyttäneet 18–24, % (edat_lfse_14, POP) | alas |
+
+- **Menetelmä** kuten H96: E = suunnan muutos (viisi vuotta jälkeen, vähintään kolme) miinus viisi
+  vuotta ennen; "vaikutti", jos E on odotettuun suuntaan ja ylittää saman sarjan muiden vuosien
+  90. persentiilin. Hallituksen värin vaihdokset kuten H96, nyt kaikilla yhdeksällä mittarilla.
+- **Kaikki yhdeksän uudistusta (R1–R9) yhdessä:**
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Luonnollinen koe | R1–R9 | Tukee: vähintään neljä yhdeksästä vaikutti (sattumalta odotettavissa noin yksi). Kumoaa: enintään yksi vaikutti. Muuten: ei ratkea |
+| T2 Täsmällisyys | Uudistusten vaikuttaneiden osuus verrattuna värin vaihdosten osuuteen kaikilla mittareilla | Tukee: uudistusten osuus vähintään 0,2 suurempi. Kumoaa: enintään yhtä suuri. Muuten: ei ratkea |
+| T3 Toisto | Pelkät uudet uudistukset R5–R9 | Tukee: vähintään kaksi viidestä vaikutti. Kumoaa: ei yksikään. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - R5 ja R6 koskevat samaa mittaria vastakkaisiin suuntiin; jos kumpikin vaikuttaa, se vahvistaa
+    yhteyttä.
+  - R6:n ja R9:n jälkeen on vain 3–4 vuotta aineistoa, ja koronavuodet 2020–2021 osuvat niihin.
+  - ilc_peps01 päättyy vuoteen 2020 (vanha määritelmä); R7:n jakso mahtuu siihen.
