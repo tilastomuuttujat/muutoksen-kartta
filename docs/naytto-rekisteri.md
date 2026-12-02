@@ -5670,3 +5670,31 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     sitä ei voi erottaa sattumasta eikä jo alkaneesta kehityksestä.
   - Selitykset-sivulla selityksen arvio muutettiin "ei testattu" → "selittää osan" tämän tuloksen
     perusteella.
+
+## H89b: turvan heikennykset – annos–vaste alueittain (kirjattu 2.12.2026)
+
+- **Tausta:** H89 (ehdokas) vertasi koko maata naapureihin. Vahvempi asetelma vertaa niitä, joihin
+  heikennykset osuivat, muihin. Tilastokeskuksen avoimissa taulukoissa ei ole syntyneitä äidin
+  koulutuksen, työmarkkina-aseman tai tulojen mukaan (haettu 2.12.2026). Siksi annos mitataan
+  alueittain.
+- **Väite:** vuosien 2016–2017 heikennysten jälkeen syntyvyys laski eniten alueilla, joilla
+  suurempi osa asukkaista eli etuuksien varassa.
+- **Annos:** niiden henkilöiden osuus asuntoväestöstä, joiden asuntokunnassa perusturvaetuuksien
+  osuus on yli puolet bruttotuloista (StatFin 14ww: pt3_henkiloita / tjt-henkiloita), vuonna 2015.
+- **Vaste:**
+  - Maakunnat (18, ilman Ahvenanmaata): ln TFR:n muutos 2014–2015 → 2018–2019 (StatFin 12du),
+    ennakkotrendinä muutos 2010–2011 → 2014–2015.
+  - Kunnat, joissa on vähintään 10 000 asukasta vuonna 2015: ln TFR:n muutos neljän vuoden
+    jaksosta 2012–2015 jaksoon 2016–2019 (StatFin 14lh), ennakkotrendinä 2008–2011 → 2012–2015.
+- **Ennen kirjausta ei ole katsottu** yhtään näistä sarjoista.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos | Maakunnat: osittainen Spearman, annos vs. vaste, ennakkotrendi vakioitu; permutaatio 5 000 | Tukee: ρ ≤ −0,4 ja p < 0,05. Kumoaa: ρ ≥ 0. Muuten: ei ratkea |
+| T2 Toisto | Kunnat (≥ 10 000 asukasta): sama | Tukee: ρ ≤ −0,2 ja p < 0,05. Kumoaa: ρ ≥ 0. Muuten: ei ratkea |
+| T3 Ajoitus (plasebo) | Kunnat: annos vuonna 2011 vs. muutos 2008–2011 → 2012–2015 (ennen heikennyksiä), ennakkotrendi 2004–2007 → 2008–2011 vakioitu | Tukee: plasebon ρ on vähintään 0,15 suurempi (vähemmän negatiivinen) kuin T2:n ρ. Kumoaa: plasebon ρ on T2:n ρ:tä pienempi tai yhtä suuri. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - Alueellinen annos ei kerro, kenelle lapsia syntyi. Etuuksien varassa elävien osuus
+    kuvaa altistusta, ei yksilöiden kokemusta.
+  - Aiemmat alueelliset testit (H1, H1e, H1g, H85) eivät löytäneet yhteyksiä alueiden välillä.
