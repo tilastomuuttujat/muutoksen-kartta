@@ -78,6 +78,7 @@ function Page() {
         <div className="flex flex-wrap gap-4 text-sm">
           <Link to="/" className="text-muted-foreground underline-offset-4 hover:underline">← Murrosmatriisi</Link>
           <Link to="/naytto" className="font-medium underline-offset-4 hover:underline">Näyttöverkko (H96, H96b) →</Link>
+          <Link to="/vari-vai-valine" className="font-medium underline-offset-4 hover:underline">Väri vai väline? (yhteenveto) →</Link>
         </div>
         <h1 className="mt-2 font-display text-4xl">Uudistusten jälki</h1>
         <p className="mt-2 max-w-3xl text-muted-foreground">

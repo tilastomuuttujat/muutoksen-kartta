@@ -32,6 +32,7 @@ import { Route as TutkaRouteImport } from './routes/tutka'
 import { Route as UudistuksetRouteImport } from './routes/uudistukset'
 import { Route as UudistuvuudenKuntotestiRouteImport } from './routes/uudistuvuuden-kuntotesti'
 import { Route as VaestonKuntotestiRouteImport } from './routes/vaeston-kuntotesti'
+import { Route as VariVaiValineRouteImport } from './routes/vari-vai-valine'
 import { Route as VelanKuntotestiRouteImport } from './routes/velan-kuntotesti'
 import { Route as VertailuRouteImport } from './routes/vertailu'
 
@@ -151,6 +152,11 @@ const VaestonKuntotestiRoute = VaestonKuntotestiRouteImport.update({
   path: '/vaeston-kuntotesti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VariVaiValineRoute = VariVaiValineRouteImport.update({
+  id: '/vari-vai-valine',
+  path: '/vari-vai-valine',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VelanKuntotestiRoute = VelanKuntotestiRouteImport.update({
   id: '/velan-kuntotesti',
   path: '/velan-kuntotesti',
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
 }
@@ -270,6 +279,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
   fileRoutesByTo: FileRoutesByTo
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
   id:
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
   fileRoutesById: FileRoutesById
@@ -352,6 +364,7 @@ export interface RootRouteChildren {
   UudistuksetRoute: typeof UudistuksetRoute
   UudistuvuudenKuntotestiRoute: typeof UudistuvuudenKuntotestiRoute
   VaestonKuntotestiRoute: typeof VaestonKuntotestiRoute
+  VariVaiValineRoute: typeof VariVaiValineRoute
   VelanKuntotestiRoute: typeof VelanKuntotestiRoute
   VertailuRoute: typeof VertailuRoute
 }
@@ -519,6 +532,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaestonKuntotestiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vari-vai-valine': {
+      id: '/vari-vai-valine'
+      path: '/vari-vai-valine'
+      fullPath: '/vari-vai-valine'
+      preLoaderRoute: typeof VariVaiValineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/velan-kuntotesti': {
       id: '/velan-kuntotesti'
       path: '/velan-kuntotesti'
@@ -560,6 +580,7 @@ const rootRouteChildren: RootRouteChildren = {
   UudistuksetRoute: UudistuksetRoute,
   UudistuvuudenKuntotestiRoute: UudistuvuudenKuntotestiRoute,
   VaestonKuntotestiRoute: VaestonKuntotestiRoute,
+  VariVaiValineRoute: VariVaiValineRoute,
   VelanKuntotestiRoute: VelanKuntotestiRoute,
   VertailuRoute: VertailuRoute,
 }

@@ -57,7 +57,10 @@ function EvidencePage() {
           tai putoaa portailla. Ennusteet ratkeavat, kun uudet tilastot julkaistaan.
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Kolmekymmentäyhdeksän hypoteesia, joista kolme tuli seulasta. Tulokset {NAYTTO.built.split("-").reverse().join(".")}. <a href={REGISTER_URL} className="underline underline-offset-4">Hypoteesirekisteri</a> (kirjattu ennen testejä, muutokset uusina merkintöinä).
+          {HYPOTHESES.length} hypoteesia, joista kolme tuli seulasta. Tulokset {NAYTTO.built.split("-").reverse().join(".")}. <a href={REGISTER_URL} className="underline underline-offset-4">Hypoteesirekisteri</a> (kirjattu ennen testejä, muutokset uusina merkintöinä).
+        </p>
+        <p className="mt-2 text-sm">
+          Yhteenveto hallituksen värin ja rakenteellisten päätösten testeistä (H93–H99): <Link to="/vari-vai-valine" className="font-medium underline underline-offset-4">Väri vai väline? Mitä hallitus voi muuttaa</Link>
         </p>
       </header>
 
