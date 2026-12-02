@@ -1,0 +1,111 @@
+name: Turso h93-h96-political source data
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h93-h96-political.yml]
+permissions:
+  contents: read
+concurrency: turso-h93-h96-political-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - run: python3 -m pip install openpyxl
+      - name: Import and verify CPDS and ParlGov
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          from datetime import datetime
+          import hashlib
+          import io
+          import openpyxl
+
+          sources = (
+              ("cpds-2026", "https://cpds-data.org/wp-content/uploads/2026/11/cpds_1960-2024_2026.xlsx", {
+                  "DATA": "year iso country gov_left1 gov_right1 realgdpgr unemp empratio debt pbal inflation postfisc_gini socexp_t_pmp",
+              }),
+              ("parlgov-2024", "https://dataverse.harvard.edu/api/access/datafile/10437093", {
+                  "cabinet": "country_name_short cabinet_id party_id start_date cabinet_party seats left_right",
+                  "election": "country_name_short election_id party_id election_type election_date vote_share left_right",
+              }),
+          )
+          table = "analysis__political_source_rows"
+          read(f"""CREATE TABLE IF NOT EXISTS {table} (
+              dataset TEXT NOT NULL, sheet TEXT NOT NULL, source_row INTEGER NOT NULL,
+              source_url TEXT NOT NULL, workbook_sha256 TEXT NOT NULL, payload TEXT NOT NULL,
+              PRIMARY KEY (dataset, sheet, workbook_sha256, source_row)
+          )""")
+          writes = []
+          expected = {}
+          for dataset, url, sheets in sources:
+              with urllib.request.urlopen(url, timeout=90) as response:
+                  raw = response.read()
+              digest = hashlib.sha256(raw).hexdigest()
+              workbook = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+              for sheet, columns in sheets.items():
+                  rows = workbook[sheet].values
+                  headers = list(next(rows))
+                  fields = {name: headers.index(name) for name in columns.split()}
+                  expected[dataset, sheet, digest] = []
+                  for number, row in enumerate(rows, 2):
+                      record = {key: row[index] for key, index in fields.items()}
+                      if dataset == "cpds-2026":
+                          year = record["year"]
+                          if not isinstance(year, (int, float)) or not 1957 <= year <= 2024 or not record["iso"]:
+                              continue
+                      elif sheet == "election":
+                          date = datetime.fromisoformat(str(record["election_date"])) if record["election_date"] else None
+                          if record["election_type"] != "parliament" or not isinstance(date, datetime) or not 1960 <= date.year <= 2019:
+                              continue
+                      elif record["cabinet_party"] != 1 or not record["start_date"]:
+                          continue
+                      payload = json.dumps(record, ensure_ascii=False, default=lambda value: value.isoformat(), allow_nan=False)
+                      expected[dataset, sheet, digest].append((number, url, payload))
+                      writes.append(stmt(f"INSERT INTO {table} VALUES (?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+                                         dataset, sheet, number, url, digest, payload))
+                  if not expected[dataset, sheet, digest]:
+                      raise RuntimeError(f"No records from {dataset}/{sheet}")
+              workbook.close()
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          for (dataset, sheet, digest), wanted in expected.items():
+              received = read(f"SELECT source_row, source_url, payload FROM {table} WHERE dataset=? AND sheet=? AND workbook_sha256=? ORDER BY source_row",
+                              dataset, sheet, digest)
+              if [(int(number), url, payload) for number, url, payload in received] != wanted:
+                  raise RuntimeError(f"Readback differs for {dataset}/{sheet}")
+              print(f"Verified {len(wanted)} records in {dataset}/{sheet}.")
+          PY
