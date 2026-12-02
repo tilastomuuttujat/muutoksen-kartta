@@ -6257,3 +6257,29 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Kolme ja kolme uudistusta on pieni joukko; tulos on suuntaa antava.
   - P3:n jakso osuu Eurostatin työvoimatutkimuksen menetelmämuutokseen (2021).
   - Uudistusten valinta perustuu tunnettuuteen ja mittarin saatavuuteen.
+
+### H97: tulokset (laskettu 2.12.2026)
+
+- **Poikkeama:** P1:n sarja (lfsi_long_q, Suomi miinus naapurit) alkaa 2010 ja P2:n (hlth_silc_08)
+  2008, joten kirjattua viiden vuoden esijaksoa ei ole. Saatavuutta ei tarkistettu ennen kirjausta.
+  Kirjatulla tavalla P1 ja P2 ovat "ei laskettavissa" eivätkä vaikuttaneita. Herkkyystarkasteluna
+  ne laskettiin lyhyemmällä esijaksolla (kolme vuotta, skaalattuna viiteen). Herkkyystarkastelu
+  ei muuta kirjattua tulosta.
+- **T1 täsmällisyys: ei ratkea.** Rahauudistuksista vaikutti 1/3, palveluista 0/3 (laskettavissa 1).
+
+  | U | E (odotettuun suuntaan +) | 90 %:n raja | Vertailuvuosia | Tulos |
+  |---|---|---|---|---|
+  | M1 keston lyhennys 2017 | +4,47 | +2,94 | 4 | vaikutti |
+  | M2 korkovähennys 2012 | −12,46 | −14,72 | 18 | väärä suunta |
+  | M3 yrittäjävähennys 2017 | +0,32 | +1,16 | 18 | ei erotu |
+  | P1 TE-palvelut 2013 | – | – | 7 | ei laskettavissa (herkkyys: +5,90 > −1,43, vaikuttaisi) |
+  | P2 terveydenhuoltolaki 2011 | – | – | 9 | ei laskettavissa (herkkyys: +6,58 > −0,01, vaikuttaisi) |
+  | P3 ammatillinen reformi 2018 | −0,07 | −3,25 | 13 | väärä suunta |
+
+  - Herkkyystarkastelussa palveluista vaikuttaisi 2/3, mikä täyttäisi kumoamisehdon
+    (palvelujen osuus ≥ rahan osuus).
+  - P2:n lyhyt esijakso alkaa vuodesta 2008. Sen EU-SILC-arvossa on menetelmämuutos
+    (ks. Selittämätön), joten P2:n herkkyystulos on epävarma.
+  - M1:n raja perustuu vain neljään vertailuvuoteen.
+- **Status: oletus.** H96b:n jälkikäteinen jako (raha ja ikärajat onnistuvat, palvelut eivät) ei
+  toistunut uudella joukolla. Herkkyystarkastelu viittaa pikemmin päinvastaiseen.

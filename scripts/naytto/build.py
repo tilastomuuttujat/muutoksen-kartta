@@ -6634,6 +6634,75 @@ def h96b(prev=None):
 
 
 
+def h97():
+    """H97: raha- ja ikärajauudistukset vai palveluuudistukset (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today()); C4 = ("FI", "SE", "DK", "NO"); geos = "&".join(f"geo={g}" for g in C4)
+    def one(ds, q):
+        out = {}
+        for k, v in eurostat_multi(ds, f"{q}&{geos}")[1].items():
+            for y, x in v.items():
+                out.setdefault(k[-1], {})[y] = out.get(k[-1], {}).get(y, 0.0) + x
+        return out
+    S = {"M1": one("une_ltu_a", "indic_em=LTU&age=Y15-74&sex=T&unit=PC_UNE"),
+         "M2": one("nasa_10_ki", "na_item=DIR_S14_S15")}
+    se, em = one("lfsa_esgan", "wstatus=SELF&citizen=TOTAL&sex=T&age=Y15-64&unit=THS_PER"), one("lfsa_egan", "citizen=TOTAL&sex=T&age=Y15-64&unit=THS_PER")
+    S["M3"] = {g: {y: 100 * se[g][y] / em[g][y] for y in se[g] if y in em.get(g, {}) and em[g][y]} for g in se}
+    ue = lfs_flows("UNE_EMP", list(C4))
+    S["P1"] = {g: {y: float(np.mean(v)) for y in range(1995, 2026) if len(v := [x for q, x in d.items() if q.startswith(str(y))]) >= 3} for g, d in ue.items()}
+    S["P2"] = one("hlth_silc_08", "reason=TXP_TFAR_WLIST&quant_inc=TOTAL&age=Y_GE16&sex=T&unit=PC")
+    S["P3"] = one("edat_lfse_20", "age=Y20-24&sex=T&wstatus=NEMP&training=NO_FE_NO_NFE&unit=PC")
+    META = {"M1": ("Ansiosidonnaisen keston lyhennys 2017", 2017, "Pitkäaikaistyöttömien osuus työttömistä, %", -1, "raha"),
+            "M2": ("Korkovähennyksen alentaminen 2012", 2012, "Kotitalouksien velka, % tuloista", -1, "raha"),
+            "M3": ("Yrittäjävähennys 2017", 2017, "Yrittäjien osuus työllisistä, %", +1, "raha"),
+            "P1": ("TE-palvelu-uudistus 2013", 2013, "Työttömistä töihin neljänneksessä, %", +1, "palvelut"),
+            "P2": ("Terveydenhuoltolaki 2011", 2011, "Lääkärinhoito jäi saamatta, %", -1, "palvelut"),
+            "P3": ("Ammatillisen koulutuksen reformi 2018", 2018, "NEET 20–24, %", -1, "palvelut")}
+    def E(gp, T):
+        if T - 5 not in gp or T not in gp:
+            return None
+        k = max([k for k in range(3, 6) if T + k in gp], default=None)
+        return None if k is None else (gp[T + k] - gp[T]) * 5 / k - (gp[T] - gp[T - 5])
+    res = []
+    for r, (name, T, lab, sgn, cls) in META.items():
+        d = S[r]; nb = [g for g in ("SE", "DK", "NO") if g in d]
+        gp = {y: d["FI"][y] - float(np.mean([d[g][y] for g in nb if y in d[g]])) for y in sorted(d.get("FI", {})) if any(y in d[g] for g in nb)}
+        e = E(gp, T)
+        plac = [sgn * E(gp, t) for t in gp if abs(t - T) >= 3 and E(gp, t) is not None]
+        p90 = float(np.percentile(plac, 90)) if plac else None
+        res.append({"id": r, "name": name, "year": T, "measure": lab, "sign": sgn, "class": cls, "neighbours": nb,
+                    "E": None if e is None else round(e, 3), "p90": None if p90 is None else round(p90, 3), "nPlacebo": len(plac),
+                    "share": None if (e is None or not plac) else round(float(np.mean([x < sgn * e for x in plac])), 2),
+                    "hit": bool(e is not None and p90 is not None and sgn * e > 0 and sgn * e > p90), "wrong": bool(e is not None and sgn * e < 0),
+                    "gap": [[y, round(v, 4)] for y, v in sorted(gp.items())]})
+    # Poikkeama (kirjattu tuloksiin): P1- ja P2-sarjat alkavat 2010 ja 2008, joten viiden vuoden
+    # esijakso puuttuu. Herkkyystarkastelu: lyhyempi esijakso (vähintään 3 v) skaalattuna viiteen vuoteen.
+    def Es(gp, T):
+        if T not in gp: return None
+        j = max(min(gp), T - 5)
+        k = max([k for k in range(3, 6) if T + k in gp], default=None)
+        return None if T - j < 3 or k is None else (gp[T + k] - gp[T]) * 5 / k - (gp[T] - gp[j]) * 5 / (T - j)
+    for x in res:
+        if x["E"] is None:
+            gp = {y: v for y, v in x["gap"]}; e = Es(gp, x["year"])
+            pl = [x["sign"] * Es(gp, t) for t in gp if abs(t - x["year"]) >= 3 and Es(gp, t) is not None]
+            p9 = float(np.percentile(pl, 90)) if pl else None
+            x["sensitivity"] = {"E": None if e is None else round(e, 3), "p90": None if p9 is None else round(p9, 3), "preYears": x["year"] - max(min(gp), x["year"] - 5),
+                                "hit": bool(e is not None and p9 is not None and x["sign"] * e > 0 and x["sign"] * e > p9)}
+    m = [x for x in res if x["class"] == "raha"]; p = [x for x in res if x["class"] == "palvelut"]
+    hm, hp = sum(x["hit"] for x in m), sum(x["hit"] for x in p)
+    np_ = sum(x["E"] is not None for x in p)
+    hps = hp + sum(x.get("sensitivity", {}).get("hit", False) for x in p)
+    t1 = "tukee" if hm >= 2 and hp <= 1 else "kumoaa" if hp / len(p) >= hm / len(m) else "ei-ratkea"
+    f2 = lambda x: "–" if x is None else f"{x:+.2f}"
+    def line(x):
+        v = "vaikutti" if x["hit"] else "väärä suunta" if x["wrong"] else ("ei laskettavissa" if x["E"] is None else "ei erotu")
+        return f"{x['name']} ({x['measure']}): E = {f2(x['E'])}, raja {f2(x['p90'])} → {v}"
+    return {"tests": [{"id": "luokat", "design": "tasmallisyys", "result": t1, "date": today,
+                       "summary": f"Rahaan ja ikärajoihin kohdistuneista vaikutti {hm}/{len(m)}, palveluihin kohdistuneista {hp}/{len(p)} ({len(p) - np_} ei laskettavissa: sarja alkaa liian myöhään). Herkkyystarkastelu lyhyemmällä esijaksolla: palveluista vaikutti {hps}/{len(p)}, eli suunta on hypoteesia vastaan. " + "; ".join(line(x) for x in res) + ".",
+                       "detail": {"reforms": res, "hitsMoney": hm, "hitsServices": hp, "computableServices": np_, "hitsServicesSensitivity": hps}}], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6720,6 +6789,7 @@ def main():
     out["hypotheses"]["h95"] = h95(_old.get("h95"))
     out["hypotheses"]["h96"] = h96(_old.get("h96"))
     out["hypotheses"]["h96b"] = h96b(_old.get("h96b"))
+    out["hypotheses"]["h97"] = h97()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H97 numbers quoted in the register", () => {
+    type R = { id: string; E: number | null; hit: boolean; wrong: boolean; nPlacebo: number; sensitivity?: { hit: boolean; preYears: number } };
+    const h = (NAYTTO.hypotheses.h97 as unknown as { tests: { result: string; detail: { reforms: R[]; hitsMoney: number; hitsServices: number; computableServices: number; hitsServicesSensitivity: number } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["ei-ratkea"]);
+    const d = h[0]!.detail;
+    expect(d).toMatchObject({ hitsMoney: 1, hitsServices: 0, computableServices: 1, hitsServicesSensitivity: 2 });
+    expect(d.reforms.filter((x) => x.hit).map((x) => x.id)).toEqual(["M1"]);
+    expect(d.reforms.filter((x) => x.wrong).map((x) => x.id)).toEqual(["M2", "P3"]);
+    expect(d.reforms.filter((x) => x.E === null).map((x) => [x.id, x.sensitivity?.preYears, x.sensitivity?.hit])).toEqual([["P1", 3, true], ["P2", 3, true]]);
+    expect(d.reforms.find((x) => x.id === "M1")!.nPlacebo).toBe(4);
+    expect(statusOfHypothesis(hypothesis("h97")!)).toBe("oletus");
+  });
   it("H96b numbers quoted in the register", () => {
     type R = { id: string; hit: boolean; wrong: boolean };
     const h = (NAYTTO.hypotheses.h96b as unknown as { tests: { result: string; detail: { reforms?: R[]; shareReforms?: number; shareColour?: number; nNew?: number } }[] }).tests;

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import NAYTTO from "@/data/naytto.json";
 import { ABOUT, COLOUR, REFORMS, TARGET, count, verdict, type Reform } from "@/lib/uudistukset";
 
 export const Route = createFileRoute("/uudistukset")({
@@ -122,10 +123,12 @@ function Page() {
             Palveluihin ja käyttäytymiseen kohdistuneet uudistukset (varhaiskasvatus, nuorisotakuu, oppivelvollisuus) eivät erottuneet tai menivät väärään suuntaan.
           </p>
           <p className="mt-2 text-xs text-muted-foreground">
-            Tämä on tulosten jälkeen tehty havainto, ei testi. Se on uusi hypoteesi, joka pitää testata eri uudistuksilla.
+            Tämä on tulosten jälkeen tehty havainto, ei testi. Se testattiin kuudella uudella uudistuksella (H97, alla).
           </p>
         </div>
       </section>
+
+      <H97Section />
 
       <section className="mt-8 text-sm text-muted-foreground">
         <h2 className="font-display text-xl text-foreground">Rajaukset</h2>
@@ -138,5 +141,40 @@ function Page() {
         </ul>
       </section>
     </main>
+  );
+}
+
+type H97R = { id: string; name: string; measure: string; class: string; E: number | null; p90: number | null; hit: boolean; wrong: boolean; sign: number; sensitivity?: { hit: boolean } };
+function H97Section() {
+  const t = (NAYTTO.hypotheses as unknown as Record<string, { tests: { detail: { reforms: H97R[] } }[] }>)["h97"]?.tests[0];
+  if (!t) return null;
+  const rows = t.detail.reforms;
+  const v = (r: H97R) => (r.E === null ? "ei laskettavissa" : r.hit ? "vaikutti" : r.wrong ? "väärä suunta" : "ei erotu");
+  const col: Record<string, string> = { vaikutti: "#06685e", "väärä suunta": "#a03f28", "ei erotu": "#8a8f98", "ei laskettavissa": "#b9b2a7" };
+  return (
+    <section className="mt-8 rounded-xl border p-5">
+      <h2 className="font-display text-xl">Testi uusilla uudistuksilla: onnistuvatko raha ja ikärajat useammin?</h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+        Hypoteesi kirjattiin ennen laskentaa, ja siihen valittiin kuusi uudistusta, joita yllä ei ole. <strong>Tulos: jako ei toistunut.</strong> Rahaan kohdistuneista vaikutti
+        yksi kolmesta. Palveluista yhtä voitiin arvioida, ja se meni väärään suuntaan. Kahden palveluuudistuksen sarjat alkavat liian myöhään. Lyhyemmällä esijaksolla
+        molemmat ylittäisivät tavallisen vaihtelun, mikä on hypoteesia vastaan (terveydenhuoltolain vertailussa on tilastomuutos).
+      </p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {["raha", "palvelut"].map((c) => (
+          <div key={c}>
+            <h3 className="text-sm font-semibold">{c === "raha" ? "Raha ja ikärajat" : "Palvelut"}</h3>
+            <ul className="mt-1 space-y-1 text-sm">
+              {rows.filter((r) => r.class === c).map((r) => (
+                <li key={r.id} className="flex items-start justify-between gap-2 border-b py-1">
+                  <span>{r.name}<span className="block text-xs text-muted-foreground">{r.measure}{r.E === null && r.sensitivity?.hit ? " · lyhyellä esijaksolla: vaikuttaisi" : ""}</span></span>
+                  <span className="shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: col[v(r)] }}>{v(r)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">Status Näyttöverkossa: oletus (H97). Kolme ja kolme uudistusta on pieni joukko.</p>
+    </section>
   );
 }
