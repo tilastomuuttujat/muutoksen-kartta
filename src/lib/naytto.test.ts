@@ -960,6 +960,18 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H93 numbers quoted in the register", () => {
+    type R = { var: string; effect: number; ci: [number, number]; clear: boolean; ciExcl0: boolean };
+    const h = (NAYTTO.hypotheses.h93 as unknown as { tests: { result: string; detail: { results: R[]; finlandL: Record<string, number>; nordicMeanL: Record<string, number> } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["kumoaa", "ei-ratkea"]);
+    const r = h[0]!.detail.results;
+    expect(r).toHaveLength(8);
+    expect(r.filter((x) => x.clear || x.ciExcl0)).toHaveLength(0);
+    expect(r.find((x) => x.var === "debt")).toMatchObject({ effect: 1.023, ci: [-3.46, 4.68] });
+    expect(r.find((x) => x.var === "postfisc_gini")).toMatchObject({ effect: 0.643 });
+    expect(h[0]!.detail.nordicMeanL).toMatchObject({ Finland: 6.1, Sweden: 49.9 });
+    expect(statusOfHypothesis(hypothesis("h93")!)).toBe("oletus");
+  });
   it("H92 and H92b numbers quoted in the register", () => {
     type P = { s: string; o: string; ok?: boolean; rho?: number; q?: number; dirOk?: boolean };
     const a = (NAYTTO.hypotheses.h92 as unknown as { tests: { result: string; detail: { pairs: P[]; nordic: Record<string, Record<string, number | null>> } }[] }).tests[0]!;

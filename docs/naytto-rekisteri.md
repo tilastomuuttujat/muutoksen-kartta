@@ -5952,3 +5952,26 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     yhteys, ei puhdas vaikutus.
   - Suomen hallitukset ovat usein laajoja koalitioita, joissa kallistuma on pieni.
   - Neljän vuoden jakso ei tavoita pitkän aikavälin vaikutuksia.
+
+## H93: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h93()`). Ei poikkeamia kirjauksesta.
+  Havaintoja 121–444 maa-jaksoa muuttujasta riippuen (Gini-sarja on lyhyin, 26 maata).
+- **T1 täsmällisyys: kumoaa.** Täyden vasemmisto- ja täyden oikeistohallituksen ero yhden
+  neljän vuoden jakson aikana (90 %:n väli; q):
+  - BKT:n reaalikasvu +0,22 %-yks./v (−0,35 … +0,91; 0,94)
+  - työttömyysasteen muutos +0,34 (−0,54 … +1,21; 0,94)
+  - työllisyysasteen muutos −0,34 (−1,41 … +0,54; 0,94)
+  - julkisen velan muutos +1,02 % BKT (−3,46 … +4,68; 0,94)
+  - perusjäämä +0,09 (−0,50 … +0,69; 0,94)
+  - inflaatio +0,13 (−1,06 … +0,83; 0,94)
+  - Ginin muutos +0,64 (−0,18 … +1,34; 0,94)
+  - sosiaalimenojen muutos +0,05 (−0,85 … +0,92; 0,94).
+  - Yhdenkään väli ei sulje pois nollaa.
+- **T2 toisto: ei ratkea** (ei selviä vaikutuksia vertailtavaksi).
+- **Tila:** oletus.
+- **Kuvaileva:** hallitusten keskimääräinen kallistuma 1961–2024: Suomi +6, Ruotsi +50, Norja
+  +25, Tanska −6, Islanti −16. Suomessa kallistuma vaihteli jaksoittain −22:sta (1989–1992) +44:ään
+  (1969–1972); 2009–2020 se oli oikealla (−15 … −21).
+- **Tulkinta:** puolueväri ei tässä aineistossa ennusta yhteiskunnan kehitystä neljän vuoden
+  kaudella. Erot ovat pieniä ja epävarmoja kumpaankin suuntaan.
