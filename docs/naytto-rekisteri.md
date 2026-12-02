@@ -6223,3 +6223,37 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   Palveluihin ja käyttäytymiseen kohdistuneet (varhaiskasvatus, nuorisotakuu,
   oppivelvollisuus) eivät erottuneet tai menivät väärään suuntaan. Tämä on jälkikäteinen havainto,
   ei testi.
+
+## H97: rahaan ja ikärajoihin kohdistuvat uudistukset onnistuvat useammin kuin palveluihin kohdistuvat (kirjattu 2.12.2026)
+
+- **Tausta:** H96b:ssä kaikki kolme vaikuttanutta uudistusta kohdistuivat suoraan rahaan tai
+  ikärajoihin, ja palveluihin kohdistuneet eivät erottuneet. Havainto tehtiin tulosten jälkeen,
+  joten se testataan nyt uudella uudistusjoukolla. Yhtään H96–H96b:n uudistusta ei käytetä.
+- **Luokitus ennen laskentaa:**
+  - **Raha ja ikärajat:** uudistus muuttaa suoraan etuuden tasoa tai kestoa, veroa tai
+    ikärajaa.
+  - **Palvelut:** uudistus muuttaa palvelun järjestämistä, saatavuutta tai sisältöä.
+- **Uudistukset** (Suomi miinus Ruotsin, Tanskan ja Norjan saatavilla olevien keskiarvo; arvoja
+  ei ole katsottu ennen kirjausta):
+
+  | U | Uudistus | Vuosi | Luokka | Tavoitemittari | Odotettu suunta |
+  |---|---|---|---|---|---|
+  | M1 | Ansiosidonnaisen päivärahan enimmäiskeston lyhennys (500 → 400 päivää) | 2017 | raha | Pitkäaikaistyöttömien osuus työttömistä, 15–74 (une_ltu_a, LTU, PC_UNE) | alas |
+  | M2 | Asuntolainan korkovähennyksen asteittainen alentaminen | 2012 | raha | Kotitalouksien velka, % tuloista (nasa_10_ki DIR_S14_S15) | alas |
+  | M3 | Yrittäjävähennys | 2017 | raha | Yrittäjien osuus työllisistä, 15–64 (lfsa_esgan SELF / lfsa_egan, citizen TOTAL) | ylös |
+  | P1 | TE-palvelu-uudistus (palvelulinjat, palvelujen uudelleenjärjestely) | 2013 | palvelut | Työttömistä seuraavalla neljänneksellä töissä, % (lfsi_long_q UNE_EMP, vuosikeskiarvo) | ylös |
+  | P2 | Terveydenhuoltolaki (hoitoon pääsy, hoitopaikan valinta) | 2011 | palvelut | Lääkärinhoidon tarve täyttymättä hinnan, matkan tai jonon vuoksi, 16+ (hlth_silc_08, TXP_TFAR_WLIST, TOTAL) | alas |
+  | P3 | Ammatillisen koulutuksen reformi | 2018 | palvelut | Ei työssä eikä koulutuksessa 20–24, % (edat_lfse_20, NEMP) | alas |
+
+- **Menetelmä** kuten H96: suunnan muutos viisi vuotta jälkeen (vähintään kolme) miinus viisi
+  vuotta ennen; "vaikutti", jos odotettuun suuntaan ja yli saman sarjan muiden vuosien 90.
+  persentiilin.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Vaikuttaneiden osuus luokittain | Tukee: rahauudistuksista vaikutti vähintään kaksi kolmesta ja palveluuudistuksista enintään yksi. Kumoaa: palveluuudistuksista vaikutti vähintään yhtä suuri osuus kuin rahauudistuksista. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - Kolme ja kolme uudistusta on pieni joukko; tulos on suuntaa antava.
+  - P3:n jakso osuu Eurostatin työvoimatutkimuksen menetelmämuutokseen (2021).
+  - Uudistusten valinta perustuu tunnettuuteen ja mittarin saatavuuteen.
