@@ -5714,3 +5714,36 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Etuuksien varassa elävien osuus kulkee yhdessä alueen ikärakenteen, muuttoliikkeen ja
     kulttuurin kanssa. Maakuntien ero voi johtua niistä.
   - Selitykset-sivun varausta täydennettiin; arvio "selittää osan" säilyy.
+
+## H90: eläkeikäisten poikkeama on sukupolven eikä iän ilmiö (kirjattu 2.12.2026)
+
+- **Tausta:** Selittämättömän A8:n ja H83:n mukaan Suomen eläkeikäiset tuntevat itsensä
+  yhteiskunnan ulkopuolisiksi selvästi naapureita useammin (2022), eikä tunnetuista selityksistä
+  löytynyt syytä. Ulkopuolisuudesta on vain yksi vuosi, joten testi käyttää muita
+  hyvinvointikysymyksiä, joita on kysytty vuosina 2013 ja 2022.
+- **Väite:** poikkeama kulkee tietyn sukupolven mukana (kohortti), ei synny iän myötä.
+- **Mittarit** (EU-SILC, sex T, isced11 TOTAL):
+  - M1 elämään tyytyväisyys, keskiarvo 0–10 (ilc_pw01)
+  - M2 luottamus muihin, keskiarvo 0–10 (ilc_pw03)
+  - M3 on joku, johon turvautua tarvittaessa, % (ilc_pw06)
+  - M4 onnellinen kaiken tai suurimman osan ajasta viimeisten neljän viikon aikana, %
+    (ilc_pw08, ALW + MOST).
+- **Suomen haitta** D(ikä, vuosi) = muiden Pohjoismaiden (Ruotsi, Tanska, Norja; saatavilla olevat)
+  keskiarvo miinus Suomi. Positiivinen D = Suomi heikompi.
+- **Sukupolvien seuraaminen:** 65–74-vuotiaat vuonna 2022 olivat vuonna 2013 noin 56–65-vuotiaita,
+  eli pääosin ryhmässä 50–64. Yli 75-vuotiaat vuonna 2022 olivat vuonna 2013 pääosin ryhmässä
+  65–74.
+  - Ikäetäisyys = |D(65–74, 2022) − D(65–74, 2013)| + |D(75+, 2022) − D(75+, 2013)|
+  - Sukupolvietäisyys = |D(65–74, 2022) − D(50–64, 2013)| + |D(75+, 2022) − D(65–74, 2013)|.
+- **Ennen kirjausta ei ole katsottu** yhtään näistä mittareista.
+- **Ehto:** mittari otetaan mukaan vain, jos Suomi on siinä heikompi eläkeikäisillä vuonna 2022
+  (D(65–74) + D(75+) > 0). Muuten mittari ei kuvaa samaa poikkeamaa, ja se kirjataan pois
+  jätetyksi.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Mukaan otetuissa mittareissa: kummassa etäisyys on pienempi | Tukee: sukupolvietäisyys pienempi vähintään kolmessa neljästä (tai kaikissa, jos mukana on alle neljä). Kumoaa: ikäetäisyys pienempi vähintään kolmessa (tai kaikissa). Muuten tai jos mukana on alle kaksi mittaria: ei ratkea |
+
+- **Rajaus:**
+  - Ikäryhmät ovat leveitä, joten sukupolvien seuraaminen on likimääräistä.
+  - Ulkopuolisuutta ei voi seurata suoraan. Testi koskee lähimpiä hyvinvoinnin mittareita.
