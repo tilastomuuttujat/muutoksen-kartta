@@ -6362,6 +6362,93 @@ def h94(prev=None):
 
 
 
+def h95(prev=None):
+    """H95: rakenteelliset uudistukset vai hallituksen väri (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import glob
+    import pandas as pd
+    fl = os.environ.get("FINLEX_EXTRACT", os.path.join(ROOT, "scan-data", "finlex-he.json"))
+    fp = sorted(glob.glob(os.path.join(os.environ.get("PARLGOV_EXTRACT", os.path.join(ROOT, "scan-data", "parlgov")), "*.xlsx")))
+    if not os.path.exists(fl) or not fp:
+        print("H95: Finlex- tai ParlGov-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev
+    today = str(date.today())
+    he = json.load(open(fl))
+    KW = {"koulutus": ["yliopisto", "ammattikorkeakoulu", "korkeakoulu", "opintotu", "opiskelijavalin", "tutkinto"],
+          "talous": ["tulovero", "veroasteikko", "arvonlisävero", "valtionosuu", "valmistevero", "verotus"],
+          "sosiaaliturva": ["eläke", "työttömyysturva", "sairausvakuutus", "toimeentulotu", "asumistu", "lapsilisä", "vammaisetuu"],
+          "tyo": ["työttömyysturva", "työsopimus", "työvoimapalvelu", "työmarkkinatu", "palkkatu", "työllisyy", "työllistämi"],
+          "terveys": ["alkoholi", "tupakka", "terveydenhuol", "kansanterveys", "päihde"],
+          "asuminen": ["asunto", "asumistu", "vuokra", "kiinteistö", "laina"],
+          "perhe": ["lapsilisä", "vanhempain", "äitiys", "isyys", "päivähoi", "varhaiskasvatu", "kotihoidon tu", "perhe"]}
+    DOM = {"Työ": "tyo", "Koulutus": "koulutus", "Talous": "talous", "Julkinen talous": "talous", "Terveys": "terveys",
+           "Toimeentulo": "sosiaaliturva", "Asuminen ja velka": "asuminen", "Väestö ja perhe": "perhe"}
+    cnt = {g: {int(y): sum(1 for r in rows if any(k in r[2].lower() for k in kws)) for y, rows in he.items()} for g, kws in KW.items()}
+    cab = pd.read_excel(fp[0], sheet_name="cabinet"); cab["start_date"] = pd.to_datetime(cab["start_date"])
+    lst = []
+    for cid, g in cab[(cab["country_name_short"] == "FIN") & (cab["cabinet_party"] == 1)].groupby("cabinet_id"):
+        g = g.dropna(subset=["left_right", "seats"])
+        if g["seats"].sum() > 0:
+            lst.append((g["start_date"].iloc[0], float((g["seats"] * g["left_right"]).sum() / g["seats"].sum())))
+    lst.sort(); POS = {}
+    for y in range(1990, 2025):
+        acc = []
+        for i, (st, p) in enumerate(lst):
+            en = lst[i + 1][0] if i + 1 < len(lst) else pd.Timestamp("2025-01-01")
+            a = max(st, pd.Timestamp(f"{y}-01-01")); b = min(en, pd.Timestamp(f"{y + 1}-01-01"))
+            if (b - a).days > 0:
+                acc.append(((b - a).days, p))
+        if acc:
+            POS[y] = sum(d * p for d, p in acc) / sum(d for d, _ in acc)
+    E = json.load(open(os.path.join(ROOT, "src", "data", "erkaantuminen.json")))
+    rk = lambda v: (np.argsort(np.argsort(np.array(v))) / max(1, len(v) - 1)).astype(float)
+    S = []
+    for s in E["series"]:
+        f = s["countries"].get("FI")
+        if not f or not f.get("gap"):
+            continue
+        gp = {int(y): v for y, v in f["gap"] if v is not None}
+        grp = DOM.get(s["domain"])
+        ch3 = [gp[t + 3] - gp[t] for t in gp if t + 3 in gp]
+        sd = float(np.std(ch3, ddof=1)) if len(ch3) > 3 else 0
+        if not grp or sd == 0:
+            continue
+        ts = [t for t in range(1999, 2017) if t in gp and t + 3 in gp and all(y in cnt[grp] for y in range(t - 3, t + 1)) and t in POS and t - 4 in POS]
+        if len(ts) < 8:
+            continue
+        R = [sum(cnt[grp][y] for y in range(t - 3, t + 1)) for t in ts]
+        C = [abs(POS[t] - POS[t - 4]) for t in ts]
+        Y = [abs(gp[t + 3] - gp[t]) / sd for t in ts]
+        S.append({"id": s["id"], "domain": s["domain"], "R": rk(R), "C": rk(C), "Y": rk(Y)})
+    def corr(key, ys=None):
+        x = np.concatenate([s[key] - s[key].mean() for s in S])
+        y = np.concatenate([(yy - yy.mean()) for yy in (ys if ys is not None else [s["Y"] for s in S])])
+        return float(np.corrcoef(x, y)[0, 1])
+    rR, rC = corr("R"), corr("C")
+    rng = np.random.default_rng(95); pr, pd_ = 0, 0; reps = 2000
+    for _ in range(reps):
+        ys = [np.roll(s["Y"], rng.integers(1, len(s["Y"]))) for s in S]
+        a, b = corr("R", ys), corr("C", ys)
+        pr += a >= rR; pd_ += (a - b) >= (rR - rC)
+    pR, pD = pr / reps, pd_ / reps
+    t1 = "tukee" if rR > 0 and pR < 0.05 else "kumoaa" if rR <= 0 else "ei-ratkea"
+    t2 = "tukee" if rR - rC >= 0.1 and pD < 0.05 else "kumoaa" if rR <= rC else "ei-ratkea"
+    bydom = {}
+    for dname in sorted({s["domain"] for s in S}):
+        sub = [s for s in S if s["domain"] == dname]
+        x = np.concatenate([s["R"] - s["R"].mean() for s in sub]); y = np.concatenate([s["Y"] - s["Y"].mean() for s in sub])
+        bydom[dname] = {"rho": round(float(np.corrcoef(x, y)[0, 1]), 2), "n": len(sub)}
+    f2 = lambda x: f"{x:+.2f}"
+    nobs = sum(len(s["Y"]) for s in S)
+    return {"tests": [
+        {"id": "uudistukset", "design": "ajoitus", "result": t1, "date": today,
+         "summary": f"{len(S)} sarjaa, {nobs} sarja-vuotta (1999–2016): aihepiirin hallituksen esitysten määrä vuosina t−3…t ja Suomen eron liike naapureihin vuosina t…t+3, ρ = {f2(rR)} (p = {pR:.2f}). Aihepiireittäin: " + ", ".join(f"{k} {f2(v['rho'])}" for k, v in bydom.items()) + ".",
+         "detail": {"rhoR": round(rR, 3), "pR": round(pR, 3), "nSeries": len(S), "nObs": nobs, "byDomain": bydom}},
+        {"id": "vari", "design": "tasmallisyys", "result": t2, "date": today,
+         "summary": f"Hallituksen värin muutos (|sijainnin muutos neljässä vuodessa|) ja eron liike: ρ = {f2(rC)}. Ero uudistusten hyväksi {f2(rR - rC)} (p = {pD:.2f}).",
+         "detail": {"rhoC": round(rC, 3), "diff": round(rR - rC, 3), "pDiff": round(pD, 3), "positions": {y: round(v, 2) for y, v in POS.items() if y >= 1995}}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6445,6 +6532,7 @@ def main():
     out["hypotheses"]["h92"], out["hypotheses"]["h92b"] = h92((_old.get("h92"), _old.get("h92b")))
     out["hypotheses"]["h93"] = h93(_old.get("h93"))
     out["hypotheses"]["h94"] = h94(_old.get("h94"))
+    out["hypotheses"]["h95"] = h95(_old.get("h95"))
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

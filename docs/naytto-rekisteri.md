@@ -6081,3 +6081,19 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Liike voi olla kumpaan suuntaan tahansa; testi ei kerro, paransivatko uudistukset vai
     heikensivät.
   - Suomessa on vain yksi hallituksen sijainnin sarja, joten C vaihtelee vain ajassa.
+
+## H95: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h95()`). 64 sarjaa (viisi jäi pois liian
+  lyhyen sarjan tai puuttuvan aihepiirin vuoksi), 1 042 sarja-vuotta.
+- **T1 ajoitus: kumoaa.** ρ_R = −0,09 (p = 0,99). Aihepiireittäin: asuminen ja velka −0,08,
+  julkinen talous −0,22, koulutus +0,27, talous −0,19, terveys −0,19, toimeentulo +0,04, työ −0,14,
+  väestö ja perhe +0,01.
+- **T2 täsmällisyys: kumoaa.** ρ_C = +0,03; ρ_R − ρ_C = −0,12 (p = 0,99).
+- **Tila:** kumottu.
+- **Tulkinta:**
+  - Lainsäädännön vilkkaus samalla alalla tai hallituksen värin vaihdos eivät ennusta Suomen eron
+    liikettä naapureihin kolmen vuoden aikana.
+  - Tulos sopii Erkaantumiskartan havaintoon, että erkaantumiset osuivat ulkoisiin iskuihin.
+  - Esitysten määrä ei mittaa uudistusten suuruutta, ja vilkas lainsäädäntö voi seurata muutosta
+    eikä edeltää sitä.

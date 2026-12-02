@@ -960,6 +960,14 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H95 numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const h = (NAYTTO.hypotheses.h95 as unknown as { tests: T[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["kumoaa", "kumoaa"]);
+    expect(h[0]!.detail).toMatchObject({ rhoR: -0.087, nSeries: 64, nObs: 1042, byDomain: { Koulutus: { rho: 0.27, n: 5 } } });
+    expect(h[1]!.detail).toMatchObject({ rhoC: 0.032, diff: -0.119 });
+    expect(statusOfHypothesis(hypothesis("h95")!)).toBe("kumottu");
+  });
   it("H94 numbers quoted in the register", () => {
     type R = { var: string; effect: number; ci: [number, number]; clear: boolean; ciExcl0: boolean };
     const h = (NAYTTO.hypotheses.h94 as unknown as { tests: { result: string; detail: { results: R[]; finland?: Record<string, number>; nClose?: number; firstStage?: number; firstStageCi?: number[] } }[] }).tests;
