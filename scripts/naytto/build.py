@@ -5468,6 +5468,61 @@ def h80_84():
 
 
 
+def h85():
+    """H85: nuorten asunnonomistukseen pääsy ja syntyvyys (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    spear = lambda x, y: float(np.corrcoef(rk(x), rk(y))[0, 1])
+    rng = np.random.default_rng(85)
+    def perm(x, y):
+        r = spear(x, y)
+        return r, float(np.mean([spear(x, list(rng.permutation(y))) >= r for _ in range(5000)]))
+    # T1 koko maa
+    ids, z = px("velk/157z.px", [("ikaryhma_10_20180101", ["25-34"]), ("sukupuoli_9_20180101", ["SSS"]), ("velkatyyppi_14_20250515", ["11"]),
+                                 ("timeperiod_y", "*"), ("contentscode", ["hvelk_osuus"])])
+    yi = ids.index("timeperiod_y")
+    own = {int(k[yi]): v for k, v in z.items()}
+    ind = json.load(open(os.path.join(ROOT, "src", "data", "indicators.json")))
+    items = ind if isinstance(ind, list) else ind.get("series", ind.get("indicators", ind))
+    items = items if isinstance(items, list) else list(items.values())
+    t1 = {int(y): v for y, v in next(i for i in items if i.get("key") == "statfin.synt.tfr_order_1")["values"]}
+    pairs = [(own[t] - own[t - 1], t1[t + 1] - t1[t]) for t in range(2003, 2026) if t in own and t - 1 in own and t + 1 in t1 and t in t1]
+    r1, p1 = perm([a for a, _ in pairs], [b for _, b in pairs])
+    v1 = "tukee" if r1 >= 0.3 and p1 < 0.05 else "kumoaa" if r1 <= 0 else "ei-ratkea"
+    # T2–T3 maakunnat
+    ids_q, q = px("velk/157q.px", [("Alue", "*"), ("ikaryhma_10_20180101", ["25-34"]), ("velkatyyppi_14_20250515", ["11"]),
+                                   ("timeperiod_y", "*"), ("contentscode", ["velkas_osuus"])])
+    ai, yq = ids_q.index("Alue"), ids_q.index("timeperiod_y")
+    ids_t, tf = px("synt/12du.px", [("alue_23_20260101", "*"), ("contentscode", ["tfr"]), ("timeperiod_y", "*")])
+    yt = ids_t.index("timeperiod_y")
+    regions = sorted({k[0] for k in tf if k[0].startswith("MK") and k[0] != "MK21"})
+    O = {r: {int(k[yq]): v for k, v in q.items() if k[ai] == r} for r in regions}
+    T = {r: {int(k[yt]): v for k, v in tf.items() if k[0] == r} for r in regions}
+    m = lambda d, ys: float(np.mean([d[y] for y in ys]))
+    def reg(a, b):
+        rs = [r for r in regions if all(y in O[r] and y in T[r] for y in list(a) + list(b))]
+        x = [m(O[r], b) - m(O[r], a) for r in rs]; y = [m(T[r], b) - m(T[r], a) for r in rs]
+        rho, p = perm(x, y)
+        return rho, p, rs, x, y
+    r2, p2, rs2, x2, y2 = reg(range(2010, 2013), range(2022, 2025))
+    r3, p3, rs3, x3, y3 = reg(range(2002, 2005), range(2010, 2013))
+    v = lambda r, p: "tukee" if r >= 0.4 and p < 0.05 else "kumoaa" if r <= 0 else "ei-ratkea"
+    f2 = lambda x: f"{x:+.2f}"
+    fi0, fi1 = m(own, range(2010, 2013)), m(own, range(2022, 2026))
+    return {"tests": [
+        {"id": "ajoitus", "design": "ajoitus", "result": v1, "date": today,
+         "summary": f"Koko maa, {len(pairs)} vuotta: 25–34-vuotiaiden asuntovelallisten osuuden muutos ja seuraavan vuoden esikoisten hedelmällisyyden muutos, Spearman ρ = {f2(r1)} (p = {p1:.2f}). Asuntovelallisten osuus 25–34-vuotiaista {own[2002]:.1f} % (2002), {own[2010]:.1f} % (2010), {own[max(own)]:.1f} % ({max(own)}).",
+         "detail": {"rho": round(r1, 2), "p": round(p1, 3), "n": len(pairs), "own": {y: round(v_, 1) for y, v_ in sorted(own.items())}}},
+        {"id": "maakunnat", "design": "annos", "result": v(r2, p2), "date": today,
+         "summary": f"{len(rs2)} maakuntaa, 2010–2012 → 2022–2024: nuorten (25–34) asuntokuntien asuntovelallisuuden muutos ja kokonaishedelmällisyyden muutos, Spearman ρ = {f2(r2)} (p = {p2:.2f}). Asuntovelallisuuden muutos vaihteli {min(x2):+.1f} … {max(x2):+.1f} %-yks.",
+         "detail": {"rho": round(r2, 2), "p": round(p2, 3), "n": len(rs2), "rows": {r: [round(a, 2), round(b, 3)] for r, a, b in zip(rs2, x2, y2)}}},
+        {"id": "maakunnat-aiempi", "design": "toisto", "result": v(r3, p3), "date": today,
+         "summary": f"{len(rs3)} maakuntaa, 2002–2004 → 2010–2012: sama vertailu, Spearman ρ = {f2(r3)} (p = {p3:.2f}).",
+         "detail": {"rho": round(r3, 2), "p": round(p3, 3), "n": len(rs3), "rows": {r: [round(a, 2), round(b, 3)] for r, a, b in zip(rs3, x3, y3)}}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5539,6 +5594,7 @@ def main():
     out["hypotheses"]["h78"], out["hypotheses"]["h78b"], out["hypotheses"]["h78c"] = h78()
     out["hypotheses"]["h79"] = h79()
     out["hypotheses"]["h80"], out["hypotheses"]["h81"], out["hypotheses"]["h82"], out["hypotheses"]["h83"], out["hypotheses"]["h84"] = h80_84()
+    out["hypotheses"]["h85"] = h85()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

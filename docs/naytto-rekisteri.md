@@ -5445,3 +5445,20 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     kautta kulkeva lähtötuki ratkaisee.
   - Yhteys voi kulkea myös toisin päin: perheen perustamista suunnittelevat ostavat asunnon.
   - 157q on asuntokuntakohtainen ja 157z henkilökohtainen; niitä ei yhdistetä.
+
+## H85: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h85()`). Ei poikkeamia kirjauksesta.
+- **Kuvaileva:** asuntovelallisten osuus 25–34-vuotiaista 37,2 % (2002), 46,0 % (2010) ja
+  29,4 % (2025).
+- **T1 ajoitus: ei ratkea.** 22 vuotta, ρ = +0,22 (p = 0,17).
+- **T2 annos: ei ratkea.** 18 maakuntaa, 2010–2012 → 2022–2024, ρ = +0,02 (p = 0,48). Nuorten
+  asuntokuntien asuntovelallisuus laski kaikissa maakunnissa, 10,2–17,4 %-yks.
+- **T3 toisto: kumoaa.** 18 maakuntaa, 2002–2004 → 2010–2012, ρ = −0,05 (p = 0,59).
+- **Tila:** oletus.
+- **Tulkinta:**
+  - Nuorten asunnonomistus ja esikoisten syntyvyys laskivat 2010-luvulla samaan suuntaan, mutta
+    ne eivät liiku yhdessä vuositasolla eikä maakuntien välillä.
+  - Kuvio on sama kuin työllisyydessä, tuloissa ja työttömyydessä (H1, H1e, H1g): koko maan
+    suunta on yhteinen, alueelliset erot eivät seuraa.
+  - Lähtötuen merkitystä tämä ei kumoa, koska asunnonomistus on vain epäsuora mittari.
