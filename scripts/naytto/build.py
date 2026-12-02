@@ -5671,6 +5671,102 @@ def h87():
 
 
 
+def h88():
+    """H88: koko maan ennakoitavuus ja syntyvyys (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    CC = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "NO"]
+    geos = "&".join(f"geo={g}" for g in CC)
+    one = lambda ds, q: {k[-1]: v for k, v in eurostat_multi(ds, f"{q}&{geos}&sinceTimePeriod=1995")[1].items()}
+    TFR = one("demo_find", "indic_de=TOTFERRT")
+    U = one("lfsa_urgan", "sex=F&age=Y25-29&citizen=TOTAL&unit=PC")
+    GR = one("nama_10_gdp", "na_item=B1GQ&unit=CLV_PCH_PRE")
+    url = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsco_m?indic=BS-UE-NY&s_adj=SA&unit=BAL&geo=FI&geo=SE&geo=DK&sinceTimePeriod=2000-01&format=JSON&lang=en"
+    d = json.load(urllib.request.urlopen(url, timeout=120))
+    ids, size = d["id"], d["size"]; cats = [{v: k for k, v in d["dimension"][i]["category"]["index"].items()} for i in ids]
+    mon = {}
+    for pos, v in d["value"].items():
+        p_, idx = int(pos), []
+        for s_ in reversed(size):
+            idx.append(p_ % s_); p_ //= s_
+        idx.reverse(); k = {ids[j]: cats[j][idx[j]] for j in range(len(ids))}
+        mon.setdefault(k["geo"], {}).setdefault(int(k["time"][:4]), []).append(float(v))
+    UE = {g: {y: float(np.mean(v)) for y, v in yy.items() if len(v) >= 10} for g, yy in mon.items()}
+    dl = lambda s, t: math.log(s[t]) - math.log(s[t - 1])
+    rng = np.random.default_rng(88)
+    def ols(X, y):
+        return np.linalg.lstsq(X, y, rcond=None)[0]
+    # T1
+    rows = []
+    for g in ("FI", "SE", "DK"):
+        for t in range(2002, 2025):
+            need = [(TFR, t), (TFR, t - 1), (U, t - 2), (U, t - 3), (UE[g] if g in UE else {}, t - 1), (UE[g] if g in UE else {}, t - 2)]
+            if g in TFR and g in U and all(y in (s.get(g, {}) if s is not UE.get(g) else s) for s, y in need[:4]) and all(y in UE.get(g, {}) for y in (t - 1, t - 2)):
+                rows.append((g, t, dl(TFR[g], t), U[g][t - 2] - U[g][t - 3], UE[g][t - 1] - UE[g][t - 2]))
+    def demean(vals, keys):
+        out = np.array(vals, float)
+        for key in set(keys):
+            m = [i for i, k in enumerate(keys) if k == key]; out[m] -= out[m].mean()
+        return out
+    gk = [r[0] for r in rows]
+    y1, u1, e1 = demean([r[2] for r in rows], gk), demean([r[3] for r in rows], gk), demean([r[4] for r in rows], gk)
+    b1 = ols(np.column_stack([u1, e1]), y1); c1 = float(b1[1])
+    def perm_within(x, keys, fn):
+        sims = []
+        for _ in range(5000):
+            xp = x.copy()
+            for key in set(keys):
+                m = [i for i, k in enumerate(keys) if k == key]; xp[m] = xp[rng.permutation(m)]
+            sims.append(fn(xp))
+        return sims
+    sims1 = perm_within(e1, gk, lambda xp: float(ols(np.column_stack([u1, xp]), y1)[1]))
+    p1 = float(np.mean([s <= c1 for s in sims1]))
+    t1 = "tukee" if c1 < 0 and p1 < 0.05 else "kumoaa" if c1 >= 0 else "ei-ratkea"
+    # T2
+    V = {}
+    for g in CC:
+        if g in GR:
+            V[g] = {t: float(np.std([GR[g][s] for s in range(t - 4, t + 1)], ddof=1)) for t in range(1999, 2025) if all(s in GR[g] for s in range(t - 4, t + 1))}
+    rows2 = []
+    for g in CC:
+        for t in range(2006, 2025):
+            if g in TFR and t in TFR[g] and t - 1 in TFR[g] and g in U and t - 2 in U[g] and t - 3 in U[g] and g in V and t - 1 in V[g]:
+                rows2.append((g, t, dl(TFR[g], t), U[g][t - 2] - U[g][t - 3], V[g][t - 1]))
+    gk2, tk2 = [r[0] for r in rows2], [r[1] for r in rows2]
+    def two_way(v):
+        a = np.array(v, float)
+        for _ in range(20):
+            a = demean(a, gk2); a = demean(a, tk2)
+        return a
+    y2, u2, v2 = two_way([r[2] for r in rows2]), two_way([r[3] for r in rows2]), two_way([r[4] for r in rows2])
+    d2 = float(ols(np.column_stack([u2, v2]), y2)[1])
+    raw_v = np.array([r[4] for r in rows2])
+    sims2 = []
+    for _ in range(5000):
+        vp = raw_v.copy()
+        for key in set(gk2):
+            m = [i for i, k in enumerate(gk2) if k == key]; vp[m] = vp[rng.permutation(m)]
+        sims2.append(float(ols(np.column_stack([u2, two_way(vp)]), y2)[1]))
+    p2 = float(np.mean([s <= d2 for s in sims2]))
+    t2 = "tukee" if d2 < 0 and p2 < 0.05 else "kumoaa" if d2 >= 0 else "ei-ratkea"
+    # T3
+    dev = {g: float(np.mean([UE[g][y] for y in range(2015, 2020)]) - np.mean([UE[g][y] for y in range(2002, 2025) if y in UE[g]])) for g in ("FI", "SE", "DK")}
+    t3 = ("tukee" if dev["FI"] >= dev["SE"] + 5 and dev["FI"] >= dev["DK"] + 5 else
+          "kumoaa" if dev["FI"] <= dev["SE"] or dev["FI"] <= dev["DK"] else "ei-ratkea")
+    nm = {"FI": "Suomi", "SE": "Ruotsi", "DK": "Tanska"}
+    return {"tests": [
+        {"id": "odotukset", "design": "ajoitus", "result": t1, "date": today,
+         "summary": f"Suomi, Ruotsi ja Tanska, {len(rows)} maa-vuotta: kuluttajien työttömyysodotusten muutos (t−1) ennustaa syntyvyyden muutosta kertoimella {c1:+.5f} (permutaatio-p = {p1:.2f}); nuorten naisten työttömyyden muutos (t−2) {float(b1[0]):+.4f}.",
+         "detail": {"c": round(c1, 6), "p": round(p1, 3), "bU": round(float(b1[0]), 5), "n": len(rows)}},
+        {"id": "vaihtelu", "design": "toisto", "result": t2, "date": today,
+         "summary": f"{len(set(gk2))} maata, {len(rows2)} maa-vuotta 2006–2024: talouden vaihtelu (BKT-kasvun keskihajonta viideltä vuodelta, t−1) ennustaa syntyvyyden muutosta kertoimella {d2:+.5f} (permutaatio-p = {p2:.2f}), nuorten naisten työttömyys vakioituna.",
+         "detail": {"d": round(d2, 6), "p": round(p2, 3), "n": len(rows2), "countries": len(set(gk2))}},
+        {"id": "suomi2015", "design": "tasmallisyys", "result": t3, "date": today,
+         "summary": "Työttömyysodotukset 2015–2019 suhteessa maan omaan keskiarvoon 2002–2024, saldopistettä (suurempi = pessimistisempi): " + ", ".join(f"{nm[g]} {dev[g]:+.1f}" for g in ("FI", "SE", "DK")) + ".",
+         "detail": {"dev": {g: round(v, 1) for g, v in dev.items()}, "ue": {g: {y: round(v, 1) for y, v in sorted(UE[g].items())} for g in ("FI", "SE", "DK")}}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5745,6 +5841,7 @@ def main():
     out["hypotheses"]["h85"] = h85()
     out["hypotheses"]["h86"] = h86()
     out["hypotheses"]["h87"], out["hypotheses"]["h87b"] = h87()
+    out["hypotheses"]["h88"] = h88()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

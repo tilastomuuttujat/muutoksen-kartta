@@ -5601,3 +5601,21 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     osia. Poliittista epävarmuutta (esimerkiksi etuuksien muutokset) ei ole vertailukelpoisena
     sarjana.
   - Maiden välinen ja ajallinen yhteys ei ole syy-yhteys.
+
+## H88: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h88()`).
+- **Korjaus ennen julkaisua:** T2:n permutaatioita oli ensimmäisessä ajossa 2 000; ajettu
+  uudelleen kirjatulla 5 000 kierroksella. Tulos ei muuttunut.
+- **T1 ajoitus: kumoaa.** 69 maa-vuotta (Suomi, Ruotsi, Tanska). Työttömyysodotusten kerroin
+  +0,00063 (p = 1,00); nuorten naisten työttömyyden kerroin −0,0037.
+- **T2 toisto: kumoaa.** 28 maata, 513 maa-vuotta. Talouden vaihtelun kerroin +0,00096
+  (p = 0,90).
+- **T3 täsmällisyys: kumoaa.** Työttömyysodotukset 2015–2019 suhteessa omaan keskiarvoon: Suomi
+  −9,5, Ruotsi −2,8, Tanska −9,9 saldopistettä (negatiivinen = optimistisempi).
+- **Tila:** kumottu.
+- **Tulkinta:**
+  - Syntyvyys ei seurannut talouden näkymiä eikä talouden vaihtelua. Suomessa syntyvyys laski
+    nopeimmin vuosina, jolloin työttömyysodotukset olivat tavallista optimistisemmat.
+  - Ennakoitavuus jää mittaamatta niiltä osin, joista ei ole vertailukelpoista sarjaa
+    (politiikkamuutokset, yksilön työsuhteen pysyvyys).
