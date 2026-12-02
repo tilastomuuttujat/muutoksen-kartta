@@ -1,0 +1,81 @@
+name: Turso Näyttöverkko test results
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h71-h97-results.yml]
+permissions:
+  contents: read
+concurrency: turso-h71-h97-results-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b9648f4318564614d82b3943d94c27f8fbb31c7
+      - name: Import and verify Eurostat observations
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          from pathlib import Path
+          import hashlib
+          commit="1b9648f4318564614d82b3943d94c27f8fbb31c7"
+          doc=json.loads(Path("src/data/naytto.json").read_text())
+          keys=[k for k in doc["hypotheses"] if k[1:3].isdigit() and 71<=int(k[1:3])<=97]
+          assert "h97" in keys
+          table="analysis__naytto_results"
+          create=stmt(f"""CREATE TABLE IF NOT EXISTS {table}(
+              hypothesis_id TEXT NOT NULL, test_id TEXT NOT NULL, calculation_version TEXT NOT NULL,
+              result TEXT, analysis_date TEXT, source_commit TEXT NOT NULL, source_url TEXT NOT NULL,
+              payload_json TEXT NOT NULL, PRIMARY KEY(hypothesis_id,test_id,calculation_version))""")
+          data={}
+          for k in keys:
+              h=doc["hypotheses"][k]
+              tests=h["tests"]+[dict(p,id="prediction:"+p["id"],result="prediction") for p in h.get("predictions",[])]
+              for test in tests:
+                  payload=json.dumps(test,ensure_ascii=False,sort_keys=True,allow_nan=False)
+                  digest=hashlib.sha256(payload.encode()).hexdigest()[:16]
+                  data[k,test["id"],digest]=(test.get("result"),test.get("date"),commit,
+                      f"https://github.com/tilastomuuttujat/muutoksen-kartta/blob/{commit}/docs/naytto-rekisteri.md",payload)
+          steps=[{"stmt":stmt("BEGIN IMMEDIATE")},{"condition":{"type":"ok","step":0},"stmt":create}]
+          for key,fields in data.items():
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt(
+                  f"INSERT INTO {table} VALUES (?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING",*key,*fields)})
+          steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+          steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+          result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+          if result["type"]!="ok":
+              raise RuntimeError(result["error"]["message"])
+          batch=result["response"]["result"]
+          if not batch["step_results"][-2] or any(batch["step_errors"]):
+              raise RuntimeError(batch["step_errors"])
+          stored={(h,t,v):p for h,t,v,p in read(f"SELECT hypothesis_id,test_id,calculation_version,payload_json FROM {table}")}
+          assert all(stored[k]==v[-1] for k,v in data.items())
+          print(f"Verified {len(data)} test results for {len(keys)} hypotheses.")
+          PY
