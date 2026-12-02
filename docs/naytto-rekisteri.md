@@ -5765,3 +5765,46 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     siinä ero liittyy ikään.
   - Ulkopuolisuuden tunne (A8) ei heijastu yleiseen hyvinvointiin. Se on kapea kokemus suhteesta
     yhteiskuntaan, tai kysymyksen suomenkielinen muotoilu vaikuttaa siihen.
+
+## H91: kohtuus kaikessa – ohjaus, vapaus ja hyvinvointi (kirjattu 2.12.2026)
+
+- **Tausta:** keskustelu siitä, onko yhteiskunnallinen ohjaus (säännöt, perinteet, uskonto,
+  ideologia) kaksiteräinen miekka: auttaako se kohtuullisena ja haittaako ääripäissä? Toinen
+  kysymys: onko vapauden arvostus hyväksi vain, jos ihmisellä on läheisiä, joiden tukeen nojata?
+- **Aineisto:** European Social Survey, kierrokset 9–11 (2018–2024), 33 maata, 159 320 vastaajaa
+  (ESS9e03_3, ESS10e03_3, ESS10SCe03_2, ESS11e04_2; ladattu Sikt ESS Data Portalista
+  2.12.2026). Raaka-aineisto ei ole repositoriossa (käyttöehdot). Skripti lukee sen
+  hakemistosta $ESS_EXTRACT (oletus scan-data/ess/, ei versionhallinnassa). Vain lasketut
+  tulokset julkaistaan.
+- **Ennen kirjausta ei ole laskettu mitään.** Aineistosta on tarkistettu vain muuttujat,
+  vastaajamäärät ja puuttuvien osuudet.
+- **Muuttujat:**
+  - **Y** = elämään tyytyväisyys `stflife` (0–10).
+  - **K** (sääntöjen ja perinteiden arvostus) = käännettyjen (7 − arvo) muuttujien `ipfrule`,
+    `imptrad` ja `ipbhprp` keskiarvo (1–6, suurempi = tärkeämpi).
+  - **V** (vapauden arvostus) = käännetty `impfree` (1–6).
+  - **T** (vähäinen läheisten tuki) = 1, jos `inprdsc` ≤ 1 (enintään yksi ihminen, jonka kanssa
+    voi puhua henkilökohtaisista asioista), muuten 0.
+  - Uskonnollisuus `rlgdgr` (0–10) ja vasemmisto–oikeisto `lrscale` (0–10).
+  - Kieltäytyminen, "en osaa sanoa" ja puuttuva tieto poistetaan analyysikohtaisesti.
+- **Malli:** painotettu pienimmän neliösumman regressio, paino `anweight`. Vakioitu: ikä ja ikä²,
+  sukupuoli, tulokymmenys (puuttuva omana luokkanaan), koulutus `eisced` (puuttuva omana
+  luokkanaan), pääasiallinen toiminta `mnactic`, siviilisääty `maritalb`, asuinalue `domicil`,
+  kotitalouden koko (`hhmmb`, katkaistu kahdeksaan). Kiinteät vaikutukset maa × kierros.
+- **Epävarmuus:** 90 %:n luottamusväli maaklusteroidulla bootstrapilla (200 toistoa).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Y ~ K + K² | Tukee: K²:n kerroin < 0 ja sen 90 %:n väli ei sisällä nollaa; käänteispiste K:n 5. ja 95. persentiilin välillä; ennuste käänteispisteessä ≥ 0,1 pistettä suurempi kuin kummassakin persentiilissä. Kumoaa: K²:n kerroin ≥ 0 tai käänteispiste välin ulkopuolella. Muuten: ei ratkea |
+| T2 Toisto | Sama uskonnollisuudella | Kuten T1 |
+| T3 Toisto | Sama vasemmisto–oikeisto-sijainnilla | Kuten T1 |
+| T4 Täsmällisyys | Y ~ V + T + V×T | Tukee: V×T:n kerroin < 0 ja sen 90 %:n väli ei sisällä nollaa; vähäisen tuen haitta on V:n 90. persentiilissä vähintään 0,1 pistettä suurempi kuin 10. persentiilissä. Kumoaa: V×T:n kerroin ≥ 0. Muuten: ei ratkea |
+| T5 Toisto | T1 ja T4 pelkästään Suomen vastaajilla (bootstrap kierroksittain, ei maittain) | Tukee: T1:n ja T4:n ehdot täyttyvät Suomessa. Kumoaa: kummankin kerroin on Suomessa väärän suuntainen. Muuten: ei ratkea |
+
+- **Kuvaileva:** T1–T4 erikseen Pohjoismaille (Suomi, Ruotsi, Norja, Tanska yhdessä).
+- **Rajaus:**
+  - Poikkileikkaus: yhteys ei ole syy-yhteys. Tyytyväisyys voi myös vaikuttaa arvoihin ja
+    vastaustapaan.
+  - Arvokysymykset mittaavat, mitä vastaaja pitää itselleen tärkeänä, eivät yhteisön
+    kontrollia. Ulkoisen kontrollin voimakkuutta ESS ei mittaa suoraan.
+  - Tanska on mukana vain kierroksella 9.
