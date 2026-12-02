@@ -6194,3 +6194,32 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     yhteyttä.
   - R6:n ja R9:n jälkeen on vain 3–4 vuotta aineistoa, ja koronavuodet 2020–2021 osuvat niihin.
   - ilc_peps01 päättyy vuoteen 2020 (vanha määritelmä); R7:n jakso mahtuu siihen.
+
+## H96b: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h96b()`).
+- **Poikkeama:** T2:n vertailussa ero oli täsmälleen 0,20; liukulukujen pyöristys tulkitsi sen
+  ensin rajan alittavaksi. Vertailuun lisättiin toleranssi, jolloin kirjattu ehto "vähintään
+  0,2" täyttyy.
+- **Uudistukset** (E ja tavallisen vaihtelun raja):
+  - R1 eläkeuudistus 2005: −4,67 (+4,91) → väärä suunta
+  - R2 eläkeuudistus 2017: +8,23 (+6,09) → vaikutti
+  - R3 yhteisöveron alennus 2014: +3,04 (+0,79) → vaikutti
+  - R4 kilpailukykysopimus 2017: +0,08 (+0,07) → väärä suunta
+  - R5 varhaiskasvatusoikeuden rajaus 2016: +6,07 (+11,25) → väärä suunta
+  - R6 varhaiskasvatusoikeuden palautus 2020: +0,17 (+13,23) → ei erotu
+  - R7 takuueläke 2011: −2,50 köyhyysriskissä (raja −0,13) → vaikutti
+  - R8 nuorisotakuu 2013: −1,07 (+2,43) → ei erotu
+  - R9 oppivelvollisuuden laajennus 2021: +5,68 keskeyttäneissä (+4,97) → väärä suunta.
+- **T1 luonnollinen koe: ei ratkea** (3/9 vaikutti).
+- **T2 täsmällisyys: tukee.** Värin vaihdoksista 2/15 ylitti tavallisen vaihtelun (13 %),
+  uudistuksista 3/9 (33 %).
+- **T3 toisto: ei ratkea** (uusista 1/5 vaikutti).
+- **Tila:** ehdokas.
+- **Havainto (ei muuta tulosta):** Eurostatin työvoimatutkimuksen menetelmä muuttui vuonna 2021.
+  R9:n ja R6:n jälkeiset luvut voivat osin johtua siitä.
+- **Tulkinta:** kolme yhdeksästä uudistuksesta muutti suuntaa odotetusti ja selvästi. Onnistuneet
+  kohdistuivat suoraan rahaan tai ikärajoihin (eläkeikä, yhteisövero, takuueläke).
+  Palveluihin ja käyttäytymiseen kohdistuneet (varhaiskasvatus, nuorisotakuu,
+  oppivelvollisuus) eivät erottuneet tai menivät väärään suuntaan. Tämä on jälkikäteinen havainto,
+  ei testi.

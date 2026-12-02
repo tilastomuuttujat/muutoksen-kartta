@@ -6532,6 +6532,107 @@ def h96(prev=None):
 
 
 
+def h96b(prev=None):
+    """H96b: suurten uudistusten testi laajennettuna (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import glob
+    import pandas as pd
+    fp = sorted(glob.glob(os.path.join(os.environ.get("PARLGOV_EXTRACT", os.path.join(ROOT, "scan-data", "parlgov")), "*.xlsx")))
+    if not fp:
+        print("H96b: ParlGov-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kuntotesti"))
+    from velka import ameco_all  # noqa: E402
+    today = str(date.today()); C4 = ("FI", "SE", "DK", "NO"); geos = "&".join(f"geo={g}" for g in C4)
+    def one(ds, q):
+        out = {}
+        for k, v in eurostat_multi(ds, f"{q}&{geos}")[1].items():
+            for y, x in v.items():
+                out.setdefault(k[-1], {})[y] = out.get(k[-1], {}).get(y, 0.0) + x
+        return out
+    S = {"R1": one("lfsa_ergan", "sex=T&age=Y55-64&citizen=TOTAL&unit=PC"), "R2": one("lfsa_ergan", "sex=T&age=Y60-64&citizen=TOTAL&unit=PC"),
+         "R3": one("nasa_10_ki", "na_item=P51G_RAT_GDP_BUS")}
+    pl = ameco_all("3.1.0.0.PLCD", years=range(1990, 2025))
+    S["R4"] = {g: {y: math.log(v) for y, v in pl[g].items() if v > 0} for g in C4 if g in pl}
+    cc = one("ilc_caindformal", "age=Y_LT3&duration=H1-29&duration=H_GE30&unit=PC")
+    S["R5"] = cc; S["R6"] = cc
+    S["R7"] = one("ilc_peps01", "age=Y_GE65&sex=T&unit=PC")
+    S["R8"] = one("edat_lfse_20", "age=Y15-24&sex=T&wstatus=NEMP&training=NO_FE_NO_NFE&unit=PC")
+    S["R9"] = one("edat_lfse_14", "age=Y18-24&sex=T&wstatus=POP&unit=PC")
+    META = {"R1": ("Työeläkeuudistus 2005", 2005, "Työllisyysaste 55–64", +1), "R2": ("Työeläkeuudistus 2017", 2017, "Työllisyysaste 60–64", +1),
+            "R3": ("Yhteisöveron alennus 2014", 2014, "Yritysinvestoinnit, % BKT", +1), "R4": ("Kilpailukykysopimus 2017", 2017, "Yksikkötyökustannukset (ln)", -1),
+            "R5": ("Varhaiskasvatusoikeuden rajaus 2016", 2016, "Alle 3-vuotiaat varhaiskasvatuksessa, %", -1),
+            "R6": ("Varhaiskasvatusoikeuden palautus 2020", 2020, "Alle 3-vuotiaat varhaiskasvatuksessa, %", +1),
+            "R7": ("Takuueläke 2011", 2011, "Köyhyys- tai syrjäytymisriski 65+, %", -1), "R8": ("Nuorisotakuu 2013", 2013, "NEET 15–24, %", -1),
+            "R9": ("Oppivelvollisuuden laajennus 2021", 2021, "Koulutuksen keskeyttäneet 18–24, %", -1)}
+    gaps = {}
+    for r, d in S.items():
+        if "FI" not in d:
+            gaps[r] = {}; continue
+        nb = [g for g in ("SE", "DK", "NO") if g in d]
+        gaps[r] = {y: d["FI"][y] - float(np.mean([d[g][y] for g in nb if y in d[g]])) for y in sorted(d["FI"]) if any(y in d[g] for g in nb)}
+    def E(gp, T):
+        if T - 5 not in gp or T not in gp:
+            return None
+        k = max([k for k in range(3, 6) if T + k in gp], default=None)
+        return None if k is None else (gp[T + k] - gp[T]) * 5 / k - (gp[T] - gp[T - 5])
+    res = []
+    for r, (name, T, lab, sgn) in META.items():
+        gp = gaps[r]; e = E(gp, T)
+        plac = [sgn * E(gp, t) for t in gp if abs(t - T) >= 3 and E(gp, t) is not None]
+        p90 = float(np.percentile(plac, 90)) if plac else None
+        res.append({"id": r, "name": name, "year": T, "measure": lab, "sign": sgn, "E": None if e is None else round(e, 3), "p90": None if p90 is None else round(p90, 3),
+                    "nPlacebo": len(plac), "share": None if (e is None or not plac) else round(float(np.mean([x < sgn * e for x in plac])), 2),
+                    "hit": bool(e is not None and p90 is not None and sgn * e > 0 and sgn * e > p90), "wrong": bool(e is not None and sgn * e < 0)})
+    nh = sum(x["hit"] for x in res); new = [x for x in res if x["id"] in ("R5", "R6", "R7", "R8", "R9")]; nhn = sum(x["hit"] for x in new)
+    t1 = "tukee" if nh >= 4 else "kumoaa" if nh <= 1 else "ei-ratkea"
+    t3 = "tukee" if nhn >= 2 else "kumoaa" if nhn == 0 else "ei-ratkea"
+    cab = pd.read_excel(fp[0], sheet_name="cabinet"); cab["start_date"] = pd.to_datetime(cab["start_date"])
+    lst = []
+    for cid, g in cab[(cab["country_name_short"] == "FIN") & (cab["cabinet_party"] == 1)].groupby("cabinet_id"):
+        g = g.dropna(subset=["left_right", "seats"])
+        if g["seats"].sum() > 0:
+            lst.append((g["start_date"].iloc[0], float((g["seats"] * g["left_right"]).sum() / g["seats"].sum())))
+    lst.sort(); POS = {}
+    for y in range(1985, 2025):
+        acc = []
+        for i, (st, p) in enumerate(lst):
+            en = lst[i + 1][0] if i + 1 < len(lst) else pd.Timestamp("2025-01-01")
+            a = max(st, pd.Timestamp(f"{y}-01-01")); b = min(en, pd.Timestamp(f"{y + 1}-01-01"))
+            if (b - a).days > 0:
+                acc.append(((b - a).days, p))
+        if acc:
+            POS[y] = sum(d * p for d, p in acc) / sum(d for d, _ in acc)
+    shifts = [y for y in POS if y - 1 in POS and abs(POS[y] - POS[y - 1]) >= 1.0]
+    cres = []
+    for y in shifts:
+        for r in META:
+            if r == "R6":
+                continue  # sama mittari kuin R5
+            gp = gaps[r]; e = E(gp, y)
+            if e is None:
+                continue
+            plac = [abs(E(gp, t)) for t in gp if abs(t - y) >= 3 and E(gp, t) is not None]
+            if not plac:
+                continue
+            p90 = float(np.percentile(plac, 90))
+            cres.append({"year": y, "measure": r, "E": round(e, 3), "p90": round(p90, 3), "hit": bool(abs(e) > p90)})
+    sr = nh / len(res); sc = (sum(c["hit"] for c in cres) / len(cres)) if cres else 0.0
+    t2 = "tukee" if sr - sc >= 0.2 - 1e-9 else "kumoaa" if sr <= sc else "ei-ratkea"  # toleranssi: liukulukujen pyöristys
+    f2 = lambda x: "–" if x is None else f"{x:+.2f}"
+    def line(x):
+        v = "vaikutti" if x["hit"] else "väärä suunta" if x["wrong"] else ("ei laskettavissa" if x["E"] is None else "ei erotu")
+        return f"{x['name']} ({x['measure']}): E = {f2(x['E'])}, raja {f2(x['p90'])} → {v}"
+    return {"tests": [
+        {"id": "kaikki", "design": "luonnollinen", "result": t1, "date": today,
+         "summary": f"Yhdeksän uudistusta, vaikutti {nh}: " + "; ".join(line(x) for x in res) + ".", "detail": {"reforms": res}},
+        {"id": "vari", "design": "tasmallisyys", "result": t2, "date": today,
+         "summary": f"Hallituksen värin vaihdokset {', '.join(str(y) for y in shifts)}: tavallisen vaihtelun ylittäneitä {sum(c['hit'] for c in cres)}/{len(cres)} ({100 * sc:.0f} %); uudistuksista {nh}/{len(res)} ({100 * sr:.0f} %).",
+         "detail": {"shifts": shifts, "colour": cres, "shareReforms": round(sr, 2), "shareColour": round(sc, 2)}},
+        {"id": "uudet", "design": "toisto", "result": t3, "date": today,
+         "summary": f"Uudet uudistukset R5–R9: vaikutti {nhn}/5.", "detail": {"nNew": nhn}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6617,6 +6718,7 @@ def main():
     out["hypotheses"]["h94"] = h94(_old.get("h94"))
     out["hypotheses"]["h95"] = h95(_old.get("h95"))
     out["hypotheses"]["h96"] = h96(_old.get("h96"))
+    out["hypotheses"]["h96b"] = h96b(_old.get("h96b"))
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

@@ -960,6 +960,17 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H96b numbers quoted in the register", () => {
+    type R = { id: string; hit: boolean; wrong: boolean };
+    const h = (NAYTTO.hypotheses.h96b as unknown as { tests: { result: string; detail: { reforms?: R[]; shareReforms?: number; shareColour?: number; nNew?: number } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["ei-ratkea", "tukee", "ei-ratkea"]);
+    const r = h[0]!.detail.reforms!;
+    expect(r.filter((x) => x.hit).map((x) => x.id)).toEqual(["R2", "R3", "R7"]);
+    expect(r.filter((x) => x.wrong).map((x) => x.id)).toEqual(["R1", "R4", "R5", "R9"]);
+    expect(h[1]!.detail).toMatchObject({ shareReforms: 0.33, shareColour: 0.13 });
+    expect(h[2]!.detail).toMatchObject({ nNew: 1 });
+    expect(statusOfHypothesis(hypothesis("h96b")!)).toBe("ehdokas");
+  });
   it("H96 numbers quoted in the register", () => {
     type R = { id: string; E: number; share: number; hit: boolean; wrong: boolean };
     const h = (NAYTTO.hypotheses.h96 as unknown as { tests: { result: string; detail: { reforms?: R[]; shareReforms?: number; shareColour?: number; colour?: { hit: boolean }[] } }[] }).tests;
