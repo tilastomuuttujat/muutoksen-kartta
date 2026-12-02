@@ -5841,3 +5841,38 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Läheisten tuki on tärkeää kaikille, myös vapautta arvostaville.
   - Yhteys ei ole syy: tyytyväiset ihmiset voivat myös arvostaa perinteitä, ja kulttuuriset
     vastaustavat vaikuttavat. ESS mittaa omia arvoja, ei yhteisön ulkoista kontrollia.
+
+## H92 ja H92b: ohjaus ja yhteiskunnan toimivuus maatasolla (kirjattu 2.12.2026)
+
+- **Tausta:** H91 testasi kohtuutta yksilön elämään tyytyväisyydellä. Kysymys tarkentui: kantaako
+  kohtuullinen ohjaus yhteiskuntaa paremmin kuin heikko tai voimakas, kun tuloksena on
+  yhteiskunnan toimivuus (julkinen talous, syntyvyys, työllisyys, eriarvoisuus)?
+- **Yksikkö:** maa. Mukana ovat ESS-maat, joille kaikki mittarit ovat saatavilla (EU-maat, Norja,
+  Islanti ja Sveitsi; muut puuttuvien Eurostat-tietojen vuoksi pois).
+- **Ohjauksen mittarit** (ESS 9–11, painotetut maakeskiarvot, paino anweight, kierrokset
+  yhdistetty):
+  - S1 sääntöjen ja perinteiden arvostus (K kuten H91; kierrokset 9–10)
+  - S2 uskonnollisuus (`rlgdgr`)
+  - S3 poliittinen sijainti (`lrscale`, keskiarvo).
+- **H92b:n mittarit:**
+  - P1 poliittinen polarisaatio (`lrscale`, painotettu keskihajonta)
+  - P2 luottamus muihin (`ppltrst`)
+  - P3 luottamus instituutioihin (`trstprl`, `trstlgl`, `trstplc` keskiarvo).
+- **Toimivuuden mittarit** (Eurostat, keskiarvo 2018–2024; mitään ei ole katsottu ennen kirjausta):
+  - O1 julkisen talouden rahoitusjäämä, % BKT:sta (gov_10dd_edpt1, B9, S13); suurempi parempi
+  - O2 kokonaishedelmällisyys (demo_find TOTFERRT); suurempi parempi
+  - O3 työllisyysaste 20–64 (lfsi_emp_a, EMP_LFS, PC_POP); suurempi parempi
+  - O4 tuloerot, Gini (ilc_di12); pienempi parempi.
+- **Vakiointi:** BKT asukasta kohden ostovoimakorjattuna (nama_10_pc, CP_PPS_EU27_2020_HAB,
+  logaritmi, keskiarvo 2018–2024).
+
+| Hypoteesi | Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|---|
+| H92 Kohtuus: jokaisella ohjauksen muodolla on toimivuuden kannalta otollinen taso | T1 Täsmällisyys | Jokaiselle 12 parille (S1–S3 × O1–O4): O = a + b·S + c·S² + d·ln BKT. Pari täyttää ehdon, jos käyrän ääripiste on tuloksen paras kohta (c < 0, Ginissä c > 0), se on maiden 10. ja 90. persentiilin välillä, ja leave-one-out-virhe on pienempi kuin mallissa ilman neliötermiä | Tukee: ehto täyttyy vähintään neljässä parissa. Kumoaa: enintään yhdessä. Muuten: ei ratkea |
+| H92b Luottamus ja yhtenäisyys kantavat | T1 Toisto | Jokaiselle 12 parille (P1–P3 × O1–O4): osittainen Spearman (ln BKT vakioitu), permutaatio 5 000, Benjamini–Hochberg. Ennuste: vähäinen polarisaatio ja suuri luottamus liittyvät parempaan toimivuuteen | Tukee: vähintään kaksi paria q < 0,1 ennustettuun suuntaan. Kumoaa: yhdessäkään parissa ei ole ennustettua suuntaa. Muuten: ei ratkea |
+
+- **Kuvaileva:** Suomen ja muiden Pohjoismaiden sijainti jokaisella mittarilla.
+- **Rajaus:**
+  - Noin 30 maata: maatason testin voima on heikko.
+  - Yhteys ei ole syy-yhteys. Toimiva yhteiskunta voi myös lisätä luottamusta ja muuttaa arvoja.
+  - Arvot ovat ihmisten omia arvoja, eivät yhteisön ulkoista kontrollia.
