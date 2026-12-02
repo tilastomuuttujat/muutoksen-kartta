@@ -5619,3 +5619,34 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     nopeimmin vuosina, jolloin työttömyysodotukset olivat tavallista optimistisemmat.
   - Ennakoitavuus jää mittaamatta niiltä osin, joista ei ole vertailukelpoista sarjaa
     (politiikkamuutokset, yksilön työsuhteen pysyvyys).
+
+## H89: turvan heikennykset ja syntyvyys (kirjattu 2.12.2026)
+
+- **Tausta:** Selitykset-sivun selitys "Työn ja toimeentulon turvan heikentyminen" (ei testattu).
+  Päätösvuodet ovat sivun DECISIONS-luettelosta (src/lib/selitykset.ts):
+  - heikennykset 2016 (kokoaikaisen varhaiskasvatuksen rajaus), 2017 (kilpailukykysopimus,
+    ansiosidonnaisen lyhennys), 2018 (aktiivimalli) ja 2024 (asumistuen ja työttömyysturvan
+    leikkaukset)
+  - parannukset 2018 (varhaiskasvatusmaksujen alennus), 2020 (aktiivimallin kumoaminen,
+    kokoaikainen varhaiskasvatus palautettiin) ja 2022 (perhevapaauudistus).
+- **Väite:** Suomen syntyvyys heikkenee naapureihin nähden turvan heikennysten jälkeen ja
+  vahvistuu parannusten jälkeen.
+- **Mitkä vuodet mukaan:** vuosi 2018 jätetään pois, koska siihen osuu sekä heikennys että
+  parannus. Vuosi 2024 jätetään pois, koska kahden vuoden jaksoa ei ole vielä. Mukana ovat siis
+  heikennykset 2016 ja 2017 sekä parannukset 2020 ja 2022.
+- **Mittari:** ero = ln TFR(Suomi) − keskiarvo ln TFR(Ruotsi, Tanska, Norja) (Eurostat demo_find
+  TOTFERRT). Vaste vuodelle D = ero(D + 2) − ero(D); kahden vuoden viive kattaa raskauden ja
+  päätöksen ajan.
+- **Tunnusluku:** S = vasteiden keskiarvo parannusvuosina − keskiarvo heikennysvuosina.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | S kokonaishedelmällisyydellä | Tukee: S ≥ 0,03 ja heikennysten keskivaste < 0 ja parannusten > 0. Kumoaa: S ≤ 0. Muuten: ei ratkea |
+| T2 Luonnollinen koe | S:n vertailu kaikkiin tapoihin valita kaksi "parannus"- ja kaksi "heikennysvuotta" vuosista 2001–2022 (täydellinen luettelointi) | Tukee: osuus vähintään yhtä suurista S:n arvoista < 0,05. Kumoaa: osuus ≥ 0,5. Muuten: ei ratkea |
+| T3 Toisto | S esikoisten hedelmällisyydellä (TOTFERRT × LBIRTHR1PC / 100) | Kuten T1 |
+
+- **Rajaus:**
+  - Vain neljä päätösvuotta, ja niiden jaksot ovat osin päällekkäisiä. Testin voima on pieni.
+  - Päätösten kohteena olivat työttömät ja pienituloiset. Koko maan syntyvyys laimentaa
+    vaikutusta.
+  - Muut samanaikaiset tapahtumat (esimerkiksi koronapandemia 2020–2021) voivat vaikuttaa.
