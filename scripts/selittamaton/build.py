@@ -493,9 +493,38 @@ def inside():
 
 
 
+
+def elderly():
+    """A8: eläkeikäisten ulkopuolisuus (docs/selittamaton.md, neljäs erä 2.12.2026)."""
+    y = lambda d: {g: v.get(2022) for g, v in d.items() if v.get(2022) is not None}
+    lo = {a: y(eurostat("ilc_pw10", f"sex=T&isced11=TOTAL&unit=PC&age={a}")) for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64", "Y65-74", "Y_GE75")}
+    Y = {g: (lo["Y65-74"][g] + lo["Y_GE75"][g]) / 2 for g in EU if g in lo["Y65-74"] and g in lo["Y_GE75"]}
+    k5 = {g: float(np.mean([lo[a][g] for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64")])) for g in EU if all(g in lo[a] for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64"))}
+    fam = {}
+    for f in ("DAY", "WEEK"):
+        for g, v in y(eurostat("ilc_scp09", f"frequenc={f}&pers_cat=FAM_REL&isced11=TOTAL&age=Y_GE65&sex=T&unit=PC")).items():
+            fam[g] = fam.get(g, 0.0) + v
+    K = [("K1", "Köyhyys- tai syrjäytymisriski 65+", y(eurostat("ilc_peps01n", "age=Y_GE65&sex=T&unit=PC"))),
+         ("K2", "Huono tai erittäin huono koettu terveys 65+", y(eurostat("hlth_silc_01", "levels=B_VB&wstatus=POP&age=Y_GE65&sex=T&unit=PC"))),
+         ("K3", "Yksin asuvien 65+ kotitaloudet, % kotitalouksista", y(eurostat("ilc_lvph02", "hhcomp=A1_GE65&unit=PC"))),
+         ("K4", "Sukulaisia viikoittain tapaavat 65+", fam),
+         ("K5", "Maan vastaustaso: ulkopuolisuus 16–64", k5)]
+    knd = y(eurostat("spr_exp_fol", "spdep=KND&spscheme=TOTAL&spdepm=TOTAL&unit=PC_GDP"))
+    p65 = y(eurostat("demo_pjanbroad", "sex=T&unit=NR&age=Y_GE65")); ptot = y(eurostat("demo_pjanbroad", "sex=T&unit=NR&age=TOTAL"))
+    care = {g: knd[g] / (p65[g] / ptot[g]) for g in knd if g in p65 and g in ptot}
+    kt = json.load(open(os.path.join(os.path.dirname(OUT), "vaeston-kuntotesti.json")))["euValues"]["6a"]
+    C = [("C1", "Internetin käyttö 65–74 (viimeiset 3 kk)", y(eurostat("isoc_ci_ifp_iu", "indic_is=I_IU3&ind_type=Y65_74&unit=PC_IND")), -1),
+         ("C2", "Vanhusten hoiva (luontoisetuudet % BKT:sta / 65+ osuus)", care, -1),
+         ("C3", "Eläkeläisten suhteellinen mediaanitulo (65+ / alle 65)", y(eurostat("ilc_pnp2", "statinfo=R_MED_I&age=Y_GE65&sex=T")), -1),
+         ("C4", "Väestöosuus alueilla, joilla vanhushuoltosuhde ≥ 45 %", {g: v for g, v in kt.items() if v is not None}, +1)]
+    r = analyze(Y, K, C, NAMES, common_gap=False)
+    r["series"] = {}
+    r["ages"] = {g: {a: lo[a].get(g) for a in lo} for g in ("FI", "SE", "DK", "NO")}
+    return r
+
 def main():
     out = {"built": str(date.today()), "puzzles": {"syntyvyys": fertility(), "tyottomyys": unemployment(), "velka": debt(),
-                                                   "ruoka": food(), "jonot": queues(), "tuet": jobless(), "puolustus": defence()},
+                                                   "ruoka": food(), "jonot": queues(), "tuet": jobless(), "puolustus": defence(), "ulkopuolisuus": elderly()},
            "inside": inside()}
     json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print("== sisältä:", json.dumps({k: v.get("class") or {kk: vv.get("class") for kk, vv in v.items() if isinstance(vv, dict)} for k, v in out["inside"].items()}, ensure_ascii=False))

@@ -83,6 +83,13 @@ const TEXT: Record<PuzzleKey, { title: string; question: string; y: string; shor
     short: "ennustettua pienemmät",
     finland: (p) => `Suomen puolustusmenot olivat ${fiNum(p.finland!.y, 2)} % BKT:sta, kun etäisyys Moskovaan, liittoumat ja aiempi taso ennustivat ${fiNum(p.finland!.pred, 2)} %. Suomi käytti puolustukseen ${finlandRank(p)!.fromBottom}. vähiten suhteessa ennusteeseen ${p.finland!.of} maasta. Vuonna 2022 alkanut nousu näkyy keskiarvossa vasta osittain.`,
   },
+  ulkopuolisuus: {
+    title: "Eläkeikäisten ulkopuolisuus",
+    question: "65 vuotta täyttäneistä niiden osuus, jotka tuntevat itsensä yhteiskunnan ulkopuolisiksi, 2022.",
+    y: "ulkopuolisiksi itsensä tuntevat 65+",
+    short: "Euroopan suurin poikkeama",
+    finland: (p) => `Suomessa ${fiNum(p.finland!.y)} % eläkeikäisistä tuntee itsensä yhteiskunnan ulkopuoliseksi, kun köyhyys, terveys, yksin asuminen, perhesiteet ja maan oma vastaustaso ennustivat ${fiNum(p.finland!.pred)} %. Ero on ${p.finland!.of} maan suurin (${fiNum(p.finland!.z, 1)} keskihajontaa). Yksikään ehdokkaista (digitaalinen syrjäytyminen, hoiva, eläkeläisten tulotaso, alueellinen ikääntyminen) ei selitä sitä.`,
+},
 };
 
 function UnexplainedPage() {
@@ -104,7 +111,7 @@ function UnexplainedPage() {
 
       <section className="rounded-xl border bg-card p-5" aria-labelledby="sum-h">
         <h2 id="sum-h" className="font-display text-xl">Kuinka paljon tunnetut selitykset ennustavat</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Syntyvyydessä, työttömyydessä ja hoitojonoissa eivät mitään. Velassa vähän. Ruoka-avussa, tukiriippuvuudessa ja puolustusmenoissa noin puolet tai enemmän.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Syntyvyydessä, työttömyydessä ja hoitojonoissa eivät mitään. Velassa vähän. Ruoka-avussa, tukiriippuvuudessa, puolustusmenoissa ja eläkeikäisten ulkopuolisuudessa noin puolet tai enemmän.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PUZZLE_KEYS.map((k) => {
             const p = SELITTAMATON.puzzles[k];

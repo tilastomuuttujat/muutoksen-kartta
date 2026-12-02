@@ -50,6 +50,15 @@ describe("selittämätön", () => {
     expect(finlandRank(d)!.fromBottom).toBe(4);
     for (const k of ["ruoka", "jonot", "tuet", "puolustus"] as const) expect(remaining(P[k])).toHaveLength(0);
   });
+  it("fourth batch (A8 elderly exclusion) numbers quoted in docs/selittamaton.md", () => {
+    const u = P.ulkopuolisuus;
+    expect([u.n, u.dropped.length, u.looR2, u.fitR2]).toEqual([28, 0, 0.47, 0.687]);
+    expect(u.finland).toMatchObject({ y: 19.65, z: 3.04, rankFromLowest: 28, of: 28 });
+    expect(Math.round(u.finland!.pred * 10) / 10).toBe(10.5);
+    expect(finlandRank(u)!.fromTop).toBe(1);
+    expect(u.candidates.map((c) => [c.id, c.rho, c.verdict])).toEqual([["C1", -0.227, "ei yhteyttä"], ["C2", -0.128, "ei yhteyttä"], ["C3", -0.048, "ei yhteyttä"], ["C4", 0.012, "ei yhteyttä"]]);
+    expect(remaining(u)).toHaveLength(0);
+  });
   it("third batch (inside Finland) numbers quoted in docs/selittamaton.md", () => {
     const I = SELITTAMATON.inside;
     const m = I.jonot.medical, d = I.jonot.dental;

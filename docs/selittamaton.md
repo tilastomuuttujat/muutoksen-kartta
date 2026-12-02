@@ -519,3 +519,36 @@ tiedostoon scripts/selittamaton/build.py (`FOODAID_EXTERNAL`).
 - **Yhteistä aukkoa ei lasketa**, koska Y on taso eikä muutos.
 - **Rajaus:** yhden vuoden poikkileikkaus ei erota ikää syntymäkohortista. "Jäljellä"-ehdokas on
   uusi hypoteesi Näyttöverkkoon, ei syy.
+
+## Neljännen erän tulokset 2.12.2026
+
+### A8 Eläkeikäisten ulkopuolisuus
+
+- **Laskettu:** scripts/selittamaton/build.py, `elderly()`. Ei poikkeamia kirjauksesta.
+- **Maat:** 28, yhtään ei pudotettu selittäjien puutteen vuoksi: 26 EU-maata sekä Norja ja
+  Sveitsi. Saksalta, Islannilta ja Iso-Britannialta ei ole ulkopuolisuuden tietoa vuodelta 2022.
+- **Ennustekyky:** LOO R² = 0,47 (sovite 0,687). Tunnetut selitykset ennustavat noin puolet
+  maiden eroista.
+- **Standardoidut kertoimet:** K1 köyhyys +0,33, K2 terveys +0,56, K3 yksin asuminen +0,15,
+  K4 perhesiteet +0,25, K5 maan vastaustaso +0,84.
+- **Suomi:** havaittu 19,65 %, ennuste 10,5 %, jäännös +9,1 %-yks. (z = 3,04). Suurin jäännös 28
+  maasta; seuraavaksi suurimmat Slovakia (+4,5) ja Kreikka (+3,8).
+- **Muut Pohjoismaat** (havaittu / ennuste): Ruotsi 9,1 / 13,4, Tanska 9,65 / 11,3, Norja
+  6,0 / 4,5.
+- **Ehdokkaat:** yksikään ei selitä jäännöstä.
+
+  | C | Ehdokas | n | ρ | p | q | Tulos |
+  |---|---|---|---|---|---|---|
+  | C1 | Internetin käyttö 65–74 | 27 | −0,23 | 0,25 | 0,96 | ei yhteyttä |
+  | C2 | Vanhusten hoiva | 28 | −0,13 | 0,51 | 0,96 | ei yhteyttä |
+  | C3 | Eläkeläisten suhteellinen mediaanitulo | 28 | −0,05 | 0,81 | 0,96 | ei yhteyttä |
+  | C4 | Alueellinen ikääntyminen | 22 | +0,01 | 0,96 | 0,96 | ei yhteyttä |
+
+- **Tulkinta:**
+  - Suomen eläkeikäisten ulkopuolisuus on Euroopan selvin poikkeama: köyhyys, terveys, yksin
+    asuminen, perhesiteet ja maan oma vastaustaso ennustavat noin puolet Suomen tasosta.
+  - Digitaalinen syrjäytyminen, hoivamenot, eläkeläisten tulotaso ja alueellinen ikääntyminen
+    eivät selitä jäännöstä.
+  - Jäljelle jäävät selitykset, joita ei voitu mitata: kohortin kokemukset (esimerkiksi
+    rakennemuutoksen ja maaltamuuton sukupolvi), arvot (omillaan pärjääminen) ja kysymyksen
+    suomenkielinen muotoilu. Ne ovat avoimia hypoteeseja, eivät tuloksia.

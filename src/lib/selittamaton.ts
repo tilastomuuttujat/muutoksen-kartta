@@ -22,7 +22,7 @@ export type Puzzle = {
   };
   series: Record<string, [number, number][]>;
 };
-export type PuzzleKey = "syntyvyys" | "tyottomyys" | "velka" | "ruoka" | "jonot" | "tuet" | "puolustus";
+export type PuzzleKey = "syntyvyys" | "tyottomyys" | "velka" | "ruoka" | "jonot" | "tuet" | "puolustus" | "ulkopuolisuus";
 type Pt = [number, number];
 export type FoodAidExternal = {
   fead: { note: string; rows: { year: number; persons: number; tonnes: number; points: number | null; share: number; partial: string | null; src: string }[] };
@@ -42,10 +42,10 @@ export type Inside = {
 type Data = { built: string; puzzles: Record<PuzzleKey, Puzzle>; inside: Inside };
 
 export const SELITTAMATON = raw as unknown as Data;
-export const PUZZLE_KEYS: PuzzleKey[] = ["syntyvyys", "tyottomyys", "velka", "jonot", "ruoka", "tuet", "puolustus"];
+export const PUZZLE_KEYS: PuzzleKey[] = ["syntyvyys", "tyottomyys", "velka", "jonot", "ruoka", "tuet", "puolustus", "ulkopuolisuus"];
 
 /** Ilmiön yksikkö: syntyvyys on log-muutos (näytetään prosentteina), muut prosenttiyksikköinä. */
-export const UNIT: Record<PuzzleKey, "log" | "pp" | "pc" | "gdp"> = { syntyvyys: "log", tyottomyys: "pp", velka: "pp", ruoka: "pc", jonot: "pp", tuet: "pc", puolustus: "gdp" };
+export const UNIT: Record<PuzzleKey, "log" | "pp" | "pc" | "gdp"> = { syntyvyys: "log", tyottomyys: "pp", velka: "pp", ruoka: "pc", jonot: "pp", tuet: "pc", puolustus: "gdp", ulkopuolisuus: "pc" };
 
 export const fiNum = (v: number, d = 1) => {
   const t = Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: d, maximumFractionDigits: d });
