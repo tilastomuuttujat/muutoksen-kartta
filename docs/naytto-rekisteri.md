@@ -5263,3 +5263,33 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     kypsyminen) ja osin kansaneläkkeen ja takuueläkkeen korotuksista.
   - Eläkkeensaajien osuus laski Suomessa eläkeiän noustessa, mikä hillitsi menoja.
   - Hoivamenot selittävät noin neljänneksen, mutta ovat edelleen naapureita pienemmät.
+
+## H79: työeläkejärjestelmän kypsyminen jatkuu (kirjattu 2.12.2026)
+
+- **Tausta:** H78:n mukaan keskimääräinen vanhuuseläke nousi Suomessa 34 prosentista 42
+  prosenttiin keskiansiosta (2006–2008 → 2022–2024), eikä työeläkeindeksi selitä nousua.
+- **Väite:** nousu johtuu järjestelmän kypsymisestä, joka on hidas ja tasainen ilmiö. Siksi
+  suhde jatkaa nousuaan samaa vauhtia, eikä nousu keskity yksittäisiin vuosiin (esimerkiksi
+  takuueläkkeen käyttöönottoon 2011).
+- **Mittari:** r = vanhuuseläkkeet (ESSPROS CASH_P_OLD_PEN + CASH_P_AOLD_PEN + CASH_P_PART_PEN) /
+  vanhuuseläkkeen saajat (spr_pns_ben OLD_TOT) / keskiansio (AMECO HWCDW), %, kuten H78.
+- **Indeksin vaikutus vuonna t:** 0,8 × (Δln HICP − Δln keskiansio). Indeksikorjattu muutos =
+  Δln r − indeksin vaikutus.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toisto | Indeksikorjatun muutoksen keskiarvo vuodessa erikseen jaksoilla 2009–2016 ja 2017–2024 | Tukee: molemmilla jaksoilla ≥ +0,005. Kumoaa: jommallakummalla ≤ 0. Muuten: ei ratkea |
+| T2 Ajoitus | Vuoden 2011 indeksikorjattu muutos (takuueläke) suhteessa muihin vuosiin 2008–2024 | Tukee: vuoden 2011 muutos selittää alle 25 % koko jakson summasta. Kumoaa: yli 50 %. Muuten: ei ratkea |
+
+- **Ennusteet** (80 %:n väli):
+  - **Malli:** satunnaiskulku, jossa on vakiokasvu. Kasvu = Δln r:n keskiarvo jaksolta 2008
+    → viimeisin vuosi. Ennuste = viimeisin r × exp(h × kasvu).
+  - **Väli:** takautuvien h vuoden ennusteiden virheiden 10. ja 90. persentiili. Lähtövuodet
+    ovat 2012 → viimeisin − h, ja kasvu on estimoitu aina vuodesta 2008 lähtövuoteen.
+  - **E1:** r vuonna 2026.
+  - **E2:** r vuonna 2030.
+  - **Toteutunut arvo** lasketaan samalla tavalla, kun ESSPROS julkaisee vuoden tiedot. Väliä ei
+    siirretä.
+- **Rajaus:** kansaneläkkeen ja takuueläkkeen korotukset ja eläkeuudistukset (2017) vaikuttavat
+  samaan mittariin. Kypsymistä ei voi erottaa niistä täysin ilman uusien ja poistuvien eläkkeiden
+  tietoa, jota ei ole tässä ympäristössä saatavilla (Eläketurvakeskus).
