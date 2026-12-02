@@ -5572,3 +5572,32 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Suomen välivaihe erottuu naapureista työn epävarmuudessa (määräaikaisuus, NEET), ei
     opiskelussa tai vuokra-asumisessa.
   - Mikään välivaiheen mittari ei ennusta esikoisten syntyvyyttä Euroopan maiden välillä.
+
+## H88: koko maan ennakoitavuus ja syntyvyys (kirjattu 2.12.2026)
+
+- **Tausta:** syntyvyys on toistuvasti seurannut koko maan työmarkkinatilannetta kahden vuoden
+  viiveellä (H1, H1e), mutta ei omia tai alueellisia olosuhteita (H1, H1e, H1g, H85, H87b).
+  Kuluttajien yleinen luottamus ei ennustanut syntyvyyttä (H1b). Jäljelle jää ajatus, että
+  ratkaisevaa on, kuinka ennakoitavalta koko maan tulevaisuus näyttää.
+- **Väite:** syntyvyys laskee, kun koko maan tulevaisuus näyttää epävarmalta, myös silloin kun
+  nykytilanne on hyvä. Ennakoitavuus ennustaa syntyvyyttä nuorten naisten työttömyyden lisäksi.
+- **Mittarit** (vuosittain; mitään ei ole katsottu ennen kirjausta, paitsi H1b:n
+  kokonaisluottamus):
+  - **U** = naisten 25–29 työttömyysaste (lfsa_urgan, citizen TOTAL).
+  - **UE** = kuluttajien työttömyysodotukset 12 kk eteenpäin, saldoluku (ei_bsco_m BS-UE-NY, SA,
+    vuosikeskiarvo). Suurempi = useampi odottaa työttömyyden kasvavan.
+  - **V** = talouden ennakoimattomuus = BKT:n reaalikasvun keskihajonta vuosina t−4…t
+    (nama_10_gdp B1GQ CLV_PCH_PRE).
+  - **Syntyvyys:** kokonaishedelmällisyysluku (demo_find TOTFERRT), muutos logaritmeina.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Ajoitus | Suomi, Ruotsi ja Tanska 2002–2024 (Norja ei ole EU:n kuluttajakyselyssä): Δln TFR(t) = a + b·ΔU(t−2) + c·ΔUE(t−1), muuttujat maittain keskistetty. p: ΔUE permutoidaan maan sisällä, 5 000 kierrosta | Tukee: c < 0 ja p < 0,05. Kumoaa: c ≥ 0. Muuten: ei ratkea |
+| T2 Toisto | EU27 + Norja 2006–2024: Δln TFR(t) = a + b·ΔU(t−2) + d·V(t−1), maa- ja vuosikeskiarvot poistettu. p: V permutoidaan maan sisällä, 5 000 kierrosta | Tukee: d < 0 ja p < 0,05. Kumoaa: d ≥ 0. Muuten: ei ratkea |
+| T3 Täsmällisyys | Suomi 2015–2019, jolloin työllisyys parani mutta syntyvyys laski nopeimmin: UE:n keskiarvo 2015–2019 miinus maan oma keskiarvo 2002–2024, Suomi vs. Ruotsi ja Tanska | Tukee: Suomen poikkeama vähintään 5 saldopistettä pessimistisempi kuin kummankin naapurin. Kumoaa: Suomen poikkeama enintään toisen naapurin tasolla. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - Ennakoitavuutta ei voi mitata suoraan. Työttömyysodotukset ja talouden vaihtelu ovat sen
+    osia. Poliittista epävarmuutta (esimerkiksi etuuksien muutokset) ei ole vertailukelpoisena
+    sarjana.
+  - Maiden välinen ja ajallinen yhteys ei ole syy-yhteys.
