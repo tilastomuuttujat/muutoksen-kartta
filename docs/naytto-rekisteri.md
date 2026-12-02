@@ -6097,3 +6097,40 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Tulos sopii Erkaantumiskartan havaintoon, että erkaantumiset osuivat ulkoisiin iskuihin.
   - Esitysten määrä ei mittaa uudistusten suuruutta, ja vilkas lainsäädäntö voi seurata muutosta
     eikä edeltää sitä.
+
+## H96: suurten rakenneuudistusten vaikutus (kirjattu 2.12.2026)
+
+- **Tausta:** H93–H95:n mukaan hallituksen väri tai lainsäädännön määrä eivät ennusta Suomen
+  kehitystä. Kysymys: muuttavatko harvat suuret rakenneuudistukset Suomen suuntaa
+  tavoittelemallaan alalla?
+- **Uudistukset** (valittu ennen laskentaa niiden tunnettuuden ja selvän tavoitemittarin
+  perusteella; vuosi = voimaantulo):
+
+  | R | Uudistus | Vuosi | Tavoitemittari (Suomi miinus Ruotsin, Tanskan ja Norjan keskiarvo) | Odotettu suunta |
+  |---|---|---|---|---|
+  | R1 | Työeläkeuudistus (joustava eläkeikä 63–68, kannustinkarttuma, työttömyysputken ikärajan nosto) | 2005 | Työllisyysaste 55–64 (lfsi_emp_a, EMP_LFS, PC_POP) | ylös |
+  | R2 | Työeläkeuudistus (alimman eläkeiän asteittainen nosto, putken poisto) | 2017 | Työllisyysaste 60–64 (lfsa_ergan, citizen TOTAL) | ylös |
+  | R3 | Yhteisöveron alennus 24,5 → 20 % | 2014 | Yritysten investoinnit, % BKT (nasa_10_ki P51G_RAT_GDP_BUS) | ylös |
+  | R4 | Kilpailukykysopimus (työajan pidennys, sosiaaliturvamaksujen siirto) | 2017 | Nimelliset yksikkötyökustannukset, ln (AMECO PLCD) | alas |
+
+- **Vaikutus:** E = (eron muutos vuodesta T vuoteen T+5) − (eron muutos vuodesta T−5 vuoteen T),
+  eli suunnan muutos uudistuksen jälkeen. Kun viimeinen vuosi puuttuu, käytetään viimeisintä
+  saatavilla olevaa ja jakso lyhenee (vähintään kolme vuotta jälkeen).
+- **Tavallinen vaihtelu (plasebo):** sama E kaikille muille vuosille T saman sarjan sisällä,
+  pois lukien vuodet, jotka ovat alle kolmen vuoden päässä uudistuksesta.
+- **Uudistus vaikutti**, jos E on odotettuun suuntaan ja ylittää plasebojen 90. persentiilin
+  (suuntaan korjattuna).
+- **Hallituksen värin vaihdokset (vertailu):** vuodet, joina Suomen hallituksen ParlGov-sijainti
+  muuttui vähintään 1,0 yksikköä edellisestä vuodesta. Niille lasketaan sama E kaikilla neljällä
+  mittarilla, ja vaihdos "vaikutti", jos |E| ylittää plasebojen |E|:n 90. persentiilin.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Luonnollinen koe | Neljä uudistusta, kukin omalla mittarillaan | Tukee: vähintään kaksi neljästä vaikutti. Kumoaa: enintään yksi vaikutti, ja vähintään kahdessa E oli väärään suuntaan. Muuten: ei ratkea |
+| T2 Täsmällisyys | Uudistusten vaikuttaneiden osuus verrattuna värin vaihdosten vaikuttaneiden osuuteen (kaikki vaihdokset × neljä mittaria) | Tukee: uudistusten osuus vähintään 0,25 suurempi. Kumoaa: uudistusten osuus enintään värin vaihdosten osuus. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - Neljä uudistusta on pieni määrä. Valinta painottuu tunnettuihin uudistuksiin, joiden
+    vaikutuksia on tutkittu, mikä voi suosia väitettä.
+  - Naapurimaiden omat uudistukset ja kriisit (2008–2009, 2020) vaikuttavat eroon.
+  - Vuoden 2017 eläkeuudistus testattiin jo H23:ssa toisella asetelmalla (ikäryhmittäinen annos).
