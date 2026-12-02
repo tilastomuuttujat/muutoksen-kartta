@@ -6374,3 +6374,47 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Kuusi jaksoa on lyhyt aika.
   - Tulokset ovat talouden ja julkisen talouden mittareita, joten galtan-akselin vaikutusta
     arvoihin ei testata.
+
+### H98: tulokset (laskettu 2.12.2026)
+
+- **Laskettu:** scripts/naytto/build.py, `h98()`. Ei poikkeamia kirjauksesta.
+  - Y1:n vanhan sarjan siirrot: Suomi +5,26, Ruotsi −1,33, Tanska 0,00 (sarjat samat
+    päällekkäisinä vuosina), Norja +6,08 %-yks.
+  - D1 on 16 mallisolun keskiarvo, D2 neljän.
+- **T1 annos–vaste: ei ratkea.** Kun nettokorvausaste nousee 10 %-yks., pitkäaikaistyöttömien
+  osuus nousee seuraavana vuonna +1,34 %-yks. (p = 0,281; 96 maa-vuotta, 2002–2025).
+- **T2 annos–vaste: tukee.** Kun työhön siirtymisen efektiivinen veroaste nousee 10 %-yks.,
+  työttömistä seuraavalla neljänneksellä työllistyvien osuus muuttuu −6,49 %-yks.
+  (p = 0,001; 64 maa-vuotta, 2010–2025).
+- **Jälkikäteiset herkkyystarkastelut** (eivät kirjattuja testejä, eivät muuta tulosta):
+
+  | Tarkastelu | T1 | T2 |
+  |---|---|---|
+  | Ilman Suomea | +3,95 | −8,08 |
+  | Ilman Ruotsia | −1,60 | +0,02 |
+  | Ilman Tanskaa | +0,16 | −5,95 |
+  | Ilman Norjaa | +1,92 | −9,35 |
+  | Vain vuodet ennen 2021 | −0,32 | −2,87 |
+
+  T2:n yhteys nojaa suurelta osin Ruotsiin.
+- **Status: ehdokas.**
+
+### H99: tulokset (laskettu 2.12.2026)
+
+- **Laskettu:** scripts/naytto/build.py, `h99()`.
+- **Poikkeamat:**
+  - Vuoden sijainti lasketaan vain, jos CHES-sijainnin saaneet hallitukset kattavat vuodesta
+    vähintään 300 päivää. Tätä ei kirjattu.
+  - Puolueet, joilla on nolla paikkaa, ohitetaan. Tämä on tekninen korjaus.
+- **T1 täsmällisyys: kumoaa.** 25 maata. Yhdenkään tuloksen 90 %:n väli ei sulje pois nollaa;
+  selviä vaikutuksia 0.
+  - Suurimmat erot (vasen hallitus miinus oikea): julkinen velka −4,29 % BKT:sta
+    (−10,01 … +0,51), työllisyysaste +0,80 %-yks. (−0,15 … +2,02).
+- **T2 toisto: ei ratkea.** Kun arvoakseli on mallissa, työllisyysasteen muutos on
+  +1,41 %-yks. (90 % väli +0,04 … +2,50). q = 0,58, joten selviä vaikutuksia on 0.
+- **T3 täsmällisyys: kumoaa.** Yleinen akseli lrgen: selviä vaikutuksia 0. Talousakselilla
+  selviä vaikutuksia ei ole enemmän kuin yleisellä akselilla.
+- **Kuvaileva:** Suomen hallitusten talous- ja arvoakseli ovat liikkuneet yhdessä.
+  - Talousakseli: 2020–2022 noin 4,1; 2024 7,95.
+  - Arvoakseli: 2020–2022 noin 3,4; 2024 6,8.
+- **Status: kumottu.**

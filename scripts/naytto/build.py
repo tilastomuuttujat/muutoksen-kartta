@@ -6703,6 +6703,228 @@ def h97():
 
 
 
+def h98(prev=None):
+    """H98: työttömyysturvan taso ja työn vastaanottamisen veroaste, annos–vaste (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import csv, subprocess
+    today = str(date.today()); D = os.environ.get("TAXBEN_EXTRACT", os.path.join(ROOT, "scan-data", "taxben"))
+    URL = "https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,{},/{}?dimensionAtObservation=AllDimensions&format=csvfile"
+    src = {"nrr.csv": ("DSD_TAXBEN_NRR@DF_NRR", "FIN+SWE+DNK+NOR.NHIDU..S_C0+C_C2..AW67+AW100.._Z+M2+M12+M24+M60...A"),
+           "ptr.csv": ("DSD_TAXBEN_PTR@DF_PTRUB", "FIN+SWE+DNK+NOR" + "." * 14 + "A")}
+    os.makedirs(D, exist_ok=True)
+    for f, (flow, key) in src.items():
+        p = os.path.join(D, f)
+        if not os.path.exists(p):  # OECD estää Pythonin oletusasiakkaan; curl toimii
+            subprocess.run(["curl", "-sf", "-o", p, URL.format(flow, key)], check=False)
+    if not all(os.path.exists(os.path.join(D, f)) for f in src):
+        print("H98: TaxBEN-aineistoa ei saatu, käytetään aiempaa tulosta"); return prev
+    ISO = {"FIN": "FI", "SWE": "SE", "DNK": "DK", "NOR": "NO"}
+    def cell_ok(r):
+        return (r["HOUSEHOLD_TYPE"] == "S_C0" and r["INCOME_PART"] == "_Z") or (r["HOUSEHOLD_TYPE"] == "C_C2" and r["INCOME_PART"] == "NOEARN_UNEMP_WO_CONBEN")
+    def dose(f, keep):
+        acc = {}
+        for r in csv.DictReader(open(os.path.join(D, f))):
+            if r["SOC_ASS_BENEFIT"] == "YES" and r["HOUSE_BENEFIT"] == "YES" and cell_ok(r) and keep(r) and r["OBS_VALUE"] not in ("", "NaN"):
+                acc.setdefault((ISO[r["REF_AREA"]], int(r["TIME_PERIOD"])), []).append(float(r["OBS_VALUE"]))
+        n = max(len(v) for v in acc.values())
+        return {k: float(np.mean(v)) for k, v in acc.items() if len(v) == n}, n
+    D1, n1 = dose("nrr.csv", lambda r: r["INCOME_PREV"] in ("AW67", "AW100") and r["UNEMP_DURATION"] in ("M2", "M12", "M24", "M60"))
+    D2, n2 = dose("ptr.csv", lambda r: r["INCOME_CURR"] == "AW67" and r["UNEMP_DURATION"] in ("M2", "M12") and r["TEMP_INTOWORK_BENEFIT"] == "NO")
+    C4 = ("FI", "SE", "DK", "NO"); geos = "&".join(f"geo={g}" for g in C4)
+    def es(ds, q):
+        out = {}
+        for k, v in eurostat_multi(ds, f"{q}&{geos}")[1].items():
+            out.setdefault(k[-1], {}).update(v)
+        return out
+    new, old = es("une_ltu_a", "indic_em=LTU&age=Y15-74&sex=T&unit=PC_UNE"), es("une_ltu_a_h", "indic_em=LTU&age=Y15-74&sex=T&unit=PC_UNE")
+    Y1, shift = {}, {}
+    for g in C4:
+        ov = [y for y in new.get(g, {}) if y in old.get(g, {})]
+        shift[g] = round(float(np.mean([new[g][y] - old[g][y] for y in ov])), 3) if ov else 0.0
+        for y, v in old.get(g, {}).items():
+            if y < min(new[g]):
+                Y1[(g, y)] = v + shift[g]
+        for y, v in new[g].items():
+            Y1[(g, y)] = v
+    ue = lfs_flows("UNE_EMP", list(C4)); Y2 = {}
+    for g, d in ue.items():
+        for y in range(2010, 2026):
+            v = [x for q, x in d.items() if q.startswith(str(y))]
+            if len(v) >= 3:
+                Y2[(g, y)] = float(np.mean(v))
+    rng = np.random.default_rng(98)
+    def fit(Y, X, lag=1):
+        rows = [(g, y, X[(g, y - lag)], Y[(g, y)]) for (g, y) in Y if (g, y - lag) in X]
+        cs = sorted({r[0] for r in rows}); ys = sorted({r[1] for r in rows})
+        A = np.array([[1.0] + [float(r[0] == c) for c in cs[1:]] + [float(r[1] == t) for t in ys[1:]] + [r[2]] for r in rows])
+        b = np.linalg.lstsq(A, np.array([r[3] for r in rows]), rcond=None)[0]
+        return float(b[-1]), rows
+    def test(Y, X, sign):
+        b, rows = fit(Y, X)
+        ser = {g: sorted((y, v) for (gg, y), v in X.items() if gg == g) for g in C4}
+        null = []
+        for _ in range(2000):
+            Xs = {}
+            for g, s in ser.items():
+                n = len(s); k = int(rng.integers(3, n - 2)) if n > 6 else 0
+                vals = [v for _, v in s]; vals = vals[k:] + vals[:k]
+                Xs.update({(g, y): v for (y, _), v in zip(s, vals)})
+            null.append(fit(Y, Xs)[0])
+        null = np.array(null)
+        p = float(np.mean(sign * null >= sign * b))
+        res = "tukee" if sign * b > 0 and p < 0.05 else "kumoaa" if sign * b <= 0 else "ei-ratkea"
+        span = (min(r[1] for r in rows), max(r[1] for r in rows))
+        return res, {"beta10": round(b * 10, 3), "p": round(p, 3), "n": len(rows), "years": list(span),
+                     "doseRange": {g: [round(min(v for (gg, _), v in X.items() if gg == g), 1), round(max(v for (gg, _), v in X.items() if gg == g), 1)] for g in C4}}
+    r1, d1 = test(Y1, D1, +1); r2, d2 = test(Y2, D2, -1)
+    def ser(X):
+        return {g: [[y, round(v, 2)] for (gg, y), v in sorted(X.items()) if gg == g] for g in C4}
+    d1.update({"cells": n1, "shift": shift, "dose": ser(D1), "outcome": ser(Y1)}); d2.update({"cells": n2, "dose": ser(D2), "outcome": ser(Y2)})
+    f = lambda x: f"{x:+.2f}"
+    return {"tests": [
+        {"id": "nrr-ltu", "design": "annos", "result": r1, "date": today,
+         "summary": f"Kun nettokorvausaste (TaxBEN, {n1} mallisolun keskiarvo) nousee 10 %-yksikköä, pitkäaikaistyöttömien osuus työttömistä muuttuu seuraavana vuonna {f(d1['beta10'])} %-yks. (maan ja vuoden vaikutukset vakioitu, {d1['n']} maa-vuotta {d1['years'][0]}–{d1['years'][1]}; kehämäinen siirto p = {d1['p']:.3f}).",
+         "detail": d1},
+        {"id": "ptr-flow", "design": "annos", "result": r2, "date": today,
+         "summary": f"Kun työhön siirtymisen efektiivinen veroaste nousee 10 %-yksikköä, työttömistä seuraavalla neljänneksellä työllistyvien osuus muuttuu {f(d2['beta10'])} %-yks. ({d2['n']} maa-vuotta {d2['years'][0]}–{d2['years'][1]}; p = {d2['p']:.3f}).",
+         "detail": d2}], "predictions": []}
+
+
+
+def h99(prev=None):
+    """H99: CHES-talousakseli (lrecon) ja arvoakseli (galtan) hallituksen sijaintina (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import glob
+    import pandas as pd
+    fc = sorted(glob.glob(os.path.join(os.environ.get("CPDS_EXTRACT", os.path.join(ROOT, "scan-data", "cpds")), "*.xlsx")))
+    fp = sorted(glob.glob(os.path.join(os.environ.get("PARLGOV_EXTRACT", os.path.join(ROOT, "scan-data", "parlgov")), "*.xlsx")))
+    fh = sorted(glob.glob(os.path.join(os.environ.get("CHES_EXTRACT", os.path.join(ROOT, "scan-data", "ches")), "*1999-2024*.csv")))
+    if not fc or not fp or not fh:
+        print("H99: CPDS-, ParlGov- tai CHES-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev
+    today = str(date.today())
+    ches = pd.read_csv(fh[0], encoding="latin-1")
+    AX = ("lrecon", "galtan", "lrgen")
+    PP = {}
+    for pid, g in ches.groupby("party_id"):
+        g = g.sort_values("year")
+        for a in AX:
+            s = g[["year", a]].dropna()
+            if len(s):
+                PP[(int(pid), a)] = (s["year"].to_numpy(float), s[a].to_numpy(float))
+    def ppos(pid, a, y):
+        t = PP.get((pid, a))
+        return None if t is None else float(np.interp(y, t[0], t[1]))
+    par = pd.read_excel(fp[0], sheet_name="party")[["party_id", "chess"]]
+    cab = pd.read_excel(fp[0], sheet_name="cabinet"); cab["start_date"] = pd.to_datetime(cab["start_date"])
+    cab = cab[cab["cabinet_party"] == 1].merge(par, on="party_id", how="left")
+    cp = pd.read_excel(fc[0]); cp = cp[(cp["year"] >= 1995) & (cp["year"] <= 2024)].copy()
+    cabs = {}
+    for (cc, cid), g in cab.groupby(["country_name_short", "cabinet_id"]):
+        g = g.dropna(subset=["seats"])
+        if g["seats"].sum() > 0:
+            cabs.setdefault(cc, []).append((g["start_date"].iloc[0], [(int(r.chess) if pd.notna(r.chess) else None, float(r.seats)) for r in g.itertuples()]))
+    POS = {}
+    for cc, lst in cabs.items():
+        lst.sort(key=lambda x: x[0])
+        for y in range(1999, 2025):
+            acc = {a: [] for a in AX}; cov = []
+            for i, (st, parties) in enumerate(lst):
+                en = lst[i + 1][0] if i + 1 < len(lst) else pd.Timestamp("2025-01-01")
+                days = (min(en, pd.Timestamp(f"{y + 1}-01-01")) - max(st, pd.Timestamp(f"{y}-01-01"))).days
+                if days <= 0:
+                    continue
+                tot = sum(s for _, s in parties)
+                for a in AX:
+                    got = [(s, ppos(c, a, y)) for c, s in parties if c is not None and ppos(c, a, y) is not None]
+                    if got and sum(s for s, _ in got) > 0:
+                        acc[a].append((days, sum(s * p for s, p in got) / sum(s for s, _ in got), sum(s for s, _ in got) / tot))
+            for a in AX:
+                if acc[a]:
+                    dd = sum(d for d, _, _ in acc[a]); cv = sum(d * c for d, _, c in acc[a]) / dd
+                    if cv >= 0.75 and dd >= 300:
+                        POS[(cc, y, a)] = sum(d * p for d, p, _ in acc[a]) / dd
+    OUT_ = [("realgdpgr", "BKT:n reaalikasvu, % vuodessa", "flow", 0.5), ("unemp", "Työttömyysasteen muutos, %-yks.", "chg", 1.0),
+            ("empratio", "Työllisyysasteen muutos, %-yks.", "chg", 1.0), ("debt", "Julkisen velan muutos, % BKT", "chg", 5.0),
+            ("pbal", "Perusjäämä, % BKT", "flow", 1.0), ("inflation", "Inflaatio, %", "flow", 1.0),
+            ("postfisc_gini", "Tuloerojen (Gini) muutos, pistettä", "chg", 1.0), ("socexp_t_pmp", "Sosiaalimenojen muutos, % BKT", "chg", 1.0)]
+    for v, *_ in OUT_:
+        cp[v] = pd.to_numeric(cp[v], errors="coerce")
+    G = {c: g.set_index("year") for c, g in cp.groupby("iso")}
+    rng = np.random.default_rng(99)
+    def panel(v, kind, axes):
+        rows = []
+        for c, g in G.items():
+            for w in range(6):
+                y0 = 2000 + 4 * w; ys = list(range(y0, y0 + 4)); end, pend = ys[-1], y0 - 1
+                xs = {}
+                for a in axes:
+                    vals = [POS[(c, y, a)] for y in ys if (c, y, a) in POS]
+                    if len(vals) >= 3:
+                        xs[a] = float(np.mean(vals))
+                if len(xs) < len(axes) or pd.isna(g[v].get(pend, np.nan)):
+                    continue
+                if kind == "flow":
+                    vals = g[v].reindex(ys).dropna()
+                    if len(vals) < 3:
+                        continue
+                    y = float(vals.mean())
+                else:
+                    if pd.isna(g[v].get(end, np.nan)):
+                        continue
+                    y = float(g[v][end] - g[v][pend])
+                rows.append({"c": c, "w": w, **xs, "y": y, "lag": float(g[v][pend])})
+        return pd.DataFrame(rows)
+    def fitb(P, cols, fe):
+        X = pd.concat([P[cols]] + [pd.get_dummies(P[f], drop_first=True, dtype=float) for f in fe], axis=1).to_numpy(float)
+        X = np.column_stack([np.ones(len(P)), X])
+        return float(np.linalg.lstsq(X, P["y"].to_numpy(float), rcond=None)[0][1])
+    def est(P, cols, reps=1000):
+        b = fitb(P, cols, ["c", "w"]) * -3.0; cs = P["c"].unique(); groups = {c: P[P["c"] == c] for c in cs}; bs = []
+        for _ in range(reps):
+            pick = rng.choice(cs, len(cs))
+            Q = pd.concat([groups[c].assign(c=f"{c}_{i}") for i, c in enumerate(pick)], ignore_index=True)
+            try:
+                bs.append(fitb(Q, cols, ["c", "w"]) * -3.0)
+            except Exception:
+                pass
+        bs = np.array(bs)
+        return b, [float(np.percentile(bs, 5)), float(np.percentile(bs, 95))], float(min(1.0, 2 * min(np.mean(bs <= 0), np.mean(bs >= 0))))
+    def judge(res):
+        ps = [r["p"] for r in res]; order = np.argsort(ps); q = [0.0] * len(ps); pv = 1.0
+        for rank_, i in reversed(list(enumerate(order, 1))):
+            pv = min(pv, ps[i] * len(ps) / rank_); q[i] = pv
+        for r, qq in zip(res, q):
+            r["q"] = qq; r["clear"] = bool(qq < 0.1 and abs(r["effect"]) >= r["thr"]); r["ciExcl0"] = bool(r["ci"][0] > 0 or r["ci"][1] < 0)
+        n = sum(r["clear"] for r in res)
+        return ("tukee" if n >= 2 else "kumoaa" if not any(r["ciExcl0"] for r in res) else "ei-ratkea"), n
+    def run(cols, axes):
+        res = []
+        for v, lab, kind, thr in OUT_:
+            P = panel(v, kind, axes)
+            e, ci, p = est(P, cols + ["lag"])
+            res.append({"var": v, "label": lab, "thr": thr, "effect": e, "ci": ci, "p": p, "n": len(P), "countries": int(P["c"].nunique())})
+        return res
+    R1 = run(["lrecon"], ("lrecon", "galtan", "lrgen")); t1, n1 = judge(R1)
+    R2 = run(["lrecon", "galtan"], ("lrecon", "galtan", "lrgen")); t2, n2 = judge(R2)
+    R3 = run(["lrgen"], ("lrecon", "galtan", "lrgen")); _, n3 = judge(R3)
+    t3 = "tukee" if n1 >= 2 and n3 < n1 else "kumoaa" if n1 <= n3 else "ei-ratkea"
+    nordic = {cc: {a: [[y, round(POS[(cc, y, a)], 2)] for y in range(1999, 2025) if (cc, y, a) in POS] for a in AX} for cc in ("FIN", "SWE", "DNK")}
+    f2 = lambda x: f"{x:+.2f}"
+    lines = lambda R: "; ".join(f"{r['label']}: {f2(r['effect'])} (90 % väli {f2(r['ci'][0])} … {f2(r['ci'][1])}, q = {r['q']:.2f})" for r in R)
+    det = lambda R: [{k: (round(v, 3) if isinstance(v, float) else ([round(x, 2) for x in v] if k == "ci" else v)) for k, v in r.items()} for r in R]
+    nc = R1[0]["countries"]
+    return {"tests": [
+        {"id": "talous", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Neljän vuoden jaksot 2000–2023, {nc} maata, hallituksen talouspoliittinen sijainti (CHES lrecon); vasemmalla (3,5) ja oikealla (6,5) olevan hallituksen ero: {lines(R1)}. Selviä vaikutuksia: {n1}.",
+         "detail": {"results": det(R1), "nordic": nordic}},
+        {"id": "molemmat", "design": "toisto", "result": t2, "date": today,
+         "summary": f"Talous- ja arvoakseli samassa mallissa, talousakselin vaikutus: {lines(R2)}. Selviä vaikutuksia: {n2}.",
+         "detail": {"results": det(R2)}},
+        {"id": "peittaako", "design": "tasmallisyys", "result": t3, "date": today,
+         "summary": f"Yleinen vasemmisto–oikeisto-akseli (CHES lrgen) samassa otoksessa: {lines(R3)}. Selviä vaikutuksia: talousakseli {n1}, yleinen akseli {n3}.",
+         "detail": {"results": det(R3), "clearEcon": n1, "clearGeneral": n3}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6790,6 +7012,8 @@ def main():
     out["hypotheses"]["h96"] = h96(_old.get("h96"))
     out["hypotheses"]["h96b"] = h96b(_old.get("h96b"))
     out["hypotheses"]["h97"] = h97()
+    out["hypotheses"]["h98"] = h98(_old.get("h98"))
+    out["hypotheses"]["h99"] = h99(_old.get("h99"))
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

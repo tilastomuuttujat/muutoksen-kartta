@@ -960,6 +960,26 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H99 numbers quoted in the register", () => {
+    type R = { var: string; effect: number; ci: number[]; q: number; clear: boolean; ciExcl0: boolean; countries: number };
+    const h = (NAYTTO.hypotheses.h99 as unknown as { tests: { result: string; detail: { results: R[]; clearEcon?: number; clearGeneral?: number } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["kumoaa", "ei-ratkea", "kumoaa"]);
+    expect(h[0]!.detail.results.every((r) => !r.ciExcl0)).toBe(true);
+    expect(h[0]!.detail.results[0]!.countries).toBe(25);
+    const emp = h[1]!.detail.results.find((r) => r.var === "empratio")!;
+    expect(emp).toMatchObject({ ciExcl0: true, clear: false });
+    expect(emp.q).toBeCloseTo(0.58, 2);
+    expect(h[2]!.detail).toMatchObject({ clearEcon: 0, clearGeneral: 0 });
+    expect(statusOfHypothesis(hypothesis("h99")!)).toBe("kumottu");
+  });
+  it("H98 numbers quoted in the register", () => {
+    type D = { beta10: number; p: number; n: number; years: number[]; cells: number };
+    const h = (NAYTTO.hypotheses.h98 as unknown as { tests: { result: string; detail: D }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["ei-ratkea", "tukee"]);
+    expect(h[0]!.detail).toMatchObject({ beta10: 1.343, p: 0.281, n: 96, years: [2002, 2025], cells: 16 });
+    expect(h[1]!.detail).toMatchObject({ beta10: -6.493, p: 0.001, n: 64, years: [2010, 2025], cells: 4 });
+    expect(statusOfHypothesis(hypothesis("h98")!)).toBe("ehdokas");
+  });
   it("H97 numbers quoted in the register", () => {
     type R = { id: string; E: number | null; hit: boolean; wrong: boolean; nPlacebo: number; sensitivity?: { hit: boolean; preYears: number } };
     const h = (NAYTTO.hypotheses.h97 as unknown as { tests: { result: string; detail: { reforms: R[]; hitsMoney: number; hitsServices: number; computableServices: number; hitsServicesSensitivity: number } }[] }).tests;
