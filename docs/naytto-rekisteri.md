@@ -5412,3 +5412,36 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     mukana, Suomessa se kasvaa. Hoivamenot eivät selitä eroa.
   - Varhainen itsenäistyminen ei ohenna puskureita EU-maiden välillä, eikä asumistukiuudistus
     näy muuttoikäisten kotoa lähdössä. Suomen yksin asuvien ohut puskuri on avoin kysymys.
+
+## H85: nuorten asunnonomistukseen pääsy ja syntyvyys (kirjattu 2.12.2026)
+
+- **Tausta:** vanhempien lähtötuesta (käsiraha, takaus) ei ole suoraa tilastoa. Asunnon ostaminen
+  on kohta, jossa lähtötuki useimmiten näkyy. Tämä testi käyttää asunnonomistukseen pääsyä
+  epäsuorana mittarina.
+- **Väite:** jos lähtötuki ratkaisee perheellistymisen ja asunto on sen tärkein muoto, nuorten
+  aikuisten asunnonomistukseen pääsy kulkee yhdessä esikoisten syntyvyyden kanssa: ajassa ja
+  alueiden välillä.
+- **Aineisto:**
+  - Asuntovelallisten osuus 25–34-vuotiaista henkilöistä, koko maa (StatFin 157z, velkatyyppi
+    1.1 Asuntovelalliset, sukupuoli yhteensä, osuus %), 2002–2025.
+  - Asuntovelallisten asuntokuntien osuus, viitehenkilö 25–34-vuotias, maakunnittain (StatFin
+    157q, 1.1 Asuntovelalliset, osuus %), 2002–2024.
+  - Esikoisten kokonaishedelmällisyys, koko maa (src/data/indicators.json,
+    statfin.synt.tfr_order_1).
+  - Kokonaishedelmällisyysluku maakunnittain (StatFin 12du). Esikoisten syntyvyyttä ei
+    julkaista maakunnittain.
+- **Maakunnat:** 18 manner-Suomen maakuntaa; Ahvenanmaa jätetään pois pienen koon vuoksi.
+- **Ennen kirjausta ei ole katsottu** yhtään näistä sarjoista.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Ajoitus | Koko maa: asuntovelallisten osuuden vuosimuutos vuonna t vs. esikoisten hedelmällisyyden vuosimuutos vuonna t+1, 2003–2025. Spearman, permutaatio 5 000 | Tukee: ρ ≥ 0,3 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+| T2 Annos | Maakunnat: asuntovelallisten asuntokuntien osuuden muutos 2010–2012 → 2022–2024 vs. kokonaishedelmällisyyden muutos samoilla jaksoilla. Spearman, permutaatio 5 000 | Tukee: ρ ≥ 0,4 ja p < 0,05. Kumoaa: ρ ≤ 0. Muuten: ei ratkea |
+| T3 Toisto | Sama maakuntatesti jaksolla 2002–2004 → 2010–2012 | Sama sääntö |
+
+- **Rajaus:**
+  - Asunnonomistukseen vaikuttavat myös korot, hinnat, tulot ja asumistoiveet. Tuki ei
+    todista lähtötuen merkitystä, mutta kumoava tulos heikentää ajatusta, että juuri asunnon
+    kautta kulkeva lähtötuki ratkaisee.
+  - Yhteys voi kulkea myös toisin päin: perheen perustamista suunnittelevat ostavat asunnon.
+  - 157q on asuntokuntakohtainen ja 157z henkilökohtainen; niitä ei yhdistetä.
