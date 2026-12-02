@@ -5923,6 +5923,102 @@ def h90():
 
 
 
+def h91(prev=None):
+    """H91: kohtuus kaikessa, ESS 9–11 (docs/naytto-rekisteri.md, 2.12.2026). Raaka-aineisto $ESS_EXTRACT (ei repossa)."""
+    import glob
+    d_ = os.environ.get("ESS_EXTRACT", os.path.join(ROOT, "scan-data", "ess"))
+    files = sorted(glob.glob(os.path.join(d_, "*.sav")))
+    if not files:
+        print("H91: ESS-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev
+    import pyreadstat
+    k = ["idno", "cntry", "essround"]; df = None
+    for f in files:
+        x, _ = pyreadstat.read_sav(f)
+        df = x if df is None else df.merge(x[[c for c in x.columns if c not in df.columns or c in k]], on=k, validate="one_to_one")
+    today = str(date.today())
+    import pandas as pd
+    def rng_(s, lo, hi):
+        s = pd.to_numeric(s, errors="coerce"); return s.where((s >= lo) & (s <= hi))
+    D = pd.DataFrame({"cntry": df["cntry"], "rnd": df["essround"], "w": pd.to_numeric(df["anweight"], errors="coerce")})
+    D["Y"] = rng_(df["stflife"], 0, 10)
+    rev = lambda v: 7 - rng_(df[v], 1, 6)
+    D["K"] = pd.concat([rev("ipfrule"), rev("imptrad"), rev("ipbhprp")], axis=1).mean(axis=1, skipna=False)
+    D["V"] = rev("impfree")
+    inp = rng_(df["inprdsc"], 0, 6); D["T"] = (inp <= 1).astype(float).where(inp.notna())
+    D["REL"] = rng_(df["rlgdgr"], 0, 10); D["LR"] = rng_(df["lrscale"], 0, 10)
+    age = rng_(df["agea"], 14, 110); D["age"] = age; D["age2"] = age ** 2 / 100
+    cat = lambda v, lo, hi: rng_(df[v], lo, hi).fillna(-1).astype(int).astype(str)
+    D["gndr"] = cat("gndr", 1, 2); D["inc"] = cat("hinctnta", 1, 10); D["edu"] = cat("eisced", 1, 7); D["act"] = cat("mnactic", 1, 9)
+    D["mar"] = cat("maritalb", 1, 6); D["dom"] = cat("domicil", 1, 5)
+    D["hh"] = rng_(df["hhmmb"], 1, 30).clip(upper=8)
+    D["fe"] = D["cntry"].astype(str) + "_" + D["rnd"].astype(int).astype(str)
+    CTRL = ["gndr", "inc", "edu", "act", "mar", "dom"]
+    def design(sub, terms, fe="fe"):
+        X = pd.DataFrame({t: sub[t] for t in terms}); X["age"] = sub["age"]; X["age2"] = sub["age2"]; X["hh"] = sub["hh"]
+        X = pd.concat([X, pd.get_dummies(sub[CTRL + [fe]], drop_first=True, dtype=float)], axis=1)
+        return X
+    def fit(sub, terms, fe="fe"):
+        X = design(sub, terms, fe).to_numpy(float); y = sub["Y"].to_numpy(float); sw = np.sqrt(sub["w"].to_numpy(float))
+        X1 = np.column_stack([np.ones(len(y)), X])
+        return np.linalg.lstsq(X1 * sw[:, None], y * sw, rcond=None)[0][1:1 + len(terms)]
+    rng = np.random.default_rng(91)
+    def boot(sub, terms, idx, by, fe="fe", reps=200):
+        groups = {g: np.where(sub[by].to_numpy() == g)[0] for g in sub[by].unique()}
+        keys = list(groups); out = []
+        for _ in range(reps):
+            if by == "cntry":
+                pick = rng.choice(keys, len(keys)); rows = np.concatenate([groups[g] for g in pick])
+            else:  # vastaajat kierroksen sisällä
+                rows = np.concatenate([rng.choice(groups[g], len(groups[g])) for g in keys])
+            out.append(fit(sub.iloc[rows], terms, fe)[idx])
+        return np.percentile(out, [5, 95])
+    def curve(var, sub, by="cntry", fe="fe"):
+        s = sub.dropna(subset=["Y", var, "w", "age", "hh"]).copy(); s[var + "2"] = s[var] ** 2
+        b = fit(s, [var, var + "2"], fe); b1, b2 = float(b[0]), float(b[1])
+        ci = boot(s, [var, var + "2"], 1, by, fe)
+        p5, p95 = (float(v) for v in np.percentile(s[var], [5, 95]))
+        vx = -b1 / (2 * b2) if b2 != 0 else None
+        f = lambda x: b1 * x + b2 * x * x
+        gain = min(f(vx) - f(p5), f(vx) - f(p95)) if vx is not None else None
+        inside = vx is not None and p5 <= vx <= p95
+        res = "tukee" if b2 < 0 and ci[1] < 0 and inside and gain >= 0.1 else "kumoaa" if b2 >= 0 or not inside else "ei-ratkea"
+        return {"b1": round(b1, 4), "b2": round(b2, 4), "ci": [round(float(ci[0]), 4), round(float(ci[1]), 4)], "vertex": None if vx is None else round(vx, 2),
+                "p5": round(p5, 2), "p95": round(p95, 2), "gain": None if gain is None else round(gain, 3), "n": len(s), "result": res}
+    def inter(sub, by="cntry", fe="fe"):
+        s = sub.dropna(subset=["Y", "V", "T", "w", "age", "hh"]).copy(); s["VT"] = s["V"] * s["T"]
+        b = fit(s, ["V", "T", "VT"], fe); ci = boot(s, ["V", "T", "VT"], 2, by, fe)
+        v10, v90 = (float(v) for v in np.percentile(s["V"], [10, 90]))
+        diff = float(b[2]) * (v90 - v10)
+        res = "tukee" if b[2] < 0 and ci[1] < 0 and diff <= -0.1 else "kumoaa" if b[2] >= 0 else "ei-ratkea"
+        return {"bV": round(float(b[0]), 4), "bT": round(float(b[1]), 4), "bVT": round(float(b[2]), 4), "ci": [round(float(ci[0]), 4), round(float(ci[1]), 4)],
+                "v10": v10, "v90": v90, "diff": round(diff, 3), "n": len(s), "lowSupportShare": round(float(np.average(s["T"], weights=s["w"])), 3), "result": res}
+    R1, R2, R3, R4 = curve("K", D), curve("REL", D), curve("LR", D), inter(D)
+    FI = D[D["cntry"] == "FI"]
+    F1, F4 = curve("K", FI, by="rnd"), inter(FI, by="rnd")
+    t5 = ("tukee" if F1["result"] == "tukee" and F4["result"] == "tukee" else
+          "kumoaa" if F1["b2"] >= 0 and F4["bVT"] >= 0 else "ei-ratkea")
+    NO_ = D[D["cntry"].isin(["FI", "SE", "NO", "DK"])]
+    desc = {"K": curve("K", NO_), "REL": curve("REL", NO_), "LR": curve("LR", NO_), "VT": inter(NO_)}
+    f4 = lambda x: f"{x:+.3f}"
+    nn = lambda n: f"{n:,}".replace(",", "\u00a0")
+    def cs(r, lab):
+        kind = "lakipiste" if r["b2"] < 0 else "pohjakohta"
+        return (f"{lab}: neliötermi {f4(r['b2'])} (90 % väli {f4(r['ci'][0])} … {f4(r['ci'][1])}); käyrän {kind} {r['vertex']} "
+                f"(5.–95. persentiili {r['p5']}–{r['p95']}); {nn(r['n'])} vastaajaa.")
+    def isum(r, lab):
+        return (f"{lab}: vähäisen tuen (enintään yksi läheinen) yhteys tyytyväisyyteen {r['bT']:+.2f} ja vuorovaikutus vapauden arvostuksen kanssa {f4(r['bVT'])} "
+                f"(90 % väli {f4(r['ci'][0])} … {f4(r['ci'][1])}); vähäisen tuen haitan ero vapautta paljon ja vähän arvostavien välillä {r['diff']:+.2f} pistettä; {nn(r['n'])} vastaajaa.")
+    return {"tests": [
+        {"id": "saannot", "design": "tasmallisyys", "result": R1["result"], "date": today, "summary": cs(R1, "Sääntöjen ja perinteiden arvostus"), "detail": R1},
+        {"id": "uskonto", "design": "toisto", "result": R2["result"], "date": today, "summary": cs(R2, "Uskonnollisuus"), "detail": R2},
+        {"id": "vasoik", "design": "toisto", "result": R3["result"], "date": today, "summary": cs(R3, "Vasemmisto–oikeisto"), "detail": R3},
+        {"id": "vapaustuki", "design": "tasmallisyys", "result": R4["result"], "date": today, "summary": isum(R4, "Vapaus ja tuki"), "detail": R4},
+        {"id": "suomi", "design": "toisto", "result": t5, "date": today,
+         "summary": "Suomi: " + cs(F1, "säännöt ja perinteet") + " " + isum(F4, "vapaus ja tuki"), "detail": {"curve": F1, "inter": F4, "nordic": desc}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6001,6 +6097,7 @@ def main():
     out["hypotheses"]["h89"] = h89()
     out["hypotheses"]["h89b"] = h89b()
     out["hypotheses"]["h90"] = h90()
+    out["hypotheses"]["h91"] = h91(json.load(open(OUT))["hypotheses"].get("h91") if os.path.exists(OUT) else None)
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

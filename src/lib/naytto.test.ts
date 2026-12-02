@@ -960,6 +960,17 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H91 numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const h = (NAYTTO.hypotheses.h91 as unknown as { tests: T[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["kumoaa", "kumoaa", "kumoaa", "kumoaa", "ei-ratkea"]);
+    const span = (r: Record<string, unknown>) => { const b1 = r["b1"] as number, b2 = r["b2"] as number, f = (x: number) => b1 * x + b2 * x * x; return Math.round((f(r["p95"] as number) - f(r["p5"] as number)) * 10) / 10; };
+    expect([span(h[0]!.detail), span(h[1]!.detail), span(h[2]!.detail)]).toEqual([0.4, 0.6, 0.7]);
+    expect(h[0]!.detail).toMatchObject({ b2: 0.015, n: 83149 });
+    expect(h[3]!.detail).toMatchObject({ bT: -0.6492, bVT: 0.0486, diff: 0.146, lowSupportShare: 0.193 });
+    expect((h[4]!.detail["inter"] as Record<string, number>)["bVT"]).toBe(-0.0721);
+    expect(statusOfHypothesis(hypothesis("h91")!)).toBe("kumottu");
+  });
   it("H90 numbers quoted in the register", () => {
     type M = { included: boolean; D: Record<string, number>; closer?: string };
     const t = (NAYTTO.hypotheses.h90 as unknown as { tests: { result: string; detail: { measures: Record<string, M>; included: string[] } }[] }).tests[0]!;

@@ -5808,3 +5808,36 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Arvokysymykset mittaavat, mitä vastaaja pitää itselleen tärkeänä, eivät yhteisön
     kontrollia. Ulkoisen kontrollin voimakkuutta ESS ei mittaa suoraan.
   - Tanska on mukana vain kierroksella 9.
+
+## H91: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h91()`; raaka-aineisto $ESS_EXTRACT,
+  luetaan pyreadstat-kirjastolla).
+- **Poikkeamat ja tulkinnat:**
+  - Ihmisarvojen kysymykset (K, V) puuttuvat aineistosta kierrokselta 11 kokonaan ja kierroksella
+    10 niiltä maista, jotka vastasivat itsetäytettävällä lomakkeella (muun muassa Ruotsi,
+    Saksa, Puola). K- ja V-analyyseissä on siksi 83 149 ja 83 591 vastaajaa; uskonnollisuuden ja
+    vasemmisto–oikeisto-sijainnin analyyseissä 154 264 ja 135 751.
+  - T5:n bootstrap tulkittiin vastaajien uudelleenotannaksi kierroksen sisällä.
+- **T1 täsmällisyys: kumoaa.** Sääntöjen ja perinteiden arvostus: neliötermi +0,015 (90 % väli
+  +0,002 … +0,031), käyrän pohjakohta −0,17 eli havaitun välin ulkopuolella. Tyytyväisyys
+  kasvaa havaitun välin päästä päähän noin 0,4 pistettä.
+- **T2 toisto: kumoaa.** Uskonnollisuus: neliötermi +0,009 (+0,007 … +0,012), pohjakohta 1,9;
+  kasvu välin päästä päähän noin 0,6 pistettä.
+- **T3 toisto: kumoaa.** Vasemmisto–oikeisto: neliötermi +0,011 (+0,006 … +0,015), pohjakohta
+  1,0; kasvu vasemmalta oikealle noin 0,7 pistettä.
+- **T4 täsmällisyys: kumoaa.** Vähäinen läheisten tuki (19 % vastaajista) −0,65 pistettä;
+  vuorovaikutus vapauden arvostuksen kanssa +0,049 (−0,000 … +0,100). Haitta on vapautta paljon
+  arvostavilla 0,15 pistettä pienempi kuin vähän arvostavilla.
+- **T5 toisto: ei ratkea.** Suomi (noin 3 300 vastaajaa): sääntöjen ja perinteiden neliötermi
+  +0,046 (pohjakohta 2,7), vapauden ja tuen vuorovaikutus −0,072 (−0,176 … +0,075).
+- **Tila:** kumottu.
+- **Kuvaileva, Pohjoismaat yhdessä:** samat käyrät ovat kuperia (pohjakohta havaitun välin
+  alapäässä); vapauden ja tuen vuorovaikutus −0,001.
+- **Tulkinta:**
+  - Kohtuuden käyrää ei löydy omista arvoista, uskonnollisuudesta eikä poliittisesta
+    sijainnista. Saman maan sisällä tyytyväisyys kasvaa lähes suoraviivaisesti perinteiden ja
+    sääntöjen arvostuksen, uskonnollisuuden ja oikealle sijoittumisen myötä.
+  - Läheisten tuki on tärkeää kaikille, myös vapautta arvostaville.
+  - Yhteys ei ole syy: tyytyväiset ihmiset voivat myös arvostaa perinteitä, ja kulttuuriset
+    vastaustavat vaikuttavat. ESS mittaa omia arvoja, ei yhteisön ulkoista kontrollia.
