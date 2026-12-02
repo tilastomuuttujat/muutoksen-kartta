@@ -5293,3 +5293,33 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
 - **Rajaus:** kansaneläkkeen ja takuueläkkeen korotukset ja eläkeuudistukset (2017) vaikuttavat
   samaan mittariin. Kypsymistä ei voi erottaa niistä täysin ilman uusien ja poistuvien eläkkeiden
   tietoa, jota ei ole tässä ympäristössä saatavilla (Eläketurvakeskus).
+
+
+## H79: korjaus piste-ennusteeseen (kirjattu 2.12.2026, ennen tulosten julkaisua)
+
+- **Ongelma:** kirjattu sääntö (väli = piste + takautuvien virheiden 10. ja 90. persentiili)
+  tuotti vuodelle 2030 välin, joka on kokonaan piste-ennusteen alapuolella, koska kaikki
+  takautuvat ennusteet olivat liian korkeita. Näyttöverkon sääntö edellyttää, että väli sisältää
+  pisteen.
+- **Korjaus:** piste-ennuste = mallin ennuste + takautuvien virheiden mediaani. Väli ei muutu.
+  Pisteytetään edelleen väli, joten korjaus ei vaikuta siihen, osuuko ennuste.
+- Mitään toteutunutta arvoa ei ole vielä olemassa.
+
+## H79: tulokset ja lukitut ennusteet
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h79()`), korjauksen jälkeen. Viimeisin
+  vuosi 2024.
+- **Mittari:** keskimääräinen vanhuuseläke suhteessa keskiansioon 34,3 % (2008) → 43,9 % (2024).
+- **T1 toisto: tukee.** Indeksikorjattu ln-muutos vuodessa: 2009–2016 +0,0196, 2017–2024 +0,0103.
+- **T2 ajoitus: tukee.** Vuoden 2011 indeksikorjattu muutos −0,0032, eli −1 % jakson 2008–2024
+  summasta (+0,2246).
+- **Tila:** ehdokas.
+- **Lukitut ennusteet** (80 %:n väli; kasvu 0,0155 vuodessa, 2008–2024):
+  - **E1 vuosi 2026:** 45,0 (väli 43,8–46,3). Mallin ennuste 45,3, harhakorjaus −0,2;
+    11 takautuvaa ennustetta.
+  - **E2 vuosi 2030:** 46,1 (väli 45,0–47,6). Mallin ennuste 48,2, harhakorjaus −2,0;
+    7 takautuvaa ennustetta.
+- **Tulkinta:**
+  - Nousu jatkuu, mutta hidastuu. Se sopii kypsymiseen, joka tasaantuu.
+  - Takuueläkkeen käyttöönotto (2011) ei näy nousuna.
+  - Vuosien 2021–2024 heilahtelu johtuu inflaatiosta: indeksikorotus tulee vuoden viiveellä.

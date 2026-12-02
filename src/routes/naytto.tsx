@@ -131,7 +131,7 @@ function HypothesisCard({ h }: { h: Hypothesis }) {
         {h.tests.map((t) => <TestRow key={t.id} h={h} t={t} />)}
       </ol>
 
-      {h.predictions.length > 0 && (h.id === "h23" ? <EmploymentPrediction p={h.predictions[0]!} /> : <Predictions list={h.predictions} />)}
+      {h.predictions.length > 0 && (h.id === "h23" ? <EmploymentPrediction p={h.predictions[0]!} /> : h.id === "h79" ? <PensionPredictions list={h.predictions} /> : <Predictions list={h.predictions} />)}
       {h.id === "h1g" && <MoneyStory />}
 
       <p className="mt-4 text-sm">{h.reading}</p>
@@ -1188,24 +1188,38 @@ function EmploymentPrediction({ p }: { p: Prediction }) {
   );
 }
 
-function Predictions({ list }: { list: Prediction[] }) {
-  const tfr = NAYTTO.hypotheses.h1.nordic.tfr["FI"]!.filter(([y]) => y >= 2010);
-  const last = NAYTTO.hypotheses.h1.fiTfrLast;
+function PensionPredictions({ list }: { list: Prediction[] }) {
+  const r = (NAYTTO.hypotheses.h79.tests[0] as unknown as { detail: { r: Record<string, number> } }).detail.r;
+  const hist = Object.entries(r).map(([y, v]) => [Number(y), v] as [number, number]).filter(([y]) => y >= 2008);
+  return (
+    <Predictions list={list} history={hist} pad={1} start={2008} digits={1}
+      label="Keskimääräinen vanhuuseläke, % keskiansiosta"
+      model="Malli: vuosien 2008–2024 keskimääräinen kasvu, korjattuna takautuvien ennusteiden harhalla."
+      footer="Ennuste ratkeaa, kun Eurostat julkaisee vuoden ESSPROS-tiedot (noin kaksi vuotta myöhemmin). Väli on lukittu, eikä sitä siirretä." />
+  );
+}
+
+function Predictions({ list, history, last: lastIn, pad = 0.02, start = 2010, digits, label, model, footer }: {
+  list: Prediction[]; history?: [number, number][]; last?: [number, number]; pad?: number; start?: number; digits?: number; label?: string; model?: string; footer?: string;
+}) {
+  const tfr = history ?? NAYTTO.hypotheses.h1.nordic.tfr["FI"]!.filter(([y]) => y >= 2010);
+  const last = lastIn ?? (history ? history.at(-1)! : NAYTTO.hypotheses.h1.fiTfrLast);
+  const nf = (v: number) => v.toLocaleString("fi-FI", { minimumFractionDigits: digits ?? 2, maximumFractionDigits: digits ?? 2 });
   const W = 620, H = 200, L = 46, R = 600, TOP = 12, BOT = 168;
-  const yrs = [2010, list.at(-1)!.year];
+  const yrs = [start, list.at(-1)!.year];
   const vals = [...tfr.map((p) => p[1]), ...list.flatMap((p) => [p.lo, p.hi]), last[1]];
-  const lo = Math.min(...vals) - 0.02, hi = Math.max(...vals) + 0.02;
+  const lo = Math.min(...vals) - pad, hi = Math.max(...vals) + pad;
   const x = (y: number) => L + ((y - yrs[0]!) / (yrs[1]! - yrs[0]!)) * (R - L);
   const y = (v: number) => BOT - ((v - lo) / (hi - lo)) * (BOT - TOP);
   const obs = [...tfr.filter(([yy]) => yy < last[0]), last] as [number, number][];
   return (
     <div className="mt-4 rounded-lg border p-3">
       <h3 className="text-sm font-semibold">Päivätyt ennusteet</h3>
-      <p className="text-xs text-muted-foreground">{list[0]?.basis.startsWith("Työllisyys") ? "Malli: syntyvyyden muutos 30–34-vuotiaiden työllisyysasteen muutoksesta kaksi vuotta aiemmin." : "Malli: syntyvyyden muutos naisten 25–34 työttömyyden muutoksesta kaksi vuotta aiemmin."}</p>
+      <p className="text-xs text-muted-foreground">{model ?? (list[0]?.basis.startsWith("Työllisyys") ? "Malli: syntyvyyden muutos 30–34-vuotiaiden työllisyysasteen muutoksesta kaksi vuotta aiemmin." : "Malli: syntyvyyden muutos naisten 25–34 työttömyyden muutoksesta kaksi vuotta aiemmin.")}</p>
       <div className="mt-2 overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[460px]" role="img"
-          aria-label={`Suomen kokonaishedelmällisyysluku 2010–${last[0]} ja ennusteet ${list.map((p) => `${p.year}: ${nf(p.point)} (${nf(p.lo)}–${nf(p.hi)})`).join(", ")}`}>
-          {[lo + 0.02, (lo + hi) / 2, hi - 0.02].map((t, i) => (
+          aria-label={`${label ?? "Suomen kokonaishedelmällisyysluku"} ${start}–${last[0]} ja ennusteet ${list.map((p) => `${p.year}: ${nf(p.point)} (${nf(p.lo)}–${nf(p.hi)})`).join(", ")}`}>
+          {[lo + pad, (lo + hi) / 2, hi - pad].map((t, i) => (
             <text key={i} x={L - 6} y={y(t) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">{nf(t)}</text>
           ))}
           <path d={obs.map(([a, b], i) => `${i ? "L" : "M"}${x(a)},${y(b)}`).join(" ")} fill="none" stroke="var(--foreground)" strokeOpacity={0.7} strokeWidth={2} />
@@ -1220,7 +1234,7 @@ function Predictions({ list }: { list: Prediction[] }) {
             </g>
           ))}
           <text x={x(last[0])} y={y(last[1]) - 8} textAnchor="middle" className="fill-foreground text-[10px]">{last[0]}: {nf(last[1])}</text>
-          {[2010, 2015, 2020, list.at(-1)!.year].map((t) => <text key={t} x={x(t)} y={H - 10} textAnchor="middle" className="fill-muted-foreground text-[10px]">{t}</text>)}
+          {[start, ...[2015, 2020].filter((t) => t > start + 2), list.at(-1)!.year].map((t) => <text key={t} x={x(t)} y={H - 10} textAnchor="middle" className="fill-muted-foreground text-[10px]">{t}</text>)}
         </svg>
       </div>
       <table className="mt-2 w-full text-sm">
@@ -1238,8 +1252,8 @@ function Predictions({ list }: { list: Prediction[] }) {
         </tbody>
       </table>
       <p className="mt-2 text-xs text-muted-foreground">
-        Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
-        Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä). Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
+        {footer ?? <>Pohjoismaiden yhdistetty regressio (Suomi, Ruotsi, Norja, Tanska).
+        Ennuste ratkeaa, kun Tilastokeskus julkaisee vuoden syntyvyyden (ennakkotieto keväällä).</>} Ohi mennyt ennuste heikentää hypoteesia, osunut voi nostaa sen vahvasti tuetuksi.
       </p>
     </div>
   );

@@ -960,6 +960,16 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H79 numbers and locked predictions", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const h = NAYTTO.hypotheses.h79 as unknown as { tests: T[]; predictions: { id: string; year: number; point: number; lo: number; hi: number; actual: number | null }[] };
+    expect(h.tests.map((t) => t.result)).toEqual(["tukee", "tukee"]);
+    expect(h.tests[0]!.detail).toMatchObject({ m1: 0.0196, m2: 0.0103 });
+    expect(h.tests[0]!.detail["r"]).toMatchObject({ "2008": 34.26, "2024": 43.9 });
+    expect(h.tests[1]!.detail).toMatchObject({ y2011: -0.0032, share: -0.014 });
+    expect(h.predictions.map((p) => [p.id, p.year, p.point, p.lo, p.hi])).toEqual([["h79-elake-2026", 2026, 45.0, 43.8, 46.3], ["h79-elake-2030", 2030, 46.1, 45.0, 47.6]]);
+    expect(statusOfHypothesis(hypothesis("h79")!)).toBe("ehdokas");
+  });
   it("H78–H78c numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const g = (k: "h78" | "h78b" | "h78c") => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;

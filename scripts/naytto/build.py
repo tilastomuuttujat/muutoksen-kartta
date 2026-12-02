@@ -5270,6 +5270,56 @@ def h78():
 
 
 
+def h79():
+    """H79: kypsyminen jatkuu; lukitut ennusteet 2026 ja 2030 (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    PEN = ("CASH_P_OLD_PEN", "CASH_P_AOLD_PEN", "CASH_P_PART_PEN")
+    _, sp = eurostat_multi("spr_exp_fol", "geo=FI&spscheme=TOTAL&spdepm=TOTAL&unit=MIO_NAC&sinceTimePeriod=2005&" + "&".join(f"spdep={x}" for x in PEN))
+    P = {}
+    for k, v in sp.items():
+        for y, x in v.items():
+            P.setdefault(y, {})[k[1] if k[1] in PEN else next(i for i in k if i in PEN)] = x
+    _, bn = eurostat_multi("spr_pns_ben", "geo=FI&spdepb=OLD_TOT&spdepm=TOTAL&spscheme=TOTAL&sex=T&unit=PER&sinceTimePeriod=2005")
+    B_ = next(iter(bn.values()))
+    _, hi = eurostat_multi("prc_hicp_aind", "geo=FI&unit=INX_A_AVG&coicop=CP00&sinceTimePeriod=2005")
+    H = next(iter(hi.values()))
+    W = ameco("1.0.0.0.HWCDW", ("FIN",), range(2005, 2031))["FI"]
+    r = {y: 100 * sum(P[y].values()) * 1e6 / B_[y] / (W[y] * 1000) for y in sorted(P) if y in B_ and y in W and "CASH_P_OLD_PEN" in P[y]}
+    last = max(y for y in r if y <= 2024)
+    d = {y: math.log(r[y]) - math.log(r[y - 1]) for y in r if y - 1 in r and y <= last}
+    ix = {y: 0.8 * ((math.log(H[y]) - math.log(H[y - 1])) - (math.log(W[y]) - math.log(W[y - 1]))) for y in d}
+    adj = {y: d[y] - ix[y] for y in d}
+    m1 = float(np.mean([adj[y] for y in range(2009, 2017)])); m2 = float(np.mean([adj[y] for y in range(2017, last + 1)]))
+    t1 = "tukee" if m1 >= 0.005 and m2 >= 0.005 else "kumoaa" if m1 <= 0 or m2 <= 0 else "ei-ratkea"
+    tot = sum(adj[y] for y in range(2008, last + 1)); s11 = adj[2011] / tot
+    t2 = "tukee" if s11 < 0.25 else "kumoaa" if s11 > 0.5 else "ei-ratkea"
+    drift = lambda t: (math.log(r[t]) - math.log(r[2008])) / (t - 2008)
+    preds = []
+    for pid, year in (("h79-elake-2026", 2026), ("h79-elake-2030", 2030)):
+        h = year - last
+        errs = [r[t + h] - r[t] * math.exp(h * drift(t)) for t in range(2012, last - h + 1)]
+        q10, q90 = (float(v) for v in np.quantile(errs, [0.1, 0.9]))
+        raw = r[last] * math.exp(h * drift(last))
+        med = float(np.median(errs)); pt = raw + med  # korjaus 2.12.2026: piste harhakorjattu kuten väli
+        q10, q90 = q10 - med, q90 - med
+        act = round(r[year], 1) if year in r and year in B_ else None
+        preds.append({"id": pid, "target": "Keskimääräinen vanhuuseläke, % keskiansiosta (ESSPROS / AMECO)", "year": year,
+                      "point": round(pt, 1), "lo": round(pt + q10, 1), "hi": round(pt + q90, 1), "registered": "2026-12-02",
+                      "basis": f"Vuoden {last} arvo {r[last]:.1f} × exp({h} × {drift(last):.4f}) = {raw:.1f}; kasvu = keskimääräinen ln-muutos 2008–{last}. Piste korjattu takautuvien virheiden mediaanilla ({med:+.1f}); 80 %:n väli {len(errs)} takautuvan {h} vuoden ennusteen virheistä.",
+                      "actual": act})
+    f3 = lambda x: f"{x:+.4f}"
+    h79 = {"tests": [
+        {"id": "jaksot", "design": "toisto", "result": t1, "date": today,
+         "summary": f"Keskimääräinen vanhuuseläke suhteessa keskiansioon {r[2008]:.1f} % (2008) → {r[last]:.1f} % ({last}). Indeksikorjattu ln-muutos vuodessa: 2009–2016 {f3(m1)}, 2017–{last} {f3(m2)}.",
+         "detail": {"m1": round(m1, 4), "m2": round(m2, 4), "r": {y: round(v, 2) for y, v in r.items() if y <= last}, "adj": {y: round(v, 4) for y, v in adj.items()}}},
+        {"id": "takuu2011", "design": "ajoitus", "result": t2, "date": today,
+         "summary": f"Vuoden 2011 indeksikorjattu muutos {f3(adj[2011])} on {100 * s11:.0f} % jakson 2008–{last} summasta ({f3(tot)}).",
+         "detail": {"y2011": round(adj[2011], 4), "total": round(tot, 4), "share": round(s11, 3)}},
+    ], "predictions": preds}
+    return h79
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5339,6 +5389,7 @@ def main():
     out["hypotheses"]["h76"], out["hypotheses"]["h76b"] = h76()
     out["hypotheses"]["h77"], out["hypotheses"]["h77b"], out["hypotheses"]["h77c"] = h77()
     out["hypotheses"]["h78"], out["hypotheses"]["h78b"], out["hypotheses"]["h78c"] = h78()
+    out["hypotheses"]["h79"] = h79()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
