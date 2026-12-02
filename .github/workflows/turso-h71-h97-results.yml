@@ -1,5 +1,6 @@
 name: Turso Näyttöverkko test results
 on:
+  workflow_dispatch:
   push:
     branches: [turso-kattavuus-20261129]
     paths: [.github/workflows/turso-h71-h97-results.yml]
