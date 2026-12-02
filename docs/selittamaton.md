@@ -479,3 +479,43 @@ tiedostoon scripts/selittamaton/build.py (`FOODAID_EXTERNAL`).
    toiseen. Vuodesta toiseen vertailukelpoinen mittari on niiden vastaajien osuus, joiden asiakasmäärä
    kasvoi.
 5. **Ei uutta luokitusta tai testiä.** Lisäys on kuvaileva eikä muuta S2:n kirjattua luokitusta.
+
+## Neljäs erä: kirjattu 2.12.2026 ennen laskentaa
+
+### A8. Eläkeikäisten ulkopuolisuus
+
+- **Tausta:** Näyttöverkon H83:ssa Suomen eläkeikäiset tunsivat itsensä yhteiskunnan
+  ulkopuolisiksi selvästi useammin kuin naapurimaiden eläkeikäiset (65–74: +9,6, 75+: +13,2
+  %-yks.), vaikka työikäisissä eroa ei juuri ollut. Vanhusten hoivamenot eivät selittäneet eroa.
+- **Y:** niiden osuus, jotka tuntevat itsensä yhteiskunnan ulkopuolisiksi; 65–74- ja
+  75 vuotta täyttäneiden osuuksien keskiarvo, 2022 (ilc_pw10, sex T, isced11 TOTAL). Muuttuja on
+  saatavilla vain vuodelta 2022.
+- **Maat:** sama EU27 + Norja, Islanti ja Sveitsi -lista kuin muissa arvoituksissa, joilla tiedot
+  ovat saatavilla.
+- **Ennen kirjausta nähty:** Pohjoismaiden Y-arvot ja hoivamittarin (C2) yhteys Y:hyn EU-maissa
+  (H83: ρ = −0,15). Hoivamittarin yhteyttä jäännökseen ei ole laskettu.
+
+| K | Selitys | Mittari (2022) |
+|---|---|---|
+| K1 | Köyhyys | Köyhyys- tai syrjäytymisriskissä olevat 65+ (ilc_peps01n, Y_GE65, %) |
+| K2 | Terveys | Terveytensä huonoksi tai erittäin huonoksi kokevat 65+ (hlth_silc_01, B_VB, POP, Y_GE65) |
+| K3 | Yksin asuminen | Yksin asuvien 65 vuotta täyttäneiden kotitaloudet, % kotitalouksista (ilc_lvph02, A1_GE65) |
+| K4 | Perhesiteet | Sukulaisia päivittäin tai viikoittain tapaavat 65+ (ilc_scp09, FAM_REL, DAY + WEEK, Y_GE65) |
+| K5 | Maan vastaustaso | Ulkopuolisuus 16–64-vuotiailla (ilc_pw10, ikäryhmien 16–24, 25–34, 35–49 ja 50–64 keskiarvo) |
+
+- **K5** on mukana, koska kyselyn käännökset ja vastaustavat eroavat maittain. Sen jälkeen jäännös
+  kertoo, kuinka paljon eläkeikäisten ulkopuolisuus poikkeaa maan omasta tasosta.
+
+| C | Ehdokas | Mittari (2022) | Ennuste |
+|---|---|---|---|
+| C1 | Digitaalinen syrjäytyminen | Internetiä viimeisen kolmen kuukauden aikana käyttäneet 65–74 (isoc_ci_ifp_iu, I_IU3, Y65_74, PC_IND) | − |
+| C2 | Vanhusten hoiva | Vanhuustoiminnon luontoisetuudet % BKT:sta / 65 vuotta täyttäneiden osuus väestöstä (spr_exp_fol KND, demo_pjanbroad) | − |
+| C3 | Eläkeläisten suhteellinen tulotaso | 65 vuotta täyttäneiden mediaanitulo suhteessa alle 65-vuotiaisiin (ilc_pnp2, R_MED_I) | − |
+| C4 | Alueellinen ikääntyminen | Väestöosuus NUTS3-alueilla, joilla vanhushuoltosuhde on vähintään 45 % (väestön kuntotesti 6a, viimeisin vuosi) | + |
+
+- **Menetelmä** kuten muissa arvoituksissa: leave-one-out-ennusteet K-selityksistä, jäännös,
+  1 − LOO R², Suomen sija. Ehdokkaat testataan jäännöstä vastaan (Spearman, permutaatio-p,
+  Benjamini–Hochberg q).
+- **Yhteistä aukkoa ei lasketa**, koska Y on taso eikä muutos.
+- **Rajaus:** yhden vuoden poikkileikkaus ei erota ikää syntymäkohortista. "Jäljellä"-ehdokas on
+  uusi hypoteesi Näyttöverkkoon, ei syy.
