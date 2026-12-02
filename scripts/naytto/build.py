@@ -5817,6 +5817,64 @@ def h89():
 
 
 
+def h89b():
+    """H89b: turvan heikennykset, annos–vaste alueittain (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    ids, w = px("tjt/14ww.px", [("alue_23_20250101", "*"), ("contentscode", ["pt3_henkiloita", "tjt-henkiloita"]), ("timeperiod_y", ["2011", "2015"])])
+    ai, ci, yi = ids.index("alue_23_20250101"), ids.index("contentscode"), ids.index("timeperiod_y")
+    W = {}
+    for k, v in w.items():
+        W.setdefault(k[ai], {}).setdefault(int(k[yi]), {})[k[ci]] = v
+    dose = lambda a, y: (100 * W[a][y]["pt3_henkiloita"] / W[a][y]["tjt-henkiloita"]) if a in W and y in W[a] and W[a][y].get("tjt-henkiloita") and W[a][y].get("pt3_henkiloita") is not None else None
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    def partial(xv, yv, zv):
+        X, Y, Zr = rk(xv), rk(yv), rk(zv); M = np.column_stack([np.ones(len(Zr)), Zr])
+        rx = X - M @ np.linalg.lstsq(M, X, rcond=None)[0]; ry = Y - M @ np.linalg.lstsq(M, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+    rng = np.random.default_rng(891)
+    def test(x, y, z):
+        r = partial(x, y, z)
+        return r, float(np.mean([partial(x, list(rng.permutation(y)), z) <= r for _ in range(5000)]))
+    # T1 maakunnat
+    ids_t, tf = px("synt/12du.px", [("alue_23_20260101", "*"), ("contentscode", ["tfr"]), ("timeperiod_y", "*")])
+    yt = ids_t.index("timeperiod_y")
+    regs = sorted({k[0] for k in tf if k[0].startswith("MK") and k[0] != "MK21"})
+    T = {r: {int(k[yt]): v for k, v in tf.items() if k[0] == r} for r in regs}
+    lm = lambda d, ys: math.log(float(np.mean([d[y] for y in ys])))
+    r1rows = [(r, dose(r, 2015), lm(T[r], (2018, 2019)) - lm(T[r], (2014, 2015)), lm(T[r], (2014, 2015)) - lm(T[r], (2010, 2011))) for r in regs if dose(r, 2015) is not None]
+    r1, p1 = test([a[1] for a in r1rows], [a[2] for a in r1rows], [a[3] for a in r1rows])
+    t1 = "tukee" if r1 <= -0.4 and p1 < 0.05 else "kumoaa" if r1 >= 0 else "ei-ratkea"
+    # T2–T3 kunnat
+    ids_k, k4 = px("synt/14lh.px", [("timeperiod_y", ["2007", "2011", "2015", "2019"]), ("alue_23_20260101", "*"), ("contentscode", ["tfr4"])])
+    yk, ak = ids_k.index("timeperiod_y"), ids_k.index("alue_23_20260101")
+    K = {}
+    for k, v in k4.items():
+        if v and v > 0:
+            K.setdefault(k[ak], {})[int(k[yk])] = v
+    big = [a for a in K if a.startswith("KU") and a in W and 2015 in W[a] and W[a][2015].get("tjt-henkiloita", 0) >= 10000 and all(y in K[a] for y in (2007, 2011, 2015, 2019))]
+    ln = math.log
+    rows2 = [(a, dose(a, 2015), ln(K[a][2019]) - ln(K[a][2015]), ln(K[a][2015]) - ln(K[a][2011])) for a in big if dose(a, 2015) is not None]
+    r2, p2 = test([a[1] for a in rows2], [a[2] for a in rows2], [a[3] for a in rows2])
+    t2 = "tukee" if r2 <= -0.2 and p2 < 0.05 else "kumoaa" if r2 >= 0 else "ei-ratkea"
+    rows3 = [(a, dose(a, 2011), ln(K[a][2015]) - ln(K[a][2011]), ln(K[a][2011]) - ln(K[a][2007])) for a in big if dose(a, 2011) is not None]
+    r3, p3 = test([a[1] for a in rows3], [a[2] for a in rows3], [a[3] for a in rows3])
+    t3 = "tukee" if r3 >= r2 + 0.15 else "kumoaa" if r3 <= r2 else "ei-ratkea"
+    f2 = lambda x: f"{x:+.2f}"
+    d1 = [a[1] for a in r1rows]; d2 = [a[1] for a in rows2]
+    return {"tests": [
+        {"id": "maakunnat", "design": "annos", "result": t1, "date": today,
+         "summary": f"{len(r1rows)} maakuntaa: etuuksien varassa elävien osuus 2015 ({min(d1):.1f}–{max(d1):.1f} %) ja syntyvyyden muutos 2014–2015 → 2018–2019, ennakkotrendi vakioitu: osittainen Spearman ρ = {f2(r1)} (p = {p1:.2f}).",
+         "detail": {"rho": round(r1, 2), "p": round(p1, 3), "n": len(r1rows), "rows": {a[0]: [round(a[1], 2), round(a[2], 4), round(a[3], 4)] for a in r1rows}}},
+        {"id": "kunnat", "design": "toisto", "result": t2, "date": today,
+         "summary": f"{len(rows2)} kuntaa (vähintään 10 000 asukasta): etuuksien varassa elävien osuus 2015 ({min(d2):.1f}–{max(d2):.1f} %) ja syntyvyyden muutos jaksosta 2012–2015 jaksoon 2016–2019, ennakkotrendi vakioitu: ρ = {f2(r2)} (p = {p2:.2f}).",
+         "detail": {"rho": round(r2, 2), "p": round(p2, 3), "n": len(rows2)}},
+        {"id": "plasebo", "design": "ajoitus", "result": t3, "date": today,
+         "summary": f"Plasebo ennen heikennyksiä: annos 2011 ja muutos 2008–2011 → 2012–2015: ρ = {f2(r3)} (p = {p3:.2f}), kun heikennysjaksolla ρ = {f2(r2)}.",
+         "detail": {"rho": round(r3, 2), "p": round(p3, 3), "n": len(rows3)}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5893,6 +5951,7 @@ def main():
     out["hypotheses"]["h87"], out["hypotheses"]["h87b"] = h87()
     out["hypotheses"]["h88"] = h88()
     out["hypotheses"]["h89"] = h89()
+    out["hypotheses"]["h89b"] = h89b()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

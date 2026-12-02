@@ -960,6 +960,19 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H89b numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const h = (NAYTTO.hypotheses.h89b as unknown as { tests: T[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["tukee", "ei-ratkea", "ei-ratkea"]);
+    expect(h[0]!.detail).toMatchObject({ rho: -0.64, p: 0.003, n: 18 });
+    const rows = h[0]!.detail["rows"] as Record<string, [number, number, number]>;
+    const byDose = Object.entries(rows).sort((a, b) => a[1][0] - b[1][0]);
+    expect([byDose[0]![0], byDose.at(-1)![0]]).toEqual(["MK15", "MK12"]);
+    expect(Object.entries(rows).sort((a, b) => a[1][1] - b[1][1])[0]![0]).toBe("MK12");
+    expect(h[1]!.detail).toMatchObject({ rho: -0.12, n: 98 });
+    expect(h[2]!.detail).toMatchObject({ rho: -0.01 });
+    expect(statusOfHypothesis(hypothesis("h89b")!)).toBe("ehdokas");
+  });
   it("H89 numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const h = (NAYTTO.hypotheses.h89 as unknown as { tests: T[] }).tests;

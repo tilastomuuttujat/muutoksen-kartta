@@ -5698,3 +5698,19 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Alueellinen annos ei kerro, kenelle lapsia syntyi. Etuuksien varassa elävien osuus
     kuvaa altistusta, ei yksilöiden kokemusta.
   - Aiemmat alueelliset testit (H1, H1e, H1g, H85) eivät löytäneet yhteyksiä alueiden välillä.
+
+## H89b: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h89b()`). Ei poikkeamia kirjauksesta.
+- **T1 annos: tukee.** 18 maakuntaa, annos 2015 välillä 6,6–12,6 %: osittainen ρ = −0,64
+  (p = 0,003). Suurin annos ja jyrkin lasku Pohjois-Karjalassa, pienin annos ja loivin lasku
+  Pohjanmaalla.
+- **T2 toisto: ei ratkea.** 98 kuntaa (annos 2,5–14,8 %): ρ = −0,12 (p = 0,13).
+- **T3 ajoitus (plasebo): ei ratkea.** Ennen heikennyksiä ρ = −0,01; ero heikennysjaksoon 0,11
+  (raja 0,15).
+- **Tila:** ehdokas.
+- **Tulkinta:**
+  - Ensimmäinen alueellinen yhteys syntyvyystestien sarjassa, mutta vain maakuntatasolla.
+  - Etuuksien varassa elävien osuus kulkee yhdessä alueen ikärakenteen, muuttoliikkeen ja
+    kulttuurin kanssa. Maakuntien ero voi johtua niistä.
+  - Selitykset-sivun varausta täydennettiin; arvio "selittää osan" säilyy.
