@@ -6018,3 +6018,25 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     laimea; ensimmäinen vaihe kertoo, kuinka laimea.
   - Puolueiden sijainti on kiinteä koko ajalle.
   - Puolueet, joilta puuttuu sijainti, jäävät blokkien ulkopuolelle.
+
+## H94: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h94()`). Ei poikkeamia kirjauksesta.
+- **T1 täsmällisyys: kumoaa.** Neljän vuoden jaksot, vasemmisto- (3,5) ja oikeistohallituksen
+  (6,5) ero: BKT:n kasvu −0,03, työttömyyden muutos +0,34, työllisyyden muutos −0,33, velan muutos
+  +1,40, perusjäämä −0,00, inflaatio −0,16, Ginin muutos +0,35, sosiaalimenojen muutos +0,14.
+  Yhdenkään 90 %:n väli ei sulje pois nollaa.
+- **T2 luonnollinen koe: ei ratkea.** 111 tiukkaa vaalia 1960–2019 (Gini 24 vaalia, 12 maata).
+  Ensimmäinen vaihe: niukka vasemmiston voitto siirsi seuraavan neljän vuoden hallituksen
+  sijaintia +0,56 (−0,52 … +1,52), eli ei vasemmalle. Tulokset: työttömyyden muutos −1,65
+  (−3,18 … −0,16), työllisyyden muutos +2,44 (+0,78 … +4,10); muiden välit sisältävät nollan.
+  Mikään ei q < 0,1 (pienin q 0,19).
+- **T3 toisto: kumoaa.** Kahdeksan vuoden jaksot: BKT:n kasvu −0,22, työttömyys +0,43, työllisyys
+  −0,76, velka +1,83, perusjäämä −0,43, inflaatio −0,11, Gini +1,38, sosiaalimenot +0,94; kaikkien
+  välit sisältävät nollan.
+- **Tila:** kumottu (kaksi kumoavaa testiä).
+- **Tulkinta:**
+  - Hallituksen sijainti vasemmisto–oikeisto-akselilla ei ennusta yhteiskunnan kehitystä neljän
+    tai kahdeksan vuoden aikana.
+  - Tiukat vaalit eivät koalitiomaissa ratkaise hallituksen väriä (ensimmäinen vaihe puuttuu),
+    joten tiukkojen vaalien erot työllisyydessä eivät kerro hallituksen vaikutuksesta.

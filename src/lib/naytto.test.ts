@@ -960,6 +960,17 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H94 numbers quoted in the register", () => {
+    type R = { var: string; effect: number; ci: [number, number]; clear: boolean; ciExcl0: boolean };
+    const h = (NAYTTO.hypotheses.h94 as unknown as { tests: { result: string; detail: { results: R[]; finland?: Record<string, number>; nClose?: number; firstStage?: number; firstStageCi?: number[] } }[] }).tests;
+    expect(h.map((t) => t.result)).toEqual(["kumoaa", "ei-ratkea", "kumoaa"]);
+    for (const i of [0, 2]) expect(h[i]!.detail.results.filter((r) => r.ciExcl0)).toHaveLength(0);
+    expect(h[1]!.detail).toMatchObject({ nClose: 111, firstStage: 0.56, firstStageCi: [-0.52, 1.52] });
+    expect(h[1]!.detail.results.filter((r) => r.clear)).toHaveLength(0);
+    expect(h[1]!.detail.results.find((r) => r.var === "empratio")).toMatchObject({ effect: 2.437 });
+    expect(h[0]!.detail.finland).toMatchObject({ "2021": 4.2, "2024": 6.91 });
+    expect(statusOfHypothesis(hypothesis("h94")!)).toBe("kumottu");
+  });
   it("H93 numbers quoted in the register", () => {
     type R = { var: string; effect: number; ci: [number, number]; clear: boolean; ciExcl0: boolean };
     const h = (NAYTTO.hypotheses.h93 as unknown as { tests: { result: string; detail: { results: R[]; finlandL: Record<string, number>; nordicMeanL: Record<string, number> } }[] }).tests;

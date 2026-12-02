@@ -6211,6 +6211,157 @@ def h93(prev=None):
 
 
 
+def h94(prev=None):
+    """H94: ParlGov-sijainti, tiukat vaalit ja kahdeksan vuoden aikaväli (docs/naytto-rekisteri.md, 2.12.2026)."""
+    import glob
+    import pandas as pd
+    fc = sorted(glob.glob(os.path.join(os.environ.get("CPDS_EXTRACT", os.path.join(ROOT, "scan-data", "cpds")), "*.xlsx")))
+    fp = sorted(glob.glob(os.path.join(os.environ.get("PARLGOV_EXTRACT", os.path.join(ROOT, "scan-data", "parlgov")), "*.xlsx")))
+    if not fc or not fp:
+        print("H94: CPDS- tai ParlGov-aineistoa ei löydy, käytetään aiempaa tulosta"); return prev
+    today = str(date.today())
+    cp = pd.read_excel(fc[0]); cp = cp[(cp["year"] >= 1957) & (cp["year"] <= 2024)].copy()
+    cab = pd.read_excel(fp[0], sheet_name="cabinet"); ele = pd.read_excel(fp[0], sheet_name="election")
+    # hallituksen sijainti vuosittain
+    cab["start_date"] = pd.to_datetime(cab["start_date"])
+    pos = {}
+    for (cc, cid), g in cab[cab["cabinet_party"] == 1].groupby(["country_name_short", "cabinet_id"]):
+        g = g.dropna(subset=["left_right", "seats"])
+        if g["seats"].sum() > 0:
+            pos[(cc, cid)] = (g["start_date"].iloc[0], float((g["seats"] * g["left_right"]).sum() / g["seats"].sum()))
+    yearly = {}
+    for cc in {k[0] for k in pos}:
+        lst = sorted((v[0], v[1]) for k, v in pos.items() if k[0] == cc)
+        for i, (st, p) in enumerate(lst):
+            en = lst[i + 1][0] if i + 1 < len(lst) else pd.Timestamp("2025-01-01")
+            for y in range(max(st.year, 1955), min(en.year, 2024) + 1):
+                a = max(st, pd.Timestamp(f"{y}-01-01")); b = min(en, pd.Timestamp(f"{y + 1}-01-01"))
+                days = (b - a).days
+                if days > 0:
+                    yearly.setdefault((cc, y), []).append((days, p))
+    POS = {k: sum(d * p for d, p in v) / sum(d for d, _ in v) for k, v in yearly.items()}
+    cp["P"] = [POS.get((i, y), np.nan) for i, y in zip(cp["iso"], cp["year"])]
+    OUT_ = [("realgdpgr", "BKT:n reaalikasvu, % vuodessa", "flow", 0.5), ("unemp", "Työttömyysasteen muutos, %-yks.", "chg", 1.0),
+            ("empratio", "Työllisyysasteen muutos, %-yks.", "chg", 1.0), ("debt", "Julkisen velan muutos, % BKT", "chg", 5.0),
+            ("pbal", "Perusjäämä, % BKT", "flow", 1.0), ("inflation", "Inflaatio, %", "flow", 1.0),
+            ("postfisc_gini", "Tuloerojen (Gini) muutos, pistettä", "chg", 1.0), ("socexp_t_pmp", "Sosiaalimenojen muutos, % BKT", "chg", 1.0)]
+    for v, *_ in OUT_:
+        cp[v] = pd.to_numeric(cp[v], errors="coerce")
+    G = {c: g.set_index("year") for c, g in cp.groupby("iso")}
+    rng = np.random.default_rng(94)
+    def panel(v, kind, length):
+        rows = []
+        for c, g in G.items():
+            for w in range(0, 64 // length):
+                y0 = 1961 + length * w; ys = list(range(y0, y0 + length)); end, pend = ys[-1], y0 - 1
+                Ps = g["P"].reindex(ys).dropna()
+                if len(Ps) < length * 0.75 or pd.isna(g[v].get(pend, np.nan)):
+                    continue
+                if kind == "flow":
+                    vals = g[v].reindex(ys).dropna()
+                    if len(vals) < length * 0.75:
+                        continue
+                    y = float(vals.mean())
+                else:
+                    if pd.isna(g[v].get(end, np.nan)):
+                        continue
+                    y = float(g[v][end] - g[v][pend])
+                rows.append((c, w, float(Ps.mean()), y, float(g[v][pend])))
+        return pd.DataFrame(rows, columns=["c", "w", "X", "y", "lag"])
+    def fitb(P, cols, fe):
+        X = pd.concat([P[cols]] + [pd.get_dummies(P[f], drop_first=True, dtype=float) for f in fe], axis=1).to_numpy(float)
+        X = np.column_stack([np.ones(len(P)), X])
+        return float(np.linalg.lstsq(X, P["y"].to_numpy(float), rcond=None)[0][1])
+    def est(P, cols, fe, scale, reps=1000):
+        b = fitb(P, cols, fe) * scale; cs = P["c"].unique(); groups = {c: P[P["c"] == c] for c in cs}; bs = []
+        for _ in range(reps):
+            pick = rng.choice(cs, len(cs))
+            Q = pd.concat([groups[c].assign(c=f"{c}_{i}") for i, c in enumerate(pick)], ignore_index=True)
+            try:
+                bs.append(fitb(Q, cols, fe) * scale)
+            except Exception:
+                pass
+        bs = np.array(bs)
+        return b, [float(np.percentile(bs, 5)), float(np.percentile(bs, 95))], float(min(1.0, 2 * min(np.mean(bs <= 0), np.mean(bs >= 0))))
+    def judge(res, thrmult=None):
+        ps = [r["p"] for r in res]; order = np.argsort(ps); q = [0.0] * len(ps); pv = 1.0
+        for rank_, i in reversed(list(enumerate(order, 1))):
+            pv = min(pv, ps[i] * len(ps) / rank_); q[i] = pv
+        for r, qq in zip(res, q):
+            r["q"] = qq; r["clear"] = bool(qq < 0.1 and abs(r["effect"]) >= r["thr"]); r["ciExcl0"] = bool(r["ci"][0] > 0 or r["ci"][1] < 0)
+        n = sum(r["clear"] for r in res)
+        return ("tukee" if n >= 2 else "kumoaa" if not any(r["ciExcl0"] for r in res) else "ei-ratkea"), n
+    def run_panel(length, mult):
+        res = []
+        for v, lab, kind, thr in OUT_:
+            P = panel(v, kind, length)
+            e, ci, p = est(P, ["X", "lag"], ["c", "w"], -3.0)
+            res.append({"var": v, "label": lab, "thr": thr * (mult if kind == "chg" else 1), "effect": e, "ci": ci, "p": p, "n": len(P), "countries": int(P["c"].nunique())})
+        return res
+    R1 = run_panel(4, 1); t1, n1 = judge(R1)
+    R3 = run_panel(8, 2); t3, n3 = judge(R3)
+    # T2 tiukat vaalit
+    ele["election_date"] = pd.to_datetime(ele["election_date"])
+    pe = ele[(ele["election_type"] == "parliament") & (ele["election_date"].dt.year >= 1960) & (ele["election_date"].dt.year <= 2019)]
+    E = []
+    for eid, g in pe.groupby("election_id"):
+        cc = g["country_name_short"].iloc[0]
+        if cc not in G:
+            continue
+        yr = int(g["election_date"].iloc[0].year); g = g.dropna(subset=["vote_share"])
+        if g.empty:
+            continue
+        lft = g[g["left_right"] < 5]["vote_share"].sum(); rgt = g[g["left_right"] > 5]["vote_share"].sum()
+        E.append((cc, yr, float(lft - rgt)))
+    E = pd.DataFrame(E, columns=["c", "t", "M"]).drop_duplicates(["c", "t"])
+    close = E[E["M"].abs() < 5].copy(); close["D"] = (close["M"] > 0).astype(float); close["DM"] = close["D"] * close["M"]
+    def rd_rows(v, kind):
+        rows = []
+        for _, r in close.iterrows():
+            g = G[r["c"]]; t = r["t"]
+            if kind == "flow":
+                vals = g[v].reindex(range(t + 1, t + 5)).dropna()
+                if len(vals) < 3:
+                    continue
+                y = float(vals.mean())
+            else:
+                a, b = g[v].get(t, np.nan), g[v].get(t + 4, np.nan)
+                if pd.isna(a) or pd.isna(b):
+                    continue
+                y = float(b - a)
+            rows.append((r["c"], r["t"], r["D"], r["M"], r["DM"], y))
+        return pd.DataFrame(rows, columns=["c", "t", "D", "M", "DM", "y"])
+    R2 = []
+    for v, lab, kind, thr in OUT_:
+        P = rd_rows(v, kind)
+        e, ci, p = est(P, ["D", "M", "DM"], [], 1.0)
+        R2.append({"var": v, "label": lab, "thr": thr, "effect": e, "ci": ci, "p": p, "n": len(P), "countries": int(P["c"].nunique())})
+    t2, n2 = judge(R2)
+    # ensimmäinen vaihe: hallituksen sijainti t+1…t+4
+    fs = []
+    for _, r in close.iterrows():
+        g = G[r["c"]]; vals = g["P"].reindex(range(r["t"] + 1, r["t"] + 5)).dropna()
+        if len(vals) >= 3:
+            fs.append((r["c"], r["t"], r["D"], r["M"], r["DM"], float(vals.mean())))
+    FS = pd.DataFrame(fs, columns=["c", "t", "D", "M", "DM", "y"])
+    fsb, fsci, _ = est(FS, ["D", "M", "DM"], [], 1.0, reps=500)
+    fi = {y: round(POS[("FIN", y)], 2) for y in range(1960, 2025) if ("FIN", y) in POS}
+    f2 = lambda x: f"{x:+.2f}"
+    lines = lambda R: "; ".join(f"{r['label']}: {f2(r['effect'])} (90 % väli {f2(r['ci'][0])} … {f2(r['ci'][1])}, q = {r['q']:.2f})" for r in R)
+    det = lambda R: [{k: (round(v, 3) if isinstance(v, float) else ([round(x, 2) for x in v] if k == "ci" else v)) for k, v in r.items()} for r in R]
+    return {"tests": [
+        {"id": "sijainti", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"Neljän vuoden jaksot 1961–2024, ParlGov-sijainti; vasemmistohallituksen (3,5) ja oikeistohallituksen (6,5) ero: {lines(R1)}. Selviä vaikutuksia: {n1}.",
+         "detail": {"results": det(R1), "finland": fi}},
+        {"id": "tiukat", "design": "luonnollinen", "result": t2, "date": today,
+         "summary": f"{len(close)} tiukkaa vaalia (blokkien ero alle 5 %-yks.) 1960–2019. Niukka vasemmiston voitto siirsi seuraavan neljän vuoden hallituksen sijaintia {f2(fsb)} (90 % väli {f2(fsci[0])} … {f2(fsci[1])}; negatiivinen = vasemmalle). Niukan vasemmistovoiton yhteys seuraavan neljän vuoden kehitykseen: {lines(R2)}. Selviä vaikutuksia: {n2}.",
+         "detail": {"results": det(R2), "nClose": len(close), "firstStage": round(fsb, 2), "firstStageCi": [round(x, 2) for x in fsci]}},
+        {"id": "pitka", "design": "toisto", "result": t3, "date": today,
+         "summary": f"Kahdeksan vuoden jaksot 1961–2024: {lines(R3)}. Selviä vaikutuksia: {n3}.", "detail": {"results": det(R3)}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -6293,6 +6444,7 @@ def main():
     _old = json.load(open(OUT))["hypotheses"] if os.path.exists(OUT) else {}
     out["hypotheses"]["h92"], out["hypotheses"]["h92b"] = h92((_old.get("h92"), _old.get("h92b")))
     out["hypotheses"]["h93"] = h93(_old.get("h93"))
+    out["hypotheses"]["h94"] = h94(_old.get("h94"))
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
