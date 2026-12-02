@@ -5462,3 +5462,38 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Kuvio on sama kuin työllisyydessä, tuloissa ja työttömyydessä (H1, H1e, H1g): koko maan
     suunta on yhteinen, alueelliset erot eivät seuraa.
   - Lähtötuen merkitystä tämä ei kumoa, koska asunnonomistus on vain epäsuora mittari.
+
+## H86: kotoa lähdön ajoitus ja esikoiset – kaareva yhteys (kirjattu 2.12.2026)
+
+- **Tausta:** 1960–70-luvulla kotoa lähtö ja perheen perustaminen osuivat usein yhteen. Nykyisin
+  Suomessa lähdetään kotoa EU:n varhaisimmin, mutta esikoinen syntyy noin kymmenen vuotta
+  myöhemmin. Etelä-Euroopassa lähdetään myöhään, ja syntyvyys on matala.
+- **Väite:** kotoa lähdön ajoituksen ja esikoisten syntyvyyden suhde on kaareva (käänteinen U).
+  Sekä liian varhainen lähtö pitkine välivaiheineen että liian myöhäinen lähtö vähentävät
+  esikoisia. Vanhempien taloudellista tukea ei voi mitata suoraan; ajoitus on väitteen mitattava
+  osa.
+- **Ennen kirjausta nähty:**
+  - Pohjoismaiden kotoa lähdön ikä 2024 (kaikki) ja EU-mediaani.
+  - 25–34-vuotiaiden vanhempien luona asumisen ja kokonaishedelmällisyyden lineaarinen yhteys
+    EU-maissa (ρ = −0,10).
+  - Muutaman maan kokonaishedelmällisyys 2022–2024.
+  - Naisten kotoa lähdön ikää, esikoisosuuksia ja ikäeroja ei ole katsottu.
+- **Aineisto** (Eurostat, maat EU27 + Norja, Islanti ja Sveitsi, joilla tiedot ovat saatavilla;
+  tasot ovat keskiarvoja 2022–2024):
+  - **L** = naisten kotoa lähdön keski-ikä (yth_demo_030, sex F).
+  - **Y** = esikoisten hedelmällisyys = kokonaishedelmällisyys (demo_find TOTFERRT) ×
+    esikoisten osuus syntyneistä (LBIRTHR1PC) / 100.
+  - **G** = välivaihe = esikoisäidin keski-ikä (AGEMOTH1) − L.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Y = a + b·L + c·L² (pienimmän neliösumman menetelmä) | Tukee: c < 0, käänteispiste −b / 2c havaitulla L:n välillä ja leave-one-out-virhe (RMSE) pienempi kuin suoralla Y = a + b·L. Kumoaa: c ≥ 0 tai käänteispiste havaitun välin ulkopuolella. Muuten: ei ratkea |
+| T2 Toisto | Osittainen Spearman: G vs. Y, L vakioitu; permutaatio 5 000 | Tukee: ρ ≤ −0,3 ja p < 0,05. Kumoaa: ρ ≥ 0. Muuten: ei ratkea |
+| T3 Toisto | Maan sisäinen muutos 2005–2007 → 2022–2024: ΔL vs. ΔY. Maat jaetaan lähtötason L (2005–2007) mukaan T1:n käänteispisteen kummallekin puolelle (jos T1 ei anna käänteispistettä välillä, jakona on mediaani) | Tukee: Spearman varhaisen puolen maissa ≥ +0,3 ja myöhäisen puolen maissa ≤ −0,3. Kumoaa: varhaisella puolella ≤ 0 ja myöhäisellä ≥ 0. Muuten: ei ratkea |
+
+- **Kuvaileva:** Suomen L, G ja Y verrattuna muihin Pohjoismaihin ja EU-mediaaniin.
+- **Rajaus:**
+  - Esikoisten hedelmällisyys on likiarvo (kokonaishedelmällisyys × esikoisosuus), kuten H1d:ssä.
+  - Maiden erot voivat johtua myös asuntomarkkinoista, koulutuksen pituudesta ja
+    perhepolitiikasta.
+  - Kotoa lähdön ikä on Eurostatin työvoimatutkimuksesta johdettu arvio.
