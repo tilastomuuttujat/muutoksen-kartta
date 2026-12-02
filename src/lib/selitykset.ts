@@ -7,7 +7,7 @@ import nordicRaw from "@/data/nordic-tfr.json";
 
 export type Verdict = "sopii" | "osittain" | "ei-yksin" | "ei-testattu";
 export type Source = { label: string; url: string };
-export type Evidence = "order" | "economy" | "nordic" | "unions" | "decisions";
+export type Evidence = "order" | "economy" | "nordic" | "unions" | "decisions" | "none";
 export type Explanation = {
   id: string;
   title: string;
@@ -96,7 +96,7 @@ export const PHENOMENA: Phenomenon[] = [
     question: "Miksi syntyvyys laski vuosina 2010–2024?",
     period: [2010, 2024],
     lead:
-      "Kokonaishedelmällisyysluku laski 1,87:stä 1,25:een, alemmas kuin koskaan. Alla viisi tavallista selitystä. Kustakin kerrotaan, mitä näkisimme, jos se pitäisi, ja mitä aineisto näyttää.",
+      "Kokonaishedelmällisyysluku laski 1,87:stä 1,25:een, alemmas kuin koskaan. Alla kuusi selitystä. Kustakin kerrotaan, mitä näkisimme, jos se pitäisi, ja mitä aineisto näyttää.",
     explanations: [
       {
         id: "esikoiset",
@@ -163,6 +163,20 @@ export const PHENOMENA: Phenomenon[] = [
           { label: "Kela: työttömyysturva 2024", url: "https://www.kela.fi/ajankohtaista/kelan-tyottomyysturvaan-muutoksia-vuonna-2024" },
         ],
       },
+      {
+        id: "perhetuki",
+        short: "Perheen tuki",
+        title: "Perheen taloudellinen tuki ja kannustus perheellistymiseen",
+        predicts: "Esikoisia syntyy enemmän nuorille, joiden vanhemmat voivat auttaa taloudellisesti (esimerkiksi asunnon käsirahassa tai lastenhoidossa) ja kannustavat perheen perustamiseen. Kun asuminen kallistuu, ero varakkaiden ja muiden perheiden nuorten välillä kasvaa.",
+        observed: "Vanhempien rahasiirroista ja kannustuksesta ei ole vertailukelpoista aineistoa. Perheen läheisyys ei kulje syntyvyyden kanssa: EU-maiden välillä vanhempien luona asuminen ja sukulaisten tapaaminen eivät ennusta syntyvyyttä, ja Etelä-Euroopan tiiviit perheet yhdistyvät matalaan syntyvyyteen. Läheisyys ei kuitenkaan ole sama asia kuin rahallinen tuki ja kannustus.",
+        verdict: "ei-testattu",
+        caveat: "Ystävien ja naapurien apu ei korvaa perheen sitoutumista, eikä kyselyiden kysymys siitä, onko jolta pyytää apua, erota niitä. Testaamiseen tarvittaisiin tiedot vanhemmilta saadusta tuesta nuoren iän ja myöhemmän perheellistymisen mukaan.",
+        evidence: "none",
+        sources: [
+          { label: "Eurostat ilc_lvps08 (vanhempien luona asuvat)", url: "https://ec.europa.eu/eurostat/databrowser/view/ilc_lvps08/default/table" },
+          { label: "Eurostat ilc_scp09 (tapaamiset sukulaisten kanssa)", url: "https://ec.europa.eu/eurostat/databrowser/view/ilc_scp09/default/table" },
+        ],
+      },
     ],
     beats: [
       { at: 2000, until: 2009, text: "2000-luvulla syntyvyys pysyi kaikissa Pohjoismaissa 1,7–2,0 lapsessa naista kohden." },
@@ -174,6 +188,7 @@ export const PHENOMENA: Phenomenon[] = [
       { at: 2020, until: 2022, text: "Turvaa parannetaan (▲). Syntyvyys nousee hetkeksi vuonna 2021 ja laskee taas." },
       { at: 2024, text: "Uudet heikennykset (▼). Syntyvyys on ennätysmatala, 1,25." },
       { at: 2025, text: "Syntyvyys nousee 1,30:een, ja nousu painottuu esikoisiin. Yksi vuosi ei vielä tee käännettä." },
+      { at: 2025, text: "Avoin kysymys: tukevatko vanhemmat nuoria perheen perustamisessa taloudellisesti ja kannustamalla? Siitä ei ole vertailukelpoista aineistoa.", explanation: "perhetuki" },
     ],
     notTold: [
       "Kuinka suuri osa lapsettomuudesta on toivottua ja kuinka suuri tahatonta.",

@@ -5323,3 +5323,53 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Nousu jatkuu, mutta hidastuu. Se sopii kypsymiseen, joka tasaantuu.
   - Takuueläkkeen käyttöönotto (2011) ei näy nousuna.
   - Vuosien 2021–2024 heilahtelu johtuu inflaatiosta: indeksikorotus tulee vuoden viiveellä.
+
+## H80–H84: ohjausvalta, toinen mahdollisuus ja ulkopuolisuus (kirjattu 2.12.2026)
+
+- **Tausta:** keskustelu yhteiskunnallisesta ohjausvallasta (perhe, yhteisö, instituutiot,
+  markkinat). Kokonaisuutena käsite ei ole testattava. Nämä hypoteesit testaavat sen osia: mikä
+  ohjauksen kanava on Suomessa heikko, ja korvaako jokin toinen kanava sen.
+- **Ennen kirjausta nähty (keskustelussa 2.12.2026, kuvailevia lukuja):**
+  - Ulkopuolisuuden tunne (ilc_pw10, 2022) Pohjoismaille kaikki ikäryhmät yhteensä ja
+    ikäryhmittäin; sukulaisten ja ystävien tapaaminen (ilc_scp09, 2022) Pohjoismaille.
+  - Kotoa lähdön ikä 2024 ja yhden hengen kotitalouksien osuus 2024 (Pohjoismaat, EU-mediaani).
+  - 18–24-vuotiaiden vanhempien luona asuminen 2012–2025 (Pohjoismaat).
+  - Yksin asuvat alle 65-vuotiaat, jotka eivät selviä yllättävästä menosta, 2025 (Pohjoismaat).
+  - 25–34-vuotiaiden vanhempien luona asumisen ja sukulaistapaamisten yhteys syntyvyyteen
+    EU-maissa.
+  - Maiden välisiä yhteyksiä ulkopuolisuuteen ei ole laskettu, eikä koulutusryhmien eroja,
+    20–24-vuotiaiden sarjaa, kotoa lähdön ikäsarjaa tai hoivamenoja ole katsottu.
+- **Maat:** EU27 + Norja, joilla tiedot ovat saatavilla. Ulkopuolisuus on saatavilla vain
+  vuodelta 2022.
+- **Mittarit:**
+  - **Ulkopuolisuus** = ilc_pw10, % (sex=T, isced11=TOTAL), 16+ ellei toisin mainita.
+  - **Perhesiteet** = sukulaisia päivittäin tai viikoittain tapaavien osuus, 16+ (ilc_scp09
+    FAM_REL, DAY + WEEK), 2022.
+  - **Toisen mahdollisuuden indeksi** = kahden sijaluvun keskiarvo:
+    - aktiivisten palvelujen osuus työttömyysmenoista 2017–2019 (kuten H71)
+    - aikuisten (25–64) osallistuminen koulutukseen neljän viikon aikana, 2022 (trng_lfse_01).
+  - **Yksinasuminen** = yhden hengen kotitalouksien osuus kotitalouksista 2022 (ilc_lvph02 A1).
+  - **Vanhusten hoiva** = vanhuustoiminnon luontoisetuudet (spr_exp_fol KND, % BKT:sta, 2022)
+    jaettuna 65 vuotta täyttäneiden osuudella väestöstä.
+- **Permutaatiotestit:** 5 000 kierrosta, yksisuuntaisesti väitteen suuntaan.
+
+| Hypoteesi | Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|---|
+| H80 Korvautuvuus: missä perheen ote on löystynyt ja toinen mahdollisuus ohut, ulkopuolisuutta on enemmän | T1 Toisto | Osittainen Spearman: toisen mahdollisuuden indeksi vs. ulkopuolisuus, perhesiteet vakioitu | Tukee: ρ ≤ −0,3 ja p < 0,05. Kumoaa: ρ ≥ 0 |
+| | T2 Täsmällisyys | Maat jaetaan perhesiteiden mediaanin mukaan. Spearman (indeksi vs. ulkopuolisuus) heikkojen siteiden maissa | Tukee: ρ ≤ −0,4 ja negatiivisempi kuin vahvojen siteiden maissa. Kumoaa: ρ ≥ 0 |
+| H81 Toisen mahdollisuuden aukko: ero syntyy reunalla | T1 Täsmällisyys | Ulkopuolisuuden koulutusero (perusaste miinus korkea-aste), ikäryhmien 25–34, 35–49 ja 50–64 keskiarvo; Suomi vs. Ruotsi, Tanska ja Norja | Tukee: Suomen ero ≥ jokaisen naapurin ero + 2 %-yks. Kumoaa: Suomen ero pienempi kuin vähintään kahdella naapurilla |
+| | T2 Toisto | EU-maat: koulutusero vs. toisen mahdollisuuden indeksi, Spearman | Tukee: ρ ≤ −0,3 ja p < 0,05. Kumoaa: ρ ≥ 0 |
+| H82 Yksinasuminen (kilpaileva): ulkopuolisuus johtuu yksinasumisesta | T1 Toisto | Osittainen Spearman: yksinasuminen vs. ulkopuolisuus, perhesiteet vakioitu | Tukee: ρ ≥ 0,3 ja p < 0,05. Kumoaa: ρ ≤ 0 |
+| H83 Vanhuuden ulkopuolisuus: vanhusten ulkopuolisuutta on vähemmän, missä vanhusten hoivaan panostetaan | T1 Toisto | EU-maat: 65 vuotta täyttäneiden ulkopuolisuus (65–74 ja 75+ keskiarvo) vs. vanhusten hoiva, Spearman | Tukee: ρ ≤ −0,3 ja p < 0,05. Kumoaa: ρ ≥ 0 |
+| | T2 Toisto | EU-maat: ikäkaltevuus (65+ miinus 16–64:n neljän ikäryhmän keskiarvo) vs. vanhusten hoiva | Sama sääntö |
+| H84 Valtio korvaa perheen nuorten itsenäistymisessä | T1 Luonnollinen koe | Opiskelijat yleisen asumistuen piiriin 8/2017: 20–24-vuotiaiden vanhempien luona asuminen (ilc_lvps08 Y20-24), 2014–2016 → 2018–2020, Suomi miinus Ruotsin, Tanskan ja Norjan keskiarvo | Tukee: ≤ −2 %-yks. Kumoaa: ≥ 0 |
+| | T2 Luonnollinen koe | Sama kotoa lähdön keski-iällä (yth_demo_030) | Tukee: ≤ −0,3 vuotta. Kumoaa: ≥ 0 |
+| | T3 Toisto | Korvautuvuuden hinta, EU-maat 2022–2024: kotoa lähdön ikä vs. yksin asuvat alle 65-vuotiaat, jotka eivät selviä yllättävästä menosta (ilc_mdes04 A1_LT65), Spearman | Tukee: ρ ≤ −0,3 ja p < 0,05 (aikaisempi lähtö, ohuempi puskuri). Kumoaa: ρ ≥ 0 |
+
+- **Kuvaileva (ei testi, koska luvut nähtiin ennen kirjausta):** Suomen ulkopuolisuuden ero
+  muiden Pohjoismaiden keskiarvoon ikäryhmittäin.
+- **Rajaus:**
+  - Ulkopuolisuus on kyselykysymys, jonka käännökset ja vastaustavat voivat erota maittain.
+    Maiden sisäiset erot (H81 T1, H83 T2) ovat siksi vahvempia kuin tasovertailut.
+  - Yhden vuoden poikkileikkaus ei erota ikää syntymäkohortista.
+  - Maiden välinen yhteys ei ole syy-yhteys.

@@ -256,6 +256,8 @@ function EvidenceChart({ kind }: { kind: Evidence }) {
           <p className="mt-1 text-xs text-muted-foreground">Osuudet tutkimuksen pyöristettyinä lukuina; tutkimuksessa osuudet vaihtelevat iän ja ajanjakson mukaan.</p>
         </figure>
       );
+    case "none":
+      return null;
     case "decisions":
       return (
         <figure>
