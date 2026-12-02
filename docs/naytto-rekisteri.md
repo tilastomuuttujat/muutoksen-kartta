@@ -5068,3 +5068,42 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Perusmenojen osuus BKT:sta nousi Suomessa 8,5 prosenttiyksikköä, Ruotsissa 1,2 ja Tanskassa
     4,3. H62:n mukaan menot asukasta kohden kasvoivat naapurien tahtia, joten nousu johtuu
     pääosin BKT:n hitaasta kasvusta.
+
+## H76 ja H76b: miksi valtion ja kuntien perusjäämä on naapureita heikompi (kirjattu 2.12.2026)
+
+- **Tausta:** H75:n mukaan valtion ja kuntien (julkinen talous ilman sosiaaliturvarahastoja)
+  suhdannekorjattu perusjäämä on Suomessa pysyvästi Ruotsia ja Tanskaa heikompi. Ero ei synny
+  kriiseistä. Testi kysyy, johtuuko ero menoista vai tuloista.
+- **H76 (menot):** ero johtuu pääosin siitä, että Suomen perusmenot ovat suuremmat suhteessa
+  BKT:hen.
+- **H76b (tulot, kilpaileva selitys):** ero johtuu pääosin siitä, että Suomen tulot ovat
+  pienemmät suhteessa BKT:hen.
+- **Vertailukohta:** Ruotsin ja Tanskan keskiarvo. Norja jätetään pois öljytulojen vuoksi.
+- **Hajotelma** (kaikki % BKT:sta, Suomi miinus vertailukohta; erät summautuvat eroon G):
+  - **G** = suhdannekorjatun perusjäämän ero ilman sosiaaliturvarahastoja (AMECO UBLGBP miinus
+    gov_10a_main S1314 B9, kuten H75).
+  - **R** = tulojen ero (gov_10a_main S13 TR), eriteltynä tuotannon ja tuonnin veroihin
+    (D2REC), tulo- ja varallisuusveroihin (D5REC), sosiaaliturvamaksuihin (D61REC) ja muihin.
+  - **E** = −(perusmenojen ero) = −(gov_10a_exp S13 TE ilman julkisen velan hoitoa GF0107),
+    eriteltynä pääluokkiin GF01–GF10 ja sosiaaliturvan (GF10) alaluokkiin.
+  - **S** = −(sosiaaliturvarahastojen nettoluotonannon ero).
+  - **C** = suhdannekomponentin ero, −((UBLGIE − UBLGBP)_FI − (UBLGIE − UBLGBP)_vertailu).
+  - **Jäännös** = G − (R + E + S + C), kirjataan.
+- **Jaksot:** 2022–2024 (pääjakso) ja 2005–2007 (ennen kriisiä).
+- **Eläkejärjestelmän vaikutus:** Tanskan työmarkkinaeläkkeet ovat yksityisiä, Suomen
+  työeläkkeet julkisia, joten eläkemenot ja -maksut nostavat Suomen sekä menoja että tuloja.
+  T3 toistaa hajotelman ilman vanhuusmenoja (GF1002) ja sosiaaliturvamaksuja (D61REC).
+
+| Testi | Asetelma | H76 (menot) tukee / kumoaa | H76b (tulot) tukee / kumoaa |
+|---|---|---|---|
+| T1 Täsmällisyys | 2022–2024 | Tukee: E ≤ 0,5 × G (menot selittävät vähintään puolet heikommasta perusjäämästä). Kumoaa: E ≥ 0 | Tukee: R ≤ 0,5 × G. Kumoaa: R ≥ 0 |
+| T2 Toisto | 2005–2007 | Sama sääntö | Sama sääntö |
+| T3 Toisto | 2022–2024 ilman GF1002 ja D61REC | Sama sääntö E′:lle ja G′:lle | Sama sääntö R′:lle ja G′:lle |
+
+- **G′** = G + (GF1002:n ero) − (D61REC:n ero), eli G ilman eläkemenoja ja -maksuja.
+- **Jos G ≥ 0** (Suomi ei ole heikompi) jollakin jaksolla, sen jakson testi on "ei ratkea".
+- **Kuvaileva:** pääluokkien ja sosiaaliturvan alaluokkien osuudet erosta; samat luvut Ruotsille
+  ja Tanskalle erikseen.
+- **Rajaus:** hajotelma kertoo, missä erissä ero on, ei miksi. Suurempi meno voi olla valinta
+  (esimerkiksi laajempi julkinen palvelu), ja jakajana oleva BKT vaikuttaa kaikkiin osuuksiin
+  (vrt. H62).
