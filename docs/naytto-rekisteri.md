@@ -6283,3 +6283,94 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - M1:n raja perustuu vain neljään vertailuvuoteen.
 - **Status: oletus.** H96b:n jälkikäteinen jako (raha ja ikärajat onnistuvat, palvelut eivät) ei
   toistunut uudella joukolla. Herkkyystarkastelu viittaa pikemmin päinvastaiseen.
+
+## H98: työttömyysturvan taso pidentää työttömyyttä – annos–vaste (kirjattu 2.12.2026)
+
+- **Tausta:** H96–H97:n uudistustestit käyttivät tapahtumaa (uudistus tehtiin / ei tehty).
+  H97:n jälkeen todennäköisin selitys onnistumiselle on uudistuksen suoruus. H98 mittaa
+  uudistuksen annoksen suoraan: kuinka suuren osan tuloista työttömyysturva korvaa ja kuinka
+  paljon työn vastaanottamisesta jää käteen.
+- **Aineisto:** OECD TaxBEN (sdmx.oecd.org, DF_NRR ja DF_PTRUB), Suomi, Ruotsi, Tanska ja Norja
+  2001–2025. Haetut tiedostot tallennetaan kansioon $TAXBEN_EXTRACT (oletus scan-data/taxben/).
+  Ennen kirjausta on katsottu vain ulottuvuudet ja kattavuus, ei arvoja.
+- **Annos D1 (nettokorvausaste, %):** TaxBEN NHIDU. Kaikkien seuraavien solujen keskiarvo:
+  - kotitaloudet: yksin asuva ilman lapsia (S_C0) sekä pari ja kaksi lasta, puoliso ei
+    ansiotuloja eikä etuutta (C_C2, NOEARN_UNEMP_WO_CONBEN)
+  - aiempi palkka 67 % ja 100 % keskipalkasta
+  - työttömyyden kesto 2, 12, 24 ja 60 kuukautta
+  - toimeentulotuki ja asumistuki mukana (YES/YES).
+- **Annos D2 (työhön siirtymisen efektiivinen veroaste, %):** TaxBEN TLBDSNJ (DF_PTRUB).
+  Kaikkien seuraavien solujen keskiarvo:
+  - uuden työn palkka 67 % keskipalkasta
+  - samat kotitaloudet kuin D1:ssä
+  - työttömyyden kesto 2 ja 12 kuukautta
+  - toimeentulotuki ja asumistuki mukana
+  - ei tilapäistä työhönpaluuetuutta.
+- **Tulokset:**
+  - **Y1:** pitkäaikaistyöttömien (≥ 12 kk) osuus työttömistä, 15–74 (Eurostat une_ltu_a
+    2009–). Ennen vuotta 2009 käytetään sarjaa une_ltu_a_h, jota siirretään maittain
+    päällekkäisten vuosien keskimääräisellä erolla.
+  - **Y2:** työttömistä seuraavalla neljänneksellä työssä, % (lfsi_long_q UNE_EMP,
+    vuosikeskiarvo vähintään kolmesta neljänneksestä, 2010–).
+- **Malli:** paneeli maa × vuosi: Y(t) = maa + vuosi + β·D(t−1).
+  - Vuosivaikutukset poistavat yhteiset suhdanteet. Vaikutus raportoidaan 10 %-yksikön
+    annoksen muutosta kohden.
+  - p (yksisuuntainen) kehämäisellä siirrolla: D-sarjaa siirretään maittain satunnaisesti
+    vähintään kolme vuotta, 2 000 toistoa, siemen 98.
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Annos–vaste | D1 → Y1 | Tukee: β > 0 ja p < 0,05. Kumoaa: β ≤ 0. Muuten: ei ratkea |
+| T2 Annos–vaste | D2 → Y2 | Tukee: β < 0 ja p < 0,05. Kumoaa: β ≥ 0. Muuten: ei ratkea |
+
+- **Rajaus:**
+  - TaxBEN kuvaa säännöt mallikotitalouksille, ei todellisia saatuja etuuksia eikä niiden
+    kattavuutta.
+  - Neljä maata on pieni paneeli. Vaikutus tunnistuu maiden sisäisistä muutoksista, joita
+    voi olla vähän.
+  - Eurostatin työvoimatutkimuksen sarjoissa on katkos vuonna 2021.
+
+## H99: talouspolitiikan suunta vaikuttaa, vaikka yleinen vasemmisto–oikeisto-sijainti ei näyttänyt vaikuttavan (kirjattu 2.12.2026)
+
+- **Tausta:** H93–H94 eivät löytäneet hallituksen värin vaikutusta. Yksi
+  vasemmisto–oikeisto-luku voi kuitenkin peittää sen, että hallitus muutti talouspolitiikan
+  suuntaa mutta ei arvokysymysten suuntaa, tai päinvastoin. Chapel Hill Expert Survey (CHES)
+  erottaa nämä akselit, ja arviot muuttuvat ajassa. Testi on kaksisuuntainen.
+- **Aineistot:**
+  - CHES trendiaineisto 1999–2024 (1999-2024_CHES_dataset_meansV2.csv; $CHES_EXTRACT,
+    oletus scan-data/ches/).
+  - ParlGov ja CPDS kuten H94.
+  - Raakatiedostot eivät ole repositoriossa.
+  - Ennen kirjausta on katsottu vain sarakkeet, aaltovuodet (1999, 2002, 2006, 2010, 2014,
+    2019, 2024) ja ParlGov–CHES-yhdistyksen kattavuus, ei sijainteja.
+- **Puolueen sijainti:** CHES lrecon (talous, 0–10), galtan (arvot, 0–10) ja lrgen (yleinen,
+  0–10).
+  - Aaltojen välillä arvot interpoloidaan lineaarisesti puolueittain. Ensimmäistä aaltoa
+    ennen ja viimeisen jälkeen sijainti pidetään vakiona.
+  - Puolue yhdistetään CHES-tietoon ParlGovin `chess`-tunnuksella.
+- **Hallituksen sijainti:** hallituspuolueiden paikkamäärillä painotettu keskiarvo; vuoden arvo
+  päivillä painotettuna kuten H94.
+  - Vuosi otetaan mukaan, jos CHES-sijainnin saaneilla puolueilla on vähintään 75 % vuoden
+    hallituspaikoista (päivillä painotettuna).
+- **Jaksot:** neljän vuoden jaksot 2000–2003 … 2020–2023 (kuusi jaksoa). Mukana ovat CPDS:n
+  maat, joilla on ParlGov- ja CHES-tieto.
+- **Tulokset, käytännölliset rajat ja malli** kuten H94 T1:
+  - kahdeksan CPDS-muuttujaa
+  - maan ja jakson kiinteät vaikutukset, lähtötaso vakioitu
+  - maaklusteroitu bootstrap 1 000, Benjamini–Hochberg
+  - siemen 99.
+- **Vaikutuksen yksikkö:** sijaintien 3,5 ja 6,5 ero (vasen miinus oikea, kerroin × −3).
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Täsmällisyys | Talousakseli lrecon yksin | Tukee: selvä vaikutus (q < 0,1 ja vähintään käytännöllinen raja) vähintään kahdessa tuloksessa. Kumoaa: yhdessäkään tuloksessa 90 %:n väli ei sulje pois nollaa. Muuten: ei ratkea |
+| T2 Toisto | lrecon ja galtan samassa mallissa, arvioidaan lrecon | Sama sääntö |
+| T3 Täsmällisyys | Peittääkö yleinen akseli? lrgen samassa otoksessa | Tukee: T1:ssä vähintään kaksi selvää vaikutusta ja lrgen-mallissa vähemmän kuin T1:ssä. Kumoaa: T1:n selviä vaikutuksia ei ole enemmän kuin lrgen-mallissa. Muuten: ei ratkea |
+
+- **Kuvaileva lisä:** Suomen, Ruotsin ja Tanskan hallitusten sijainti molemmilla akseleilla
+  vuosittain. Norja ei ole CHES:ssä.
+- **Rajaus:**
+  - Asiantuntija-arviot ovat suhteellisia oman maan puoluekenttään.
+  - Kuusi jaksoa on lyhyt aika.
+  - Tulokset ovat talouden ja julkisen talouden mittareita, joten galtan-akselin vaikutusta
+    arvoihin ei testata.
