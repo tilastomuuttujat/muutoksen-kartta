@@ -5747,3 +5747,21 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
 - **Rajaus:**
   - Ikäryhmät ovat leveitä, joten sukupolvien seuraaminen on likimääräistä.
   - Ulkopuolisuutta ei voi seurata suoraan. Testi koskee lähimpiä hyvinvoinnin mittareita.
+
+## H90: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h90()`). Ei poikkeamia kirjauksesta.
+- **Suomen haitta** (naapurien keskiarvo miinus Suomi; 50–64 / 65–74 / 75+):
+  - M1 elämään tyytyväisyys: 2013 −0,13 / +0,33 / +0,43; 2022 −0,23 / −0,03 / −0,07 → jätetty pois.
+  - M2 luottamus muihin: 2013 +0,27 / +0,37 / +0,20; 2022 −0,87 / −0,87 / −1,17 → jätetty pois.
+  - M3 on joku, johon turvautua: 2013 −0,73 / +1,03 / +0,57; 2022 +0,23 / +0,83 / +2,07 → mukana.
+    Ikäetäisyys 1,70, sukupolvietäisyys 2,60 → lähempänä ikää.
+  - M4 onnellinen: 2013 −6,9 / −0,1 / +3,6; 2022 −9,2 / −8,9 / −6,5 → jätetty pois.
+- **T1 täsmällisyys: ei ratkea** (mukana vain yksi mittari). **Tila:** oletus.
+- **Tulkinta:**
+  - Suomen eläkeikäiset eivät ole naapureita heikompia elämään tyytyväisyydessä, luottamuksessa
+    eivätkä onnellisuudessa vuonna 2022. Vuonna 2013 he olivat hieman heikompia tyytyväisyydessä.
+  - Ainoa heikompi mittari on turvautumisen mahdollisuus yli 75-vuotiailla (noin 2 %-yks.), ja
+    siinä ero liittyy ikään.
+  - Ulkopuolisuuden tunne (A8) ei heijastu yleiseen hyvinvointiin. Se on kapea kokemus suhteesta
+    yhteiskuntaan, tai kysymyksen suomenkielinen muotoilu vaikuttaa siihen.

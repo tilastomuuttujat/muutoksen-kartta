@@ -5875,6 +5875,54 @@ def h89b():
 
 
 
+def h90():
+    """H90: eläkeikäisten poikkeama, sukupolvi vai ikä (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    G4 = "geo=FI&geo=SE&geo=DK&geo=NO"
+    AG = ("Y50-64", "Y65-74", "Y_GE75")
+    def get(ds, q):
+        ids, d = eurostat_multi(ds, f"{G4}&sex=T&isced11=TOTAL&{q}&" + "&".join(f"age={a}" for a in AG))
+        keys = [i for i in ids if i not in ("time", "freq")]; out = {}
+        for k, v in d.items():
+            kk = dict(zip(keys, k))
+            for y, x in v.items():
+                out[(kk["geo"], kk["age"], y)] = out.get((kk["geo"], kk["age"], y), 0.0) + x
+        return out
+    M = {"M1": ("Elämään tyytyväisyys (0–10)", get("ilc_pw01", "statinfo=AVG&unit=RTG&life_sat=LIFE")),
+         "M2": ("Luottamus muihin (0–10)", get("ilc_pw03", "statinfo=AVG&unit=RTG&domain=OTH")),
+         "M3": ("On joku, johon turvautua, %", get("ilc_pw06", "unit=PC")),
+         "M4": ("Onnellinen kaiken tai suurimman osan ajasta, %", get("ilc_pw08", "unit=PC&frequenc=ALW&frequenc=MOST"))}
+    res = {}
+    for m, (lab, X) in M.items():
+        def D(a, y):
+            nb = [X[(g, a, y)] for g in ("SE", "DK", "NO") if (g, a, y) in X]
+            return None if (("FI", a, y) not in X or not nb) else float(np.mean(nb)) - X[("FI", a, y)]
+        v = {f"{a}|{y}": D(a, y) for a in AG for y in (2013, 2022)}
+        if any(x is None for x in v.values()):
+            res[m] = {"label": lab, "included": False, "reason": "puuttuva tieto", "D": v}; continue
+        old = v["Y65-74|2022"] + v["Y_GE75|2022"]
+        age = abs(v["Y65-74|2022"] - v["Y65-74|2013"]) + abs(v["Y_GE75|2022"] - v["Y_GE75|2013"])
+        coh = abs(v["Y65-74|2022"] - v["Y50-64|2013"]) + abs(v["Y_GE75|2022"] - v["Y65-74|2013"])
+        res[m] = {"label": lab, "included": old > 0, "D": {k: round(x, 3) for k, x in v.items()}, "age": round(age, 3), "cohort": round(coh, 3),
+                  "closer": "sukupolvi" if coh < age else "ikä" if age < coh else "tasan"}
+    inc = [m for m in res if res[m]["included"]]
+    nc = sum(res[m]["closer"] == "sukupolvi" for m in inc); na = sum(res[m]["closer"] == "ikä" for m in inc)
+    need = 3 if len(inc) >= 4 else len(inc)
+    t1 = "ei-ratkea" if len(inc) < 2 else "tukee" if nc >= need else "kumoaa" if na >= need else "ei-ratkea"
+    f = lambda x: f"{x:+.2f}"
+    parts = []
+    for m in res:
+        r = res[m]
+        if not r["included"]:
+            parts.append(f"{r['label']}: jätetty pois ({r.get('reason', 'Suomi ei heikompi eläkeikäisillä 2022')})"); continue
+        Dd = r["D"]
+        parts.append(f"{r['label']}: Suomen haitta 50–64/65–74/75+ vuonna 2013 {f(Dd['Y50-64|2013'])}/{f(Dd['Y65-74|2013'])}/{f(Dd['Y_GE75|2013'])}, vuonna 2022 {f(Dd['Y50-64|2022'])}/{f(Dd['Y65-74|2022'])}/{f(Dd['Y_GE75|2022'])}; ikäetäisyys {r['age']:.2f}, sukupolvietäisyys {r['cohort']:.2f} → lähempänä {r['closer']}")
+    return {"tests": [{"id": "kohortti", "design": "tasmallisyys", "result": t1, "date": today,
+                       "summary": f"Mukana {len(inc)} mittaria; sukupolvi lähempänä {nc}, ikä {na}. " + ". ".join(parts) + ".",
+                       "detail": {"measures": res, "nCohort": nc, "nAge": na, "included": inc}}], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5952,6 +6000,7 @@ def main():
     out["hypotheses"]["h88"] = h88()
     out["hypotheses"]["h89"] = h89()
     out["hypotheses"]["h89b"] = h89b()
+    out["hypotheses"]["h90"] = h90()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

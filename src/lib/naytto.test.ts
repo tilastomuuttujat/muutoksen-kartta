@@ -960,6 +960,16 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H90 numbers quoted in the register", () => {
+    type M = { included: boolean; D: Record<string, number>; closer?: string };
+    const t = (NAYTTO.hypotheses.h90 as unknown as { tests: { result: string; detail: { measures: Record<string, M>; included: string[] } }[] }).tests[0]!;
+    expect(t.result).toBe("ei-ratkea");
+    expect(t.detail.included).toEqual(["M3"]);
+    expect(t.detail.measures["M3"]).toMatchObject({ closer: "ikä", D: { "Y65-74|2022": 0.833, "Y_GE75|2022": 2.067, "Y50-64|2013": -0.733 } });
+    expect(t.detail.measures["M1"]!.D).toMatchObject({ "Y65-74|2022": -0.033, "Y_GE75|2022": -0.067 });
+    expect(t.detail.measures["M4"]!.D).toMatchObject({ "Y65-74|2022": -8.933, "Y_GE75|2022": -6.467 });
+    expect(statusOfHypothesis(hypothesis("h90")!)).toBe("oletus");
+  });
   it("H89b numbers quoted in the register", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const h = (NAYTTO.hypotheses.h89b as unknown as { tests: T[] }).tests;
