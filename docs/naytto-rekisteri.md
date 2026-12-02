@@ -5373,3 +5373,42 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
     Maiden sisäiset erot (H81 T1, H83 T2) ovat siksi vahvempia kuin tasovertailut.
   - Yhden vuoden poikkileikkaus ei erota ikää syntymäkohortista.
   - Maiden välinen yhteys ei ole syy-yhteys.
+
+## H80–H84: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h80_84()`).
+- **Poikkeama:** Norjalta puuttuu kotoa lähdön keski-ikä (yth_demo_030), joten H84 T2:ssa
+  vertailukohta on Ruotsin ja Tanskan keskiarvo. Ruotsin sarjassa on noin 2,5 vuoden pudotus,
+  joka näyttää tilastomuutokselta. Ilman Ruotsia Suomen ja Tanskan muutokset ovat samat (+0,03),
+  joten tulos ei muutu.
+- **H80 T1 toisto: kumoaa.** 27 maata: osittainen ρ = +0,02 (p = 0,54).
+- **H80 T2 täsmällisyys: kumoaa.** Heikkojen perhesiteiden maat (13, Suomi mukana) ρ = +0,11;
+  vahvojen siteiden maat (14) ρ = +0,06.
+- **H80 tila:** kumottu.
+- **H81 T1 täsmällisyys: ei ratkea.** Koulutusero 25–64-vuotiailla: Suomi +13,7, Ruotsi +9,1,
+  Tanska +21,9, Norja +11,4 %-yks.; EU-mediaani +8,6.
+- **H81 T2 toisto: ei ratkea.** 25 maata, ρ = −0,04 (p = 0,43).
+- **H81 tila:** oletus.
+- **H82 T1 toisto: ei ratkea.** 27 maata, osittainen ρ = +0,16 (p = 0,21).
+- **H82 tila:** oletus.
+- **H83 T1 toisto: ei ratkea.** 27 maata, ρ = −0,15 (p = 0,23). 65+ ulkopuolisuus ja hoiva:
+  Suomi 19,6 % ja 6,98; Ruotsi 9,1 % ja 11,99; Tanska 9,6 % ja 8,45; Norja 6,0 % ja 6,20.
+- **H83 T2 toisto: ei ratkea.** ρ = −0,30 (p = 0,07). Ikäkaltevuus: Suomi +6,8, Ruotsi −5,1,
+  Tanska −3,1, Norja −0,2 %-yks.
+- **H83 tila:** oletus.
+- **Kuvaileva:** Suomen ulkopuolisuus miinus muiden Pohjoismaiden keskiarvo ikäryhmittäin: 16–24
+  +0,7, 25–34 +4,3, 35–49 −0,5, 50–64 +2,8, 65–74 +9,6, 75+ +13,2 %-yks.
+- **H84 T1 luonnollinen koe: ei ratkea.** 20–24-vuotiaiden vanhempien luona asuminen
+  2014–2016 → 2018–2020: Suomi −0,9, Ruotsi +2,1, Tanska −1,3, Norja +1,3; ero −1,6 %-yks.
+- **H84 T2 luonnollinen koe: kumoaa.** Kotoa lähdön ikä: Suomi +0,0, Ruotsi −2,5, Tanska +0,0;
+  ero +1,27 vuotta.
+- **H84 T3 toisto: kumoaa.** 28 maata, ρ = +0,15 (p = 0,78).
+- **H84 tila:** kumottu.
+- **Tulkinta:**
+  - Ohjausvallan kanavat, sellaisina kuin ne tässä mitattiin, eivät selitä ulkopuolisuuden eroja
+    maiden välillä. Toisen mahdollisuuden instituutiot, perhesiteet ja yksinasuminen eivät
+    ennusta ulkopuolisuutta.
+  - Suomen erityispiirre on eläkeikäisten ulkopuolisuus. Naapureissa ulkopuolisuus ei kasva iän
+    mukana, Suomessa se kasvaa. Hoivamenot eivät selitä eroa.
+  - Varhainen itsenäistyminen ei ohenna puskureita EU-maiden välillä, eikä asumistukiuudistus
+    näy muuttoikäisten kotoa lähdössä. Suomen yksin asuvien ohut puskuri on avoin kysymys.

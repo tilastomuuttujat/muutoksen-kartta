@@ -5320,6 +5320,154 @@ def h79():
 
 
 
+def h80_84():
+    """H80–H84: ohjausvalta, toinen mahdollisuus ja ulkopuolisuus (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    EU = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+    CC = EU + ["NO"]; NB = ("SE", "DK", "NO")
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    spear = lambda x, y: float(np.corrcoef(rk(x), rk(y))[0, 1])
+    def partial(xv, yv, zv):
+        X, Y, Z = rk(xv), rk(yv), rk(zv); A = np.column_stack([np.ones(len(Z)), Z])
+        rx = X - A @ np.linalg.lstsq(A, X, rcond=None)[0]; ry = Y - A @ np.linalg.lstsq(A, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+    rng = np.random.default_rng(80)
+    def perm(fn, x, y, z=None, side=-1):
+        r = fn(x, y) if z is None else fn(x, y, z)
+        sims = [(fn(x, list(rng.permutation(y))) if z is None else fn(x, list(rng.permutation(y)), z)) for _ in range(5000)]
+        return r, float(np.mean([s <= r for s in sims])) if side < 0 else float(np.mean([s >= r for s in sims]))
+    def get(ds, q, yr=None, by=None):
+        ids, d = eurostat_multi(ds, q); keys = [i for i in ids if i not in ("time", "freq")]; out = {}
+        for k, v in d.items():
+            kk = dict(zip(keys, k)); key = kk["geo"] if by is None else (kk["geo"], kk[by])
+            out[key] = v if yr is None else v.get(yr)
+        return out
+    # Mittarit
+    LO = get("ilc_pw10", "sex=T&isced11=TOTAL&unit=PC", 2022, "age")
+    left = {g: LO.get((g, "Y_GE16")) for g in CC}
+    fam = {}
+    for f in ("DAY", "WEEK"):
+        for g, v in get("ilc_scp09", f"frequenc={f}&pers_cat=FAM_REL&isced11=TOTAL&age=Y_GE16&sex=T&unit=PC", 2022).items():
+            if v is not None:
+                fam[g] = fam.get(g, 0.0) + v
+    ACT = ["KND_PSJOB", "KND_VT", "CASH_P_VT_ALL", "CASH_LUMP_VT_ALL"]; PAS = ["CASH_P_UNE_FULL", "CASH_P_UNE_PART"]
+    E = get("spr_exp_fun", "&".join(f"spdep={x}" for x in ACT + PAS) + "&spscheme=TOTAL&spdepm=TOTAL&unit=MIO_PPS&sinceTimePeriod=2017&untilTimePeriod=2019", None, "spdep")
+    act = {}
+    for g in CC:
+        sh = []
+        for y in (2017, 2018, 2019):
+            a = [E[(g, i)][y] for i in ACT if (g, i) in E and y in E[(g, i)]]; p = [E[(g, i)][y] for i in PAS if (g, i) in E and y in E[(g, i)]]
+            if a and p and sum(a) + sum(p) > 0:
+                sh.append(100 * sum(a) / (sum(a) + sum(p)))
+        if len(sh) >= 2:
+            act[g] = float(np.mean(sh))
+    learn = get("trng_lfse_01", "sex=T&age=Y25-64&unit=PC", 2022)
+    single = get("ilc_lvph02", "hhcomp=A1&unit=PC", 2022)
+    base = [g for g in CC if left.get(g) is not None and fam.get(g) is not None and g in act and learn.get(g) is not None]
+    ra, rl = rk([act[g] for g in base]), rk([learn[g] for g in base])
+    sc = {g: (ra[i] + rl[i]) / 2 for i, g in enumerate(base)}
+    # H80
+    x, y, z = [sc[g] for g in base], [left[g] for g in base], [fam[g] for g in base]
+    r80, p80 = perm(partial, x, y, z, -1)
+    t80a = "tukee" if r80 <= -0.3 and p80 < 0.05 else "kumoaa" if r80 >= 0 else "ei-ratkea"
+    med = float(np.median(z)); lo_g = [g for g in base if fam[g] < med]; hi_g = [g for g in base if fam[g] >= med]
+    rl_, rh_ = spear([sc[g] for g in lo_g], [left[g] for g in lo_g]), spear([sc[g] for g in hi_g], [left[g] for g in hi_g])
+    t80b = "tukee" if rl_ <= -0.4 and rl_ < rh_ else "kumoaa" if rl_ >= 0 else "ei-ratkea"
+    # H81
+    ED = {}
+    for a in ("Y25-34", "Y35-49", "Y50-64"):
+        for e in ("ED0-2", "ED5-8"):
+            for g, v in get("ilc_pw10", f"sex=T&age={a}&isced11={e}&unit=PC", 2022).items():
+                ED.setdefault(g, {})[(a, e)] = v
+    gap = {}
+    for g, d in ED.items():
+        vals = [d.get((a, "ED0-2")) - d.get((a, "ED5-8")) for a in ("Y25-34", "Y35-49", "Y50-64") if d.get((a, "ED0-2")) is not None and d.get((a, "ED5-8")) is not None]
+        if len(vals) == 3:
+            gap[g] = float(np.mean(vals))
+    fi = gap["FI"]; nb = {g: gap.get(g) for g in NB}
+    t81a = ("tukee" if all(v is not None and fi >= v + 2 for v in nb.values()) else
+            "kumoaa" if sum(1 for v in nb.values() if v is not None and fi < v) >= 2 else "ei-ratkea")
+    b81 = [g for g in base if g in gap]
+    r81, p81 = perm(spear, [gap[g] for g in b81], [sc[g] for g in b81], None, -1)
+    t81b = "tukee" if r81 <= -0.3 and p81 < 0.05 else "kumoaa" if r81 >= 0 else "ei-ratkea"
+    # H82
+    b82 = [g for g in base if single.get(g) is not None]
+    r82, p82 = perm(partial, [single[g] for g in b82], [left[g] for g in b82], [fam[g] for g in b82], +1)
+    t82 = "tukee" if r82 >= 0.3 and p82 < 0.05 else "kumoaa" if r82 <= 0 else "ei-ratkea"
+    # H83
+    knd = get("spr_exp_fol", "spdep=KND&spscheme=TOTAL&spdepm=TOTAL&unit=PC_GDP", 2022)
+    pp = get("demo_pjanbroad", "sex=T&unit=NR&age=Y_GE65&age=TOTAL", 2022, "age")
+    care = {g: knd[g] / (pp[(g, "Y_GE65")] / pp[(g, "TOTAL")]) for g in CC if knd.get(g) is not None and pp.get((g, "Y_GE65")) and pp.get((g, "TOTAL"))}
+    old = {g: (LO[(g, "Y65-74")] + LO[(g, "Y_GE75")]) / 2 for g in CC if LO.get((g, "Y65-74")) is not None and LO.get((g, "Y_GE75")) is not None}
+    work = {g: float(np.mean([LO[(g, a)] for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64")])) for g in CC if all(LO.get((g, a)) is not None for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64"))}
+    b83 = [g for g in CC if g in care and g in old and g in work]
+    r83a, p83a = perm(spear, [care[g] for g in b83], [old[g] for g in b83], None, -1)
+    r83b, p83b = perm(spear, [care[g] for g in b83], [old[g] - work[g] for g in b83], None, -1)
+    v83 = lambda r, p: "tukee" if r <= -0.3 and p < 0.05 else "kumoaa" if r >= 0 else "ei-ratkea"
+    t83a, t83b = v83(r83a, p83a), v83(r83b, p83b)
+    desc = {a: round(LO[("FI", a)] - float(np.mean([LO[(g, a)] for g in NB])), 1) for a in ("Y16-24", "Y25-34", "Y35-49", "Y50-64", "Y65-74", "Y_GE75")}
+    # H84
+    LP = get("ilc_lvps08", "age=Y20-24&sex=T&unit=PC&sinceTimePeriod=2014&untilTimePeriod=2020")
+    LA = get("yth_demo_030", "sex=T&sinceTimePeriod=2014&untilTimePeriod=2020")
+    def did(S):
+        ok = [g for g in ("FI",) + NB if g in S and all(y in S[g] for y in (2014, 2015, 2016, 2018, 2019, 2020))]  # Norjalta puuttuu kotoa lähdön ikä
+        ch = {g: float(np.mean([S[g][y] for y in (2018, 2019, 2020)])) - float(np.mean([S[g][y] for y in (2014, 2015, 2016)])) for g in ok}
+        return ch["FI"] - float(np.mean([ch[g] for g in ok if g != "FI"])), ch
+    d1, c1 = did(LP); d2, c2 = did(LA)
+    t84a = "tukee" if d1 <= -2 else "kumoaa" if d1 >= 0 else "ei-ratkea"
+    t84b = "tukee" if d2 <= -0.3 else "kumoaa" if d2 >= 0 else "ei-ratkea"
+    LA2 = get("yth_demo_030", "sex=T&sinceTimePeriod=2022&untilTimePeriod=2024")
+    BU = get("ilc_mdes04", "hhcomp=A1_LT65&rskpovth=TOTAL&unit=PC&sinceTimePeriod=2022&untilTimePeriod=2024")
+    m3 = lambda d: float(np.mean([d[y] for y in (2022, 2023, 2024) if y in d])) if d and any(y in d for y in (2022, 2023, 2024)) else None
+    b84 = [g for g in CC if m3(LA2.get(g)) is not None and m3(BU.get(g)) is not None]
+    r84, p84 = perm(spear, [m3(LA2[g]) for g in b84], [m3(BU[g]) for g in b84], None, -1)
+    t84c = "tukee" if r84 <= -0.3 and p84 < 0.05 else "kumoaa" if r84 >= 0 else "ei-ratkea"
+    f2 = lambda v: f"{v:+.2f}"; f1 = lambda v: f"{v:+.1f}"
+    nm = {"FI": "Suomi", "SE": "Ruotsi", "DK": "Tanska", "NO": "Norja"}
+    h80 = {"tests": [
+        {"id": "eu", "design": "toisto", "result": t80a, "date": today,
+         "summary": f"{len(base)} maata, 2022: toisen mahdollisuuden indeksi ja ulkopuolisuuden tunne, osittainen Spearman (perhesiteet vakioitu) ρ = {f2(r80)} (p = {p80:.2f}). Suomi: ulkopuolisuus {left['FI']:.1f} %, perhesiteet {fam['FI']:.1f} %, aktiivisten palvelujen osuus {act['FI']:.1f} %, aikuiskoulutus {learn['FI']:.1f} %.",
+         "detail": {"rho": round(r80, 2), "p": round(p80, 3), "n": len(base), "rows": {g: {"left": left[g], "fam": round(fam[g], 1), "act": round(act[g], 1), "learn": learn[g], "index": sc[g]} for g in base}}},
+        {"id": "ryhmat", "design": "tasmallisyys", "result": t80b, "date": today,
+         "summary": f"Heikkojen perhesiteiden maat ({len(lo_g)}): ρ = {f2(rl_)}; vahvojen siteiden maat ({len(hi_g)}): ρ = {f2(rh_)}. Suomi kuuluu {'heikkojen' if 'FI' in lo_g else 'vahvojen'} siteiden ryhmään.",
+         "detail": {"rhoLow": round(rl_, 2), "rhoHigh": round(rh_, 2), "low": lo_g, "high": hi_g, "median": round(med, 1)}},
+    ], "predictions": []}
+    h81 = {"tests": [
+        {"id": "pohjoismaat", "design": "tasmallisyys", "result": t81a, "date": today,
+         "summary": "Ulkopuolisuuden koulutusero (perusaste miinus korkea-aste, 25–64-vuotiaiden ikäryhmät), %-yks.: " + ", ".join(f"{nm[g]} {f1(gap[g])}" for g in ("FI",) + NB if g in gap) + f". EU-mediaani {f1(float(np.median([gap[g] for g in EU if g in gap])))}.",
+         "detail": {"gap": {g: round(v, 2) for g, v in gap.items()}}},
+        {"id": "eu", "design": "toisto", "result": t81b, "date": today,
+         "summary": f"{len(b81)} maata: koulutusero ja toisen mahdollisuuden indeksi, Spearman ρ = {f2(r81)} (p = {p81:.2f}).",
+         "detail": {"rho": round(r81, 2), "p": round(p81, 3), "n": len(b81)}},
+    ], "predictions": []}
+    h82 = {"tests": [
+        {"id": "eu", "design": "toisto", "result": t82, "date": today,
+         "summary": f"{len(b82)} maata, 2022: yhden hengen kotitalouksien osuus ja ulkopuolisuus, osittainen Spearman (perhesiteet vakioitu) ρ = {f2(r82)} (p = {p82:.2f}). Suomi: yhden hengen kotitalouksia {single['FI']:.1f} %.",
+         "detail": {"rho": round(r82, 2), "p": round(p82, 3), "n": len(b82)}},
+    ], "predictions": []}
+    h83 = {"tests": [
+        {"id": "taso", "design": "toisto", "result": t83a, "date": today,
+         "summary": f"{len(b83)} maata, 2022: vanhusten hoiva (luontoisetuudet % BKT:sta / 65+ osuus) ja 65 vuotta täyttäneiden ulkopuolisuus, Spearman ρ = {f2(r83a)} (p = {p83a:.2f}). Suomi: ulkopuolisuus 65+ {old['FI']:.1f} %, hoiva {care['FI']:.2f}; Ruotsi {old['SE']:.1f} % ja {care['SE']:.2f}; Tanska {old['DK']:.1f} % ja {care['DK']:.2f}; Norja {old['NO']:.1f} % ja {care['NO']:.2f}.",
+         "detail": {"rho": round(r83a, 2), "p": round(p83a, 3), "n": len(b83), "rows": {g: {"care": round(care[g], 2), "old": round(old[g], 1), "work": round(work[g], 1)} for g in b83}, "descFIvsNordic": desc}},
+        {"id": "kaltevuus", "design": "toisto", "result": t83b, "date": today,
+         "summary": f"Ikäkaltevuus (65+ miinus 16–64) ja vanhusten hoiva, Spearman ρ = {f2(r83b)} (p = {p83b:.2f}). Suomen kaltevuus {f1(old['FI'] - work['FI'])} %-yks.; Ruotsi {f1(old['SE'] - work['SE'])}, Tanska {f1(old['DK'] - work['DK'])}, Norja {f1(old['NO'] - work['NO'])}.",
+         "detail": {"rho": round(r83b, 2), "p": round(p83b, 3)}},
+    ], "predictions": []}
+    h84 = {"tests": [
+        {"id": "asuminen2017", "design": "luonnollinen", "result": t84a, "date": today,
+         "summary": "20–24-vuotiaiden vanhempien luona asuminen, muutos 2014–2016 → 2018–2020, %-yks.: " + ", ".join(f"{nm[g]} {f1(c1[g])}" for g in ("FI",) + NB) + f". Suomi miinus naapurien keskiarvo {f1(d1)}.",
+         "detail": {"did": round(d1, 2), "change": {g: round(v, 2) for g, v in c1.items()}}},
+        {"id": "lahtoika2017", "design": "luonnollinen", "result": t84b, "date": today,
+         "summary": "Kotoa lähdön keski-ikä, muutos 2014–2016 → 2018–2020, vuotta: " + ", ".join(f"{nm[g]} {f1(c2[g])}" for g in ("FI",) + NB if g in c2) + f". Suomi miinus naapurien keskiarvo {f2(d2)}.",
+         "detail": {"did": round(d2, 2), "change": {g: round(v, 2) for g, v in c2.items()}}},
+        {"id": "hinta", "design": "toisto", "result": t84c, "date": today,
+         "summary": f"{len(b84)} maata, 2022–2024: kotoa lähdön ikä ja yksin asuvat alle 65-vuotiaat, jotka eivät selviä yllättävästä menosta, Spearman ρ = {f2(r84)} (p = {p84:.2f}).",
+         "detail": {"rho": round(r84, 2), "p": round(p84, 3), "n": len(b84)}},
+    ], "predictions": []}
+    return h80, h81, h82, h83, h84
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5390,6 +5538,7 @@ def main():
     out["hypotheses"]["h77"], out["hypotheses"]["h77b"], out["hypotheses"]["h77c"] = h77()
     out["hypotheses"]["h78"], out["hypotheses"]["h78b"], out["hypotheses"]["h78c"] = h78()
     out["hypotheses"]["h79"] = h79()
+    out["hypotheses"]["h80"], out["hypotheses"]["h81"], out["hypotheses"]["h82"], out["hypotheses"]["h83"], out["hypotheses"]["h84"] = h80_84()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.

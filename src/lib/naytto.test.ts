@@ -960,6 +960,27 @@ describe("pilot results", () => {
     expect(statusOfHypothesis(hypothesis("h47")!)).toBe("oletus");
     expect(statusOfHypothesis(hypothesis("h47b")!)).toBe("oletus");
   });
+  it("H80–H84 numbers quoted in the register", () => {
+    type T = { result: string; detail: Record<string, unknown> };
+    const g = (k: "h80" | "h81" | "h82" | "h83" | "h84") => (NAYTTO.hypotheses[k] as unknown as { tests: T[] }).tests;
+    expect(g("h80").map((t) => t.result)).toEqual(["kumoaa", "kumoaa"]);
+    expect(g("h80")[0]!.detail).toMatchObject({ rho: 0.02, n: 27 });
+    expect(g("h81").map((t) => t.result)).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(g("h81")[1]!.detail).toMatchObject({ rho: -0.04 });
+    expect(g("h82").map((t) => t.result)).toEqual(["ei-ratkea"]);
+    expect(g("h82")[0]!.detail).toMatchObject({ rho: 0.16 });
+    expect(g("h83").map((t) => t.result)).toEqual(["ei-ratkea", "ei-ratkea"]);
+    expect(g("h83")[0]!.detail).toMatchObject({ descFIvsNordic: { "Y65-74": 9.6, Y_GE75: 13.2 } });
+    expect(g("h83")[1]!.detail).toMatchObject({ rho: -0.3, p: 0.069 });
+    expect(g("h84").map((t) => t.result)).toEqual(["ei-ratkea", "kumoaa", "kumoaa"]);
+    expect(g("h84")[0]!.detail).toMatchObject({ did: -1.57 });
+    expect(g("h84")[2]!.detail).toMatchObject({ rho: 0.15 });
+    expect(statusOfHypothesis(hypothesis("h80")!)).toBe("kumottu");
+    expect(statusOfHypothesis(hypothesis("h81")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h82")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h83")!)).toBe("oletus");
+    expect(statusOfHypothesis(hypothesis("h84")!)).toBe("kumottu");
+  });
   it("H79 numbers and locked predictions", () => {
     type T = { result: string; detail: Record<string, unknown> };
     const h = NAYTTO.hypotheses.h79 as unknown as { tests: T[]; predictions: { id: string; year: number; point: number; lo: number; hi: number; actual: number | null }[] };
