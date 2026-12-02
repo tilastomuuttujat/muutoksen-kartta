@@ -5497,3 +5497,27 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Maiden erot voivat johtua myös asuntomarkkinoista, koulutuksen pituudesta ja
     perhepolitiikasta.
   - Kotoa lähdön ikä on Eurostatin työvoimatutkimuksesta johdettu arvio.
+
+## H86: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h86()`). Ei poikkeamia kirjauksesta; 28
+  maata (Islannilta ja Sveitsiltä puuttui jokin tieto).
+- **T1 täsmällisyys: ei ratkea.** Y = −1,04 + 0,130·L − 0,0025·L²; käänteispiste 26,2 vuotta
+  (havaittu L 20,7–30,7). Leave-one-out-virhe: kaareva 0,084, suora 0,083. Käyrä kaartuu, mutta
+  ei ennusta suoraa paremmin.
+- **T2 toisto: ei ratkea.** Osittainen ρ = −0,25 (p = 0,10).
+- **T3 toisto: ei ratkea.** Jako 26,2 vuoden kohdalla: varhaisen lähdön maat (10) ρ = +0,07,
+  myöhäisen lähdön maat (13) ρ = +0,23.
+- **Tila:** oletus.
+- **Kuvaileva** (naisten lähtöikä / välivaihe / esikoisten hedelmällisyys, 2022–2024):
+  - Suomi 20,7 / 9,3 / 0,55
+  - Ruotsi 21,5 / 8,6 / 0,64
+  - Tanska 21,3 / 8,8 / 0,67
+  - Norja 22,0 / 8,1 / 0,62
+  - EU-mediaani 25,7 / 3,5 / 0,65.
+  - Suomessa lähtöikä on EU:n matalin ja välivaihe pisin.
+- **Tulkinta:**
+  - Kaareva yhteys ja pitkän välivaiheen haitta näkyvät odotettuun suuntaan, mutta eivät erotu
+    sattumasta 28 maan aineistossa.
+  - Pohjoismaat muodostavat oman ryhmänsä (varhainen lähtö, pitkä välivaihe), jonka sisällä Suomi
+    on ääripäässä.

@@ -5523,6 +5523,89 @@ def h85():
 
 
 
+def h86():
+    """H86: kotoa lähdön ajoitus ja esikoiset, kaareva yhteys (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    CC = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "NO", "IS", "CH"]
+    geos = "&".join(f"geo={g}" for g in CC)
+    _, la = eurostat_multi("yth_demo_030", f"sex=F&{geos}&sinceTimePeriod=2005")
+    L = {k[-1]: v for k, v in la.items()}
+    ids, fd = eurostat_multi("demo_find", f"indic_de=TOTFERRT&indic_de=LBIRTHR1PC&indic_de=AGEMOTH1&{geos}&sinceTimePeriod=2005")
+    keys = [i for i in ids if i not in ("time", "freq")]; F = {}
+    for k, v in fd.items():
+        d = dict(zip(keys, k)); F[(d["geo"], d["indic_de"])] = v
+    def mean(d, ys):
+        got = [d[y] for y in ys if d and y in d]
+        return float(np.mean(got)) if len(got) >= 2 else None
+    def yv(g, ys):
+        t, s = F.get((g, "TOTFERRT")), F.get((g, "LBIRTHR1PC"))
+        if not t or not s:
+            return None
+        vals = [t[y] * s[y] / 100 for y in ys if y in t and y in s]
+        return float(np.mean(vals)) if len(vals) >= 2 else None
+    Z, A = range(2022, 2025), range(2005, 2008)
+    rows = {}
+    for g in CC:
+        l, y_, a1 = mean(L.get(g), Z), yv(g, Z), mean(F.get((g, "AGEMOTH1")), Z)
+        if None not in (l, y_, a1):
+            rows[g] = {"L": l, "Y": y_, "G": a1 - l, "A1": a1}
+    gs = sorted(rows); Lx = np.array([rows[g]["L"] for g in gs]); Yy = np.array([rows[g]["Y"] for g in gs])
+    def fit(X, y):
+        return np.linalg.lstsq(X, y, rcond=None)[0]
+    Xq = np.column_stack([np.ones(len(Lx)), Lx, Lx ** 2]); Xl = Xq[:, :2]
+    bq = fit(Xq, Yy); a, b, c = (float(v) for v in bq)
+    def loo(X):
+        e = []
+        for i in range(len(Yy)):
+            m = np.arange(len(Yy)) != i
+            e.append(Yy[i] - X[i] @ fit(X[m], Yy[m]))
+        return float(np.sqrt(np.mean(np.square(e))))
+    rq, rl = loo(Xq), loo(Xl)
+    vertex = -b / (2 * c) if c != 0 else None
+    inside = vertex is not None and Lx.min() <= vertex <= Lx.max()
+    t1 = "tukee" if c < 0 and inside and rq < rl else "kumoaa" if c >= 0 or not inside else "ei-ratkea"
+    # T2
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    def partial(xv, yv_, zv):
+        X, Y, Zr = rk(xv), rk(yv_), rk(zv); M = np.column_stack([np.ones(len(Zr)), Zr])
+        rx = X - M @ np.linalg.lstsq(M, X, rcond=None)[0]; ry = Y - M @ np.linalg.lstsq(M, Y, rcond=None)[0]
+        return float(np.corrcoef(rx, ry)[0, 1])
+    rng = np.random.default_rng(86)
+    Gx = [rows[g]["G"] for g in gs]
+    r2 = partial(Gx, list(Yy), list(Lx)); p2 = float(np.mean([partial(Gx, list(rng.permutation(Yy)), list(Lx)) <= r2 for _ in range(5000)]))
+    t2 = "tukee" if r2 <= -0.3 and p2 < 0.05 else "kumoaa" if r2 >= 0 else "ei-ratkea"
+    # T3
+    ch = {}
+    for g in CC:
+        l0, l1, y0, y1 = mean(L.get(g), A), mean(L.get(g), Z), yv(g, A), yv(g, Z)
+        if None not in (l0, l1, y0, y1):
+            ch[g] = {"L0": l0, "dL": l1 - l0, "dY": y1 - y0}
+    split = vertex if inside else float(np.median([v["L0"] for v in ch.values()]))
+    early = [g for g in ch if ch[g]["L0"] < split]; late = [g for g in ch if ch[g]["L0"] >= split]
+    sp = lambda gg: float(np.corrcoef(rk([ch[g]["dL"] for g in gg]), rk([ch[g]["dY"] for g in gg]))[0, 1]) if len(gg) >= 4 else None
+    re_, rl_ = sp(early), sp(late)
+    t3 = ("tukee" if re_ is not None and rl_ is not None and re_ >= 0.3 and rl_ <= -0.3 else
+          "kumoaa" if re_ is not None and rl_ is not None and re_ <= 0 and rl_ >= 0 else "ei-ratkea")
+    NB = ("FI", "SE", "DK", "NO")
+    med = lambda k: float(np.median([rows[g][k] for g in gs]))
+    f2 = lambda v: f"{v:+.2f}"
+    desc = "; ".join(f"{g}: L {rows[g]['L']:.1f}, välivaihe {rows[g]['G']:.1f} v, esikoiset {rows[g]['Y']:.2f}" for g in NB if g in rows)
+    return {"tests": [
+        {"id": "kayra", "design": "tasmallisyys", "result": t1, "date": today,
+         "summary": f"{len(gs)} maata, 2022–2024: esikoisten hedelmällisyys = {a:.2f} {b:+.3f}·L {c:+.4f}·L². Käänteispiste {vertex:.1f} vuotta (havaittu L {Lx.min():.1f}–{Lx.max():.1f}). Leave-one-out-virhe: kaareva {rq:.3f}, suora {rl:.3f}. {desc}. EU-mediaani: L {med('L'):.1f}, välivaihe {med('G'):.1f} v, esikoiset {med('Y'):.2f}.",
+         "detail": {"a": round(a, 4), "b": round(b, 5), "c": round(c, 6), "vertex": round(vertex, 2), "lmin": round(float(Lx.min()), 1), "lmax": round(float(Lx.max()), 1),
+                    "rmseQ": round(rq, 4), "rmseL": round(rl, 4), "n": len(gs), "rows": {g: {k: round(v, 3) for k, v in rows[g].items()} for g in gs}}},
+        {"id": "valivaihe", "design": "toisto", "result": t2, "date": today,
+         "summary": f"Välivaihe (esikoisäidin ikä miinus naisten kotoa lähdön ikä) ja esikoisten hedelmällisyys, lähtöikä vakioitu: osittainen Spearman ρ = {f2(r2)} (p = {p2:.2f}).",
+         "detail": {"rho": round(r2, 2), "p": round(p2, 3)}},
+        {"id": "muutos", "design": "toisto", "result": t3, "date": today,
+         "summary": f"Maan sisäinen muutos 2005–2007 → 2022–2024, jako {split:.1f} vuoden kohdalla: varhaisen lähdön maat ({len(early)}) ρ = {f2(re_) if re_ is not None else '–'}, myöhäisen lähdön maat ({len(late)}) ρ = {f2(rl_) if rl_ is not None else '–'}.",
+         "detail": {"split": round(split, 2), "rhoEarly": None if re_ is None else round(re_, 2), "rhoLate": None if rl_ is None else round(rl_, 2), "early": sorted(early), "late": sorted(late),
+                    "rows": {g: {k: round(v, 3) for k, v in ch[g].items()} for g in ch}}},
+    ], "predictions": []}
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5595,6 +5678,7 @@ def main():
     out["hypotheses"]["h79"] = h79()
     out["hypotheses"]["h80"], out["hypotheses"]["h81"], out["hypotheses"]["h82"], out["hypotheses"]["h83"], out["hypotheses"]["h84"] = h80_84()
     out["hypotheses"]["h85"] = h85()
+    out["hypotheses"]["h86"] = h86()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
