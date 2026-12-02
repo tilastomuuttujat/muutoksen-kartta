@@ -5554,3 +5554,21 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Parisuhteessa asumisesta iän mukaan ei löytynyt Eurostatin valmista taulukkoa, joten
     parisuhteet jäävät pois.
   - Maiden välinen yhteys ei ole syy-yhteys.
+
+## H87 ja H87b: tulokset
+
+- **Laskettu:** 2.12.2026 (scripts/naytto/build.py, `h87()`). Ei poikkeamia kirjauksesta.
+- **Mittarit** (Suomi / Ruotsi / Tanska / Norja; EU-mediaani):
+  - D1 koulutukseen osallistuminen 25–29: 41,1 / 48,0 / 45,8 / 37,6 %; 22,9
+  - D2 määräaikaiset 25–34: 19,6 / 15,4 / 15,2 / 9,8 %; 14,0
+  - D3 NEET 25–29: 12,7 / 7,1 / 10,4 / 8,0 %; 13,5
+  - D4 markkinavuokralla 25–34: 34,3 / 49,2 / 62,5 / 36,1 %; 22,2
+  - D5 vanhempien luona 25–34: 3,7 / 6,9 / 3,5 / 5,6 %; 31,4.
+- **H87 T1 täsmällisyys: ei ratkea.** Suomi on suurempi kuin kaikki naapurit kahdessa
+  mittarissa (D2, D3). **Tila:** oletus.
+- **H87b T1 toisto: ei ratkea.** Spearman esikoisten hedelmällisyyden kanssa: D1 −0,15, D2 +0,09,
+  D3 +0,11, D4 −0,06, D5 +0,03; kaikki q = 0,87 (n = 29–30). **Tila:** oletus.
+- **Tulkinta:**
+  - Suomen välivaihe erottuu naapureista työn epävarmuudessa (määräaikaisuus, NEET), ei
+    opiskelussa tai vuokra-asumisessa.
+  - Mikään välivaiheen mittari ei ennusta esikoisten syntyvyyttä Euroopan maiden välillä.

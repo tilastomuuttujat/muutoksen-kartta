@@ -5606,6 +5606,71 @@ def h86():
 
 
 
+def h87():
+    """H87 ja H87b: välivaiheen sisältö (docs/naytto-rekisteri.md, 2.12.2026)."""
+    today = str(date.today())
+    CC = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "NO", "IS", "CH"]
+    geos = "&".join(f"geo={g}" for g in CC); Z = (2022, 2023, 2024)
+    def get(ds, q):
+        _, d = eurostat_multi(ds, f"{q}&{geos}&sinceTimePeriod=2022&untilTimePeriod=2024")
+        out = {}
+        for k, v in d.items():
+            vals = [v[y] for y in Z if y in v]
+            if len(vals) >= 2:
+                out[k[-1]] = float(np.mean(vals))
+        return out
+    D = {"D1": ("Koulutukseen osallistuminen 25–29, %", get("edat_lfse_18", "sex=T&age=Y25-29&wstatus=POP&training=FE_NFE&unit=PC")),
+         "D2": ("Määräaikaiset 25–34, % palkansaajista", get("lfsa_etpgan", "sex=T&age=Y25-34&citizen=TOTAL&unit=PC")),
+         "D3": ("NEET 25–29, %", get("edat_lfse_20", "sex=T&age=Y25-29&wstatus=NEMP&training=NO_FE_NO_NFE&unit=PC")),
+         "D4": ("Markkinavuokralla asuvat 25–34, %", get("ilc_lvps05", "sex=T&age=Y25-34&tenure=RENT_MKT&unit=PC")),
+         "D5": ("Vanhempien luona asuvat 25–34, %", get("ilc_lvps08", "sex=T&age=Y25-34&unit=PC"))}
+    # Y kuten H86
+    ids, fd = eurostat_multi("demo_find", f"indic_de=TOTFERRT&indic_de=LBIRTHR1PC&{geos}&sinceTimePeriod=2022&untilTimePeriod=2024")
+    keys = [i for i in ids if i not in ("time", "freq")]; F = {}
+    for k, v in fd.items():
+        d = dict(zip(keys, k)); F[(d["geo"], d["indic_de"])] = v
+    Y = {}
+    for g in CC:
+        t, s = F.get((g, "TOTFERRT")), F.get((g, "LBIRTHR1PC"))
+        if t and s:
+            vals = [t[y] * s[y] / 100 for y in Z if y in t and y in s]
+            if len(vals) >= 2:
+                Y[g] = float(np.mean(vals))
+    NB = ("SE", "DK", "NO")
+    worse = {k: (D[k][1].get("FI") is not None and all(D[k][1].get(g) is not None and D[k][1]["FI"] > D[k][1][g] for g in NB)) for k in ("D1", "D2", "D3", "D4")}
+    nw = sum(worse.values())
+    t1 = "tukee" if nw >= 3 else "kumoaa" if nw <= 1 else "ei-ratkea"
+    rk = lambda z: np.argsort(np.argsort(np.array(z))).astype(float)
+    rng = np.random.default_rng(87); res = {}
+    for k, (lab, vals) in D.items():
+        gs = [g for g in CC if g in vals and g in Y]
+        x, y = rk([vals[g] for g in gs]), rk([Y[g] for g in gs])
+        r = float(np.corrcoef(x, y)[0, 1])
+        p = float(np.mean([abs(np.corrcoef(x, rng.permutation(y))[0, 1]) >= abs(r) - 1e-12 for _ in range(5000)]))
+        res[k] = {"rho": r, "p": p, "n": len(gs)}
+    ks = list(res); ps = [res[k]["p"] for k in ks]
+    order = np.argsort(ps); q = [0.0] * len(ps); prev = 1.0
+    for rank_, i in reversed(list(enumerate(order, 1))):
+        prev = min(prev, ps[i] * len(ps) / rank_); q[i] = prev
+    for k, qq in zip(ks, q):
+        res[k]["q"] = qq
+    sup = any(res[k]["q"] < 0.1 and res[k]["rho"] < 0 for k in ("D1", "D2", "D3", "D4"))
+    ref = all(res[k]["rho"] >= 0 for k in ("D1", "D2", "D3", "D4"))
+    t2 = "tukee" if sup else "kumoaa" if ref else "ei-ratkea"
+    nm = {"FI": "Suomi", "SE": "Ruotsi", "DK": "Tanska", "NO": "Norja"}
+    med = lambda k: float(np.median([D[k][1][g] for g in D[k][1] if g in CC and g not in ("NO", "IS", "CH")]))
+    lines = "; ".join(f"{D[k][0]}: " + ", ".join(f"{nm[g]} {D[k][1][g]:.1f}" for g in ("FI",) + NB if g in D[k][1]) + f" (EU-mediaani {med(k):.1f})" for k in D)
+    det = {k: {"label": D[k][0], "FI": round(D[k][1].get("FI", float("nan")), 1), "SE": round(D[k][1].get("SE", float("nan")), 1), "DK": round(D[k][1].get("DK", float("nan")), 1),
+               "NO": None if "NO" not in D[k][1] else round(D[k][1]["NO"], 1), "euMedian": round(med(k), 1), "finlandWorst": worse.get(k)} for k in D}
+    h87 = {"tests": [{"id": "pohjoismaat", "design": "tasmallisyys", "result": t1, "date": today,
+                      "summary": f"Suomi on suurempi kuin kaikki kolme naapuria {nw} mittarissa neljästä. {lines}.", "detail": det}], "predictions": []}
+    h87b = {"tests": [{"id": "eu", "design": "toisto", "result": t2, "date": today,
+                       "summary": "Välivaiheen mittarit ja esikoisten hedelmällisyys EU-maissa (2022–2024): " + "; ".join(f"{D[k][0]} ρ = {res[k]['rho']:+.2f} (q = {res[k]['q']:.2f}, n = {res[k]['n']})" for k in D) + ".",
+                       "detail": {k: {"rho": round(res[k]["rho"], 2), "p": round(res[k]["p"], 3), "q": round(res[k]["q"], 3), "n": res[k]["n"]} for k in D}}], "predictions": []}
+    return h87, h87b
+
+
+
 def main():
     _, t = px("synt/12dt.px", [("contentscode", ["tfr"]), ("timeperiod_y", "*")])
     fi_tfr = {int(k[0]): v for k, v in t.items()}
@@ -5679,6 +5744,7 @@ def main():
     out["hypotheses"]["h80"], out["hypotheses"]["h81"], out["hypotheses"]["h82"], out["hypotheses"]["h83"], out["hypotheses"]["h84"] = h80_84()
     out["hypotheses"]["h85"] = h85()
     out["hypotheses"]["h86"] = h86()
+    out["hypotheses"]["h87"], out["hypotheses"]["h87b"] = h87()
     out["hypotheses"]["h1"]["fiTfrLast"] = [max(fi_tfr), fi_tfr[max(fi_tfr)]]
     # Kerran kirjattua ennustetta ei lasketa uudelleen: piste, väli ja kirjauspäivä säilyvät.
     # Toteutunut arvo täytetään vasta, kun virallinen luku on julkaistu.
