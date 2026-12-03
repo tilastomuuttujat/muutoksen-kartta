@@ -22,6 +22,7 @@ export const Route = createFileRoute("/naytto")({
       { property: "og:title", content: "Näyttöverkko – Murrosmatriisi" },
       { property: "og:description", content: "Mikä yhteys kestää testit, mikä kumoutuu? Ennalta kirjatut hypoteesit, testit ja ennusteet." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: EvidencePage,
@@ -222,9 +223,9 @@ function TestRow({ h, t }: { h: Hypothesis; t: Test }) {
         <p className="mt-1 text-xs text-muted-foreground">Alue- ja vuosivaikutukset poistettu: vertailu kertoo, laskeeko syntyvyys niissä maakunnissa, joissa työttömyys nousi samana vuonna muita enemmän. Permutaatiotesti sekoittaa maakuntien työttömyyssarjat 2 000 kertaa.</p>
       )}
       {h.id === "h3" && t.id === "annos" && <RegionStrip detail={t.detail as Regions} />}
-      {t.id === "odotukset" && <ExpectationDots detail={t.detail as Expect} />}
-      {t.id === "maaraaikaisuus" && <TemporaryDots detail={t.detail as Temporary} />}
-      {t.id === "esikoiset" && <FirstbornDots detail={t.detail as Firstborn} />}
+      {(h.id === "h1" || h.id === "h1b") && t.id === "odotukset" && <ExpectationDots detail={t.detail as Expect} />}
+      {h.id === "h1c" && t.id === "maaraaikaisuus" && <TemporaryDots detail={t.detail as Temporary} />}
+      {h.id === "h1d" && t.id === "esikoiset" && <FirstbornDots detail={t.detail as Firstborn} />}
       {h.id === "h4" && t.id === "toisto-maat" && <SimpleDots rows={toDots(t.detail as Pooled, "Palvelut")} side="neg" band="H4:n ennuste: vasemmalla" note="Työttömyyden muutos ja julkisten palvelujen (D63) reaalikasvu 1–2 vuotta myöhemmin. Yhdistetty Ruotsi ja Tanska; Suomi näytetään vertailuksi." />}
       {h.id === "h4" && t.id === "palvelut-vs-rahat" && <ServicesVsCash detail={t.detail as SvC} />}
       {h.id === "h5" && t.id === "pysyvyys" && <PersistenceDots detail={t.detail as Persist} />}

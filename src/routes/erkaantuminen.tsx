@@ -10,6 +10,7 @@ export const Route = createFileRoute("/erkaantuminen")({
       { property: "og:title", content: "Erkaantumiskartta – Murrosmatriisi" },
       { property: "og:description", content: "Ei ranking vaan reitti: missä Suomen polku erkani muista Pohjoismaista." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DivergencePage,

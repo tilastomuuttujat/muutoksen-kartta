@@ -24,6 +24,7 @@ export const Route = createFileRoute("/seula")({
       { property: "og:title", content: "Seula – Murrosmatriisi" },
       { property: "og:description", content: "27 000 sarjaparia, löytö ja erillinen vahvistus: jyvät akanoista." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SievePage,

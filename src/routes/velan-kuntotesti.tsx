@@ -10,6 +10,7 @@ export const Route = createFileRoute("/velan-kuntotesti")({
       { property: "og:title", content: "Velan kuntotesti – Murrosmatriisi" },
       { property: "og:description", content: "Määrä, syntytapa, käyttö, kestävyys, näkymätön velka ja kantajat – ennalta kirjatuin säännöin." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

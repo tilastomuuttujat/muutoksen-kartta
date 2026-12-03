@@ -26,6 +26,7 @@ export const Route = createFileRoute("/selittamaton")({
       { property: "og:title", content: "Selittämätön – Murrosmatriisi" },
       { property: "og:description", content: "Aukot tunnetuissa selityksissä: aineistoa uusille hypoteeseille." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: UnexplainedPage,

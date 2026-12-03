@@ -10,6 +10,7 @@ export const Route = createFileRoute("/uudistukset")({
       { property: "og:title", content: "Uudistusten jälki – Murrosmatriisi" },
       { property: "og:description", content: "Kolme yhdeksästä uudistuksesta muutti suuntaa selvästi. Hallituksen väri ei juuri muuttanut." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

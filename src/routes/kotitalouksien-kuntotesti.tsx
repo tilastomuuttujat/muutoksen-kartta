@@ -10,6 +10,7 @@ export const Route = createFileRoute("/kotitalouksien-kuntotesti")({
       { property: "og:title", content: "Kotitalouksien kuntotesti – Murrosmatriisi" },
       { property: "og:description", content: "Velka, puskurit, asuminen, selviytyminen, maksukyky ja kysyntä – ennalta kirjatuin säännöin." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

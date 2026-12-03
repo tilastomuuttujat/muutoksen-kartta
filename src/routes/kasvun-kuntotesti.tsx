@@ -10,6 +10,7 @@ export const Route = createFileRoute("/kasvun-kuntotesti")({
       { property: "og:title", content: "Kasvun kuntotesti – Murrosmatriisi" },
       { property: "og:description", content: "Työ, tulot, jääminen, kestävyys, leveys ja luonto – ennalta kirjatuin säännöin." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

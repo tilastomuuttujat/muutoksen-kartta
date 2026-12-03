@@ -11,6 +11,8 @@ export const Route = createFileRoute("/maavertailu")({
       { name: "description", content: "Suomi, Ruotsi, Tanska ja Norja kuuden kuntotestin valossa: maiden profiilit ja Suomi rinnakkain naapurin kanssa." },
       { property: "og:title", content: "Pohjoismaiden sormenjäljet – Murrosmatriisi" },
       { property: "og:description", content: "Neljä maata, 36 kohtaa, ei voittajaa: jokaisella maalla oma profiilinsa." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

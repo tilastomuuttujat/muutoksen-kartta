@@ -12,6 +12,7 @@ export const Route = createFileRoute("/vari-vai-valine")({
       { property: "og:title", content: "Väri vai väline? Mitä hallitus voi muuttaa" },
       { property: "og:description", content: "Hallituksen väri ei näy kehityksessä millään neljästä mittaustavasta. Osa suurista uudistuksista muuttaa suuntaa." },
       { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

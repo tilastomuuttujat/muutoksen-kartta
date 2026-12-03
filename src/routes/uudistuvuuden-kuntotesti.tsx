@@ -10,6 +10,7 @@ export const Route = createFileRoute("/uudistuvuuden-kuntotesti")({
       { property: "og:title", content: "Uudistuvuuden kuntotesti – Murrosmatriisi" },
       { property: "og:description", content: "Uusi osaaminen, päivitys, uusi tieto, käyttöönotto, uudet rakenteet ja tulos – ennalta kirjatuin säännöin." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

@@ -10,6 +10,7 @@ export const Route = createFileRoute("/kuntotestit")({
       { property: "og:title", content: "Kuntotestit yhdellä silmäyksellä – Murrosmatriisi" },
       { property: "og:description", content: "36 kohtaa, neljä maata, ei kokonaispistettä." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,

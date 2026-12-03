@@ -19,6 +19,7 @@ import { Route as LampokarttaRouteImport } from './routes/lampokartta'
 import { Route as MaavertailuRouteImport } from './routes/maavertailu'
 import { Route as MitajosRouteImport } from './routes/mitajos'
 import { Route as NayttoRouteImport } from './routes/naytto'
+import { Route as PaatoksetRouteImport } from './routes/paatokset'
 import { Route as PalloRouteImport } from './routes/pallo'
 import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
 import { Route as SelittamatonRouteImport } from './routes/selittamaton'
@@ -85,6 +86,11 @@ const MitajosRoute = MitajosRouteImport.update({
 const NayttoRoute = NayttoRouteImport.update({
   id: '/naytto',
   path: '/naytto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaatoksetRoute = PaatoksetRouteImport.update({
+  id: '/paatokset',
+  path: '/paatokset',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PalloRoute = PalloRouteImport.update({
@@ -179,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/maavertailu': typeof MaavertailuRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
+  '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/selittamaton': typeof SelittamatonRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/maavertailu': typeof MaavertailuRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
+  '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/selittamaton': typeof SelittamatonRoute
@@ -236,6 +244,7 @@ export interface FileRoutesById {
   '/maavertailu': typeof MaavertailuRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
+  '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/selittamaton': typeof SelittamatonRoute
@@ -266,6 +275,7 @@ export interface FileRouteTypes {
     | '/maavertailu'
     | '/mitajos'
     | '/naytto'
+    | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
     | '/selittamaton'
@@ -294,6 +304,7 @@ export interface FileRouteTypes {
     | '/maavertailu'
     | '/mitajos'
     | '/naytto'
+    | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
     | '/selittamaton'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '/maavertailu'
     | '/mitajos'
     | '/naytto'
+    | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
     | '/selittamaton'
@@ -351,6 +363,7 @@ export interface RootRouteChildren {
   MaavertailuRoute: typeof MaavertailuRoute
   MitajosRoute: typeof MitajosRoute
   NayttoRoute: typeof NayttoRoute
+  PaatoksetRoute: typeof PaatoksetRoute
   PalloRoute: typeof PalloRoute
   PoikkeamatRoute: typeof PoikkeamatRoute
   SelittamatonRoute: typeof SelittamatonRoute
@@ -439,6 +452,13 @@ declare module '@tanstack/react-router' {
       path: '/naytto'
       fullPath: '/naytto'
       preLoaderRoute: typeof NayttoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/paatokset': {
+      id: '/paatokset'
+      path: '/paatokset'
+      fullPath: '/paatokset'
+      preLoaderRoute: typeof PaatoksetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pallo': {
@@ -567,6 +587,7 @@ const rootRouteChildren: RootRouteChildren = {
   MaavertailuRoute: MaavertailuRoute,
   MitajosRoute: MitajosRoute,
   NayttoRoute: NayttoRoute,
+  PaatoksetRoute: PaatoksetRoute,
   PalloRoute: PalloRoute,
   PoikkeamatRoute: PoikkeamatRoute,
   SelittamatonRoute: SelittamatonRoute,
