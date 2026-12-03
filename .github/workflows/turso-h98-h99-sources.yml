@@ -1,0 +1,164 @@
+name: Turso h98-h99-sources source data
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h98-h99-sources.yml]
+permissions:
+  contents: read
+concurrency: turso-h98-h99-sources-import
+jobs:
+  import:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [taxben, ches, parlgov, published-series]
+    runs-on: ubuntu-latest
+    env:
+      IMPORT_SOURCE: ${{ matrix.source }}
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 06f18a3794dd7065f2b83a66b1e3c7f3becbe812
+      - if: matrix.source == 'parlgov'
+        run: python3 -m pip install openpyxl
+      - name: Import and verify H98 and H99 sources
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          import csv
+          import hashlib
+          import io
+          import subprocess
+          import time
+          from collections import Counter
+
+          source = os.environ["IMPORT_SOURCE"]
+          sections = {}
+
+          def download(url, fresh=False):
+              request_url = f"{url}?download=1&run={time.time_ns()}" if fresh else url
+              return subprocess.check_output(["curl", "-fsSL", "--retry", "3", "--max-time", "180", request_url])
+
+          def register(dataset, sheet, url, raw, rows):
+              rows = list(rows)
+              if not rows:
+                  raise RuntimeError(f"No records from {dataset}/{sheet}")
+              sections[dataset, sheet, hashlib.sha256(raw).hexdigest()] = [
+                  (i, url, json.dumps(row, ensure_ascii=False, sort_keys=True, allow_nan=False))
+                  for i, row in enumerate(rows, 1)
+              ]
+
+          if source == "taxben":
+              base = "https://sdmx.oecd.org/public/rest/data/OECD.ELS.JAI,{}/{}"
+              definitions = {
+                  "DF_NRR": ("DSD_TAXBEN_NRR", "FIN+SWE+DNK+NOR.NHIDU..S_C0+C_C2..AW67+AW100.._Z+M2+M12+M24+M60...A", 16),
+                  "DF_PTRUB": ("DSD_TAXBEN_PTR", "FIN+SWE+DNK+NOR" + "." * 14 + "A", 4),
+              }
+              for flow, (dsd, key, cell_count) in definitions.items():
+                  url = base.format(f"{dsd}@{flow},", key) + "?dimensionAtObservation=AllDimensions&format=csvfile&startPeriod=2001&endPeriod=2025"
+                  raw = download(url)
+                  selected = []
+                  for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
+                      if row["SOC_ASS_BENEFIT"] != "YES" or row["HOUSE_BENEFIT"] != "YES":
+                          continue
+                      if (row["HOUSEHOLD_TYPE"], row["INCOME_PART"]) not in {
+                          ("S_C0", "_Z"), ("C_C2", "NOEARN_UNEMP_WO_CONBEN")
+                      } or row["OBS_VALUE"] in ("", "NaN"):
+                          continue
+                      duration = row["UNEMP_DURATION"]
+                      if flow == "DF_NRR":
+                          if row["INCOME_PREV"] not in ("AW67", "AW100") or duration not in ("M2", "M12", "M24", "M60"):
+                              continue
+                      elif row["INCOME_CURR"] != "AW67" or duration not in ("M2", "M12") or row["TEMP_INTOWORK_BENEFIT"] != "NO":
+                          continue
+                      selected.append(row)
+                  counts = Counter((r["REF_AREA"], r["TIME_PERIOD"]) for r in selected)
+                  if max(counts.values(), default=0) != cell_count or {k[0] for k in counts} != {"FIN", "SWE", "DNK", "NOR"}:
+                      raise RuntimeError(f"Unexpected TaxBEN dimensions for {flow}: {Counter(counts.values())}")
+                  register("oecd-taxben", flow, url, raw, selected)
+          elif source == "ches":
+              url = "https://github.com/chesdata/chesdata.github.io/releases/download/ches-trend/1999-2024_CHES_dataset_meansV2.csv"
+              raw = download(url)
+              rows = csv.DictReader(io.StringIO(raw.decode("latin-1")))
+              fields = ("country", "party_id", "party", "year", "lrecon", "galtan", "lrgen")
+              register("ches-1999-2024-v2", "party_positions", url, raw,
+                       ({field: row[field] for field in fields} for row in rows if row["party_id"] and row["year"]))
+          elif source == "parlgov":
+              import openpyxl
+              url = "https://dataverse.harvard.edu/api/access/datafile/10437093"
+              raw = download(url, fresh=True)
+              with io.BytesIO(raw) as stream:
+                  workbook = openpyxl.load_workbook(stream, read_only=True, data_only=True)
+                  rows = workbook["party"].values
+                  headers = list(next(rows))
+                  fields = ("country_name_short", "party_id", "chess")
+                  indices = [headers.index(field) for field in fields]
+                  register("parlgov-2024", "party_ches_links", url, raw,
+                           (dict(zip(fields, (row[i] for i in indices))) for row in rows if row[indices[2]] is not None))
+                  workbook.close()
+          else:
+              raw = pathlib.Path("src/data/naytto.json").read_bytes()
+              h = json.loads(raw)["hypotheses"]
+              url = "https://github.com/tilastomuuttujat/muutoksen-kartta/blob/06f18a3794dd7065f2b83a66b1e3c7f3becbe812/src/data/naytto.json"
+              for test in h["h98"]["tests"]:
+                  for label in ("dose", "outcome"):
+                      register("naytto-h98", test["id"] + "-" + label, url, raw,
+                               ({"country": country, "year": year, "value": value}
+                                for country, points in test["detail"][label].items() for year, value in points))
+              nordic = h["h99"]["tests"][0]["detail"]["nordic"]
+              register("naytto-h99", "government_positions", url, raw,
+                       ({"country": country, "axis": axis, "year": year, "value": value}
+                        for country, axes in nordic.items() for axis, points in axes.items() for year, value in points))
+
+          table = "analysis__political_source_rows"
+          read(f"""CREATE TABLE IF NOT EXISTS {table} (
+              dataset TEXT NOT NULL, sheet TEXT NOT NULL, source_row INTEGER NOT NULL,
+              source_url TEXT NOT NULL, workbook_sha256 TEXT NOT NULL, payload TEXT NOT NULL,
+              PRIMARY KEY (dataset, sheet, workbook_sha256, source_row)
+          )""")
+          writes = []
+          for (dataset, sheet, digest), rows in sections.items():
+              writes.extend(stmt(f"INSERT INTO {table} VALUES (?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+                                 dataset, sheet, number, url, digest, payload) for number, url, payload in rows)
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          for (dataset, sheet, digest), wanted in sections.items():
+              received = read(f"SELECT source_row, source_url, payload FROM {table} WHERE dataset=? AND sheet=? AND workbook_sha256=? ORDER BY source_row",
+                              dataset, sheet, digest)
+              if [(int(number), url, payload) for number, url, payload in received] != wanted:
+                  raise RuntimeError(f"Readback differs for {dataset}/{sheet}")
+              print(f"Verified {len(wanted)} records in {dataset}/{sheet}.")
+          PY
