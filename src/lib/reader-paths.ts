@@ -1,6 +1,7 @@
 export const READER_PATHS = [
   {
     id: "peruskoulu",
+    article: "/polku-peruskoulu",
     title: "Mitä peruskoulu-uudistus muutti?",
     stops: ["oppivelvollisuus-1921", "peruskoulu-1968", "keskiasteen-koulutusjarjestelma-1971"],
     story: [
@@ -12,6 +13,7 @@ export const READER_PATHS = [
   },
   {
     id: "kaupungistuminen",
+    article: "/polku-kaupungistuminen",
     title: "Miksi Suomi muutti kaupunkeihin?",
     stops: ["maatalouden-rakennemuutos-1959", "kaupungistuminen", "lahiot"],
     story: [
@@ -23,6 +25,7 @@ export const READER_PATHS = [
   },
   {
     id: "lama",
+    article: "/polku-lama",
     title: "Miten 1990-luvun lama muutti valtion rahankäyttöä?",
     stops: ["pankkikriisi", "1990-luvun-lama", "kehysmenettely"],
     story: [

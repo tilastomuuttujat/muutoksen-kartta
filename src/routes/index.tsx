@@ -196,6 +196,11 @@ function SystemMap() {
             </Link>
           ))}
         </div>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <span className="text-muted-foreground">Julkaisuina datan kanssa:</span>
+          {READER_PATHS.map((path) => <Link key={path.id} to={path.article} className="underline-offset-4 hover:underline">{path.title}</Link>)}
+          <Link to="/varaa-lahtea" className="underline-offset-4 hover:underline">Kenellä on varaa lähteä työn perässä?</Link>
+        </p>
       </section>
       <details className="mb-3 rounded-md border bg-card/50 px-3 py-2 text-sm">
       <summary className="cursor-pointer font-semibold">Näkymän asetukset <span className="font-normal text-muted-foreground">· kerrosmalli: {model.label}{hidden.size ? `, ${hidden.size} kerros piilossa` : ""}</span></summary>

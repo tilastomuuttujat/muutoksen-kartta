@@ -91,6 +91,7 @@ function StarMapPage() {
           <p className="mt-5 border-l-2 pl-4 text-sm leading-relaxed text-muted-foreground">
             <strong className="font-semibold text-foreground">Mikä jää avoimeksi?</strong>{" "}{guide.openQuestion}
           </p>
+          <p className="mt-4"><Link to={guide.article} className="font-medium underline underline-offset-4">Lue polku julkaisuna: data, kuvaajat ja laskurit →</Link></p>
         </article>
       ) : (
         <header className="mb-4 flex flex-wrap items-end justify-between gap-4">

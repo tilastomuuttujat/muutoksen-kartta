@@ -22,6 +22,9 @@ import { Route as NayttoRouteImport } from './routes/naytto'
 import { Route as PaatoksetRouteImport } from './routes/paatokset'
 import { Route as PalloRouteImport } from './routes/pallo'
 import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
+import { Route as PolkuKaupungistuminenRouteImport } from './routes/polku-kaupungistuminen'
+import { Route as PolkuLamaRouteImport } from './routes/polku-lama'
+import { Route as PolkuPeruskouluRouteImport } from './routes/polku-peruskoulu'
 import { Route as SelittamatonRouteImport } from './routes/selittamaton'
 import { Route as SelityksetRouteImport } from './routes/selitykset'
 import { Route as SeulaRouteImport } from './routes/seula'
@@ -102,6 +105,21 @@ const PalloRoute = PalloRouteImport.update({
 const PoikkeamatRoute = PoikkeamatRouteImport.update({
   id: '/poikkeamat',
   path: '/poikkeamat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolkuKaupungistuminenRoute = PolkuKaupungistuminenRouteImport.update({
+  id: '/polku-kaupungistuminen',
+  path: '/polku-kaupungistuminen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolkuLamaRoute = PolkuLamaRouteImport.update({
+  id: '/polku-lama',
+  path: '/polku-lama',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolkuPeruskouluRoute = PolkuPeruskouluRouteImport.update({
+  id: '/polku-peruskoulu',
+  path: '/polku-peruskoulu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SelittamatonRoute = SelittamatonRouteImport.update({
@@ -194,6 +212,9 @@ export interface FileRoutesByFullPath {
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
+  '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
+  '/polku-lama': typeof PolkuLamaRoute
+  '/polku-peruskoulu': typeof PolkuPeruskouluRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -224,6 +245,9 @@ export interface FileRoutesByTo {
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
+  '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
+  '/polku-lama': typeof PolkuLamaRoute
+  '/polku-peruskoulu': typeof PolkuPeruskouluRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -255,6 +279,9 @@ export interface FileRoutesById {
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
   '/poikkeamat': typeof PoikkeamatRoute
+  '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
+  '/polku-lama': typeof PolkuLamaRoute
+  '/polku-peruskoulu': typeof PolkuPeruskouluRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -287,6 +314,9 @@ export interface FileRouteTypes {
     | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
+    | '/polku-kaupungistuminen'
+    | '/polku-lama'
+    | '/polku-peruskoulu'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -317,6 +347,9 @@ export interface FileRouteTypes {
     | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
+    | '/polku-kaupungistuminen'
+    | '/polku-lama'
+    | '/polku-peruskoulu'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -347,6 +380,9 @@ export interface FileRouteTypes {
     | '/paatokset'
     | '/pallo'
     | '/poikkeamat'
+    | '/polku-kaupungistuminen'
+    | '/polku-lama'
+    | '/polku-peruskoulu'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -378,6 +414,9 @@ export interface RootRouteChildren {
   PaatoksetRoute: typeof PaatoksetRoute
   PalloRoute: typeof PalloRoute
   PoikkeamatRoute: typeof PoikkeamatRoute
+  PolkuKaupungistuminenRoute: typeof PolkuKaupungistuminenRoute
+  PolkuLamaRoute: typeof PolkuLamaRoute
+  PolkuPeruskouluRoute: typeof PolkuPeruskouluRoute
   SelittamatonRoute: typeof SelittamatonRoute
   SelityksetRoute: typeof SelityksetRoute
   SeulaRoute: typeof SeulaRoute
@@ -486,6 +525,27 @@ declare module '@tanstack/react-router' {
       path: '/poikkeamat'
       fullPath: '/poikkeamat'
       preLoaderRoute: typeof PoikkeamatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polku-kaupungistuminen': {
+      id: '/polku-kaupungistuminen'
+      path: '/polku-kaupungistuminen'
+      fullPath: '/polku-kaupungistuminen'
+      preLoaderRoute: typeof PolkuKaupungistuminenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polku-lama': {
+      id: '/polku-lama'
+      path: '/polku-lama'
+      fullPath: '/polku-lama'
+      preLoaderRoute: typeof PolkuLamaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polku-peruskoulu': {
+      id: '/polku-peruskoulu'
+      path: '/polku-peruskoulu'
+      fullPath: '/polku-peruskoulu'
+      preLoaderRoute: typeof PolkuPeruskouluRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/selittamaton': {
@@ -610,6 +670,9 @@ const rootRouteChildren: RootRouteChildren = {
   PaatoksetRoute: PaatoksetRoute,
   PalloRoute: PalloRoute,
   PoikkeamatRoute: PoikkeamatRoute,
+  PolkuKaupungistuminenRoute: PolkuKaupungistuminenRoute,
+  PolkuLamaRoute: PolkuLamaRoute,
+  PolkuPeruskouluRoute: PolkuPeruskouluRoute,
   SelittamatonRoute: SelittamatonRoute,
   SelityksetRoute: SelityksetRoute,
   SeulaRoute: SeulaRoute,

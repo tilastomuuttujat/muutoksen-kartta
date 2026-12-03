@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
+import { BLUE, Chart, Claim, GREY, OCHRE, RED, SeriesNote, Src, TEAL } from "@/components/Publication";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ABROAD_1960_79, CITIES, CLAIM_LABEL, EXAMPLE, INTERNAL_PEAK, MIGRATION, MIGRATION_SOURCE, OUT_PEAK, PRICES, PRICE_YEARS, RATIO, STATIONS, URBAN,
-  fmt, internalRate, nodeTitle, nodeYear, swap, thousands, transition, type City, type ClaimStatus, type Transition,
+  ABROAD_1960_79, CITIES, EXAMPLE, INTERNAL_PEAK, MIGRATION, MIGRATION_SOURCE, OUT_PEAK, PRICES, PRICE_YEARS, RATIO, STATIONS, URBAN,
+  fmt, internalRate, nodeTitle, nodeYear, swap, thousands, transition, type City, type Transition,
 } from "@/lib/varaa-lahtea";
 
 export const Route = createFileRoute("/varaa-lahtea")({
@@ -19,58 +20,7 @@ export const Route = createFileRoute("/varaa-lahtea")({
   component: Page,
 });
 
-const TEAL = "#06685e", RED = "#a03f28", GREY = "#8a8f98", BLUE = "#2a5fa8", OCHRE = "#9a6b00";
 const CITY_COLOR: Record<City, string> = { Helsinki: RED, Tampere: OCHRE, Kuopio: BLUE, Kiuruvesi: TEAL, Kemijärvi: GREY };
-const CLAIM_TONE: Record<ClaimStatus, string> = { data: TEAL, "lähde": BLUE, tulkinta: GREY };
-
-type Line = { label: string; color: string; points: [number, number][]; width?: number };
-function Chart({ lines, band, shade, yUnit, label, height = 200, yMin = 0 }: {
-  lines: Line[]; band?: { lo: [number, number][]; hi: [number, number][]; label: string }; shade?: [number, number];
-  yUnit: string; label: string; height?: number; yMin?: number;
-}) {
-  const W = 460, H = height, L = 52, R = 10, T = 10, B = 26;
-  const all = lines.flatMap((l) => l.points).concat(band ? [...band.lo, ...band.hi] : []);
-  const x0 = Math.min(...all.map((p) => p[0])), x1 = Math.max(...all.map((p) => p[0]));
-  const vmax = Math.max(...all.map((p) => p[1])), vmin = Math.min(yMin, ...all.map((p) => p[1]));
-  const mag = 10 ** Math.floor(Math.log10(vmax || 1)), top = Math.ceil(vmax / mag) * mag;
-  const x = (y: number) => L + ((y - x0) / Math.max(1, x1 - x0)) * (W - L - R);
-  const y = (v: number) => T + (1 - (v - vmin) / (top - vmin)) * (H - T - B);
-  const step = x1 - x0 > 50 ? 20 : x1 - x0 > 25 ? 10 : 5;
-  const ticks: number[] = []; for (let t = Math.ceil(x0 / step) * step; t <= x1; t += step) ticks.push(t);
-  const path = (p: [number, number][]) => p.map(([a, b]) => `${x(a)},${y(b)}`).join(" ");
-  return (
-    <figure className="my-4 rounded-xl border p-3">
-      <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto h-auto w-full max-w-xl" role="img" aria-label={label}>
-        {shade && <rect x={x(shade[0])} y={T} width={x(shade[1]) - x(shade[0])} height={H - T - B} fill={RED} opacity={0.08} />}
-        {[vmin, (vmin + top) / 2, top].map((v) => (
-          <g key={v}><line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="stroke-border" />
-            <text x={L - 4} y={y(v) + 4} textAnchor="end" className="fill-muted-foreground text-[14px]">{fmt(v)}</text></g>
-        ))}
-        {ticks.map((t) => <text key={t} x={x(t)} y={H - 7} textAnchor="middle" className="fill-muted-foreground text-[14px]">{t}</text>)}
-        {band && <polygon points={path(band.hi) + " " + path([...band.lo].reverse())} fill={GREY} opacity={0.3} />}
-        {lines.map((l) => <polyline key={l.label} points={path(l.points)} fill="none" stroke={l.color} strokeWidth={l.width ?? 2.2} strokeLinejoin="round" />)}
-      </svg>
-      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        {lines.map((l) => <span key={l.label} className="flex items-center gap-1.5"><span className="inline-block h-0.5 w-4" style={{ background: l.color }} />{l.label}</span>)}
-        {band && <span className="flex items-center gap-1.5"><span className="inline-block h-2.5 w-4 opacity-50" style={{ background: GREY }} />{band.label}</span>}
-        <span>{yUnit}</span>
-      </figcaption>
-    </figure>
-  );
-}
-
-function Claim({ status, children }: { status: ClaimStatus; children: ReactNode }) {
-  return (
-    <aside className="my-4 flex flex-col gap-1 rounded-lg border-l-4 bg-muted/40 p-3 text-sm sm:flex-row sm:items-start sm:gap-3" style={{ borderColor: CLAIM_TONE[status] }}>
-      <span className="w-fit shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold text-white" style={{ background: CLAIM_TONE[status] }}>{CLAIM_LABEL[status]}</span>
-      <span>{children}</span>
-    </aside>
-  );
-}
-
-function Src({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} target="_blank" rel="noreferrer" className="text-sm text-muted-foreground underline underline-offset-2">{children}</a>;
-}
 
 function Stations() {
   const [sel, setSel] = useState("nyt");
@@ -361,12 +311,7 @@ function Page() {
             <Link to="/kotitalouksien-kuntotesti" className="font-medium underline underline-offset-4">Kotitalouksien kuntotesti →</Link>
           </p>
         </section>
-        <p className="text-xs text-muted-foreground">
-          Merkinnät: <em>tarkistettu datasta</em> = luku luetaan sivuston aineistosta ({MIGRATION_SOURCE}; StatFin 13mx; Gapminder/Maailmanpankki),{" "}
-          <em>lähteen varassa</em> = tulos on lainattu tutkimuksesta, <em>tulkinta</em> = toimituksellinen johtopäätös. Tämä artikkeli kuuluu
-          julkaisusarjaan, joka tarkastelee Suomen yhteiskunnan rakennemuutoksia vuosina 1850–2050. Sarja pohjautuu vuosina 2025–2026 koottuun
-          tietokantaan, jonka aineistoa on analysoitu tekoälyn avulla.
-        </p>
+        <SeriesNote>Lähteet: {MIGRATION_SOURCE}; StatFin 13mx; Gapminder/Maailmanpankki.</SeriesNote>
       </article>
     </main>
   );
