@@ -1,15 +1,53 @@
 // "Päätöksen pitkä kaari": eight historical structural decisions and their long-term effects.
 // Editorial interpretation built on the map's nodes (murros-data.json); not a tested result.
+// The "evidence" of each arc ("Mitä data sanoo") is read from the site's own data files, so the numbers stay in sync.
+import naytto from "@/data/naytto.json";
+import selittamaton from "@/data/selittamaton.json";
+import uudistuvuus from "@/data/uudistuvuuden-kuntotesti.json";
+import kotitalous from "@/data/kotitalouksien-kuntotesti.json";
+import vaesto from "@/data/vaeston-kuntotesti.json";
+import { PENSIONS } from "./vari-vai-valine";
+
 export type Kind = "paatos" | "seuraus" | "lukko";
 export type Phase = { year: number; label: string; kind: Kind; node?: string };
 export type Decision = {
   id: string; title: string; axis: string; short: string;
   why: string; achieved: string; unforeseen: string; nordic: string;
   phases: Phase[]; links: { to: string; label: string }[];
+  evidence: Evidence[];
 };
+export type EvidenceStatus = "testattu" | "mitattu" | "ei-testattu";
+export type Evidence = { status: EvidenceStatus; text: string; to?: string; label?: string };
+export const EVIDENCE_LABEL: Record<EvidenceStatus, string> = { testattu: "testattu", mitattu: "mitattu", "ei-testattu": "ei testattu" };
 
 export const KIND_LABEL: Record<Kind, string> = { paatos: "päätös", seuraus: "seuraus", lukko: "nykyinen lukko" };
 export const START = 1860, END = 2025;
+
+const fi = (v: number, d = 1) => { const t = Math.abs(v).toLocaleString("fi-FI", { minimumFractionDigits: d, maximumFractionDigits: d }); return v < 0 ? `−${t}` : t; };
+type Ind = { level: number; trend: number | null; years: number[] };
+type Res = Record<string, Record<string, { indicators: Record<string, Ind> } | null> | null>;
+const ind = (src: unknown, c: string, dim: string, k: string) => ((src as { results: Res }).results[c]?.[dim]?.indicators[k]) as Ind | undefined;
+
+/** Luvut, joihin kaarten "Mitä data sanoo" -kohdat nojaavat (tarkistetaan paatokset.test.ts:ssä). */
+export const FACTS = (() => {
+  const reforms = (naytto as unknown as { hypotheses: Record<string, { tests: { detail: { reforms?: { id: string; gap: [number, number][]; hit: boolean; wrong: boolean }[] } }[] }> }).hypotheses["h96b"]!.tests[0]!.detail.reforms!;
+  const r5 = reforms.find((r) => r.id === "R5")!, r6 = reforms.find((r) => r.id === "R6")!;
+  const last3 = r5.gap.slice(-3);
+  const q = (selittamaton as unknown as { inside: { jonot: { medical: { rows: Record<string, { series: [number, number][] }> } } } }).inside.jonot.medical.rows;
+  const qLast = (k: string) => q[k]!.series.at(-1)!;
+  const debt = (selittamaton as unknown as { puzzles: { velka: { finland: { y: number; pred: number; res: number; rankFromLowest: number; of: number } } } }).puzzles.velka.finland;
+  const tert = Object.fromEntries(["FI", "SE", "DK", "NO"].map((c) => [c, ind(uudistuvuus, c, "1", "1a")!]));
+  const assets = Object.fromEntries(["FI", "SE", "DK"].map((c) => [c, ind(kotitalous, c, "2", "2b")!]));
+  const old = Object.fromEntries(["FI", "SE", "DK"].map((c) => [c, ind(vaesto, c, "6", "6a")!]));
+  return {
+    childcare: { gap: last3.reduce((a, [, v]) => a + v, 0) / last3.length, years: [last3[0]![0], last3.at(-1)![0]], r5Wrong: r5.wrong, r6Hit: r6.hit },
+    queues: { year: qLast("QU1")[0], low: qLast("QU1")[1], high: qLast("QU5")[1] },
+    debt: { rise: debt.y, predicted: -debt.pred, rank: debt.of - debt.rankFromLowest + 1, of: debt.of },
+    tertiary: tert, assets, oldRegions: old,
+  };
+})();
+const F = FACTS;
+const neigh = (o: Record<string, Ind>, key: "level" | "trend") => ["SE", "DK", "NO"].filter((c) => o[c]).map((c) => o[c]![key] as number);
 
 export const DECISIONS: Decision[] = [
   {
@@ -26,6 +64,7 @@ export const DECISIONS: Decision[] = [
       { year: 1990, label: "Alueellinen eriytyminen", kind: "lukko", node: "alueellinen-eriytyminen-1990" },
     ],
     links: [{ to: "/vaeston-kuntotesti", label: "Väestön kuntotesti" }],
+    evidence: [{ status: "mitattu", text: `${fi(F.oldRegions["FI"]!.level)} % suomalaisista asuu alueilla, joilla vanhushuoltosuhde on vähintään 45 %. Ruotsissa osuus on ${fi(F.oldRegions["SE"]!.level)} % ja Tanskassa ${fi(F.oldRegions["DK"]!.level)} %. Luku kuvaa nykyistä aluerakennetta, ei sitä, että asutuspolitiikka olisi sen aiheuttanut.`, to: "/vaeston-kuntotesti", label: "Väestön kuntotesti" }],
   },
   {
     id: "teollisuus", title: "Valtio teollisuuden veturina", axis: "Pääoma ja tuotanto", short: "1944–1970 / 1993",
@@ -40,6 +79,7 @@ export const DECISIONS: Decision[] = [
       { year: 2003, label: "Omistajaohjaus", kind: "lukko", node: "omistajaohjaus" },
     ],
     links: [{ to: "/kasvun-kuntotesti", label: "Kasvun kuntotesti" }],
+    evidence: [{ status: "ei-testattu", text: "Omistuksen ja päätösvallan siirtymistä ei ole vielä mitattu sivustolla." }],
   },
   {
     id: "jarjestot", title: "Kansalaisyhteiskunta ja osuustoiminta", axis: "Pääoma ja tuotanto", short: "1860–1919 / 1899",
@@ -54,12 +94,13 @@ export const DECISIONS: Decision[] = [
       { year: 2017, label: "Rahoituspohjan murros", kind: "lukko" },
     ],
     links: [],
+    evidence: [{ status: "ei-testattu", text: "Järjestöjen rahoituspohjaa ja talkootyön määrää ei ole vielä mitattu sivustolla." }],
   },
   {
-    id: "elake", title: "Työeläkejärjestelmä", axis: "Työ ja toimeentulo", short: "1961–1962",
+    id: "elake", title: "Työeläkejärjestelmä", axis: "Työ ja toimeentulo", short: "1937 / 1962",
     why: "Turvata palkansaajien elintaso vanhuudessa ja rakentaa työmarkkinasopua.",
     achieved: "Kattava ansioeläke ja suuret eläkerahastot.",
-    unforeseen: "Ikääntyminen nosti eläkemaksut alun muutamasta prosentista yli 20 prosenttiin palkoista ja synnytti kestävyyspaineen.",
+    unforeseen: "Järjestelmän kypsyminen: kun täyden työuran kerryttäneet ikäluokat jäivät eläkkeelle, keskimääräinen eläke kasvoi palkkoja nopeammin, ja ikääntyminen tuli tämän päälle. Eläkemaksut nousivat alun muutamasta prosentista yli 20 prosenttiin palkoista.",
     nordic: "Ruotsi siirtyi 1990-luvulla maksuperusteiseen malliin; Suomen rahastot luetaan julkiseen sektoriin, mikä vaikuttaa vertailuihin.",
     phases: [
       { year: 1937, label: "Kansaneläkelaki", kind: "paatos", node: "kansanelakelaki-1937" },
@@ -68,6 +109,7 @@ export const DECISIONS: Decision[] = [
       { year: 1990, label: "Kestävyyspaine", kind: "lukko", node: "elakejarjestelman-kestavyys-1990" },
     ],
     links: [{ to: "/velan-kuntotesti", label: "Velan kuntotesti" }, { to: "/uudistukset", label: "Uudistusten jälki" }],
+    evidence: [{ status: "testattu", text: `Vanhuusmenot nousivat ${fi(PENSIONS.from)} prosentista ${fi(PENSIONS.to)} prosenttiin BKT:sta. Ruotsiin ja Tanskaan verrattuna ${PENSIONS.levelShare} % Suomen ylimääräisestä kasvusta tuli eläkkeiden tasosta, ei ikääntymisestä: naapuritkin ikääntyivät. Tila: ehdokas.`, to: "/naytto", label: "Näyttöverkko H77–H79" }],
   },
   {
     id: "terveys", title: "Terveydenhuollon kahtiajako", axis: "Työ ja toimeentulo", short: "1972 / 1978",
@@ -81,6 +123,7 @@ export const DECISIONS: Decision[] = [
       { year: 1980, label: "Kaksijakoinen järjestelmä", kind: "lukko", node: "terveyspalvelujen-kaksijakoisuus-1980" },
     ],
     links: [{ to: "/selittamaton", label: "Selittämätön (hoitojonot)" }],
+    evidence: [{ status: "mitattu", text: `Lääkärinhoito jäi hinnan, matkan tai jonon vuoksi saamatta ${fi(F.queues.low)} %:lta alimmasta tuloviidenneksestä ja ${fi(F.queues.high)} %:lta ylimmästä (${F.queues.year}). Ero sopii kahtiajakoon, mutta tulo ei ole sama asia kuin työterveyshuolto.`, to: "/selittamaton", label: "Selittämätön (hoitojonot)" }],
   },
   {
     id: "perhe", title: "Päivähoito vai kotihoidon tuki", axis: "Perhe ja arki", short: "1973 / 1985",
@@ -94,13 +137,17 @@ export const DECISIONS: Decision[] = [
       { year: 1995, label: "Äitien työmarkkina-asema eriytyy", kind: "lukko", node: "aitien-tyomarkkinaeriytyminen-1985" },
     ],
     links: [{ to: "/siirtyman-kuntotesti", label: "Siirtymän kuntotesti" }],
+    evidence: [
+      { status: "mitattu", text: `Alle 3-vuotiaista Suomessa on varhaiskasvatuksessa keskimäärin ${fi(Math.abs(F.childcare.gap))} %-yksikköä pienempi osuus kuin Ruotsissa, Tanskassa ja Norjassa (${F.childcare.years[0]}–${F.childcare.years[1]}).` },
+      { status: "testattu", text: "Varhaiskasvatusoikeuden rajaus 2016 ja palautus 2020 eivät kääntäneet eroa odotettuun suuntaan. Lukko näyttää olevan syvemmällä kuin yksittäisessä oikeudessa.", to: "/uudistukset", label: "Uudistusten jälki" },
+    ],
   },
   {
     id: "asuminen", title: "Arava ja omistusasuminen", axis: "Perhe ja arki", short: "1949 / 1965",
     why: "Ratkaista sodanjälkeinen asuntopula ja luoda kotitalouksille varallisuutta.",
     achieved: "Asuntopula ratkesi, ja omistusasumisesta tuli valtavirtaa.",
     unforeseen: "Varallisuus sitoutui asuntoihin; kasvukeskuksissa velka kasvaa, muuttotappioalueilla asuntojen arvo sulaa ja lähiöihin kertyy korjausvelkaa.",
-    nordic: "Ruotsalaisilla ja tanskalaisilla kotitalouksilla on selvästi enemmän rahoitusvarallisuutta.",
+    nordic: "Ruotsalaisilla ja tanskalaisilla kotitalouksilla on selvästi enemmän rahoitusvarallisuutta, osin siksi, että niiden eläkevarat kirjataan kotitalouksille.",
     phases: [
       { year: 1949, label: "Arava", kind: "paatos", node: "aravalaki-1949" },
       { year: 1965, label: "Lähiörakentaminen", kind: "paatos", node: "lahiot" },
@@ -108,6 +155,23 @@ export const DECISIONS: Decision[] = [
       { year: 2005, label: "Asuntomarkkinat jakautuvat", kind: "lukko", node: "asuntomarkkinoiden-alueellinen-jakautuminen" },
     ],
     links: [{ to: "/kotitalouksien-kuntotesti", label: "Kotitalouksien kuntotesti" }],
+    evidence: [{ status: "mitattu", text: `Kotitalouksien nettorahoitusvarallisuus on Suomessa ${fi(F.assets["FI"]!.level, 0)} % käytettävissä olevista tuloista, Ruotsissa ${fi(F.assets["SE"]!.level, 0)} % ja Tanskassa ${fi(F.assets["DK"]!.level, 0)} %. Osa erosta on kirjaustapaa: Suomen työeläkevarat ovat julkisella sektorilla, naapureissa suurelta osin kotitalouksilla.`, to: "/kotitalouksien-kuntotesti", label: "Kotitalouksien kuntotesti" }],
+  },
+  {
+    id: "rahoitus", title: "Rahoitusmarkkinoiden vapauttaminen", axis: "Raha ja velka", short: "1983–1986",
+    why: "Säännöstelty luotonanto ja korkosäännöstely eivät enää toimineet: harmaat markkinat kasvoivat ja pääoma liikkui yli rajojen.",
+    achieved: "Lainaa sai markkinaehdoin ilman jonotusta ja suhteita, ja pääomat alkoivat liikkua vapaasti.",
+    unforeseen: "Luottobuumi ja kiinteä markka purkautuivat 1990-luvun lamaksi ja pankkikriisiksi. Myöhemmin pitkät asuntolainat ja vaihtuvat korot tekivät kotitalouksista korkoherkkiä.",
+    nordic: "Ruotsi ja Norja vapauttivat rahoitusmarkkinansa samoihin aikoihin ja kävivät läpi oman pankkikriisinsä; Suomen lama oli niistä syvin.",
+    phases: [
+      { year: 1983, label: "Rahoitusmarkkinat vapautuvat", kind: "paatos", node: "rahoitusmarkkinoiden-vapautuminen" },
+      { year: 1986, label: "Korkosäännöstelyn purku", kind: "paatos", node: "rahoitusmarkkinoiden_vapauttaminen" },
+      { year: 1990, label: "1990-luvun lama", kind: "seuraus", node: "1990-luvun-lama" },
+      { year: 1991, label: "Pankkikriisi", kind: "seuraus", node: "pankkikriisi" },
+      { year: 2022, label: "Velkaantuminen ja korkoshokki", kind: "lukko", node: "kotitalouksien-velka-korkoshokki-2022" },
+    ],
+    links: [{ to: "/kotitalouksien-kuntotesti", label: "Kotitalouksien kuntotesti" }],
+    evidence: [{ status: "mitattu", text: `Kotitalouksien velkaantumisaste nousi 2008–2023 ${fi(F.debt.rise)} %-yksikköä, vaikka korot, asuntohinnat, tulot ja lähtötaso ennustivat ${fi(F.debt.predicted)} %-yksikön laskua. Selittämätön nousu oli ${F.debt.rank}. suurin ${F.debt.of} maasta.`, to: "/selittamaton", label: "Selittämätön (velka)" }],
   },
   {
     id: "koulutus", title: "Peruskoulu ja hajautettu korkeakouluverkko", axis: "Sivistys ja osaaminen", short: "1968 / 1960–1980",
@@ -122,6 +186,7 @@ export const DECISIONS: Decision[] = [
       { year: 2010, label: "Koulutustaso pysähtyy", kind: "lukko" },
     ],
     links: [{ to: "/uudistuvuuden-kuntotesti", label: "Uudistuvuuden kuntotesti" }],
+    evidence: [{ status: "mitattu", text: `25–34-vuotiaista ${fi(F.tertiary["FI"]!.level)} %:lla on korkea-asteen tutkinto; Suomessa osuus muuttui kymmenessä vuodessa ${fi(F.tertiary["FI"]!.trend!)} %-yksikköä. Ruotsissa, Tanskassa ja Norjassa osuus on ${fi(Math.min(...neigh(F.tertiary, "level")), 0)}–${fi(Math.max(...neigh(F.tertiary, "level")), 0)} %, ja se nousi ${fi(Math.min(...neigh(F.tertiary, "trend")))}–${fi(Math.max(...neigh(F.tertiary, "trend")))} %-yksikköä.`, to: "/uudistuvuuden-kuntotesti", label: "Uudistuvuuden kuntotesti" }],
   },
 ];
 
@@ -130,6 +195,21 @@ export function lag(d: Decision): number {
   const first = d.phases.find((p) => p.kind === "paatos");
   const lock = d.phases.find((p) => p.kind === "lukko");
   return first && lock ? lock.year - first.year : 0;
+}
+
+/** Ratkaisusta lukkoon kuluneiden vuosien vaihteluväli ja mediaani kaikista kaarista. */
+export function lagRange(ds: Decision[] = DECISIONS) {
+  const v = ds.map(lag).sort((a, b) => a - b);
+  return { min: v[0]!, max: v.at(-1)!, median: v.length % 2 ? v[(v.length - 1) / 2]! : (v[v.length / 2 - 1]! + v[v.length / 2]!) / 2 };
+}
+
+/** Pystysiirrot lähekkäisille pisteille: piste, joka on alle `gap` vuoden päässä edellisestä, nostetaan tai lasketaan vuorotellen. */
+export function stagger(years: number[], gap = 8): number[] {
+  const out: number[] = []; let flip = -1;
+  years.forEach((y, i) => {
+    if (i > 0 && y - years[i - 1]! < gap && out[i - 1] === 0) { out.push(flip); flip = -flip; } else out.push(0);
+  });
+  return out;
 }
 
 /** Horizontal position 0..1 on the shared timeline. */
