@@ -1,0 +1,87 @@
+name: Turso h98-sensitivity source data
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-h98-sensitivity.yml]
+permissions:
+  contents: read
+concurrency: turso-h98-sensitivity-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 06f18a3794dd7065f2b83a66b1e3c7f3becbe812
+      - name: Import and verify H98 sensitivity checks
+        run: |
+          python3 - <<'PY'
+          import ast
+          import json
+          import os
+          import pathlib
+          import urllib.request
+          
+          token = os.environ["TURSO_TOKEN"]
+          def pipeline(requests):
+              url = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+              req = urllib.request.Request(url, json.dumps({"requests": requests + [{"type":"close"}]}).encode(),
+                  {"Authorization":"Bearer "+token, "Content-Type":"application/json"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)["results"]
+          def stmt(sql, *args):
+              return {"sql":sql,"args":[{"type":"null"} if v is None else
+                  {"type":"integer" if isinstance(v,int) else "float" if isinstance(v,float) else "text",
+                   "value": v if isinstance(v,float) else str(v)} for v in args]}
+          def read(sql, *args):
+              item = pipeline([{"type":"execute","stmt":stmt(sql,*args)}])[0]
+              if item["type"] != "ok":
+                  raise RuntimeError(item["error"]["message"])
+              return [[cell.get("value") for cell in row] for row in item["response"]["result"]["rows"]]
+          
+          import hashlib
+          import re
+          raw = pathlib.Path("docs/naytto-rekisteri.md").read_bytes()
+          section = raw.decode().split("### H98: tulokset", 1)[1].split("### H99: tulokset", 1)[0]
+          pattern = r"^\s*\| ([^|]+?) \| ([+−-]?\d+,\d+) \| ([+−-]?\d+,\d+) \|\s*$"
+          rows = re.findall(pattern, section, re.M)
+          if len(rows) != 5:
+              raise RuntimeError(f"Expected 5 published sensitivity checks, got {len(rows)}")
+          url = "https://github.com/tilastomuuttujat/muutoksen-kartta/blob/06f18a3794dd7065f2b83a66b1e3c7f3becbe812/docs/naytto-rekisteri.md"
+          def number(value):
+              return float(value.replace("−", "-").replace(",", "."))
+          sections = {("naytto-h98", "sensitivity", hashlib.sha256(raw).hexdigest()): [
+              (i, url, json.dumps({"tarkastelu": name, "nrr-ltu": number(t1), "ptr-flow": number(t2)}, ensure_ascii=False))
+              for i, (name, t1, t2) in enumerate(rows, 1)
+          ]}
+          table = "analysis__political_source_rows"
+          read(f"""CREATE TABLE IF NOT EXISTS {table} (
+              dataset TEXT NOT NULL, sheet TEXT NOT NULL, source_row INTEGER NOT NULL,
+              source_url TEXT NOT NULL, workbook_sha256 TEXT NOT NULL, payload TEXT NOT NULL,
+              PRIMARY KEY (dataset, sheet, workbook_sha256, source_row)
+          )""")
+          writes = []
+          for (dataset, sheet, digest), rows in sections.items():
+              writes.extend(stmt(f"INSERT INTO {table} VALUES (?,?,?,?,?,?) ON CONFLICT DO NOTHING",
+                                 dataset, sheet, number, url, digest, payload) for number, url, payload in rows)
+          for offset in range(0,len(writes),100):
+              steps=[{"stmt":stmt("BEGIN IMMEDIATE")}]
+              for write in writes[offset:offset+100]:
+                  steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":write})
+              steps.append({"condition":{"type":"ok","step":len(steps)-1},"stmt":stmt("COMMIT")})
+              steps.append({"condition":{"type":"not","cond":{"type":"ok","step":len(steps)-1}},"stmt":stmt("ROLLBACK")})
+              result=pipeline([{"type":"batch","batch":{"steps":steps}}])[0]
+              if result["type"]!="ok":
+                  raise RuntimeError(result["error"]["message"])
+              batch=result["response"]["result"]
+              if not batch["step_results"][-2] or any(batch["step_errors"]):
+                  raise RuntimeError(batch["step_errors"])
+          for (dataset, sheet, digest), wanted in sections.items():
+              received = read(f"SELECT source_row, source_url, payload FROM {table} WHERE dataset=? AND sheet=? AND workbook_sha256=? ORDER BY source_row",
+                              dataset, sheet, digest)
+              if [(int(number), url, payload) for number, url, payload in received] != wanted:
+                  raise RuntimeError(f"Readback differs for {dataset}/{sheet}")
+              print(f"Verified {len(wanted)} records in {dataset}/{sheet}.")
+          PY
