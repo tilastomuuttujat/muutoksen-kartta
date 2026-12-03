@@ -136,10 +136,10 @@ function SwapCalc() {
             <div key={String(c) + a} className="flex flex-col items-center gap-1">
               <span className="block rounded-sm" style={{ width: `${Math.sqrt(Number(a)) * 9}px`, height: `${Math.sqrt(Number(a)) * 9}px`, background: CITY_COLOR[c as City], opacity: 0.8 }} />
               <span className="text-xs text-muted-foreground">{c}</span>
-              <span className="font-semibold tabular-nums">{fmt(Number(a))} m²</span>
+              <span className="font-semibold tabular-nums">{fmt(Number(a), Number(a) < 20 ? 1 : 0)} m²</span>
             </div>
           ))}
-          <p className="pb-1 text-sm" aria-live="polite">Myyntihinnalla noin {fmt(r.value / 1000)} 000 € saa paikkakunnalta {to} keskimäärin <strong>{fmt(r.m2)} m²</strong>.</p>
+          <p className="pb-1 text-sm" aria-live="polite">Myyntihinnalla noin {fmt(r.value / 1000)} 000 € saa paikkakunnalta {to} keskimäärin <strong>{fmt(r.m2, r.m2 < 20 ? 1 : 0)} m²</strong>.</p>
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">Keskihinnat kätkevät suuret erot asuntojen välillä, ja pienellä paikkakunnalla kauppoja on vähän (Kemijärvellä kymmeniä vuodessa). Lähde: Tilastokeskus, StatFin 13mx.</p>
