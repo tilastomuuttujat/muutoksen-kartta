@@ -33,6 +33,7 @@ import { Route as TutkaRouteImport } from './routes/tutka'
 import { Route as UudistuksetRouteImport } from './routes/uudistukset'
 import { Route as UudistuvuudenKuntotestiRouteImport } from './routes/uudistuvuuden-kuntotesti'
 import { Route as VaestonKuntotestiRouteImport } from './routes/vaeston-kuntotesti'
+import { Route as VaraaLahteaRouteImport } from './routes/varaa-lahtea'
 import { Route as VariVaiValineRouteImport } from './routes/vari-vai-valine'
 import { Route as VelanKuntotestiRouteImport } from './routes/velan-kuntotesti'
 import { Route as VertailuRouteImport } from './routes/vertailu'
@@ -158,6 +159,11 @@ const VaestonKuntotestiRoute = VaestonKuntotestiRouteImport.update({
   path: '/vaeston-kuntotesti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VaraaLahteaRoute = VaraaLahteaRouteImport.update({
+  id: '/varaa-lahtea',
+  path: '/varaa-lahtea',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VariVaiValineRoute = VariVaiValineRouteImport.update({
   id: '/vari-vai-valine',
   path: '/vari-vai-valine',
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
@@ -258,6 +266,7 @@ export interface FileRoutesById {
   '/uudistukset': typeof UudistuksetRoute
   '/uudistuvuuden-kuntotesti': typeof UudistuvuudenKuntotestiRoute
   '/vaeston-kuntotesti': typeof VaestonKuntotestiRoute
+  '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
   '/vertailu': typeof VertailuRoute
@@ -289,6 +298,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
@@ -347,6 +358,7 @@ export interface FileRouteTypes {
     | '/uudistukset'
     | '/uudistuvuuden-kuntotesti'
     | '/vaeston-kuntotesti'
+    | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
     | '/vertailu'
@@ -377,6 +389,7 @@ export interface RootRouteChildren {
   UudistuksetRoute: typeof UudistuksetRoute
   UudistuvuudenKuntotestiRoute: typeof UudistuvuudenKuntotestiRoute
   VaestonKuntotestiRoute: typeof VaestonKuntotestiRoute
+  VaraaLahteaRoute: typeof VaraaLahteaRoute
   VariVaiValineRoute: typeof VariVaiValineRoute
   VelanKuntotestiRoute: typeof VelanKuntotestiRoute
   VertailuRoute: typeof VertailuRoute
@@ -552,6 +565,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaestonKuntotestiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/varaa-lahtea': {
+      id: '/varaa-lahtea'
+      path: '/varaa-lahtea'
+      fullPath: '/varaa-lahtea'
+      preLoaderRoute: typeof VaraaLahteaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vari-vai-valine': {
       id: '/vari-vai-valine'
       path: '/vari-vai-valine'
@@ -601,6 +621,7 @@ const rootRouteChildren: RootRouteChildren = {
   UudistuksetRoute: UudistuksetRoute,
   UudistuvuudenKuntotestiRoute: UudistuvuudenKuntotestiRoute,
   VaestonKuntotestiRoute: VaestonKuntotestiRoute,
+  VaraaLahteaRoute: VaraaLahteaRoute,
   VariVaiValineRoute: VariVaiValineRoute,
   VelanKuntotestiRoute: VelanKuntotestiRoute,
   VertailuRoute: VertailuRoute,
