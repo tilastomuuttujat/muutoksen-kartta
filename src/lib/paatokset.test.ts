@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import raw from "@/data/murros-data.json";
-import { DECISIONS, FACTS, lag, lagRange, pos, stagger, START, END } from "./paatokset";
+import { DECISIONS, FACTS, LOCKS, lag, lagRange, lockChart, lockMarker, lockText, pos, stagger, START, END } from "./paatokset";
 
 const ids = new Set((raw as unknown as { nodes: { id: string }[] }).nodes.map((n) => n.id));
 
@@ -47,5 +47,35 @@ describe("päätöksen pitkä kaari", () => {
   it("close points are staggered", () => {
     expect(stagger([1972, 1978, 1980])).toEqual([0, -1, 0]);
     expect(stagger([1990, 1991, 1992, 1993])).toEqual([0, -1, 0, 1]);
+  });
+});
+
+describe("Lukkojen ajoitus taaksepäin (docs/lukot.md)", () => {
+  it("tulokset vastaavat kirjattua taulukkoa", () => {
+    const pick = (id: string) => { const l = LOCKS[id]!; return [l.status, l.lockStart ?? null, l.runLength ?? null, l.placeboMax ?? null, l.exceptional ?? null, l.depth ?? null]; };
+    expect(pick("maa")).toEqual(["lukko", 1967, 58, 3, true, "syvenee"]);
+    expect(pick("elake")).toEqual(["lukko", 2011, 14, 10, true, "syvenee"]);
+    expect(pick("perhe")).toEqual(["lukko jo mittauksen alussa", 2005, 21, 18, true, "pysyy"]);
+    expect(pick("koulutus")).toEqual(["lukko", 2012, 14, 26, false, "syvenee"]);
+    expect(pick("terveys")).toEqual(["lukko jo mittauksen alussa", 2009, 17, 3, true, "syvenee"]);
+    expect(pick("asuminen")).toEqual(["ei vinoumaa", null, 0, 22, false, null]);
+    expect(pick("rahoitus")).toEqual(["ei vinoumaa", null, 0, 31, false, null]);
+    expect(LOCKS["teollisuus"]!.status).toBe("ei testattu");
+    expect(LOCKS["jarjestot"]!.status).toBe("ei testattu");
+  });
+  it("järjestys päätökseen ei ole arvioitavissa yhdessäkään sarjassa", () => {
+    expect(Object.values(LOCKS).filter((l) => l.order).every((l) => l.order === "ei arvioitavissa")).toBe(true);
+  });
+  it("jokaisella kaarella on laskettu tulos ja merkki vain lukolle", () => {
+    for (const d of DECISIONS) expect(lockText(d.id).headline.length).toBeGreaterThan(10);
+    expect(DECISIONS.filter((d) => lockMarker(d.id)).map((d) => d.id).sort()).toEqual(["elake", "koulutus", "maa", "perhe", "terveys"]);
+    expect(lockMarker("terveys")).toEqual({ year: 2009, atStart: true });
+    expect(lockText("maa").lines.at(-1)).toContain("23 vuotta aiemmaksi");
+    expect(lockText("elake").lines.at(-1)).toContain("21 vuotta myöhemmäksi");
+  });
+  it("kuvaajan käytävä on naapurien pienin–suurin", () => {
+    const c = lockChart("maa")!;
+    expect(c.rows[0]).toMatchObject({ year: 1960, fi: 55.58, lo: 48.7, hi: 73.96 });
+    expect(c.rows.filter((r) => r.year >= 1967).every((r) => r.fi < r.lo)).toBe(true);
   });
 });

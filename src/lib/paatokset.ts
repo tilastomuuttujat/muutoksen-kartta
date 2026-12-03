@@ -7,6 +7,7 @@ import uudistuvuus from "@/data/uudistuvuuden-kuntotesti.json";
 import kotitalous from "@/data/kotitalouksien-kuntotesti.json";
 import vaesto from "@/data/vaeston-kuntotesti.json";
 import { PENSIONS } from "./vari-vai-valine";
+import lukot from "@/data/lukot.json";
 
 export type Kind = "paatos" | "seuraus" | "lukko";
 export type Phase = { year: number; label: string; kind: Kind; node?: string };
@@ -214,3 +215,76 @@ export function stagger(years: number[], gap = 8): number[] {
 
 /** Horizontal position 0..1 on the shared timeline. */
 export const pos = (year: number) => (Math.min(END, Math.max(START, year)) - START) / (END - START);
+
+// ---- Lukkojen ajoitus taaksepäin (docs/lukot.md, scripts/lukot/build.py → src/data/lukot.json) ----
+export type LockStatus = "lukko" | "lukko jo mittauksen alussa" | "vinouma, ei lukkoa" | "ei lukkoa nyt" | "ei vinoumaa" | "ei testattu";
+export type Lock = {
+  status: LockStatus; editorialLock: number | null;
+  label?: string; source?: string; side?: "alempana" | "ylempänä"; countries?: string[]; from?: number; to?: number;
+  vinoumaStart?: number | null; vinoumaAtStart?: boolean; lockStart?: number | null; runLength?: number;
+  depth?: "syvenee" | "pysyy" | "kapenee" | null; lastDistance?: number; placeboMax?: number; exceptional?: boolean;
+  placebo?: { country: string; side: string; runLength: number; runStart: number | null }[];
+  order?: string; diffToEditorial?: number | null; series?: Record<string, [number, number][]>;
+};
+export const LOCKS = (lukot as unknown as { arcs: Record<string, Lock> }).arcs;
+export const LOCK_MIN = (lukot as unknown as { minLock: number }).minLock;
+
+/** Mittaukseen liittyvät varaumat (kirjattu docs/lukot.md:n tuloksiin). */
+const LOCK_NOTE: Record<string, string> = {
+  koulutus: "Lukon vuosi on kahden vuoden päässä koulutusluokituksen muutoksesta (ISCED 2011, 2014).",
+  perhe: "Tanskan sarja alkaa 2008; sitä ennen käytävä on Ruotsi–Norja.",
+  rahoitus: "Norjalle ei ole vertailukelpoista sarjaa; käytävä on Ruotsi–Tanska.",
+  terveys: "Vuosi 2008 on jätetty pois menetelmäkatkoksen vuoksi.",
+};
+const NAME: Record<string, string> = { SE: "Ruotsi", DK: "Tanska", NO: "Norja" };
+const DEPTH = { syvenee: "on kasvanut", pysyy: "on pysynyt suunnilleen samana", kapenee: "on kaventunut" } as const;
+
+/** Merkki aikajanalle: laskettu lukon vuosi, tai mittauksen alku jos lukko oli jo silloin. */
+export function lockMarker(id: string): { year: number; atStart: boolean } | null {
+  const l = LOCKS[id];
+  if (!l || (l.status !== "lukko" && l.status !== "lukko jo mittauksen alussa")) return null;
+  return { year: l.status === "lukko" ? l.lockStart! : l.from!, atStart: l.status !== "lukko" };
+}
+
+/** Yhden kaaren laskettu tulos lauseina. */
+export function lockText(id: string): { headline: string; lines: string[]; note?: string | undefined } {
+  const l = LOCKS[id]!;
+  if (l.status === "ei testattu") return { headline: "Ei testattu: vertailukelpoista pohjoismaista sarjaa ei ole.", lines: [] };
+  const side = l.side === "alempana" ? "alempana kuin yksikään naapuri" : "ylempänä kuin yksikään naapuri";
+  const span = `${l.from}–${l.to}`;
+  const lines: string[] = [];
+  let headline: string;
+  if (l.status === "lukko") {
+    headline = `Lukkiutui datan mukaan ${l.lockStart}: siitä lähtien Suomi on ollut ${side} (${l.runLength} vuotta).`;
+    if (l.vinoumaStart !== l.lockStart) lines.push(`Ensimmäinen poikkeama näkyi jo ${l.vinoumaStart}${l.vinoumaAtStart ? " (sarjan alussa)" : ""}, mutta Suomi palasi välillä naapurien joukkoon.`);
+  } else if (l.status === "lukko jo mittauksen alussa") {
+    headline = `Lukko oli jo mittauksen alussa: Suomi on ollut ${side} koko sarjan ajan (${span}).`;
+    lines.push("Lukko syntyi ennen sarjan alkua, joten sen ajankohtaa ei voi päätellä datasta.");
+  } else if (l.status === "ei vinoumaa") {
+    headline = `Ei näy: Suomi ei ole kertaakaan ollut kaikkia naapureita ${l.side} (${span}).`;
+    lines.push("Kaaren lukko ei näy Pohjoismaiden vertailussa. Se voi silti koskea Suomen sisäistä muutosta.");
+  } else headline = l.status === "ei lukkoa nyt" ? `Suomi on nyt naapurien joukossa (${span}).` : `Vinouma on alle ${LOCK_MIN} vuotta vanha (${span}).`;
+  if (l.status === "lukko" || l.status === "lukko jo mittauksen alussa") {
+    const top = l.placebo!.reduce((a, b) => (b.runLength > a.runLength ? b : a));
+    lines.push(l.exceptional
+      ? `Poikkeuksellinen: yksikään naapuri ei ole ollut muiden ulkopuolella näin kauan (pisin ${l.placeboMax} v).`
+      : `Ei poikkeuksellinen: ${NAME[top.country]} on ollut muiden ulkopuolella ${l.placeboMax} vuotta.`);
+    lines.push(`Ero lähimpään naapuriin ${DEPTH[l.depth!]}: viimeisenä vuonna ${fi(l.lastDistance!)} ${id === "elake" ? "%-yksikköä BKT:sta" : "%-yksikköä"}.`);
+  }
+  if (l.status === "lukko" && l.diffToEditorial != null)
+    lines.push(`Kaaren toimituksellinen lukon vuosi on ${l.editorialLock}; data sijoittaa lukon ${Math.abs(l.diffToEditorial)} vuotta ${l.diffToEditorial > 0 ? "myöhemmäksi" : "aiemmaksi"}.`);
+  return { headline, lines, note: LOCK_NOTE[id] };
+}
+
+/** Kuvaajan aineisto: Suomen arvot ja naapurien käytävä (pienin–suurin) vuosittain. */
+export function lockChart(id: string) {
+  const l = LOCKS[id];
+  if (!l?.series) return null;
+  const by = Object.fromEntries(Object.entries(l.series).map(([c, s]) => [c, new Map(s)]));
+  const years = [...by["FI"]!.keys()].filter((y) => ["SE", "DK", "NO"].filter((c) => by[c]?.has(y)).length >= 2);
+  const rows = years.map((y) => {
+    const n = ["SE", "DK", "NO"].filter((c) => by[c]?.has(y)).map((c) => by[c]!.get(y)!);
+    return { year: y, fi: by["FI"]!.get(y)!, lo: Math.min(...n), hi: Math.max(...n) };
+  });
+  return { rows, label: l.label!, lockStart: lockMarker(id)?.year ?? null };
+}

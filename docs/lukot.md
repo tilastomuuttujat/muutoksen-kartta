@@ -70,3 +70,38 @@ mittaria tai suuntaa.
 scripts/lukot/build.py → src/data/lukot.json. Sivulla /paatokset lasketut vuodet näytetään
 erikseen toimituksellisista (ontto merkki = laskettu). Säännöt ovat src/lib/paatokset.ts:ssä,
 ja testit tarkistavat tulokset.
+
+## Tulokset (3.12.2026)
+
+Laskettu kirjatuilla säännöillä (scripts/lukot/build.py → src/data/lukot.json). Käytävä on
+naapurien pienin–suurin arvo. "Plasebo" on pisin loppuun ulottuva jakso, jonka yksikään
+naapuri on ollut kolmen muun ulkopuolella (kumpi tahansa puoli).
+
+| Kaari | Sarja | Vinouma alkaa | Datan lukko | Toimituksellinen | Ero | Jakso | Plasebo | Syvyys | Tulos |
+|---|---|---|---|---|---|---|---|---|---|
+| Maa ja asutus | 1960–2024 | 1967 | 1967 | 1990 | −23 | 58 v | 3 v | syvenee | lukko, poikkeuksellinen |
+| Työeläke | 2001–2024 | 2011 | 2011 | 1990 | +21 | 14 v | 10 v | syvenee | lukko, poikkeuksellinen |
+| Päivähoito | 2005–2025 | 2005 (alussa) | – | 1995 | – | 21 v | 18 v | pysyy | lukko jo mittauksen alussa, poikkeuksellinen |
+| Koulutus | 1995–2025 | 1995 (alussa) | 2012 | 2010 | +2 | 14 v | 26 v | syvenee | lukko, ei poikkeuksellinen (Norja ylempänä 26 v) |
+| Terveys | 2009–2025 | 2009 (alussa) | – | 1980 | – | 17 v | 3 v | syvenee | lukko jo mittauksen alussa, poikkeuksellinen |
+| Omistusasuminen | 2004–2025 | – | – | 2005 | – | 0 | 22 v | – | ei vinoumaa (Norja ylempänä; Suomi 2025 13,1 %-yks. Norjan alla) |
+| Rahoitus | 1995–2025 | – | – | 2022 | – | 0 | 31 v | – | ei vinoumaa (Suomen velka Ruotsia ja Tanskaa matalampi koko jakson) |
+
+Huomiot:
+
+- **Järjestys päätökseen nähden:** "ei arvioitavissa" kaikissa seitsemässä, koska jokainen
+  sarja alkaa vasta viimeisen päätösvuoden jälkeen. Sääntö toimi kirjatusti, mutta se ei
+  tuota tietoa näillä sarjoilla. Päätösvuotena on käytetty kaaren kaikkia päätösvaiheita.
+- **Siltavuodet:** vain terveydessä yksi sisävuosi (2014) jakson keskellä.
+- **Koulutus:** Suomi oli käytävän alapuolella jo 1995, palasi käytävään ja jäi pysyvästi
+  alapuolelle 2012. Lukon vuosi on kahden vuoden päässä ISCED 2011 -katkoksesta (2014).
+- **Päivähoito:** Tanskan sarja alkaa 2008, joten 2005–2007 käytävä on Ruotsi–Norja.
+- **Poikkeamat kirjauksesta:**
+  - ilc_lvho02 rajattiin lisäksi rskpovth = TOTAL ja hhcomp = TOTAL (koko väestö). Tämä vastaa
+    kirjattua tarkoitusta.
+  - Työeläkkeen Suomen sarja alkaa 2001, kuten kirjattiin. Muuta ESSPROS-sarjaa ei käytetty.
+- **Tulkinta:**
+  - Datan lukko on mittaushetki, ei syntyhetki. Kun tulos on "lukko jo mittauksen alussa",
+    lukko on syntynyt ennen sarjan alkua, eikä datasta voi sanoa milloin.
+  - Asumisen ja rahoituksen kaarten lukko ei näy Pohjoismaiden vertailussa. Kaarten väite voi
+    silti koskea Suomen sisäistä muutosta.
