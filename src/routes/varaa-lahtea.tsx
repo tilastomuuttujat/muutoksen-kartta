@@ -235,15 +235,6 @@ function Page() {
           Vuonna {URBAN.last.year} Suomen osuus oli {fmt(URBAN.last.fi, 0)} %, naapureiden {fmt(URBAN.last.lo, 0)}–{fmt(URBAN.last.hi, 0)} %.{" "}
           <Link to="/paatokset" search={{ valittu: "maa" }} className="underline underline-offset-2">Laskentasäännöt ja kaari →</Link>
         </Claim>
-        <p>
-          Siirtoväkeä koskeva tutkimus tekee tarinasta kiinnostavamman. Matti Sarvimäki, Roope Uusitalo ja Markus Jäntti havaitsivat, että
-          sodan vuoksi siirtyneet maaseudun asukkaat siirtyivät verrokkejaan useammin maatalouden ulkopuoliseen työhön ja kaupunkeihin –
-          vaikka asutuspolitiikalla pyrittiin palauttamaan aiemmat elinolot. Tutkimus tarkastelee pakkomuuton vaikutusta, eikä maanhankintalain
-          erillinen vaikutus koko Suomen kaupungistumiseen suoraan ratkea siitä. Havainto auttaa silti näkemään, kuinka{" "}
-          <strong>sama perhe saattoi tarvita pientilaa päästäkseen jaloilleen ja myöhemmin palkkatyötä päästäkseen eteenpäin</strong>.{" "}
-          <Src href="https://researchportal.helsinki.fi/en/publications/habit-formation-and-the-misallocation-of-labor-evidence-from-forc/">Helsingin yliopisto</Src>
-        </p>
-        <Claim status="lähde">Tutkimustulos on lähteen varassa; sivuston aineistolla sitä ei voi toistaa, koska siirtoväen ja verrokkien yksilötietoja ei ole mukana.</Claim>
 
         <h2 className="pt-4 font-display text-2xl">Ennen omaa tilaa piti saada päättää, lähteekö vai jääkö</h2>
         <p>
