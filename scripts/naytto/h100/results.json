@@ -1,0 +1,484 @@
+{
+ "seed": 100,
+ "reps": 2000,
+ "settings": {
+  "A": {
+   "t1": {
+    "ek": 0.11475409836065574,
+    "sak": 0.05,
+    "n_ek": 61,
+    "n_sak": 60,
+    "diff": 0.06475409836065574,
+    "ci90": [
+     -0.18748370273794004,
+     0.31585874095196315
+    ],
+    "verdict": "ei ratkea"
+   },
+   "t2": {
+    "pairs": [
+     {
+      "pair": "P1",
+      "year": "2018",
+      "ek": "E18-2",
+      "sak": "S18-1",
+      "issue": "Työn verotuksen kevennyksen koko (kiky-kompensaatio täysimääräisenä vs. rajattuna ~200 M€:oon)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P2",
+      "year": "2021",
+      "ek": "E21-6",
+      "sak": "S21-6",
+      "issue": "Finanssipolitiikan linja (menolisäysten karsinta vs. elvytys, alijäämä saa kasvaa)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P3",
+      "year": "2021",
+      "ek": "E21-2",
+      "sak": "S21-4",
+      "issue": "Yritystuet (kustannustuen jatko ja löyhennys vs. ei uusia laajoja yritystukipaketteja)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P4",
+      "year": "2021",
+      "ek": "E21-13",
+      "sak": "S21-8",
+      "issue": "Työttömyysturvan lisäpäivät (poistettava / ikärajaa nostettava vs. ei poisteta)",
+      "ek_v": null,
+      "sak_v": null,
+      "outcome": "ei asetelmassa"
+     },
+     {
+      "pair": "P5",
+      "year": "2022",
+      "ek": "E22-2",
+      "sak": "S22-7",
+      "issue": "Työttömyysturva (kannustavammaksi eli heikennettäväksi vs. ei leikata)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P6",
+      "year": "2023",
+      "ek": "E23-1",
+      "sak": "S23-3",
+      "issue": "Ansiotuloverotus (alennettava vs. ei isoja veronkevennyksiä)",
+      "ek_v": 1,
+      "sak_v": 1,
+      "outcome": "ratkeamaton"
+     },
+     {
+      "pair": "P7",
+      "year": "2024",
+      "ek": "E24-6",
+      "sak": "S24-4",
+      "issue": "Sosiaaliturvan heikennykset (voimaan nopeasti vs. ei leikkauksia)",
+      "ek_v": 1,
+      "sak_v": -1,
+      "outcome": "EK"
+     },
+     {
+      "pair": "P8",
+      "year": "2024",
+      "ek": "E24-2",
+      "sak": "S24-1",
+      "issue": "Menosäästöt (toimeenpantava nopeasti vs. sote-rahoitusta lisättävä leikkausten sijaan)",
+      "ek_v": 1,
+      "sak_v": -1,
+      "outcome": "EK"
+     }
+    ],
+    "k_ek": 2,
+    "n_resolved": 6,
+    "share": 0.3333333333333333,
+    "p": 0.890625,
+    "verdict": "kumoaa"
+   },
+   "t3": {
+    "by_government": {
+     "Sipilä": {
+      "diff": -0.008333333333333331,
+      "n_ek": 16,
+      "n_sak": 15
+     },
+     "Rinne/Marin": {
+      "diff": -0.32954545454545453,
+      "n_ek": 32,
+      "n_sak": 22
+     },
+     "Orpo": {
+      "diff": 0.4682274247491639,
+      "n_ek": 13,
+      "n_sak": 23
+     }
+    },
+    "verdict": "kumoaa"
+   },
+   "describe": {
+    "EK": {
+     "mean": 0.11475409836065574,
+     "counts": {
+      "1": 21,
+      "0": 26,
+      "-1": 14
+     },
+     "by_kind": {
+      "muutos": {
+       "n": 49,
+       "mean": 0.14285714285714285,
+       "share_plus": 0.30612244897959184
+      },
+      "torjunta": {
+       "n": 12,
+       "mean": 0.0,
+       "share_plus": 0.5
+      }
+     },
+     "by_topic": {
+      "etuudet": {
+       "n": 12,
+       "mean": 0.08333333333333333
+      },
+      "koulutus": {
+       "n": 5,
+       "mean": -0.2
+      },
+      "linja": {
+       "n": 6,
+       "mean": 0.16666666666666666
+      },
+      "menot": {
+       "n": 21,
+       "mean": 0.047619047619047616
+      },
+      "verot": {
+       "n": 17,
+       "mean": 0.29411764705882354
+      }
+     },
+     "euro_realised": -1826.4,
+     "euro_realised_n": 16
+    },
+    "SAK": {
+     "mean": 0.05,
+     "counts": {
+      "1": 22,
+      "0": 19,
+      "-1": 19
+     },
+     "by_kind": {
+      "muutos": {
+       "n": 39,
+       "mean": 0.10256410256410256,
+       "share_plus": 0.3076923076923077
+      },
+      "torjunta": {
+       "n": 21,
+       "mean": -0.047619047619047616,
+       "share_plus": 0.47619047619047616
+      }
+     },
+     "by_topic": {
+      "etuudet": {
+       "n": 16,
+       "mean": -0.125
+      },
+      "koulutus": {
+       "n": 9,
+       "mean": -0.2222222222222222
+      },
+      "linja": {
+       "n": 4,
+       "mean": 0.5
+      },
+      "menot": {
+       "n": 12,
+       "mean": -0.08333333333333333
+      },
+      "verot": {
+       "n": 19,
+       "mean": 0.3157894736842105
+      }
+     },
+     "euro_realised": -235.8,
+     "euro_realised_n": 19
+    }
+   },
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "status_rule": "ehdokas"
+  },
+  "B": {
+   "t1": {
+    "ek": -0.013888888888888888,
+    "sak": 0.05555555555555555,
+    "n_ek": 72,
+    "n_sak": 72,
+    "diff": -0.06944444444444445,
+    "ci90": [
+     -0.3379652605459057,
+     0.1962640099626401
+    ],
+    "verdict": "kumoaa"
+   },
+   "t2": {
+    "pairs": [
+     {
+      "pair": "P1",
+      "year": "2018",
+      "ek": "E18-2",
+      "sak": "S18-1",
+      "issue": "Työn verotuksen kevennyksen koko (kiky-kompensaatio täysimääräisenä vs. rajattuna ~200 M€:oon)",
+      "ek_v": 1,
+      "sak_v": 1,
+      "outcome": "ratkeamaton"
+     },
+     {
+      "pair": "P2",
+      "year": "2021",
+      "ek": "E21-6",
+      "sak": "S21-6",
+      "issue": "Finanssipolitiikan linja (menolisäysten karsinta vs. elvytys, alijäämä saa kasvaa)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P3",
+      "year": "2021",
+      "ek": "E21-2",
+      "sak": "S21-4",
+      "issue": "Yritystuet (kustannustuen jatko ja löyhennys vs. ei uusia laajoja yritystukipaketteja)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P4",
+      "year": "2021",
+      "ek": "E21-13",
+      "sak": "S21-8",
+      "issue": "Työttömyysturvan lisäpäivät (poistettava / ikärajaa nostettava vs. ei poisteta)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P5",
+      "year": "2022",
+      "ek": "E22-2",
+      "sak": "S22-7",
+      "issue": "Työttömyysturva (kannustavammaksi eli heikennettäväksi vs. ei leikata)",
+      "ek_v": 0,
+      "sak_v": 1,
+      "outcome": "SAK"
+     },
+     {
+      "pair": "P6",
+      "year": "2023",
+      "ek": "E23-1",
+      "sak": "S23-3",
+      "issue": "Ansiotuloverotus (alennettava vs. ei isoja veronkevennyksiä)",
+      "ek_v": 1,
+      "sak_v": 1,
+      "outcome": "ratkeamaton"
+     },
+     {
+      "pair": "P7",
+      "year": "2024",
+      "ek": "E24-6",
+      "sak": "S24-4",
+      "issue": "Sosiaaliturvan heikennykset (voimaan nopeasti vs. ei leikkauksia)",
+      "ek_v": 1,
+      "sak_v": -1,
+      "outcome": "EK"
+     },
+     {
+      "pair": "P8",
+      "year": "2024",
+      "ek": "E24-2",
+      "sak": "S24-1",
+      "issue": "Menosäästöt (toimeenpantava nopeasti vs. sote-rahoitusta lisättävä leikkausten sijaan)",
+      "ek_v": 1,
+      "sak_v": -1,
+      "outcome": "EK"
+     }
+    ],
+    "k_ek": 2,
+    "n_resolved": 6,
+    "share": 0.3333333333333333,
+    "p": 0.890625,
+    "verdict": "kumoaa"
+   },
+   "t3": {
+    "by_government": {
+     "Sipilä": {
+      "diff": -0.15656565656565657,
+      "n_ek": 22,
+      "n_sak": 18
+     },
+     "Rinne/Marin": {
+      "diff": -0.56,
+      "n_ek": 35,
+      "n_sak": 25
+     },
+     "Orpo": {
+      "diff": 0.41379310344827586,
+      "n_ek": 15,
+      "n_sak": 29
+     }
+    },
+    "verdict": "kumoaa"
+   },
+   "describe": {
+    "EK": {
+     "mean": -0.013888888888888888,
+     "counts": {
+      "1": 23,
+      "0": 25,
+      "-1": 24
+     },
+     "by_kind": {
+      "muutos": {
+       "n": 55,
+       "mean": 0.07272727272727272,
+       "share_plus": 0.3090909090909091
+      },
+      "torjunta": {
+       "n": 17,
+       "mean": -0.29411764705882354,
+       "share_plus": 0.35294117647058826
+      }
+     },
+     "by_topic": {
+      "etuudet": {
+       "n": 14,
+       "mean": 0.07142857142857142
+      },
+      "koulutus": {
+       "n": 7,
+       "mean": -0.42857142857142855
+      },
+      "linja": {
+       "n": 9,
+       "mean": -0.4444444444444444
+      },
+      "menot": {
+       "n": 22,
+       "mean": 0.0
+      },
+      "verot": {
+       "n": 20,
+       "mean": 0.25
+      }
+     },
+     "euro_realised": -2401.4,
+     "euro_realised_n": 19
+    },
+    "SAK": {
+     "mean": 0.05555555555555555,
+     "counts": {
+      "1": 30,
+      "0": 16,
+      "-1": 26
+     },
+     "by_kind": {
+      "muutos": {
+       "n": 41,
+       "mean": 0.21951219512195122,
+       "share_plus": 0.4146341463414634
+      },
+      "torjunta": {
+       "n": 31,
+       "mean": -0.16129032258064516,
+       "share_plus": 0.41935483870967744
+      }
+     },
+     "by_topic": {
+      "etuudet": {
+       "n": 20,
+       "mean": -0.05
+      },
+      "koulutus": {
+       "n": 10,
+       "mean": 0.2
+      },
+      "linja": {
+       "n": 4,
+       "mean": 0.5
+      },
+      "menot": {
+       "n": 17,
+       "mean": -0.058823529411764705
+      },
+      "verot": {
+       "n": 21,
+       "mean": 0.09523809523809523
+      }
+     },
+     "euro_realised": -1184.7,
+     "euro_realised_n": 27
+    }
+   },
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "status_rule": "kumottu"
+  }
+ },
+ "status": "ehdokas",
+ "a_minus_b": {
+  "EK": {
+   "n": 61,
+   "mean_A": 0.11475409836065574,
+   "mean_B": 0.13114754098360656,
+   "changed": 4
+  },
+  "SAK": {
+   "n": 60,
+   "mean_A": 0.05,
+   "mean_B": 0.03333333333333333,
+   "changed": 8
+  }
+ },
+ "reactive_removed_from_A": {
+  "EK": 9,
+  "SAK": 11
+ },
+ "review": {
+  "sample": 29,
+  "agree": 29,
+  "share": 1.0,
+  "seed": 100
+ }
+}

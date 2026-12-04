@@ -6497,3 +6497,83 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   annetaan A:n perusteella; B raportoidaan rinnalla.
 - **Kuvaileva lisäys:** toteutumisasteen ero A − B järjestöittäin (näkyykö kallistus virkamiesvalmistelussa
   vai poliittisessa vaiheessa).
+
+### H100: tulokset (laskettu 4.12.2026)
+
+Aineisto: 144 tavoitetta (EK 72, SAK 72), budjetit 2016–2026. Luokittelu `scripts/naytto/h100/coding.tsv`,
+testit `scripts/naytto/h100/tests.py` → `scripts/naytto/h100/results.json` (bootstrap 2 000 toistoa,
+siemen 100). Asetelma A kattaa 121 tavoitetta (budjetit 2017–2026, koska VM:n ehdotusta 2016 ei ole
+julkaistu), B kaikki 144.
+
+- **Luotettavuus:** käyttäjä tarkisti satunnaisotoksen, 29 tavoitetta (20 %, siemen 100,
+  `docs/h100-tarkistusotos.md`) ennen testien laskemista. Yhtäpitävyys 29/29 = 100 %.
+- **Alkuperäinen aikasääntö:** EK:n tavoitteita ennen VM:n ehdotusta olisi löytynyt noin kolmelta
+  vuodelta, joten alkuperäisellä asetelmalla testejä ei laskettu (kuten muutoksessa todettiin).
+- **A:sta poistetut reaktiiviset tavoitteet** (vastaavat suoraan VM:n ehdotukseen): EK 9, SAK 11.
+
+| Testi | A: VM:n ehdotus | B: hallituksen esitys |
+|---|---|---|
+| T1 Toteutumisaste | EK +0,115 (n 61), SAK +0,050 (n 60); ero +0,065, 90 %:n väli −0,19 … +0,32 → **ei ratkea** | EK −0,014 (n 72), SAK +0,056 (n 72); ero −0,069, väli −0,34 … +0,20 → **kumoaa** |
+| T2 Vastakkaiset kysymykset | ratkenneita 6, EK:n suuntaan 2 (0,33), p = 0,89 → **kumoaa** | ratkenneita 6, EK:n suuntaan 2 (0,33), p = 0,89 → **kumoaa** |
+| T3 Toisto | Sipilä (2017–2019) −0,01; Rinne/Marin −0,33; Orpo +0,47 → **kumoaa** (ero ≤ 0 kahdessa) | Sipilä −0,16; Rinne/Marin −0,56; Orpo +0,41 → **kumoaa** |
+
+- **Status (sääntö A:n perusteella): ehdokas.** Kirjattu sääntö antaa tilan "kumottu" vain, jos T1 kumoaa;
+  A:ssa T1 ei ratkea, joten sääntö päätyy kohtaan "muuten ehdokas". Yksikään testi ei kuitenkaan tue:
+  T2 ja T3 kumoavat, ja B:ssä myös T1 kumoaa. Ks. poikkeama 4.
+- **T2:n parit** (`scripts/naytto/h100/pairs.tsv`): 2018 työn verotuksen kevennyksen koko (A: SAK),
+  2021 finanssipolitiikan linja (SAK), 2021 yritystuet (SAK), 2021 lisäpäivät (vain B: SAK),
+  2022 työttömyysturva (SAK), 2023 ansiotuloverotus (ratkeamaton: molemmat +1, koska kevennys oli
+  indeksitarkistus ja sote-neutralointi eikä "iso kevennys"), 2024 sosiaaliturvan heikennykset (EK),
+  2024 menosäästöt (EK). EK:n suuntaan ratkenneet kysymykset ovat molemmat Orpon hallituksen
+  ensimmäisestä budjetista.
+- **Kuvaileva, toteutuneiden tavoitteiden euromääräinen vaikutus budjettitalouteen** (+ vahvistaa;
+  vain tavoitteet, joille asiakirja antaa euromäärän):
+  - A: EK 16 tavoitetta yhteensä −1 826 M€, SAK 19 tavoitetta −236 M€. EK:n summasta −893 M€ on
+    vuoden 2023 ansiotuloverotus, josta indeksitarkistus −495 ja sote-uudistuksen neutralointi −319;
+    ilman niitä EK −1 012 M€.
+  - B: EK 19 tavoitetta −2 401 M€, SAK 27 tavoitetta −1 185 M€.
+  - Molempien järjestöjen toteutuneet tavoitteet heikensivät budjettitasapainoa; EK:n enemmän, koska sen
+    tavoitteet ovat useammin veronkevennyksiä ja menolisäyksiä, SAK:n useammin torjuntoja (euro 0).
+- **Kuvaileva, muutos- ja torjuntatavoitteet** (+1-osuus): A: EK muutos 31 % (n 49), torjunta 50 %
+  (n 12); SAK muutos 31 % (n 39), torjunta 48 % (n 21). B: EK 31 % / 35 %, SAK 41 % / 42 %.
+- **Kuvaileva, aihepiirit** (A, keskiarvo): EK verot +0,29 (17), etuudet +0,08 (12), menot +0,05 (21),
+  linja +0,17 (6), koulutus −0,20 (5); SAK verot +0,32 (19), etuudet −0,12 (16), menot −0,08 (12),
+  linja +0,50 (4), koulutus −0,22 (9).
+- **Kuvaileva, A − B samoilla tavoitteilla:** EK +0,115 → +0,131 (4 tavoitteen arvo muuttui), SAK
+  +0,050 → +0,033 (8 muuttui). Riihi ei kallistanut kokonaiskuvaa kumpaankaan suuntaan.
+- **Tulkinta:** VM:n ehdotus ei ole järjestelmällisesti lähempänä EK:ta kuin SAK:ta. Kallistus vaihtuu
+  hallituksen mukaan: Rinne/Marinin aikana ehdotukset olivat lähempänä SAK:ta, Orpon aikana EK:ta, ja
+  Sipilän aikana ero oli nolla. Tämä sopii siihen, että VM laatii ehdotuksen hallituksen kehysten ja
+  ohjelman sisällä. Samansuuntaisuus ei kerro vaikutusvallasta kumpaankaan suuntaan.
+
+**Poikkeamat ja täsmennykset**
+
+1. **Budjettiin kuulumattomat tavoitteet:** vain tavoitteet, joiden toteutuminen näkyy talousarviossa,
+   poimittiin (esim. työehtosopimuksia koskevat vaatimukset jätettiin pois).
+2. **Yhteiset kannanotot ja blogit:** järjestön yhteiset kannanotot muiden järjestöjen kanssa ja
+   järjestön sivuilla julkaistut blogit laskettiin sen tavoitteiksi.
+3. **Reaktiivisten tavoitteiden B-sääntö:** arvo ratkaistiin sen mukaan, säilyivätkö juuri VM:n
+   ehdottamat leikkaukset hallituksen esityksessä. Osittainen peruminen: jos suurin osa euroista säilyi,
+   arvo −1.
+4. **Status-säännön aukko:** kirjattu sääntö ("muuten ehdokas") ei ennakoinut tilannetta, jossa
+   yksikään testi ei tue mutta kaksi kumoaa. Tila raportoidaan kirjatun säännön mukaisena (ehdokas)
+   ja aukko näkyvästi. Näyttöverkon yleinen sääntö (kaksi kumoavaa testiä → kumottu) antaisi tilaksi
+   "kumottu".
+5. **T2:n parien muodostus:** parit muodostettiin tavoitetekstien perusteella vasta luokittelun jälkeen,
+   jolloin luokittelija tiesi arvot, mutta ennen testien laskemista. Ratkaisu: pari ratkeaa sen
+   järjestön suuntaan, jonka arvo on suurempi; tasapeli on ratkeamaton.
+6. **Luokittelun käytännöt:**
+   - Ansiotuloverotuksen indeksitarkistus on nykytila, ei kevennys (johtopäätökset eivät muutu, jos se
+     lasketaan kevennykseksi).
+   - Automaattiset palkka- ja indeksitarkistukset eivät ole muutoksia.
+   - Laajan alueen tavoitteet ("koulutuksesta ei leikata") ratkaistaan pääluokan summan ja nimettyjen
+     säästöerien mukaan. Kertaluonteisen erän päättyminen ei ole leikkaus laajassa tavoitteessa, mutta
+     on, jos tavoite koskee juuri sitä kohdetta (esim. Migrin perusrahoitus).
+   - Sekalaiset erät ratkaistaan nettoeuromäärän etumerkin mukaan.
+7. **Riihen alkupäivä:** jos sitä ei saatu tiedotteesta, käytettiin varasääntöä (päivä ennen ensimmäistä
+   riihen tuloksia kommentoivaa tiedotetta).
+8. **Korjaus B-luokittelun aikana:** S23-4 (työssäoloehdon euroistamisen heikennykset peruttava) sai
+   A:ssa ensin arvon +1. VM:n omat perustelut kertovat työssäoloehdon muuttuvan tuloperusteiseksi ja
+   lisäpäivien poistuvan, joten arvo korjattiin −1:ksi ennen otostarkistusta ja testejä.
+9. **Asiakirjojen ero 2022:** elpymis- ja palautumissuunnitelman (RRF) erät ovat vain hallituksen
+   esityksessä, eivät VM:n ehdotuksessa. Tämä vaikuttaa B-arvoihin S22-2, S22-9 ja E22-5.
