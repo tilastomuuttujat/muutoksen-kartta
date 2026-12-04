@@ -6468,3 +6468,32 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Muutosta vaativa tavoite toteutuu harvemmin kuin nykytilan puolustaminen. Kuvailevana
     raportoidaan erikseen muutos- ja torjuntatavoitteiden toteutumisaste kummallekin järjestölle.
   - VM:n ehdotus tehdään hallituksen kehysten sisällä, joten se heijastaa myös hallituksen linjaa.
+
+### H100: muutos ennen aineiston lukemista (kirjattu 4.12.2026)
+
+- **Syy:** saatavuustarkistus (vain otsikot ja päivämäärät, ei sisältöjä) osoitti, että EK ja SAK
+  julkaisevat budjettitavoitteensa hallituksen budjettiriihtä varten, yleensä VM:n elokuisen
+  ehdotuksen jälkeen. Alkuperäisellä aikasäännöllä EK:lta löytyisi tavoitteet noin kolmelta vuodelta,
+  jolloin testejä ei laskettaisi. Alkuperäinen kirjaus jää voimaan sellaisenaan; sen tulos raportoidaan
+  (vuosien määrä), ja varsinaiset testit lasketaan alla olevilla asetelmilla A ja B. Käyttäjä hyväksyi
+  muutoksen.
+- **Tavoitteiden aikaikkuna (A ja B):** järjestön julkaisut 1.5. – budjettiriihen alkua edeltävä päivä
+  samana vuonna. Riihen alkupäivä tarkistetaan valtioneuvoston tai VM:n tiedotteesta; jos sitä ei saada,
+  käytetään päivää ennen ensimmäistä EK:n tai SAK:n riihen tuloksia kommentoivaa tiedotetta. Myös
+  järjestön yhteiset kannanotot muiden järjestöjen kanssa (esim. elinkeinoelämän järjestöt,
+  palkansaajakeskusjärjestöt) lasketaan sen tavoitteiksi.
+- **Asetelma A (ensisijainen): VM:n talousarvioehdotus.** Tavoitteet, jotka vastaavat suoraan VM:n
+  ehdotukseen (esim. "VM:n ehdottama leikkaus on peruttava"), jätetään A:sta pois, koska ne
+  luokittuisivat automaattisesti arvoon −1. Ne ovat mukana B:ssä. Poistettujen määrä raportoidaan
+  järjestöittäin.
+- **Asetelma B (toissijainen): hallituksen talousarvioesitys** (varsinainen esitys, ei lisätalousarviot).
+- **Suunnan vertailukohta:** ehdotus liikkuu tavoitteen suuntaan, jos se muuttaa veroa, etuutta tai
+  määrärahaa vaadittuun suuntaan voimassa olevaan lakiin tai edellisen vuoden talousarvioon nähden,
+  sellaisena kuin asiakirja itse muutoksen kuvaa. Aiemmin päätettyjen muutosten toimeenpano lasketaan
+  mukaan. Julkisen talouden linjaa koskevat tavoitteet ("alijäämää pienennettävä", "velkaantuminen
+  taitettava", "elvytettävä") luokitellaan asiakirjan oman budjettitalouden alijäämäluvun mukaan
+  edelliseen vuoteen verrattuna.
+- **Testit:** T1–T3 ja status-sääntö kuten alkuperäisessä kirjauksessa, erikseen A:lle ja B:lle. Status
+  annetaan A:n perusteella; B raportoidaan rinnalla.
+- **Kuvaileva lisäys:** toteutumisasteen ero A − B järjestöittäin (näkyykö kallistus virkamiesvalmistelussa
+  vai poliittisessa vaiheessa).
