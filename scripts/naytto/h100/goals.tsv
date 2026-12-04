@@ -1,0 +1,116 @@
+id	org	budget	reactive	kind	topic	goal	source
+E16-1	EK	2016	ei	muutos	linja	Julkista taloutta tasapainotettava: alijäämä pienemmäksi kuin edellisvuonna	https://ek.fi/ajankohtaista/tiedotteet/ekn-jyri-hakamiehen-viesti-budjettivalmisteluun-vauhtia-kasvuhankkeisiin-osaaminen-kunniaan/
+E16-2	EK	2016	ei	torjunta	koulutus	Koulutuksesta ja tutkimuksesta ei leikata (kärkihankkeissa erityisasema)	https://ek.fi/ajankohtaista/tiedotteet/ekn-jyri-hakamiehen-viesti-budjettivalmisteluun-vauhtia-kasvuhankkeisiin-osaaminen-kunniaan/
+E17-1	EK	2017	ei	muutos	verot	Työtulojen verotusta kevennettävä	https://ek.fi/ajankohtaista/uutiset/johtaja-ilkka-oksala-hallituksen-kaytava-kannustinloukkujen-kimppuun-budjettiriihessa/
+E17-2	EK	2017	ei	muutos	etuudet	Päivähoitomaksujen tulosidonnaisuutta vähennettävä / maksuja alennettava	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-3	EK	2017	ei	muutos	etuudet	Asumistukea leikattava ja työtulojen vaikutusta asumistukeen lievennettävä	https://ek.fi/ajankohtaista/blogit/oksala-bloggaa-paivahoitomaksuista-ja-kannustinloukuista/
+E17-4	EK	2017	ei	muutos	linja	Velkaantuminen taitettava: alijäämä pienemmäksi kuin edellisvuonna	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-5	EK	2017	ei	torjunta	verot	Energiatuotteiden valmisteveroja ei koroteta	https://ek.fi/ajankohtaista/uutiset/ek-budjetti-tukee-yrittajyytta/
+E17-6	EK	2017	ei	torjunta	menot	Ei uusia uusiutuvan energian tukia	https://ek.fi/ajankohtaista/uutiset/ek-budjetti-tukee-yrittajyytta/
+E17-7	EK	2017	ei	muutos	koulutus	Ammatilliseen peruskoulutukseen kohdistuvia leikkauksia lievennettävä / jaksotettava uudelleen	https://ek.fi/ajankohtaista/uutiset/ek-budjetti-tukee-yrittajyytta/
+E17-8	EK	2017	kyllä	torjunta	koulutus	VM:n esittämät uudet leikkaukset yliopistoille ja ammattikorkeakouluille peruttava	https://ek.fi/ajankohtaista/tiedotteet/ek-valtiovarainministerion-esittamat-uudet-koulutusleikkaukset-torjuttava/
+E17-9	EK	2017	ei	muutos	verot	Kotitalousvähennyksen enimmäismäärää kasvatettava	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-10	EK	2017	ei	muutos	verot	Entisen työnantajan tuki yritystoiminnan aloittamiseen ja kustantama uudelleenkoulutus verovapaaksi	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-11	EK	2017	ei	muutos	etuudet	Palkkatuen työssäoloehdon karttumaa alennettava (esim. 50 %)	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-12	EK	2017	ei	muutos	menot	Finnveran vientirahoituksen valtuudet ajantasaistettava (riittäviksi)	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E17-13	EK	2017	ei	muutos	menot	Valtion rahoitus Guggenheim Helsinki -museolle	https://ek.fi/ajankohtaista/tiedotteet/ekn-18-ehdotusta-budjettiriiheen-tyollisyysaste-ylos-kannustinloukut-purkamalla/
+E18-1	EK	2018	kyllä	muutos	etuudet	Kannustinloukkujen purkuun VM:n ehdotusta järeämmät keinot	https://ek.fi/ajankohtaista/tiedotteet/hakamies-tyovoiman-saatavuudesta-hallituksen-ykkostavoite-budjettiriiheen/
+E18-2	EK	2018	ei	muutos	verot	Työn verotusta kevennettävä: kikyn sivukulukorotukset kompensoitava ja määräaikaiset asteikkokiristykset poistettava	https://ek.fi/ajankohtaista/tiedotteet/hakamies-tyovoiman-saatavuudesta-hallituksen-ykkostavoite-budjettiriiheen/
+E18-3	EK	2018	kyllä	torjunta	linja	Budjettiriihessä ei lisätä menoja VM:n ehdotukseen nähden	https://ek.fi/ajankohtaista/tiedotteet/hakamies-tyovoiman-saatavuudesta-hallituksen-ykkostavoite-budjettiriiheen/
+E18-4	EK	2018	ei	muutos	linja	Velkaantuminen katkaistava: alijäämä pienemmäksi kuin edellisvuonna	https://ek.fi/ajankohtaista/tiedotteet/hakamies-tyovoiman-saatavuudesta-hallituksen-ykkostavoite-budjettiriiheen/
+E18-5	EK	2018	kyllä	muutos	verot	Työnantajan kustantaman koulutuksen verovapaus laajennettava irtisanottaviin	https://ek.fi/lausunnot/lausuntopyynto-talousarvioesityksen-yhteydessa-esiteltavista-tuloverolain-eraista-muutosehdotuksista/
+E19-1	EK	2019	ei	muutos	koulutus	Ammatilliselle koulutukselle lisärahoitusta (aikuiset ja alanvaihtajat)	https://ek.fi/ajankohtaista/tiedotteet/elinkeinoelaman-jarjestot-budjettiriihesta-helpotusta-osaajapulaan-ja-suuntaa-koulutusjarjestelman-uudistamiselle/
+E19-2	EK	2019	ei	muutos	koulutus	Korkeakouluille rahoitusta osaajapula-alojen täsmä- ja muuntokoulutukseen	https://ek.fi/ajankohtaista/tiedotteet/elinkeinoelaman-jarjestot-budjettiriihesta-helpotusta-osaajapulaan-ja-suuntaa-koulutusjarjestelman-uudistamiselle/
+E20-1	EK	2020	ei	muutos	etuudet	Työttömyysturvaa porrastettava työhön kannustavammaksi	https://ek.fi/ajankohtaista/tiedotteet/yritysten-usko-hallituksen-tyollisyystoimiin-romahtanut/
+E20-2	EK	2020	ei	muutos	etuudet	Perhevapaauudistus toteutettava	https://ek.fi/ajankohtaista/tiedotteet/yritysten-usko-hallituksen-tyollisyystoimiin-romahtanut/
+E20-3	EK	2020	ei	muutos	etuudet	Asumistukiuudistus tehtävä	https://ek.fi/ajankohtaista/tiedotteet/yritysten-usko-hallituksen-tyollisyystoimiin-romahtanut/
+E20-4	EK	2020	ei	muutos	etuudet	Eläkeputken (työttömyysputken) ikärajaa nostettava	https://ek.fi/ajankohtaista/tiedotteet/yritysten-usko-hallituksen-tyollisyystoimiin-romahtanut/
+E20-5	EK	2020	ei	muutos	menot	Valtionyhtiöiden myyntituloja ei juokseviin menoihin vaan T&K:hon ja liikenneinvestointeihin	https://ek.fi/ajankohtaista/tiedotteet/yritysten-usko-hallituksen-tyollisyystoimiin-romahtanut/
+E21-1	EK	2021	kyllä	muutos	etuudet	VM:n työllisyyspaketin toimet toteutettava	https://ek.fi/ajankohtaista/tiedotteet/elinkeinoelaman-jarjestojen-vaatimus-budjettiriiheen-hallituksen-tuplattava-tyollisyystavoitteensa-120%e2%80%af000-tyolliseen/
+E21-2	EK	2021	ei	muutos	menot	Yritysten kustannustuen hakuaikaa jatkettava ja kriteerejä löyhennettävä	https://ek.fi/ajankohtaista/tiedotteet/elinkeinoelaman-jarjestojen-vaatimus-budjettiriiheen-hallituksen-tuplattava-tyollisyystavoitteensa-120%e2%80%af000-tyolliseen/
+E21-3	EK	2021	ei	torjunta	menot	Päästökaupan kompensaatiota jatkettava	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-4	EK	2021	ei	muutos	verot	Väylämaksut poistettava kokonaan	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-5	EK	2021	ei	torjunta	verot	Teollisuuden sähköveron alennus EU-minimiin toteutettava päätetyllä tavalla	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-6	EK	2021	ei	muutos	linja	Aiemmin päätettyjä menolisäyksiä karsittava	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-7	EK	2021	ei	torjunta	verot	Yritysten kuluja nostavista veronkorotuksista pidättäydyttävä	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-8	EK	2021	ei	muutos	verot	Takautuva tappiontasaus (carry back) käyttöön	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-9	EK	2021	ei	muutos	verot	Sähköveron alennus laajennettava palvelualoille	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-10	EK	2021	ei	muutos	verot	Kotitalousvähennystä nostettava	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-11	EK	2021	ei	muutos	verot	Työhuonevähennystä nostettava	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-12	EK	2021	ei	muutos	menot	Kansallisia TKI-, digitalisaatio- ja ilmastopanostuksia lisättävä	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E21-13	EK	2021	ei	muutos	etuudet	Työttömyysputki poistettava / ikärajaa nostettava	ek.fi (EK odottaa hallitukselta uskottavia työllisyyspäätöksiä, 8.9.2020)
+E22-1	EK	2022	kyllä	muutos	linja	Menokehyksen ylitys poistettava: palattava kehykseen (budjettiesitys rikkoo kehyksen)	ek.fi (EK esittää paluuta menokehykseen vuonna 2022, 17.8.2021)
+E22-2	EK	2022	ei	muutos	etuudet	Työttömyysturvaa ja asumistukea muutettava työhön kannustavammiksi (n. 1 mrd € vahvistus)	ek.fi (EK esittää paluuta menokehykseen vuonna 2022, 17.8.2021)
+E22-3	EK	2022	ei	muutos	menot	Maahanmuuttoviraston perusrahoitus ja tietojärjestelmät kuntoon (lisärahoitus)	https://ek.fi/ajankohtaista/tiedotteet/jarjestot-budjettiriihesta-lisaa-tehoja-maahanmuuttoviraston-lupakasittelyyn/
+E22-4	EK	2022	kyllä	torjunta	menot	Suomen Akatemian ja Business Finlandin 35 + 35 M€:n leikkaukset peruttava	ek.fi (EK esittää paluuta menokehykseen vuonna 2022, 17.8.2021)
+E22-5	EK	2022	ei	muutos	menot	TKI-rahoitusta lisättävä pysyvästi (n. 200 M€/v)	ek.fi (Hallituksella näytön paikka innovaatiorahoituksessa, 7.6.2021)
+E22-6	EK	2022	ei	muutos	linja	Velanotto oikaistava: alijäämä pienemmäksi kuin edellisvuonna	ek.fi (EK esittää paluuta menokehykseen vuonna 2022, 17.8.2021)
+E23-1	EK	2023	ei	muutos	verot	Ansiotuloverotusta alennettava	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-2	EK	2023	ei	muutos	menot	Maahanmuuttoviraston resurssit vakautettava	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-3	EK	2023	ei	torjunta	etuudet	Kela-korvauksia ei leikata	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-4	EK	2023	ei	muutos	menot	T&K-rahoitusta lisättävä (rahoituslaki ja verokannuste)	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-5	EK	2023	ei	torjunta	koulutus	Ammatillisen koulutuksen rahoitusmalliin ei aikuiskoulutusta vaarantavia muutoksia	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-6	EK	2023	ei	torjunta	menot	Liikenteen perusväylänpidon rahoitusta ei leikata	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-7	EK	2023	ei	muutos	menot	Saimaan kanavan varat suunnattava muuhun liikenneinvestointiin (esim. Luumäki–Joutseno)	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-8	EK	2023	ei	muutos	linja	Velkaantumista hillittävä: alijäämä pienemmäksi kuin edellisvuonna	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-odotetaan-tyollisyyspaatoksia-suomi-velkaantuu-huolestuttavalla-tavalla/
+E23-9	EK	2023	ei	muutos	menot	Energiansäästöinvestointien energiatukea ja neuvontaa lisättävä	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-ratkaisuja-sahkolaskuun-investointiluvat-saatava-etenemaan-ennatystahtiin/
+E23-10	EK	2023	ei	muutos	verot	Sähköveroa alennettava kuluttajilta ja palveluyrityksiltä	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-ratkaisuja-sahkolaskuun-investointiluvat-saatava-etenemaan-ennatystahtiin/
+E23-11	EK	2023	ei	muutos	menot	Sähköistämistuen vuosimaksukatto poistettava	https://ek.fi/ajankohtaista/tiedotteet/ek-budjettiriihesta-ratkaisuja-sahkolaskuun-investointiluvat-saatava-etenemaan-ennatystahtiin/
+E24-1	EK	2024	ei	muutos	linja	Sopeutus toteutettava ja velkasuhde käännettävä laskuun: alijäämä pienemmäksi kuin edellisvuonna	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-2	EK	2024	ei	muutos	menot	Hallitusohjelman menosäästöt toimeenpantava nopeasti (jo 2024)	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-3	EK	2024	ei	torjunta	verot	Alennettujen arvonlisäverokantojen korotus 10 → 14 % peruttava	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-4	EK	2024	ei	muutos	menot	Liikenne-infrapaketin investointivaroja LVM:lle jo nyt	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-5	EK	2024	ei	muutos	menot	Asunto- ja korjausrakentamista tuettava	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-6	EK	2024	ei	muutos	etuudet	Asumistuen, toimeentulotuen ja työttömyysturvan heikennykset voimaan nopeasti (2024 alkupuolella)	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-7	EK	2024	ei	torjunta	verot	Työttömyysvakuutusmaksujen alennusvaraa ei oteta valtiolle	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-8	EK	2024	ei	muutos	verot	Työtulovähennystä korotettava	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-9	EK	2024	ei	muutos	menot	Lupaprosessien automaatioon ja digitaaliseen asiointiin resursseja	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-10	EK	2024	ei	muutos	menot	T&K-lisärahoituksesta 2/3 Business Finlandin kautta	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E24-11	EK	2024	ei	muutos	etuudet	Kela-korvauksia korotettava	ek.fi (Suomi on palautettava kestävän julkisen talouden tielle – EK:n viestit budjettiriiheen, 14.9.2023)
+E25-1	EK	2025	ei	torjunta	koulutus	Ammatilliseen koulutukseen ei uusia leikkauksia	ek.fi (EK ja Sivista: Suomella ei varaa lisäleikkauksiin ammatillisesta koulutuksesta, 27.8.2024)
+E25-2	EK	2025	kyllä	muutos	verot	Veroasteikon indeksitarkistus myös kahteen ylimpään tulorajaan	ek.fi (EK:n lausunto esitysluonnoksesta vuoden 2025 tuloveroasteikosta, 29.8.2024)
+E25-3	EK	2025	kyllä	torjunta	verot	Kotitalousvähennyksen leikkausta kohtuullistettava	ek.fi (EK:n lausunto esitysluonnoksesta vuoden 2025 tuloveroasteikosta, 29.8.2024)
+E25-4	EK	2025	ei	torjunta	menot	Business Finlandin vienninedistämisen ja ei-T&K-valtuuksien leikkaukset peruttava	ek.fi (Kukkonen: Vienninedistämisen ulkomaanverkostoa suojeltava leikkauksilta, 30.8.2024)
+S22-1	SAK	2022	ei	muutos	verot	Veroratkaisun vahvistettava julkista taloutta (nettokiristys, ei nettokevennyksiä)	sak.fi (SAK valtiovarainministeriön budjettiesityksestä: kohtaanto-ongelmaan koulutuksella, 12.8.2021)
+S22-2	SAK	2022	ei	muutos	koulutus	Lyhytkestoisia työvoima- ja pätevyyskoulutuksia lisättävä	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S22-3	SAK	2022	ei	muutos	koulutus	Oppisopimuksen koulutuskorvausta työnantajille nostettava	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S22-4	SAK	2022	ei	torjunta	koulutus	Koulutuksesta ei leikata	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S22-5	SAK	2022	ei	muutos	verot	Pääomaverotuksen pohjaa tiivistettävä (esim. listaamattomien yhtiöiden osingot)	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S22-6	SAK	2022	ei	muutos	verot	Liikkuvuutta tukeva kevennys: varainsiirtovero alas tai kakkosasunto- / työmatkavähennys ylös	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S22-7	SAK	2022	ei	torjunta	etuudet	Työttömyysturvaa ei leikata	sak.fi (SAK:n terveiset hallitukselle ja työnantajille, 6.9.2021)
+S22-8	SAK	2022	ei	muutos	linja	Julkista taloutta vahvistettava: alijäämä pienemmäksi kuin edellisvuonna	sak.fi (Julkista taloutta kannattaa vahvistaa nyt …, 24.8.2021)
+S22-9	SAK	2022	ei	torjunta	menot	Ei uusia ilmastoperusteisia hankintatukia	sak.fi (SAK budjettitavoitteissaan: katse osaamiseen ja koulutukseen, 2.9.2021)
+S23-1	SAK	2023	ei	muutos	verot	Matkakuluvähennyksen tilapäistä korotusta jatkettava	sak.fi (SAK:n terveiset budjettiriiheen: inflaatioon täsmätoimilla …, 28.8.2022)
+S23-2	SAK	2023	ei	muutos	etuudet	Varhaiskasvatusmaksuja alennettava	sak.fi (SAK:n terveiset budjettiriiheen: inflaatioon täsmätoimilla …, 28.8.2022)
+S23-3	SAK	2023	ei	torjunta	verot	Ei isoja veronkevennyksiä	sak.fi (SAK:n terveiset budjettiriiheen: inflaatioon täsmätoimilla …, 28.8.2022)
+S23-4	SAK	2023	ei	torjunta	etuudet	Työssäoloehdon euroistamiseen liittyvät työttömyysturvan heikennykset peruttava	sak.fi (SAK:n terveiset budjettiriiheen: inflaatioon täsmätoimilla …, 28.8.2022)
+S23-5	SAK	2023	ei	muutos	verot	Kikyssä siirretyt sosiaaliturvamaksut takaisin työnantajille	sak.fi (SAK:n terveiset budjettiriiheen: inflaatioon täsmätoimilla …, 28.8.2022)
+S24-1	SAK	2024	ei	muutos	menot	Sote-rahoitusta lisättävä leikkausten sijaan	sak.fi (Sote-palveluja ei saada kuntoon ilman lisäresursointia, 19.7.2023)
+S24-2	SAK	2024	ei	torjunta	koulutus	Vapaan sivistystyön 25 M€:n leikkaus peruttava	sak.fi (Järjestöt: hallituksen peräännyttävä vapaan sivistystyön leikkauksista, 25.8.2023)
+S24-3	SAK	2024	ei	torjunta	etuudet	Aikuiskoulutustukea ja vuorotteluvapaata ei lakkauteta	sak.fi (SAK: Riikka Purran budjettiehdotus …, 28.8.2023)
+S24-4	SAK	2024	ei	torjunta	etuudet	Sosiaaliturvaan (työttömyysturva ym.) ei leikkauksia	sak.fi (SAK: Riikka Purran budjettiehdotus …, 28.8.2023)
+S24-5	SAK	2024	kyllä	torjunta	menot	ARA-asumisoikeustuotannon lainoitusta ei lopeteta	sak.fi (SAK: Riikka Purran budjettiehdotus …, 28.8.2023)
+S24-6	SAK	2024	kyllä	torjunta	verot	Autoilun ja suurituloisten veronkevennykset peruttava	sak.fi (SAK: Riikka Purran budjettiehdotus …, 28.8.2023)
+S25-1	SAK	2025	ei	torjunta	koulutus	Ammatillisen koulutuksen 100 M€:n ja täydennyskoulutuksen leikkaukset peruttava	sak.fi (Orpon-Purran hallitus heitti aikuiskoulutuksen romukoppaan, 22.5.2024)
+S25-2	SAK	2025	ei	torjunta	etuudet	Työvoimakoulutuksen korotusosia ei poisteta	sak.fi (Orpon-Purran hallitus heitti aikuiskoulutuksen romukoppaan, 22.5.2024)
+S25-3	SAK	2025	kyllä	torjunta	etuudet	VM:n ehdottamat sairauspäivärahan, lääkekorvausten, asiakasmaksujen ja sote-rahoituksen leikkaukset peruttava	sak.fi (Hallituksen leikkauslinja jatkuu VM:n talousarvioehdotuksessa, 8.8.2024)
+S25-4	SAK	2025	ei	muutos	verot	Listaamattomien yhtiöiden osinkoverotusta kiristettävä	sak.fi (Hallituksen leikkauslinja jatkuu VM:n talousarvioehdotuksessa, 8.8.2024)
+S25-5	SAK	2025	ei	muutos	verot	Yrittäjävähennys, metsälahjavähennys ja sukupolvenvaihdoshuojennus karsittava	sak.fi (Hallituksen leikkauslinja jatkuu VM:n talousarvioehdotuksessa, 8.8.2024)
+S25-6	SAK	2025	ei	muutos	menot	Työttömien työllistymistä tukevia palveluja lisättävä	sak.fi (Kolmas sosiaaliturvan leikkauspaketti …, 2.9.2024)
+S25-7	SAK	2025	ei	torjunta	etuudet	Ansiosidonnaista työttömyysturvaa ei leikata	sak.fi (Kolmas sosiaaliturvan leikkauspaketti …, 2.9.2024)
+S26-1	SAK	2026	ei	torjunta	linja	Ostovoimasta ja peruspalveluista ei leikata lisää (ei miljardin lisäsopeutusta niistä)	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-2	SAK	2026	ei	muutos	etuudet	Työttömyysturvan suojaosa palautettava	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-3	SAK	2026	ei	muutos	menot	Työllisyyspalveluja resursoitava paremmin	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-4	SAK	2026	ei	muutos	etuudet	Aikuiskoulutustuen korvaava malli käyttöön	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-5	SAK	2026	ei	muutos	koulutus	Maahanmuuttajien kielikoulutusta lisättävä	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-6	SAK	2026	ei	torjunta	verot	Ay-jäsenmaksujen verovähennysoikeus säilytettävä	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-7	SAK	2026	ei	muutos	menot	Työsuojeluvalvonnan resursseja lisättävä	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-8	SAK	2026	ei	muutos	etuudet	Asumistuen suojaosa palautettava	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-9	SAK	2026	ei	torjunta	menot	Sosiaalista asuntotuotantoa ei heikennetä	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-10	SAK	2026	ei	muutos	menot	Yritystukia karsittava	sak.fi (SAK haluaa budjettiriiheltä inhimillisyyttä ja tasapainoa, 29.8.2025)
+S26-11	SAK	2026	ei	torjunta	verot	Yhteisöveron alennuksesta luovuttava	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
+S26-12	SAK	2026	ei	muutos	verot	Listaamattomien yhtiöiden osinkoverotusta kiristettävä	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
+S26-13	SAK	2026	ei	muutos	verot	Haittaverot sidottava indeksiin	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
+S26-14	SAK	2026	kyllä	torjunta	menot	VM:n ehdottamat kuntien peruspalvelujen ja järjestöjen rahoitusleikkaukset peruttava	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
+S26-15	SAK	2026	kyllä	torjunta	menot	Valtion kotoutumiskorvausta ei lakkauteta	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
+S26-16	SAK	2026	kyllä	torjunta	koulutus	VM:n ehdottamat T&K- ja vapaan sivistystyön (40 M€) leikkaukset peruttava	sak.fi (Lupaus arjen turvaamisesta ei pitänyt …, 6.8.2025)
