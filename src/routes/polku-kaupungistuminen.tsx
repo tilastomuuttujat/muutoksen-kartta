@@ -80,7 +80,7 @@ function Page() {
           toimeentulo kävi tiukemmaksi. Maatalouden rakennemuutos vähensi tiloja vuosikymmenten ajan. Samaan aikaan teollisuus ja palvelut
           kasvoivat kaupungeissa ja Ruotsissa. Maaseudulla vähentynyt työ ja muualla avautuneet työpaikat vetivät samaan suuntaan.
         </p>
-        <NodeTimeline title="Polku kartalla" ids={["maatalouden-koneellistuminen-1945", "maatalouden-rakennemuutos-1959", "kaupungistuminen", "ruotsiin_muutto", "lahiot"]} />
+        <NodeTimeline title="Polku kartalla" ids={["muuttorajoitukset-1817", "maatalouden-koneellistuminen-1945", "maatalouden-rakennemuutos-1959", "kaupungistuminen", "ruotsiin_muutto", "lahiot"]} />
 
         <h2 className="pt-4 font-display text-2xl">Muutto oli kiivaimmillaan 1970-luvulla</h2>
         <Chart label={`Kuntien välinen muutto tuhatta asukasta kohden ${INTERNAL[0]![0]}–${INTERNAL_LAST[0]}.`} yUnit="kuntien välisiä muuttoja / 1 000 asukasta"

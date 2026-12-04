@@ -87,7 +87,7 @@ function Page() {
           tutkinnosta tuli vähitellen työelämän vähimmäistaso. Samaan aikaan korkeakouluverkko oli laajentunut eri puolille maata.
         </p>
 
-        <NodeTimeline title="Polku kartalla" ids={["oppivelvollisuus-1921", "korkeakoulutuksen-massoittuminen-1960", "peruskoulu-1968", "keskiasteen-koulutusjarjestelma-1971"]} />
+        <NodeTimeline title="Polku kartalla" ids={["kansakouluasetus-1866", "oppivelvollisuus-1921", "korkeakoulutuksen-massoittuminen-1960", "peruskoulu-1968", "keskiasteen-koulutusjarjestelma-1971"]} />
 
         <h2 className="pt-4 font-display text-2xl">Kenelle ovet aukesivat?</h2>
         <p>

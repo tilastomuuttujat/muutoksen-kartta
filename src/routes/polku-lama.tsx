@@ -141,7 +141,7 @@ function Page() {
           sovitaan tämän rajan sisällä. Pankeissa ja yrityksissä kärjistynyt kriisi vaikutti näin myös siihen, millä tavalla julkisia
           menoja suunniteltiin kriisin jälkeen.
         </p>
-        <NodeTimeline title="Polku kartalla" ids={["rahoitusmarkkinoiden_vapauttaminen", "pankkikriisi", "1990-luvun-lama", "kehysmenettely"]} />
+        <NodeTimeline title="Polku kartalla" ids={["markka-1860", "rahoitusmarkkinoiden_vapauttaminen", "pankkikriisi", "1990-luvun-lama", "kehysmenettely"]} />
         <Claim status="tulkinta">
           Kartta kuvaa laman pitkäksi vaikutukseksi "uuden finanssipoliittisen varovaisuuden ja pysyvämmän työttömyysongelman". Kumpaakaan ei
           ole tällä sivulla testattu. Pysyvän työttömyyden selityksiä vertaillaan{" "}

@@ -57,7 +57,7 @@ describe("Lukijapolkujen julkaisut", () => {
   });
   it("polut linkittyvät julkaisuihin ja kartan ilmiöihin", () => {
     expect(READER_PATHS.map((p) => p.article)).toEqual(["/polku-peruskoulu", "/polku-kaupungistuminen", "/polku-lama"]);
-    for (const id of ["oppivelvollisuus-1921", "korkeakoulutuksen-massoittuminen-1960", "peruskoulu-1968", "keskiasteen-koulutusjarjestelma-1971",
+    for (const id of ["kansakouluasetus-1866", "muuttorajoitukset-1817", "markka-1860", "oppivelvollisuus-1921", "korkeakoulutuksen-massoittuminen-1960", "peruskoulu-1968", "keskiasteen-koulutusjarjestelma-1971",
       "maatalouden-koneellistuminen-1945", "maatalouden-rakennemuutos-1959", "kaupungistuminen", "ruotsiin_muutto", "lahiot",
       "rahoitusmarkkinoiden_vapauttaminen", "pankkikriisi", "1990-luvun-lama", "kehysmenettely"]) expect(node(id)?.mechanism, id).toBeTruthy();
   });
