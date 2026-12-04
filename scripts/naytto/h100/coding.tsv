@@ -1,0 +1,145 @@
+id	A	B	euro_A	euro_B	note_A	note_B
+S26-1	-1	-1	225	75	VM 28.90.30 peruspalvelujen valtionosuus: "Määrärahan tason alentaminen -150 000" ja "Valtionosuusjärjestelmän säästö (Lisätoimet 2025) -75 000" (1000 €)	28.90.30: "Valtionosuusjärjestelmän säästö (Lisätoimet 2025) -75 000" säilyy; VM:n -150 000 tason alentaminen poistettu
+S26-2	0	0	0	0	Työttömyysturvan suojaosaa ei mainita (ei hakuosumia "suojaos")	Suojaosaa ei palauteta (ei mainintaa)
+S26-3	-1	-1	5.5	3.2	VM 28.90.30: "Työnhakijan palveluprosessin keventäminen -2 900", "Kuntien työllistämisvelvoitteen kumoaminen -2 150", "muistutusvelvoitteen kumoaminen -400"	28.90.30: "Työnhakijan palveluprosessin keventäminen -680", "työllistämisvelvoitteen kumoaminen -2 150", "muistutusvelvoitteen kumoaminen -400"
+S26-4	0	0	0	0	29.01.04: vain siirto "aikuiskoulutustuen korvaavan järjestelmän toimeenpano" 85 t€ momentilta 29.01.53; uutta etuutta ei esitetä	Uutta mallia ei esitetä; vain toimeenpanovarojen siirto 29.01.53 → 29.01.04
+S26-5	-1	-1	3.5	3.5	29.10.31 vapaa sivistystyö: "Kotoutumiskoulutus (maahanmuuttokokonaisuus) -3 500"	29.10.31: "Kotoutumiskoulutus (maahanmuuttokokonaisuus) -3 500" säilyy
+S26-6	-1	-1	137	134	Osasto 11: "työmarkkinajärjestöjen jäsenmaksujen vähennyskelpoisuuden poistaminen" +123 (ansiotulovero) +14 (yhteisövero) M€	Osasto 11: jäsenmaksujen vähennyskelpoisuuden poisto +123 (ansiotulovero) +11 (yhteisövero) M€
+S26-7	0	-1		0.4	33.02.07 työsuojelu: muutos vain "Palkkausten tarkistukset 842" ja siirto -58; ei harkinnanvaraista lisäystä	33.02.07 työsuojelu: lisätty "Toimintamenosäästö (Lisätoimet 2025) -430"
+S26-8	0	0	0	0	Asumistuen suojaosaa ei mainita	Asumistuen suojaosaa ei palauteta
+S26-9	-1	-1			35.20: "Asuntotuotannon korkotukilainojen hyväksymisvaltuus 2 250 / 1 750 / 1 000" (2024/2025/2026, M€)	35.20: korkotukilainojen hyväksymisvaltuus 1 750 → 1 135 M€ (VM:n ehdotus 1 000)
+S26-10	1	-1	56	-14.5	32.20.40: "Yritystukien vähentäminen (Lisätoimet 2024) -8 000"; osasto 11: konesalien ja kaivostoiminnan sähköverotukien poisto +48 M€	Uusi "Varustamoiden valtiontukiohjelma +70 324"; leikkaukset "Muiden kuin T&K-tukien vähennys -15 000", "Yritystukileikkaus -7 800", "Yritystukien vähentäminen -8 000", sähköverotukien poisto +25 M€; nettona tuet kasvavat
+S26-11	1	-1	0	0	Osasto 11 veroperustemuutokset 2026: yhteisöveroprosentin alennusta ei esitetä	Yleisperustelut: "alentamalla yhteisöverokantaa 2 prosenttiyksiköllä vuoden 2027 alusta lähtien"
+S26-12	1	1	19	19	Osasto 11: "osakevaihtojärjestelyjen avulla tehtävän osinkoverotuksen minimoimisen estäminen" +19 M€	Osasto 11: osakevaihtojärjestelyjen verotusta koskevat muutokset +19 M€
+S26-13	1	1	14	14	Osasto 11: "alkoholijuomien valmistevero indeksoidaan" +14 M€	Osasto 11: alkoholiveron indeksointi +14 M€
+E25-1	-1	-1	42.6	66.6	29.20.30: "Ammatillisen koulutuksen rahoituksen vähentäminen (Lisätoimet 2024) -42 600"; lisäksi strategiarahoitus -4 000	29.20.30: "Ammatillisen koulutuksen rahoituksen vähentäminen -42 600" säilyy; lisäksi "Valtionavustussäästö (Lisätoimet 2024) -20 000" ja normien keventäminen -4 000
+E25-4	-1	-1	6.7	6.7	32.01.05 Business Finland: "Matkailun edistämisen rahoituksen vähentäminen (Lisätoimet 2024) -2 000", "Toimintamenosäästö -4 684"	32.01.05 Business Finland: matkailun edistämisen vähennys -2 000 ja toimintamenosäästö -4 684 ennallaan
+S25-1	-1	-1	42.6	66.6	29.20.30: "Ammatillisen koulutuksen rahoituksen vähentäminen (Lisätoimet 2024) -42 600"	29.20.30: -42 600 säilyy, lisäksi "Valtionavustussäästö -20 000"
+S25-2	-1	-1			33.20.52 tarvearvio: "Työttömyysturvan korotusosien poisto 1.1.2025 (Lisätoimet 2024)"	33.20.52: "Työttömyysturvan korotusosien poisto 1.1.2025" ennallaan
+S25-4	0	0	0	0	Osasto 11 veroperustemuutokset 2025: osinkoverotukseen ei muutoksia	Osinkoverotukseen ei muutoksia
+S25-5	0	0	0	0	Osasto 11: yrittäjävähennystä, metsälahjavähennystä tai sukupolvenvaihdoshuojennusta ei muuteta	Yrittäjä-, metsälahja- tai sukupolvenvaihdoshuojennuksiin ei muutoksia
+S25-6	-1	-1	55.7	59.7	28.90.30: "Työllisyysmäärärahojen alentaminen (HO 2023) -37 000", "Kuntien työllistämisvelvoitteen kumoaminen -18 650"	28.90.30: "Työllisyysmäärärahojen alentaminen -37 000" ennallaan; "Valtionosuuden vähennys kuntien velvoitteiden ja tehtävien purkamiseen -22 690"
+S25-7	-1	-1	120	120	33.20.50 ansioturva: "Työttömyysturvan työssäoloehdon pidentäminen 12 kuukauteen -90 000", "ikäsidonnaisista poikkeussäännöistä luopuminen -30 000" (aiemmin päätettyjen toimeenpano)	33.20.50: työssäoloehdon pidennys ja ikäsidonnaisten poikkeusten poisto ennallaan
+E24-1	-1	-1			Osasto 15 nettolainanotto 10 117 M€ vs. 2023 talousarvio 8 292 M€ (alijäämä kasvaa)	Osasto 15 nettolainanotto 11 529 M€ vs. 2023 talousarvio 8 292 M€ (alijäämä kasvaa)
+E24-2	1	1			Ehdotukseen sisältyy HO 2023 -säästöjä jo 2024, esim. 29.10.31 "Määrärahavähennys kansalaisopistot (HO 2023) -12 500", 31.10.20 "Alennetaan uusien väylähankkeiden rahoitustasoa (HO 2023)"	HO 2023 -säästöt toteutetaan jo 2024 (mm. 31.10 väylähankkeiden rahoitustason alentaminen, 29.10.31 VST-vähennykset, työttömyysturvan muutokset 1.4.2024)
+E24-3	1	1	0	0	Osasto 11 veroperustemuutokset 2024: alennettujen alv-kantojen korotusta ei esitetä vuodelle 2024	Osasto 11: alennettujen alv-kantojen korotusta ei esitetä vuodelle 2024
+E24-4	-1	-1			31.10: "Alennetaan uusien väylähankkeiden rahoitustasoa (HO 2023) -100 …"; perusväylänpito yhteensä -29 950 t€	31.10: "Alennetaan uusien väylähankkeiden rahoitustasoa (HO 2023) -100 000" säilyy (lisäksi muutama investointiohjelman hanke)
+E24-5	-1	-1			35.20: "Asuntotuotannon korkotukilainojen hyväksymisvaltuus 1 800 / 1 950 / 1 500" (2022/2023/2024 M€); energia-avustus asuinrakennuksille päättyy	35.20: korkotukilainojen hyväksymisvaltuus 1 950 → 1 500 M€
+E24-6	1	1			33.01: hallituksen esitys työttömyysturvalain muuttamisesta (suojaosan poistaminen, lapsikorotusten lakkauttaminen, työssäoloehto 12 kk …) liittyy ehdotukseen; voimaan 2024	33.20.52/33.10.54: "Lapsikorotusten lakkauttaminen 1.4.2024 -62 000", "suojaosista luopuminen 1.4.2024", asumistuen perusomavastuun korotus 1.4.2024 -116 000
+E24-7	1	1	0	0	Työttömyysvakuutusmaksujen alennusvaran ohjaamista valtiolle ei esitetä (ei osumia)	Työttömyysvakuutusmaksujen alennusvaran ohjaamista valtiolle ei esitetä
+E24-8	1	1	-84	-89	Osasto 11: "työtulovähennyksen kasvattaminen -84" M€	Osasto 11: "työtulovähennyksen kasvattaminen -89" M€
+E24-9	0	0	0	0	Lupaprosessien automaatioon ei kohdenneta lisärahoitusta (ei osumia)	Lupaprosessien automaatioon ei lisärahoitusta
+E24-10	1	1	-17.5	-14	T&K-lisärahoitus näkyy vain Business Finlandin momenteilla: 32.20.40 "+14 000", 32.20.83 "+3 500" t€	T&K-lisärahoitus kohdistuu Business Finlandin momenteille (32.20.40 11 000, 32.20.83 3 000 t€)
+E24-11	0	1	0	-65.3	Kela-korvausten korotusta ei esitetä; 33.10.60: "Kela-korvaussäästöjen vaikutus toimintakuluihin -1 100", "Tarvearvion muutos -16 088"	33.10.60: "Korotettu lääkärin vastaanottopalkkio, Kela-korvaus (BudjL) (Investointiohjelma) 65 300"
+S24-1	-1	-1	106	106	28.89.31: "Hoivahenkilöstön vähimmäismitoituksen voimaantulon siirtäminen (HO 2023) -89 000", "Lastensuojelun jälkihuollon ikärajan laskeminen -12 000", "14 vrk hoitotakuu -5 000"	28.89.31: HO 2023 -leikkaukset (mitoituksen siirto -89 000, jälkihuollon ikäraja -12 000) säilyvät
+S24-2	-1	-1	23.5	20	29.10.31: "Määrärahavähennys kansalaisopistot -12 500, kansanopistot -2 000, kesäyliopistot -2 000, opintokeskukset -7 000 (HO 2023)"	29.10.31: VST-vähennykset säilyvät (opintokeskusten vähennys -7 000 → -3 500)
+S24-3	-1	-1			33.20.55: "Aikuiskoulutustuen lakkauttaminen 1.8.2024 lukien (BudjL) (HO 2023) -500"	33.20.55: aikuiskoulutustuen lakkauttaminen 1.8.2024 säilyy
+S24-4	-1	-1			33.01: HE työttömyysturvalain muuttamisesta (omavastuupäivät, suojaosan poisto, lapsikorotusten lakkautus, työssäoloehto 12 kk)	Työttömyysturvan ja asumistuen heikennykset 1.4.2024 (lapsikorotukset, suojaosat, asumistuen omavastuu)
+E23-1	1	1	-893	-1005	Osasto 11: ansiotuloverotuksen indeksitarkistus -495, sote-verokevennys -319, ikääntyneiden korotettu työtulovähennys -70, matkakulut -9 M€	Osasto 11: indeksitarkistus -584, sote-verokevennys -338, ikään perustuva työtulovähennyksen korotus -67, matkakulut -16 M€
+E23-2	-1	-1	0.5	0.5	26.40.01 Migri: kertaerät poistuvat ("ruuhkan purku … kertaerän poistuminen -2 250", "Toiminnan turvaaminen … kertaerän poistuminen -2 000", "Henkilöstöresurssit -1 750"); yhteensä -534 t€	26.40.01 Migri: VM:n kertaerien poistumiset säilyvät; riihi muutti vain pakolaiskiintiön (850 → 1 050)
+E23-3	-1	-1	102.7	88.6	33.10.60: "Yksityisen sairaanhoidon korvausten säästöt hoitajamitoituksen rahoittamiseksi -42 650", "Lääkehoidon säästöt -60 000"	33.10.60: "Yksityisen sairaanhoidon korvausten säästöt … -42 650" säilyy; lääkehoidon säästöt -60 000 → -46 000, lääkekaton jäädytys +8 700
+E23-4	1	1	-48	-56	32.20.40: "T&K-rahoituksen lisäys 8 230"; osasto 11: T&K-lisävähennys -2 (ansiotulo) ja -38 (yhteisövero) M€	32.20.40 T&K-lisäys säilyy, veturihankkeet +8 000 (RRF); T&K-lisävähennys osastolla 11
+E23-5	1	1	0	-7.8	29.20.30: ammatillisen koulutuksen rahoitusmalliin ei esitetä muutoksia (muutokset: HO 2019 kertaerä -70 000, rahoituspohjan vahvistaminen +50 000)	29.20.30: rahoitusmalliin ei muutoksia; lisäksi hoiva-avustajakoulutus +7 800
+E23-6	-1	-1	185	97	31.10.20 perusväylänpito: "Perusväylänpidon pysyvä tasokorotus -100 000", "Korjausvelan vähentäminen (tasomuutos) -10 000"; yhteensä -185 233 t€	31.10.20: "Perusväylänpidon pysyvä tasokorotus -100 000" säilyy; riihi lisäsi kustannustason nousu +50 000, Karjalan rata +31 100 ym. (netto n. -97 M€)
+E23-7	-1	-1	0	0	31.10.77: rahoitus jatkuu ("Saimaan kanavan sulkujen pidentäminen 1 800 000", "vedenpinnan nosto 300 000"); siirtoa muihin hankkeisiin ei esitetä	31.10.77: Saimaan kanavan rahoitus jatkuu ennallaan
+E23-8	1	-1			Osasto 15 nettolainanotto 6 327 M€ vs. 2022 talousarvio 7 040 M€ (alijäämä pienenee)	Osasto 15 nettolainanotto 8 045 M€ vs. 2022 talousarvio 7 040 M€ (alijäämä kasvaa)
+E23-9	1	1	-133.5	-133.5	32.60.41 energiatuki: +133 530 t€ (vihreä siirtymä, RRF); energiansäästöä ei eritelty	32.60.41 energiatuki kuten VM:llä (+133,5 M€)
+E23-10	0	0	0	0	Osasto 11: sähköveron alennusta ei esitetä	Sähköveroa ei alenneta; tilalle sähkön alv 24 → 10 % (-209) ja kotitalouksien määräaikainen sähkövähennys (-225) — ei sähköveroa (rajatapaus)
+E23-11	0	0	0	0	32.60.43 sähköistämistuki: vuosimaksukattoa ei muuteta (ei mainintaa)	Sähköistämistuen vuosimaksukattoa ei muuteta
+S23-1	1	1	-9	-16	Osasto 11: "matkakuluvähennyksen määräaikaisen korotuksen jatkaminen -9" M€	Osasto 11: matkakuluvähennyksen määräaikaisen korotuksen jatkaminen -16 M€
+S23-2	0	1	0	-70	Varhaiskasvatusmaksujen alentamista ei esitetä (ei osumia)	Yleisperustelut: "Varhaiskasvatusmaksuja ehdotetaan alennettavaksi pysyvästi 70 milj. eurolla" (kunnille kompensaatio yhteisövero-osuudella -90)
+S23-3	1	1	0	0	Osasto 11: uusia laajoja kevennyksiä ei esitetä; kevennykset ovat indeksitarkistus (-495) ja sote-uudistuksen neutralointi (-319)	Ei laajoja kevennyksiä; uudet määräaikaiset kohdennetut energiahuojennukset (sähkön alv -209, sähkövähennys -225, henkilökuljetusten alv -52) — rajatapaus
+S23-4	-1	-1			Työttömyysturva (VM:n perustelut): "Työssäoloehto muuttuu tuloperusteiseksi vuonna 2023 ja työttömyysturvan lisäpäivät poistuvat" — aiemmin päätetty heikennys toteutuu [korjattu B-koodauksen yhteydessä: alun perin +1]	Työttömyysturva: "Työssäoloehto muuttuu tuloperusteiseksi vuonna 2023 ja työttömyysturvan lisäpäivät poistuvat" (aiemmin päätetty, toteutuu)
+S23-5	0	0	0	0	Sosiaaliturvamaksujen siirtoa työnantajille ei esitetä	Sosiaaliturvamaksujen siirtoa työnantajille ei esitetä
+E22-2	0	0	0	0	Työttömyysturvaan tai asumistukeen ei esitetä kannustavuutta lisääviä heikennyksiä; ainoa muutos "Pohjoismainen työvoimapalvelumalli 1.5.2022" (+6 500 ansioturva, +10 200 perusturva t€)	Ei kannustavuutta lisääviä muutoksia; vain pohjoismainen työvoimapalvelumalli (kuten VM)
+E22-3	-1	-1	12.7	1.7	26.40.01 Migri: "Päätöksentekoresurssien turvaaminen -10 000", "oleskelulupahakemusten ruuhkan purku -5 750"; yhteensä -12 704 t€	26.40.01 Migri: riihi palautti osan (toiminnan turvaaminen +2 000, pikakaista +1 000, RRF-automaatio +7 835), mutta momentti yhteensä silti -1 739 t€
+E22-5	1	1	-21.9	-118.6	32.20.40: "Miljardiluokan ekosysteemit (HO 2019) 8 400", "Teollisuusvetoiset innovaatioekosysteemit 6 000", "Suurten yritysten veturiyritys-kampanja 6 000", "Talent Explorer 1 500"; pysyvää 200 M€:n lisäystä ei esitetä	32.20.40 ja 29.40.50: VM:n lisäykset + RRF-erät (mm. kierrätys 28 700, LTA-valtuudet 17 800, veturit 8 000, Akatemian infrat 7 000)
+E22-6	1	1			Osasto 15 nettolainanotto 6 730 M€ vs. 2021 talousarvio 11 743 M€ (alijäämä pienenee)	Osasto 15 nettolainanotto 6 912 M€ vs. 2021 talousarvio 11 743 M€ (alijäämä pienenee)
+S22-1	-1	-1	-326	-340	Osasto 11: veroperustemuutokset yhteensä -326 M€ (nettokevennys)	Osasto 11: keskeiset veroperustemuutokset yhteensä -340 M€ (ilman indeksitarkistusta -70)
+S22-2	-1	1	5	-8.4	32.30.51: "Työvoimakoulutuksen määrän nosto (HO 2019 kertaluonteinen) -5 000"	32.30.51 työvoimakoulutuksen kertaerä -5 000 säilyy, mutta JOTPA "Jatkuvan oppimisen uudistus (RRF)" +13 350 → netto lisäys (rajatapaus)
+S22-3	1	1	-5	-5	29.20.30: "Oppisopimuskoulutuksen koulutuskorvauksen uudistamisen kokeilu 5 000"	29.20.30: oppisopimuksen koulutuskorvauskokeilu 5 000 säilyy
+S22-4	1	1	0	0	Pääluokka 29 yhteensä 7 172 → 7 305 M€ (+2 %); leikkaukset vain kertaluonteisten erien päättymisiä (esim. 29.01.53 "Jatkuvan oppimisen vahvistaminen (HO 2019 kertaluonteinen) -40 000")	Pääluokka 29 kasvaa; leikkaukset vain kertaerien päättymisiä (RRF lisää aloituspaikkoja)
+S22-5	0	0	0	0	Osasto 11: pääomaverotuksen pohjaan ei muutoksia (vain asuntolainan korkovähennyksen jatkuva poisto)	Pääomaverotuksen pohjaan ei muutoksia
+S22-6	0	0	0	0	Varainsiirtoveroon, kakkosasunto- tai työmatkavähennykseen ei muutoksia	Varainsiirtoveroon, kakkosasunto- tai työmatkavähennykseen ei muutoksia
+S22-7	1	1	0	0	Työttömyysturvaan ei esitetä leikkauksia (33.20.50/52: vain tarvearvio ja pohjoismainen palvelumalli)	Työttömyysturvaan ei leikkauksia talousarviossa (lisäpäiväoikeus kuvataan 61 vuotena)
+S22-8	1	1			Osasto 15 nettolainanotto 6 730 M€ vs. 2021 talousarvio 11 743 M€ (alijäämä pienenee)	Osasto 15 nettolainanotto 6 912 M€ vs. 2021 talousarvio 11 743 M€ (alijäämä pienenee)
+S22-9	1	-1	0	-60	Uusia hankintatukia ei esitetä; 35.20.52 ja 35.20.56 (sähköinen liikenne, öljylämmityksestä luopuminen) päättyvät	Uusia hankintatukia (RRF): öljylämmityksestä luopuminen 28 900 + 4 900, latausinfra 8 500 + 13 200, sähkökuorma-autojen hankintatuki 2 000, hankinta- ja konversiotuki 2 500
+E21-2	0	0	0	0	Kustannustukea ei käsitellä (ei osumia)	32.01.43 Yritysten kustannustuki: ei määrärahaa 2021
+E21-3	1	1	-43	-43	32.60.46 päästökaupan kompensaatiotuki jatkuu: 121 M€ ("Päästöoikeuden hinnan muutos 43 000")	32.60.46 päästökaupan kompensaatiotuki 121 M€ (+43 000)
+E21-4	0	1	0	-48	Väylämaksuihin ei esitetä muutosta	Osasto 11: "väylämaksun puolituksen jatko -48" M€ (poistoa ei, mutta väylämaksu pienenee voimassa olevaan lakiin nähden)
+E21-5	1	1	-200	-200	Osasto 11: "sähköveroluokka II:n alennus EU:n sallimaan minimiin -200" M€	Osasto 11: sähköveroluokka II:n alennus EU:n minimiin -200 M€
+E21-6	0	0	0	0	Aiemmin päätettyjen menolisäysten karsintaa ei esitetä (ei osumia)	Aiemmin päätettyjen menolisäysten karsintaa ei esitetä
+E21-7	-1	-1	104	114	Osasto 11: "työkone- ja lämmityspolttoaineiden veronkorotus +104", parafiinisen dieselin verotuen pienentäminen +21, energiaintensiivisten veronpalautuksen pienentäminen	Osasto 11: työkone- ja lämmityspolttoaineiden veronkorotus +114 M€
+E21-8	0	0	0	0	Takautuvaa tappiontasausta ei esitetä	Takautuvaa tappiontasausta ei esitetä
+E21-9	0	0	0	0	Sähköveron alennusta palvelualoille ei esitetä (vain lämpöpumput luokkaan II)	Sähköveron alennusta palvelualoille ei esitetä
+E21-10	0	0	0	0	Kotitalousvähennykseen ei muutoksia	Kotitalousvähennykseen ei muutoksia
+E21-11	0	0	0	0	Työhuonevähennykseen ei muutoksia	Työhuonevähennykseen ei muutoksia
+E21-12	1	1	-216	-216	32.20.40: "Kumppanuusmallien pilotointi (elvytys) 7 500", "Veturiyritykset (elvytys) 12 000", "Miljardiluokan ekosysteemit (HO 2019) 12 400"; momentti yhteensä +215 917 t€	32.20.40 kuten VM (+215,9 M€)
+E21-13	0	0	0	0	Lisäpäiväoikeuteen ei muutoksia (ikäraja kuvataan 61 vuotena)	Lisäpäiväoikeuteen ei muutoksia (ikäraja kuvataan 61 vuotena)
+S21-1	1	1	0	0	Työttömyysetuuksiin ei esitetä leikkauksia (33.20.50/52: vain tarvearvio ja palkkatuen siirto)	Työttömyysetuuksiin ei leikkauksia
+S21-2	1	1	-26.4	-26.4	32.30.51: yhteensä +26 397 t€ (mm. "Pk-yritysten rekrytukikokeilu 7 650", "Palkkatuen lisääminen (HO2019) 3 000")	32.30.51 kuten VM (+26,4 M€)
+S21-3	1	1	-57.4	-38.4	31.10.77 väyläverkon kehittäminen +57 413 t€ (useita uusia hankkeita)	31.10.77 väyläverkon kehittäminen: VM:n lisäykset + riihen hankkeet (Tampere–Jyväskylä 7 000, Vt 4 5 000)
+S21-4	1	1	0	0	Uusia laajoja yritystukipaketteja ei esitetä	Uusia laajoja yritystukipaketteja ei esitetä (kustannustuelle ei määrärahaa)
+S21-5	1	1	0	0	Osasto 11: yleisiä kevennyksiä ei esitetä (indeksitarkistus -203 M€ hallitusohjelman mukaisena)	Ei yleisiä kevennyksiä (indeksitarkistus -204; arpajaisvero -73 ja väylämaksu -48 kohdennettuja)
+S21-6	1	1			Osasto 15 nettolainanotto 6 952 M€ vs. 2020 talousarvio 2 198 M€ (alijäämä kasvaa = elvyttävä)	Osasto 15 nettolainanotto 10 761 M€ vs. 2020 talousarvio 2 198 M€ (alijäämä kasvaa = elvyttävä)
+S21-7	0	0	0	0	Vastavalmistuneiden palkkatukea ei esitetä	Vastavalmistuneiden palkkatukea ei esitetä
+E20-1	0	0	0	0	Työttömyysturvan porrastusta ei esitetä	Työttömyysturvan porrastusta ei esitetä
+E20-2	0	0	0	0	Perhevapaauudistusta ei esitetä (ei osumia)	Perhevapaauudistusta ei esitetä vuodelle 2020
+E20-3	0	0	0	0	Asumistukiuudistusta ei esitetä (ei osumia)	Asumistukiuudistusta ei esitetä
+E20-4	0	0	0	0	Lisäpäiväoikeuden ikärajaa ei muuteta (kuvataan 61 vuotena)	Lisäpäiväoikeuden ikärajaa ei muuteta
+E20-5	0	0	0	0	13.03.01 osakkeiden myyntitulot 1 483 M€; käyttökohteita ei sidota T&K:hon tai liikenteeseen	Osakkeiden myyntituloja ei sidota T&K:hon tai liikenteeseen
+S20-3	0	0	0	0	Osasto 11: pääoma- tai varallisuusverotukseen ei kiristyksiä (muutokset: solidaarisuusveron jatko +92, kotitalousvähennyksen supistus +50, asuntolainan korkovähennys +15, ansiotulojen kevennys)	Pääoma- tai varallisuusverotukseen ei kiristyksiä (solidaarisuusveron jatko +100, kotitalousvähennyksen supistus +26)
+E19-1	0	0	0	0	29.20.30: lisäys +29 180 t€ on siirto ("Työvoimakoulutuksen hankinta (siirto momentilta 32.30.51) 31 000"); uutta rahoitusta ei esitetä	29.20.30: lisäys on siirto työvoimakoulutuksesta; uutta rahoitusta aikuisille ei esitetä
+E19-2	0	0	0	0	Korkeakoulujen täsmä- tai muuntokoulutukseen ei esitetä rahoitusta (ei osumia)	Korkeakoulujen täsmä- tai muuntokoulutukseen ei rahoitusta (AMK-TKI +5 000 on eri asia)
+S19-1	-1	-1	-231.5	-245	Osasto 11: veroperustemuutokset yhteensä -231,5 M€; ilman indeksitarkistusta -30,5 M€ (autoveron alennus -65, väylämaksun puolitus -42)	Osasto 11: muutokset yhteensä -171 M€, josta kertaluonteinen kannon ajoitustekijä +74 → veroperustemuutokset -245; ilman indeksitarkistusta -31 (mm. työtulovähennys -18, eläketulovähennys -20, rataveron poisto -18)
+S19-2	1	1			Osasto 15 nettolainanotto 1 680 M€ vs. 2018 talousarvio 3 080 M€ (alijäämä pienenee)	Osasto 15 nettolainanotto 1 427 M€ vs. 2018 talousarvio 3 080 M€ (alijäämä pienenee)
+S19-3	0	0	0	0	Osasto 11: perintö- tai osinkoverotukseen ei muutoksia	Perintö- tai osinkoverotukseen ei muutoksia
+S19-4	0	1	0	-19.5	Oppivelvollisuuden pidentämistä tai perustaitotakuuta ei esitetä	Oppivelvollisuutta tai perustaitotakuuta ei esitetä, mutta innovaatiotukia lisätään (VTT +7 000, AMK-TKI +5 000, BF +7 500) — yhdistelmätavoite (rajatapaus)
+E18-2	0	1	0	-174	Osasto 11: ansiotuloverotukseen vain indeksitarkistus (-120 M€); kiky-sivukulujen kompensaatiota tai asteikkokiristysten poistoa ei esitetä	Osasto 11: "työn verotuksen keventäminen -174" M€ (vuositasolla -190)
+E18-4	1	1			Osasto 15 nettolainanotto 3 398 M€ vs. 2017 talousarvio 5 586 M€ (alijäämä pienenee)	Osasto 15 nettolainanotto 2 973 M€ vs. 2017 talousarvio 5 586 M€ (alijäämä pienenee)
+S18-1	1	1	0	-235	Osasto 11: kiky-kompensaatiota ei esitetä; kevennykset yhteensä -261 M€ (indeksitarkistus -120)	Osasto 11: muutokset yhteensä -235 M€; kevennys ilman indeksitarkistusta: työn verotus -174 (vuositasolla -190) ≈ 200 M€, ei 400 M€:n kompensaatiota (rajatapaus)
+S18-2	0	0	0	0	Matalasti koulutettujen aikuisten koulutukseen ei esitetä lisäyksiä (ei osumia)	Matalasti koulutettujen aikuisten koulutukseen ei lisäyksiä
+S18-3	0	0	0	0	Oppivelvollisuuden pidentämistä ei esitetä	Oppivelvollisuuden pidentämistä ei esitetä
+S18-4	1	1	-53	-58	Osasto 11: "kuntien järjestämän varhaiskasvatuksen maksujen alentamisen kompensaatio -53" M€; vanhempainrahakautta ei pidennetä	Varhaiskasvatusmaksujen alennuksen kompensaatio -53 M€ ja varhaiskasvatuksen maksuttomuuskokeilu +5 000 t€; vanhempainrahakautta ei pidennetä
+S18-5	1	1	0	0	Erillistä puolustusveroa ei esitetä	Erillistä puolustusveroa ei esitetä
+E17-1	1	1	-174	-244	Osasto 11: "valtion osuus kiky-sopimukseen liittyvästä ansiotuloverokevennyksestä -174" M€ (työn verotus kevenee 415 M€)	Osasto 11: "valtion osuus kiky-sopimukseen liittyvästä ansiotuloverokevennyksestä -244" M€
+E17-2	0	0	0	0	Varhaiskasvatusmaksujen alentamista ei esitetä; teksti kuvaa aiemmin päätettyjen korotusten tuoton (54 M€ kunnille)	Varhaiskasvatusmaksujen alentamista ei esitetä
+E17-3	1	1	13.5	22.8	33.10.54: "Asumistuen perusteiden tarkistamisen tarkennettu säästövaikutus -4 000", "Indeksisidonnaisten menojen säästö -9 500"; työtulojen vaikutusta ei lievennetä	33.10.54: "Enimmäisasumismenojen jäädyttäminen ja kuntaryhmien 3 ja 4 enimmäisasumismenojen alentaminen 4 %:lla -24 200" + VM:n säästöt; toimeentulotuki +5 400
+E17-4	-1	-1			Osasto 15 nettolainanotto 5 949 M€ vs. 2016 talousarvio 5 332 M€ (alijäämä kasvaa)	Osasto 15 nettolainanotto 5 487 M€ vs. 2016 talousarvio 5 332 M€ (alijäämä kasvaa)
+E17-5	-1	-1	136	136	Osasto 11: "liikennepolttoaineiden veron korotus +90", "lämmitys-, voimalaitos- ja työkonepolttoaineiden veron korotus +46" M€	Osasto 11: liikennepolttoaineiden (+90) ja lämmitys- ja työkonepolttoaineiden (+46) veronkorotukset säilyvät
+E17-6	1	1	0	0	Uusia uusiutuvan energian tukijärjestelmiä ei esitetä (32.60.44 muutokset tarvearvioita)	Uusia uusiutuvan energian tukijärjestelmiä ei esitetä
+E17-7	-1	-1	80	70	29.20.30: ammatilliseen koulutukseen 190 M€:n säästö toteutetaan ("Säästöpäätös -80 083" valtion osuus); lievennystä ei esitetä	29.20.30: ammatillisen koulutuksen säästö toteutetaan; kiky-vaikutus lievenee -15 117 → -5 337
+E17-9	1	1	-9	-10	Osasto 11: "kotitalousvähennyksen kasvattaminen -9" M€	Osasto 11: "kotitalousvähennyksen kasvattaminen -10" M€
+E17-10	0	0	0	0	Uudelleenkoulutuksen tai yritystoiminnan aloitustuen verovapautta ei esitetä	Uudelleenkoulutuksen tai yritystoiminnan aloitustuen verovapautta ei esitetä
+E17-11	0	0	0	0	Palkkatuen työssäoloehdon karttumaan ei muutoksia	Palkkatuen työssäoloehdon karttumaan ei muutoksia
+E17-12	0	0	0	0	Finnveran vientirahoitusvaltuuksiin ei esitetä muutoksia (ei osumia)	Finnveran vientirahoitusvaltuuksiin ei muutoksia
+E17-13	0	0	0	0	Guggenheim-museolle ei esitetä rahoitusta (ei osumia)	Guggenheim-museolle ei rahoitusta
+S17-1	-1	1	20	-12	32.30.51: "Julkisen talouden välittömät sopeutustoimet (HO 2015) -20 000"; lisäksi -151 100 siirto etuuksien aktiivikäyttöön	32.30.51 sopeutus -20 000 säilyy, mutta riihi lisäsi työvoimapalvelujen tehostamisen +17 000, nuorten aikuisten osaamisohjelman +10 000 ja pitkäaikaistyöttömien eläketuen (netto n. +5 M€) → netto lisäys (rajatapaus)
+S17-2	1	1	-174	-244	Osasto 11: kiky-kevennys toteutetaan (työn verotus kevenee 415 M€, valtion osuus -174)	Osasto 11: kiky-kevennys toteutetaan (valtion osuus -244 M€)
+S17-4	-1	-1	42.8		32.20.40 Tekes: "Säästöpäätökset -45 800"; 29.40.51 Akatemia +14 098 t€ (mm. "Nuorten tutkijoiden tieteen tekemisen edistämiseen 10 000")	32.20.40 Tekesin säästöpäätökset säilyvät (ei eroja VM:n ehdotukseen)
+S17-5	0	0	0	0	Perhevapaauudistusta ei esitetä	Perhevapaauudistusta ei esitetä
+S17-6	0	0	0	0	Työttömien omaehtoiseen opiskeluun ei muutoksia	Työttömien omaehtoiseen opiskeluun ei muutoksia
+S17-7	0	0	0	0	Sovitellun päivärahan työaikarajaan ei muutoksia	Sovitellun päivärahan työaikarajaan ei muutoksia
+S26-14		1		-250		VM:n leikkaukset poistettu: 28.90.30 "Määrärahan tason alentaminen -150 000" ja 33.90.50 järjestöavustusten "Määrärahan tason alentaminen -100 000" puuttuvat esityksestä
+S26-15		1		-167		32.50.30: VM:n "Laskennallisten korvausten lakkauttaminen -167 000" puuttuu esityksestä
+S26-16		1		-38		29.10.31: VM:n "Vapaan sivistystyön rahoituksen alentaminen -20 000" poistettu; EU-T&K-vastinrahoituksen leikkaukset (yliopistot -23 121, VTT -10 411) poistettu; uusi BF:n "Muiden kuin T&K-tukien vähennys -15 000"
+E25-2		-1		0		Osasto 11: "ansiotuloverotuksen indeksitarkistus (pl. kaksi ylintä tuloluokkaa) -606"; ylimmät luokat edelleen ilman tarkistusta
+E25-3		-1		47		Osasto 11: "kotitalousvähennyksen pienentäminen +47" M€ ennallaan
+S25-3		-1		-83.8		Osin peruttu: lääketaksan tarkistus -20 000 ja hoivan mitoituksen -30 000 poistettu, hoitotakuuleikkaus -130 000 → -96 200; säilyvät mm. sairauspäivärahan laskentaperusteiden muutos -4 000, lääkkeiden alkuomavastuun nosto -14 700, viitehintamuutos -20 800
+S24-5		1		0		35.20.60: VM:n lause "Uusien asumisoikeusasuntojen rakennuttamiseen ei myönnetä korkotukilainoja" puuttuu esityksestä
+S24-6		-1		-140		Osasto 11: polttoaineveron kevennys -140 M€ (VM:llä -130) säilyy; ylimmän veroportaan jatko +36
+E22-1		-1				Kevään 2021 kehystason korotus säilyy (kehyksen rakennemuutokset +864 M€); paluuta alkuperäiseen kehykseen ei esitetä
+E22-4		-1				Leikkausten peruuttamista ei mainita; Akatemian ja BF:n lisäys tulee erillisestä RRF-kokonaisuudesta (valtuudet 40,5 + 234 M€), joka puuttuu VM:n asiakirjasta (epävarma)
+E21-1		-1				Riihen työllisyystoimet (31–36 000 lisätyöllistä) eivät sisällä VM:n virkamiespaketin keskeisiä toimia (lisäpäivien poisto, ansioturvan porrastus); ikääntyneiden toimet siirrettiin työmarkkinaosapuolille (rajatapaus)
+S21-8		1		0		Lisäpäiviä ei poisteta: ikääntyneiden työllisyystoimet annettiin työmarkkinaosapuolten valmisteltaviksi (marraskuu 2020)
+S20-1		1		-13.7		33.20.50/52: "Aktiivimallin leikkurin poisto (HO 2019)" +11 300 ja +14 400; toimeentulotuki -8 000, asumistuki -4 000
+S20-2		1		-16.3		32.30.51 Julkiset työvoima- ja yrityspalvelut: muutokset yhteensä 46 099 → 50 399 t€ (mm. työvoimakoulutuksen nosto +4 000, osatyökykyiset +4 400); 32.30.01 TE-digitalisaatio +10 000
+E18-1		0		0		Kannustinloukkuihin ei VM:tä järeämpiä keinoja: aktiivimalli ja koulutuksen verovapaus olivat jo VM:llä; riihen lisäykset (enimmäisasumismenojen jäädytys, opiskelu työttömyysturvalla) eivät ole kannustinloukkutoimia (rajatapaus)
+E18-3		-1		-252		Määrärahat yhteensä kasvavat VM:n ehdotuksesta 252 M€
+E18-5		0		0		Työnantajan tarjoaman koulutuksen verovapaus (jo VM:llä) ei laajene irtisanottaviin
+E17-8		-1				Yliopistojen ja ammattikorkeakoulujen momenteilla ei eroja VM:n ehdotukseen: VM:n leikkaukset säilyvät
+S17-3		-1		-86		Osasto 11: yrittäjävähennys -61 ja metsälahjavähennys säilyvät; perintöveron kevennys pienenee -40 → -25
+E16-1		-1				Osasto 15 nettolainanotto 5 033 M€ vs. 2015 talousarvio 4 721 M€ (alijäämä kasvaa)
+E16-2		-1				Pääluokka 29: "valtionosuusindeksin korottaminen jätetään säästösyistä tekemättä vuonna 2016" koko OKM:n hallinnonalalla; HO 2015 -sopeutukset toteutuvat
+S16-1		-1		55		32.30.51: "Julkisen talouden välittömät sopeutustoimet (HO 2015) -50 000" ja "Säästöpäätös -5 000" säilyvät
+S16-2		-1		4		Vuorotteluvapaan ehtoja tiukennetaan (säästö julkiselle taloudelle 50 M€ vuositasolla, valtiolle 4 M€ v. 2016)
