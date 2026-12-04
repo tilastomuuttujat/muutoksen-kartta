@@ -6418,3 +6418,53 @@ ajallisella vaihtelulla. Kirjattu ennen laskentaa; tulokset lisätään loppuun.
   - Talousakseli: 2020–2022 noin 4,1; 2024 7,95.
   - Arvoakseli: 2020–2022 noin 3,4; 2024 6,8.
 - **Status: kumottu.**
+
+## H100: VM:n budjettiehdotukset ovat lähempänä EK:n kuin SAK:n tavoitteita (kirjattu 4.12.2026)
+
+- **Kirjattu:** 4.12.2026, ennen kuin yhtäkään lähdettä on luettu. Käyttäjän kysymys: maksattiko EK
+  etujaan valtionvelalla? Ensimmäinen lenkki testataan erikseen: toteutuvatko VM:n ehdotuksissa
+  EK:n tavoitteet useammin kuin SAK:n. Henkilökytkökset ja vertailukohdat (EU-komissio,
+  arviointineuvosto) jätetään käyttäjän päätöksellä pois.
+- **Väite:** VM:n talousarvioehdotus toteuttaa EK:n julkisia budjettitavoitteita useammin kuin SAK:n.
+- **Aineisto:**
+  - VM: valtiovarainministeriön talousarvioehdotus (elokuu) ja sen tiedote, budjettivuodet
+    2016–2026. Ei hallituksen lopullista esitystä.
+  - EK ja SAK: järjestön viimeisin julkinen budjetti- tai budjettiriihitavoite, joka on julkaistu
+    ennen kyseisen vuoden VM:n ehdotusta. Jos järjestöltä ei löydy vuodelta tavoitteita, vuosi jää
+    pois sen osalta, ja puuttuvat vuodet raportoidaan. Lähteiksi kelpaavat järjestön omat sivut ja
+    niiden arkistoversiot (web.archive.org).
+  - Jos käytettävissä on alle viisi vuotta, joilta löytyvät molempien järjestöjen tavoitteet,
+    testejä ei lasketa; tulos raportoidaan kuvailevana.
+- **Luokittelu (järjestys lukitaan):**
+  1. Ensin poimitaan järjestöjen tavoitteet, ennen VM:n ehdotusten lukemista. Tavoite on
+     konkreettinen vaatimus, jolla on suunta (esim. "ansiotuloveroa kevennettävä",
+     "työttömyysturvaa ei saa heikentää", "alijäämää pienennettävä"). Yleiset arvolauseet ilman
+     suuntaa eivät ole tavoitteita.
+  2. Sitten luetaan VM:n ehdotus ja jokaiselle tavoitteelle annetaan arvo: +1 toteutuu (ehdotus
+     liikkuu vaadittuun suuntaan), 0 ei muutosta tai ei mainintaa, −1 vastaan (ehdotus liikkuu
+     vastakkaiseen suuntaan).
+  3. "Ei saa heikentää" -tyyppinen torjuntatavoite saa arvon +1, jos heikennystä ei ehdoteta, ja −1,
+     jos ehdotetaan.
+  4. Jos ehdotus kertoo toimen euromääräisen vaikutuksen, se kirjataan.
+- **Luotettavuus:** käyttäjä tarkistaa satunnaisotoksen (20 %, vähintään 15 tavoitetta) sekä
+  tavoitteiden poiminnan että arvon. Jos yhtäpitävyys on alle 80 %, tulokset merkitään
+  "luokittelu epävarma".
+
+| Testi | Asetelma | Tukee / kumoaa |
+|---|---|---|
+| T1 Toteutumisaste | Keskiarvoarvo EK − SAK, kaikki vuodet yhdessä; 90 %:n väli bootstrapilla, otanta vuosittain | Tukee: ero ≥ 0,2 ja väli ei sisällä nollaa. Kumoaa: ero ≤ 0. Muuten: ei ratkea |
+| T2 Vastakkaiset kysymykset | Kysymykset, joissa EK ja SAK vaativat samana vuonna vastakkaista suuntaa; ratkaistuista (arvo ≠ 0) EK:n suuntaan menneiden osuus, binomitesti 1/2:ta vastaan | Tukee: osuus ≥ 2/3 ja p < 0,05. Kumoaa: osuus ≤ 1/2. Muuten: ei ratkea |
+| T3 Toisto | T1 erikseen kolmen hallituksen aikana (Sipilä: budjetit 2016–2019, Rinne/Marin: 2020–2023, Orpo: 2024–2026) | Tukee: ero > 0 kaikissa kolmessa. Kumoaa: ero ≤ 0 vähintään kahdessa. Muuten: ei ratkea |
+
+- **Status-sääntö:** tuettu, jos T1 ja T2 tukevat ja T3 ei kumoa; kumottu, jos T1 kumoaa; muuten
+  ehdokas.
+- **Kuvaileva:** toteutuneiden tavoitteiden euromääräinen vaikutus budjettiin järjestöittäin
+  (lisäsivätkö toteutuneet tavoitteet alijäämää vai pienensivätkö); tavoitteiden lukumäärä
+  aihepiireittäin.
+- **Rajaukset:**
+  - Toteutuminen ei ole vaikutusvaltaa. VM voi päätyä samaan kuin EK omista lähtökohdistaan
+    (budjettisäännöt, oma talousanalyysi). Tulos kertoo samansuuntaisuudesta, ei siitä, kuka
+    vaikutti kehen.
+  - Muutosta vaativa tavoite toteutuu harvemmin kuin nykytilan puolustaminen. Kuvailevana
+    raportoidaan erikseen muutos- ja torjuntatavoitteiden toteutumisaste kummallekin järjestölle.
+  - VM:n ehdotus tehdään hallituksen kehysten sisällä, joten se heijastaa myös hallituksen linjaa.
