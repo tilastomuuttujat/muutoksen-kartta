@@ -1051,7 +1051,7 @@ function LinesChart({ lines, from, to, event, eventLabel, caption, min = 0, mark
             stroke={l.main ? "var(--primary)" : "var(--muted-foreground)"} strokeWidth={l.main ? 2.2 : 1.4} strokeOpacity={l.main ? 1 : 0.8} />
         ))}
         {ends.map((l) => <text key={l.label} x={R + 6} y={l.ly + 4} className={l.main ? "fill-primary text-[11px] font-semibold" : "fill-muted-foreground text-[11px]"}>{l.label}</text>)}
-        {[from, event, to].map((t) => <text key={t} x={x(t)} y={H - 12} textAnchor="middle" className="fill-muted-foreground text-[10px]">{t}</text>)}
+        {[...new Set([from, event, to])].map((t) => <text key={t} x={x(t)} y={H - 12} textAnchor="middle" className="fill-muted-foreground text-[10px]">{t}</text>)}
       </svg>
       <p className="text-xs text-muted-foreground">{caption}</p>
     </div>

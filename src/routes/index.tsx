@@ -153,6 +153,7 @@ function SystemMap() {
           </div>
           <Link to="/poikkeamat" className="font-medium underline-offset-4 hover:underline">Poikkeamat →</Link>
           <Link to="/heijastukset" className="font-medium underline-offset-4 hover:underline">Heijastusaalto →</Link>
+          <Link to="/mikroskooppi" className="font-medium underline-offset-4 hover:underline">Mikroskooppi →</Link>
           <Link to="/sukupolvet" className="font-medium underline-offset-4 hover:underline">Sukupolvilinssi →</Link>
           <Link to="/vertailu" className="font-medium underline-offset-4 hover:underline">Erotusvertailu →</Link>
           <Link to="/selitykset" className="font-medium underline-offset-4 hover:underline">Selitysten punnitus →</Link>
@@ -181,6 +182,8 @@ function SystemMap() {
               <Link to="/tutka" className="underline-offset-4 hover:underline">Tutka</Link>
               <Link to="/pallo" className="underline-offset-4 hover:underline">Pallo</Link>
               <Link to="/tahtikartta" className="underline-offset-4 hover:underline">Tähtikartta</Link>
+              <Link to="/aikakartta" className="underline-offset-4 hover:underline">Yhteiskunta lähikuvassa</Link>
+              <Link to="/solmukohdat" className="underline-offset-4 hover:underline">Aikakausien solmukohdat</Link>
             </div>
           </details>
         </nav>

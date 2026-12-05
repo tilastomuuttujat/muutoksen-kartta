@@ -188,3 +188,26 @@ circle { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: reduce) {
   .lc-pop { animation: none; }
 }
+
+/* History atlas: domain colour is stable at every reading scale. */
+.atlas-lane-talous { --atlas-domain: var(--lane-talous); }
+.atlas-lane-tyo { --atlas-domain: var(--lane-tyo); }
+.atlas-lane-hoiva { --atlas-domain: var(--lane-hoiva); }
+.atlas-lane-valta { --atlas-domain: var(--lane-valta); }
+.atlas-lane-yhteiso { --atlas-domain: var(--lane-yhteiso); }
+.atlas-dot { fill: var(--atlas-domain); stroke: var(--card); }
+.atlas-scenario { fill: var(--card); stroke: var(--atlas-domain); }
+.atlas-swatch { background-color: var(--atlas-domain); }
+.atlas-label { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.atlas-map { aspect-ratio: 1200 / 540; cursor: grab; }
+.atlas-map:active { cursor: grabbing; }
+.atlas-map [role="button"]:focus-visible .atlas-dot,
+.atlas-map [role="button"]:focus-visible .atlas-scenario { stroke: var(--foreground); stroke-width: 2px; }
+.atlas-lane-talous:has(input:focus-visible) .atlas-swatch,
+.atlas-lane-tyo:has(input:focus-visible) .atlas-swatch,
+.atlas-lane-hoiva:has(input:focus-visible) .atlas-swatch,
+.atlas-lane-valta:has(input:focus-visible) .atlas-swatch,
+.atlas-lane-yhteiso:has(input:focus-visible) .atlas-swatch { outline: 2px solid var(--ring); }
+@media (max-width: 640px) {
+  .atlas-map { min-height: 300px; }
+}

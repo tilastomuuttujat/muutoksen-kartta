@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AikakarttaRouteImport } from './routes/aikakartta'
 import { Route as ErkaantuminenRouteImport } from './routes/erkaantuminen'
 import { Route as HeijastuksetRouteImport } from './routes/heijastukset'
 import { Route as KasvunKuntotestiRouteImport } from './routes/kasvun-kuntotesti'
@@ -17,6 +18,7 @@ import { Route as KotitalouksienKuntotestiRouteImport } from './routes/kotitalou
 import { Route as KuntotestitRouteImport } from './routes/kuntotestit'
 import { Route as LampokarttaRouteImport } from './routes/lampokartta'
 import { Route as MaavertailuRouteImport } from './routes/maavertailu'
+import { Route as MikroskooppiRouteImport } from './routes/mikroskooppi'
 import { Route as MitajosRouteImport } from './routes/mitajos'
 import { Route as NayttoRouteImport } from './routes/naytto'
 import { Route as PaatoksetRouteImport } from './routes/paatokset'
@@ -30,6 +32,7 @@ import { Route as SelityksetRouteImport } from './routes/selitykset'
 import { Route as SeulaRouteImport } from './routes/seula'
 import { Route as SiirtymanKuntotestiRouteImport } from './routes/siirtyman-kuntotesti'
 import { Route as SkanneriRouteImport } from './routes/skanneri'
+import { Route as SolmukohdatRouteImport } from './routes/solmukohdat'
 import { Route as SukupolvetRouteImport } from './routes/sukupolvet'
 import { Route as TahtikarttaRouteImport } from './routes/tahtikartta'
 import { Route as TutkaRouteImport } from './routes/tutka'
@@ -44,6 +47,11 @@ import { Route as VertailuRouteImport } from './routes/vertailu'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AikakarttaRoute = AikakarttaRouteImport.update({
+  id: '/aikakartta',
+  path: '/aikakartta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ErkaantuminenRoute = ErkaantuminenRouteImport.update({
@@ -80,6 +88,11 @@ const LampokarttaRoute = LampokarttaRouteImport.update({
 const MaavertailuRoute = MaavertailuRouteImport.update({
   id: '/maavertailu',
   path: '/maavertailu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MikroskooppiRoute = MikroskooppiRouteImport.update({
+  id: '/mikroskooppi',
+  path: '/mikroskooppi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MitajosRoute = MitajosRouteImport.update({
@@ -147,6 +160,11 @@ const SkanneriRoute = SkanneriRouteImport.update({
   path: '/skanneri',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolmukohdatRoute = SolmukohdatRouteImport.update({
+  id: '/solmukohdat',
+  path: '/solmukohdat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SukupolvetRoute = SukupolvetRouteImport.update({
   id: '/sukupolvet',
   path: '/sukupolvet',
@@ -200,6 +218,7 @@ const VertailuRoute = VertailuRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aikakartta': typeof AikakarttaRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -207,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/maavertailu': typeof MaavertailuRoute
+  '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
@@ -220,6 +240,7 @@ export interface FileRoutesByFullPath {
   '/seula': typeof SeulaRoute
   '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
+  '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
@@ -233,6 +254,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aikakartta': typeof AikakarttaRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -240,6 +262,7 @@ export interface FileRoutesByTo {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/maavertailu': typeof MaavertailuRoute
+  '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
@@ -253,6 +276,7 @@ export interface FileRoutesByTo {
   '/seula': typeof SeulaRoute
   '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
+  '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
@@ -267,6 +291,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aikakartta': typeof AikakarttaRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -274,6 +299,7 @@ export interface FileRoutesById {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/maavertailu': typeof MaavertailuRoute
+  '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
@@ -287,6 +313,7 @@ export interface FileRoutesById {
   '/seula': typeof SeulaRoute
   '/siirtyman-kuntotesti': typeof SiirtymanKuntotestiRoute
   '/skanneri': typeof SkanneriRoute
+  '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
@@ -302,6 +329,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aikakartta'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -309,6 +337,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/maavertailu'
+    | '/mikroskooppi'
     | '/mitajos'
     | '/naytto'
     | '/paatokset'
@@ -322,6 +351,7 @@ export interface FileRouteTypes {
     | '/seula'
     | '/siirtyman-kuntotesti'
     | '/skanneri'
+    | '/solmukohdat'
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
@@ -335,6 +365,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aikakartta'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -342,6 +373,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/maavertailu'
+    | '/mikroskooppi'
     | '/mitajos'
     | '/naytto'
     | '/paatokset'
@@ -355,6 +387,7 @@ export interface FileRouteTypes {
     | '/seula'
     | '/siirtyman-kuntotesti'
     | '/skanneri'
+    | '/solmukohdat'
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
@@ -368,6 +401,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/aikakartta'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -375,6 +409,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/maavertailu'
+    | '/mikroskooppi'
     | '/mitajos'
     | '/naytto'
     | '/paatokset'
@@ -388,6 +423,7 @@ export interface FileRouteTypes {
     | '/seula'
     | '/siirtyman-kuntotesti'
     | '/skanneri'
+    | '/solmukohdat'
     | '/sukupolvet'
     | '/tahtikartta'
     | '/tutka'
@@ -402,6 +438,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AikakarttaRoute: typeof AikakarttaRoute
   ErkaantuminenRoute: typeof ErkaantuminenRoute
   HeijastuksetRoute: typeof HeijastuksetRoute
   KasvunKuntotestiRoute: typeof KasvunKuntotestiRoute
@@ -409,6 +446,7 @@ export interface RootRouteChildren {
   KuntotestitRoute: typeof KuntotestitRoute
   LampokarttaRoute: typeof LampokarttaRoute
   MaavertailuRoute: typeof MaavertailuRoute
+  MikroskooppiRoute: typeof MikroskooppiRoute
   MitajosRoute: typeof MitajosRoute
   NayttoRoute: typeof NayttoRoute
   PaatoksetRoute: typeof PaatoksetRoute
@@ -422,6 +460,7 @@ export interface RootRouteChildren {
   SeulaRoute: typeof SeulaRoute
   SiirtymanKuntotestiRoute: typeof SiirtymanKuntotestiRoute
   SkanneriRoute: typeof SkanneriRoute
+  SolmukohdatRoute: typeof SolmukohdatRoute
   SukupolvetRoute: typeof SukupolvetRoute
   TahtikarttaRoute: typeof TahtikarttaRoute
   TutkaRoute: typeof TutkaRoute
@@ -441,6 +480,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aikakartta': {
+      id: '/aikakartta'
+      path: '/aikakartta'
+      fullPath: '/aikakartta'
+      preLoaderRoute: typeof AikakarttaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/erkaantuminen': {
@@ -490,6 +536,13 @@ declare module '@tanstack/react-router' {
       path: '/maavertailu'
       fullPath: '/maavertailu'
       preLoaderRoute: typeof MaavertailuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mikroskooppi': {
+      id: '/mikroskooppi'
+      path: '/mikroskooppi'
+      fullPath: '/mikroskooppi'
+      preLoaderRoute: typeof MikroskooppiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mitajos': {
@@ -583,6 +636,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkanneriRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solmukohdat': {
+      id: '/solmukohdat'
+      path: '/solmukohdat'
+      fullPath: '/solmukohdat'
+      preLoaderRoute: typeof SolmukohdatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sukupolvet': {
       id: '/sukupolvet'
       path: '/sukupolvet'
@@ -658,6 +718,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AikakarttaRoute: AikakarttaRoute,
   ErkaantuminenRoute: ErkaantuminenRoute,
   HeijastuksetRoute: HeijastuksetRoute,
   KasvunKuntotestiRoute: KasvunKuntotestiRoute,
@@ -665,6 +726,7 @@ const rootRouteChildren: RootRouteChildren = {
   KuntotestitRoute: KuntotestitRoute,
   LampokarttaRoute: LampokarttaRoute,
   MaavertailuRoute: MaavertailuRoute,
+  MikroskooppiRoute: MikroskooppiRoute,
   MitajosRoute: MitajosRoute,
   NayttoRoute: NayttoRoute,
   PaatoksetRoute: PaatoksetRoute,
@@ -678,6 +740,7 @@ const rootRouteChildren: RootRouteChildren = {
   SeulaRoute: SeulaRoute,
   SiirtymanKuntotestiRoute: SiirtymanKuntotestiRoute,
   SkanneriRoute: SkanneriRoute,
+  SolmukohdatRoute: SolmukohdatRoute,
   SukupolvetRoute: SukupolvetRoute,
   TahtikarttaRoute: TahtikarttaRoute,
   TutkaRoute: TutkaRoute,
