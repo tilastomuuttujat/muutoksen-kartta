@@ -169,6 +169,7 @@ function SystemMap() {
           <Link to="/uudistukset" className="font-medium underline-offset-4 hover:underline">Uudistusten jälki →</Link>
           <Link to="/vari-vai-valine" className="font-medium underline-offset-4 hover:underline">Väri vai väline? →</Link>
           <Link to="/varaa-lahtea" className="font-medium underline-offset-4 hover:underline">Kenellä on varaa lähteä? →</Link>
+          <Link to="/liikkumavara" className="font-medium underline-offset-4 hover:underline">Liikkumavara →</Link>
           <Link to="/kasvun-kuntotesti" className="font-medium underline-offset-4 hover:underline">Kasvun kuntotesti →</Link>
           <Link to="/uudistuvuuden-kuntotesti" className="font-medium underline-offset-4 hover:underline">Uudistuvuuden kuntotesti →</Link>
           <Link to="/siirtyman-kuntotesti" className="font-medium underline-offset-4 hover:underline">Siirtymän kuntotesti →</Link>
@@ -203,6 +204,7 @@ function SystemMap() {
           <span className="text-muted-foreground">Julkaisuina datan kanssa:</span>
           {READER_PATHS.map((path) => <Link key={path.id} to={path.article} className="underline-offset-4 hover:underline">{path.title}</Link>)}
           <Link to="/varaa-lahtea" className="underline-offset-4 hover:underline">Kenellä on varaa lähteä työn perässä?</Link>
+          <Link to="/liikkumavara" className="underline-offset-4 hover:underline">Kun turva riittää arkeen, mutta ei elämänmuutokseen</Link>
         </p>
       </section>
       <details className="mb-3 rounded-md border bg-card/50 px-3 py-2 text-sm">

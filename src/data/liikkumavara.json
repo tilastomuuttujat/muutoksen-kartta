@@ -1,0 +1,301 @@
+{
+ "year": 2024,
+ "source": "Tilastokeskus, tulonjakotilasto: StatFin 152w, 12g4, 12g9, 12ci, 15bu",
+ "unit": "euroa vuodessa kulutusyksikköä kohden",
+ "quintiles": [
+  {
+   "id": "I",
+   "persons": 1110500,
+   "income": 15240,
+   "after": 9587,
+   "over40": 14.8
+  },
+  {
+   "id": "II",
+   "persons": 1108600,
+   "income": 23436,
+   "after": 17734,
+   "over40": 4.4
+  },
+  {
+   "id": "III",
+   "persons": 1109000,
+   "income": 29909,
+   "after": 24335,
+   "over40": 1.7
+  },
+  {
+   "id": "IV",
+   "persons": 1109800,
+   "income": 37567,
+   "after": 31443,
+   "over40": 1.2
+  },
+  {
+   "id": "V",
+   "persons": 1108800,
+   "income": 60593,
+   "after": 53991,
+   "over40": 0.3
+  },
+  {
+   "id": "kaikki",
+   "persons": 5546700,
+   "income": 31397,
+   "after": 25502,
+   "over40": 4.5
+  }
+ ],
+ "measured": [
+  {
+   "id": "pienituloiset-vuokra",
+   "label": "Pienituloiset vuokralla",
+   "src": "12g4",
+   "persons": 545300,
+   "income": 13360,
+   "after": 7107
+  },
+  {
+   "id": "pienituloiset-oma",
+   "label": "Pienituloiset omistusasunnossa",
+   "src": "12g4",
+   "persons": 193900,
+   "income": 14464,
+   "after": 10841
+  },
+  {
+   "id": "nuori-yksin-vuokra",
+   "label": "Alle 35-vuotias yksin vuokralla",
+   "src": "12g9",
+   "persons": 340900,
+   "income": 18573,
+   "after": 11311
+  },
+  {
+   "id": "vanha-yksin-vuokra",
+   "label": "Yli 64-vuotias yksin vuokralla",
+   "src": "12g9",
+   "persons": 153700,
+   "income": 20663,
+   "after": 12927
+  },
+  {
+   "id": "yksinhuoltaja-vuokra",
+   "label": "Yksinhuoltaja vuokralla",
+   "src": "12g9",
+   "persons": 174800,
+   "income": 21792,
+   "after": 14548
+  }
+ ],
+ "socio": [
+  {
+   "label": "Opiskelijat",
+   "households": 184200,
+   "income": 14635
+  },
+  {
+   "label": "Työttömät",
+   "households": 185900,
+   "income": 16331
+  },
+  {
+   "label": "Eläkkeellä olevat työntekijät",
+   "households": 311000,
+   "income": 23812
+  },
+  {
+   "label": "Työntekijät",
+   "households": 390200,
+   "income": 30857
+  },
+  {
+   "label": "Alemmat toimihenkilöt",
+   "households": 479900,
+   "income": 33774
+  },
+  {
+   "label": "Yrittäjät",
+   "households": 167300,
+   "income": 43092
+  },
+  {
+   "label": "Ylemmät toimihenkilöt",
+   "households": 519200,
+   "income": 45164
+  }
+ ],
+ "basic": {
+  "full": [
+   {
+    "year": 2010,
+    "persons": 194932,
+    "income": 13369
+   },
+   {
+    "year": 2011,
+    "persons": 191882,
+    "income": 13393
+   },
+   {
+    "year": 2012,
+    "persons": 203494,
+    "income": 13973
+   },
+   {
+    "year": 2013,
+    "persons": 216890,
+    "income": 14231
+   },
+   {
+    "year": 2014,
+    "persons": 230649,
+    "income": 14322
+   },
+   {
+    "year": 2015,
+    "persons": 243232,
+    "income": 14633
+   },
+   {
+    "year": 2016,
+    "persons": 250395,
+    "income": 14661
+   },
+   {
+    "year": 2017,
+    "persons": 249817,
+    "income": 14941
+   },
+   {
+    "year": 2018,
+    "persons": 243259,
+    "income": 14911
+   },
+   {
+    "year": 2019,
+    "persons": 235387,
+    "income": 14909
+   },
+   {
+    "year": 2020,
+    "persons": 261492,
+    "income": 15445
+   },
+   {
+    "year": 2021,
+    "persons": 241171,
+    "income": 15079
+   },
+   {
+    "year": 2022,
+    "persons": 222051,
+    "income": 14496
+   },
+   {
+    "year": 2023,
+    "persons": 228932,
+    "income": 13947
+   },
+   {
+    "year": 2024,
+    "persons": 248944,
+    "income": 13799
+   }
+  ],
+  "long": [
+   {
+    "year": 2010,
+    "persons": 61103,
+    "income": 14596
+   },
+   {
+    "year": 2011,
+    "persons": 63823,
+    "income": 14722
+   },
+   {
+    "year": 2012,
+    "persons": 74197,
+    "income": 15276
+   },
+   {
+    "year": 2013,
+    "persons": 78656,
+    "income": 15579
+   },
+   {
+    "year": 2014,
+    "persons": 83886,
+    "income": 15687
+   },
+   {
+    "year": 2015,
+    "persons": 90208,
+    "income": 16014
+   },
+   {
+    "year": 2016,
+    "persons": 95574,
+    "income": 16156
+   },
+   {
+    "year": 2017,
+    "persons": 97583,
+    "income": 16159
+   },
+   {
+    "year": 2018,
+    "persons": 98273,
+    "income": 16027
+   },
+   {
+    "year": 2019,
+    "persons": 98730,
+    "income": 16034
+   },
+   {
+    "year": 2020,
+    "persons": 104705,
+    "income": 16888
+   },
+   {
+    "year": 2021,
+    "persons": 103691,
+    "income": 16303
+   },
+   {
+    "year": 2022,
+    "persons": 101002,
+    "income": 15621
+   },
+   {
+    "year": 2023,
+    "persons": 100615,
+    "income": 15378
+   },
+   {
+    "year": 2024,
+    "persons": 99215,
+    "income": 15364
+   }
+  ]
+ },
+ "cpi2010": {
+  "2010": 100,
+  "2011": 103.4,
+  "2012": 106.3,
+  "2013": 107.9,
+  "2014": 109,
+  "2015": 108.8,
+  "2016": 109.2,
+  "2017": 110,
+  "2018": 111.2,
+  "2019": 112.3,
+  "2020": 112.7,
+  "2021": 115.1,
+  "2022": 123.3,
+  "2023": 131,
+  "2024": 133.1
+ }
+}

@@ -17,6 +17,7 @@ import { Route as KasvunKuntotestiRouteImport } from './routes/kasvun-kuntotesti
 import { Route as KotitalouksienKuntotestiRouteImport } from './routes/kotitalouksien-kuntotesti'
 import { Route as KuntotestitRouteImport } from './routes/kuntotestit'
 import { Route as LampokarttaRouteImport } from './routes/lampokartta'
+import { Route as LiikkumavaraRouteImport } from './routes/liikkumavara'
 import { Route as MaavertailuRouteImport } from './routes/maavertailu'
 import { Route as MikroskooppiRouteImport } from './routes/mikroskooppi'
 import { Route as MitajosRouteImport } from './routes/mitajos'
@@ -83,6 +84,11 @@ const KuntotestitRoute = KuntotestitRouteImport.update({
 const LampokarttaRoute = LampokarttaRouteImport.update({
   id: '/lampokartta',
   path: '/lampokartta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiikkumavaraRoute = LiikkumavaraRouteImport.update({
+  id: '/liikkumavara',
+  path: '/liikkumavara',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaavertailuRoute = MaavertailuRouteImport.update({
@@ -225,6 +231,7 @@ export interface FileRoutesByFullPath {
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
+  '/liikkumavara': typeof LiikkumavaraRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -261,6 +268,7 @@ export interface FileRoutesByTo {
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
+  '/liikkumavara': typeof LiikkumavaraRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -298,6 +306,7 @@ export interface FileRoutesById {
   '/kotitalouksien-kuntotesti': typeof KotitalouksienKuntotestiRoute
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
+  '/liikkumavara': typeof LiikkumavaraRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -336,6 +345,7 @@ export interface FileRouteTypes {
     | '/kotitalouksien-kuntotesti'
     | '/kuntotestit'
     | '/lampokartta'
+    | '/liikkumavara'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -372,6 +382,7 @@ export interface FileRouteTypes {
     | '/kotitalouksien-kuntotesti'
     | '/kuntotestit'
     | '/lampokartta'
+    | '/liikkumavara'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -408,6 +419,7 @@ export interface FileRouteTypes {
     | '/kotitalouksien-kuntotesti'
     | '/kuntotestit'
     | '/lampokartta'
+    | '/liikkumavara'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -445,6 +457,7 @@ export interface RootRouteChildren {
   KotitalouksienKuntotestiRoute: typeof KotitalouksienKuntotestiRoute
   KuntotestitRoute: typeof KuntotestitRoute
   LampokarttaRoute: typeof LampokarttaRoute
+  LiikkumavaraRoute: typeof LiikkumavaraRoute
   MaavertailuRoute: typeof MaavertailuRoute
   MikroskooppiRoute: typeof MikroskooppiRoute
   MitajosRoute: typeof MitajosRoute
@@ -529,6 +542,13 @@ declare module '@tanstack/react-router' {
       path: '/lampokartta'
       fullPath: '/lampokartta'
       preLoaderRoute: typeof LampokarttaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/liikkumavara': {
+      id: '/liikkumavara'
+      path: '/liikkumavara'
+      fullPath: '/liikkumavara'
+      preLoaderRoute: typeof LiikkumavaraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maavertailu': {
@@ -725,6 +745,7 @@ const rootRouteChildren: RootRouteChildren = {
   KotitalouksienKuntotestiRoute: KotitalouksienKuntotestiRoute,
   KuntotestitRoute: KuntotestitRoute,
   LampokarttaRoute: LampokarttaRoute,
+  LiikkumavaraRoute: LiikkumavaraRoute,
   MaavertailuRoute: MaavertailuRoute,
   MikroskooppiRoute: MikroskooppiRoute,
   MitajosRoute: MitajosRoute,
