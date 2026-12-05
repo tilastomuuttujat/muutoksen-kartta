@@ -247,7 +247,7 @@ function Page() {
           <h3 className="font-display text-xl">Jaa kuvana</h3>
           <p className="mt-1 text-sm text-muted-foreground">Artikkelin ydin yhtenä kuvana (1080 × 1350, sopii Facebookiin ja Instagramiin).</p>
           <a href={`${base}kuvat/liikkumavara-facebook.png`} download className="mt-3 inline-block">
-            <img src={`${base}kuvat/liikkumavara-facebook.png`} alt="Infografiikka: Kun turva riittää arkeen, mutta ei elämänmuutokseen. Pienituloisille vuokralla asuville jää asumisen jälkeen 592 €, 13 € yli perusosan. Liike on lääke, mutta liike maksaa." className="w-full max-w-sm rounded-lg border" loading="lazy" />
+            <img src={`${base}kuvat/liikkumavara-facebook.png`} alt="Infografiikka: Kun turva riittää arkeen, mutta ei elämänmuutokseen. Pienituloisille vuokralla asuville jää asumisen jälkeen 592 €, 13 € yli perusosan. Rahan puute voi olla muutoksen este." className="w-full max-w-sm rounded-lg border" loading="lazy" />
           </a>
         </section>
 
