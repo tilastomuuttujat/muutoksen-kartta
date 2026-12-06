@@ -1,0 +1,152 @@
+name: Import NOMESCO MEDP06 to Turso
+on:
+  push:
+    branches: [turso-kattavuus-20261129]
+    paths: [.github/workflows/turso-nomesco-medp06.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: turso-nomesco-medp06
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      TURSO_TOKEN: ${{ secrets.TURSO_WRITE_TOKEN || secrets.TURSO_TOKEN }}
+    steps:
+      - name: Fetch, import and verify MEDP06
+        run: |
+          python3 - <<'PY'
+          import json
+          import math
+          import os
+          import time
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          host = "https://pxweb.nhwstat.org/Prod/"
+          api = host + "api/v1/en/NHWSTAT/Health/Pharmaceutical%20products/Prevalence/MEDP06.px"
+          source = host + "pxweb/en/NHWSTAT/NHWSTAT__Health__Pharmaceutical%20products__Prevalence/MEDP06.px/"
+          turso = "https://murrosmatriisi-tilastomuuttujat.aws-eu-north-1.turso.io/v2/pipeline"
+          countries = {"finland": "FI", "sweden": "SE", "norway": "NO", "denmark": "DK"}
+          key = "nomesco.medp06.antidepressant_recipients"
+          series = "public__indicator_series"
+          values = "public__indicator_values"
+          note = "Vuoden aikana vähintään kerran N06A-lääkettä noutaneet, henkilöä / 1 000 saman ikä- ja sukupuoliryhmän asukasta. Ryhmätunniste: maa:ikäluokan lähdekoodi:sukupuolen lähdekoodi."
+
+          def request(url, data=None, headers=None):
+              req = Request(url, None if data is None else json.dumps(data).encode(),
+                            {"Content-Type": "application/json", **(headers or {})})
+              with urlopen(req, timeout=90) as response:
+                  return json.load(response)
+
+          def load_source():
+              for attempt in range(3):
+                  try:
+                      metadata = request(api)
+                      break
+                  except (OSError, ValueError):
+                      if attempt == 2:
+                          raise
+                      time.sleep(15)
+              variables = {v["code"]: v for v in metadata["variables"]}
+              dimensions = {v["text"].strip().lower(): code for code, v in variables.items()}
+              country = dimensions["country"]
+              age = dimensions["age"]
+              sex = dimensions["sex"]
+              year = dimensions["year"]
+              pairs = zip(variables[country]["values"], variables[country]["valueTexts"])
+              mapping = {code: countries[label.strip().lower()] for code, label in pairs
+                         if label.strip().lower() in countries}
+              if set(mapping.values()) != set(countries.values()):
+                  raise ValueError("MEDP06: neljän maan tunnisteet eivät täsmää")
+              query = [{"code": code, "selection": {"filter": "item", "values":
+                       list(mapping) if code == country else var["values"]}}
+                       for code, var in variables.items()]
+              result = request(api, {"query": query, "response": {"format": "json-stat2"}})
+              dim_ids = result["id"]
+              coords = [sorted(result["dimension"][d]["category"]["index"],
+                               key=result["dimension"][d]["category"]["index"].get)
+                        if isinstance(result["dimension"][d]["category"]["index"], dict)
+                        else result["dimension"][d]["category"]["index"] for d in dim_ids]
+              raw = result["value"]
+              observations = raw.items() if isinstance(raw, dict) else enumerate(raw)
+              rows = {}
+              for i, value in observations:
+                  if value is None:
+                      continue
+                  i = int(i)
+                  labels = {}
+                  for dim, codes in reversed(list(zip(dim_ids, coords))):
+                      i, index = divmod(i, len(codes))
+                      labels[dim] = codes[index]
+                  geo = mapping[labels[country]]
+                  group = ":".join([geo, quote(labels[age], safe="-"), quote(labels[sex], safe="-")])
+                  y = int(labels[year])
+                  if not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1000:
+                      raise ValueError(f"Virheellinen MEDP06-arvo {group}/{y}")
+                  if (group, y) in rows:
+                      raise ValueError(f"MEDP06-kaksoishavainto {group}/{y}")
+                  rows[group, y] = value
+              if not rows or {g.split(":")[0] for g, _ in rows} != set(countries.values()):
+                  raise ValueError("MEDP06: havaintoja puuttuu yhdeltä tai useammalta maalta")
+              return rows, {name: dict(zip(variables[d]["values"], variables[d]["valueTexts"]))
+                            for name, d in (("age", age), ("sex", sex))}
+
+          def stmt(sql, *args):
+              return {"sql": sql, "args": [
+                  {"type": "integer", "value": str(v)} if isinstance(v, int) else
+                  {"type": "float", "value": v} if isinstance(v, float) else
+                  {"type": "text", "value": v} for v in args]}
+
+          def pipeline(kind, payload):
+              response = request(turso, {"requests": [{"type": kind, **payload}, {"type": "close"}]},
+                                 {"Authorization": "Bearer " + os.environ["TURSO_TOKEN"]})
+              result = response["results"][0]
+              if result["type"] != "ok":
+                  raise RuntimeError(result["error"]["message"])
+              return result["response"]["result"]
+
+          def read(sql, *args):
+              result = pipeline("execute", {"stmt": stmt(sql, *args)})
+              return [[cell.get("value") for cell in row] for row in result["rows"]]
+
+          rows, dimensions = load_source()
+          print(f"MEDP06: lähteessä {len(rows)} havaintoa, {len({g for g, _ in rows})} ryhmää")
+          allowed = {"series_key", "title", "unit", "geography", "frequency", "theme", "pressure_domain",
+                     "data_class", "status", "published", "_migration_key", "source_url", "source",
+                     "source_name", "description", "notes", "meta"}
+          fields = [r[1] for r in read(f"PRAGMA table_info({series})") if r[1] in allowed]
+          fields_sql = ",".join(fields)
+          template, = read(f"SELECT {fields_sql} FROM {series} WHERE series_key=?",
+                           "nordics.antidepressants_2000_2023")
+          record = dict(zip(fields, template))
+          record.update(series_key=key, title="Masennuslääkettä noutaneet iän ja sukupuolen mukaan (NOMESCO MEDP06)",
+                        unit="henkilöä / 1 000", geography="Nordics", frequency="annual", _migration_key=key,
+                        source="NOMESCO MEDP06", source_name="NOMESCO / Nordic Health and Welfare Statistics",
+                        source_url=source, description=note, notes=note,
+                        meta=json.dumps({"dataset": "MEDP06", "atc": "N06A", **dimensions}, ensure_ascii=False))
+          markers = ",".join("?" for _ in fields)
+          writes = [stmt(f"INSERT INTO {series} ({fields_sql}) VALUES ({markers}) ON CONFLICT(series_key) DO NOTHING",
+                         *(record[f] for f in fields))]
+          for (group, y), value in sorted(rows.items()):
+              writes.append(stmt(
+                  f"""INSERT INTO {values} (series_key, group_key, year, value, value_kind,
+                      source_url, validation_note, _migration_key, is_published, imported_at, meta)
+                      VALUES (?, ?, ?, ?, 'observed', ?, ?, ?, 1, datetime('now'), ?)
+                      ON CONFLICT(series_key, year, group_key) DO NOTHING""",
+                  key, group, y, value, source, note, f"{key}:{group}:{y}", '{"dataset":"MEDP06"}'))
+          steps = [{"stmt": stmt("BEGIN IMMEDIATE")}]
+          for write in writes:
+              steps.append({"condition": {"type": "ok", "step": len(steps) - 1}, "stmt": write})
+          steps.append({"condition": {"type": "ok", "step": len(steps) - 1}, "stmt": stmt("COMMIT")})
+          steps.append({"condition": {"type": "not", "cond": {"type": "ok", "step": len(steps) - 1}},
+                        "stmt": stmt("ROLLBACK")})
+          result = pipeline("batch", {"batch": {"steps": steps}})
+          if result["step_results"][-2] is None or any(result["step_errors"]):
+              raise RuntimeError(result["step_errors"])
+          actual = {(group, int(y)): float(value) for group, y, value in
+                    read(f"SELECT group_key, year, value FROM {values} WHERE series_key=? AND value IS NOT NULL", key)}
+          if any(actual.get(coord) != value for coord, value in rows.items()):
+              raise ValueError("Turson takaisinluenta poikkeaa MEDP06-lähteestä")
+          print(f"Turson takaisinluennassa vahvistettu {len(rows)} MEDP06-havaintoa")
+          PY
