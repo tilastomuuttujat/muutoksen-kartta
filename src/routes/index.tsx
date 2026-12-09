@@ -151,6 +151,8 @@ function SystemMap() {
               </button>
             ))}
           </div>
+          <Link to="/atlas" className="font-semibold underline-offset-4 hover:underline">Yhteiskunta-atlas →</Link>
+          <Link to="/maasto" className="font-semibold underline-offset-4 hover:underline">Yhteiskunnan maasto →</Link>
           <Link to="/poikkeamat" className="font-medium underline-offset-4 hover:underline">Poikkeamat →</Link>
           <Link to="/heijastukset" className="font-medium underline-offset-4 hover:underline">Heijastusaalto →</Link>
           <Link to="/mikroskooppi" className="font-medium underline-offset-4 hover:underline">Mikroskooppi →</Link>

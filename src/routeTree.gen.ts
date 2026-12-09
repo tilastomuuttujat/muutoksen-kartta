@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AikakarttaRouteImport } from './routes/aikakartta'
+import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ErkaantuminenRouteImport } from './routes/erkaantuminen'
 import { Route as HeijastuksetRouteImport } from './routes/heijastukset'
 import { Route as KasvunKuntotestiRouteImport } from './routes/kasvun-kuntotesti'
@@ -18,6 +19,7 @@ import { Route as KotitalouksienKuntotestiRouteImport } from './routes/kotitalou
 import { Route as KuntotestitRouteImport } from './routes/kuntotestit'
 import { Route as LampokarttaRouteImport } from './routes/lampokartta'
 import { Route as LiikkumavaraRouteImport } from './routes/liikkumavara'
+import { Route as MaastoRouteImport } from './routes/maasto'
 import { Route as MaavertailuRouteImport } from './routes/maavertailu'
 import { Route as MikroskooppiRouteImport } from './routes/mikroskooppi'
 import { Route as MitajosRouteImport } from './routes/mitajos'
@@ -55,6 +57,11 @@ const AikakarttaRoute = AikakarttaRouteImport.update({
   path: '/aikakartta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtlasRoute = AtlasRouteImport.update({
+  id: '/atlas',
+  path: '/atlas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ErkaantuminenRoute = ErkaantuminenRouteImport.update({
   id: '/erkaantuminen',
   path: '/erkaantuminen',
@@ -89,6 +96,11 @@ const LampokarttaRoute = LampokarttaRouteImport.update({
 const LiikkumavaraRoute = LiikkumavaraRouteImport.update({
   id: '/liikkumavara',
   path: '/liikkumavara',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaastoRoute = MaastoRouteImport.update({
+  id: '/maasto',
+  path: '/maasto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MaavertailuRoute = MaavertailuRouteImport.update({
@@ -225,6 +237,7 @@ const VertailuRoute = VertailuRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -232,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/liikkumavara': typeof LiikkumavaraRoute
+  '/maasto': typeof MaastoRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -262,6 +276,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -269,6 +284,7 @@ export interface FileRoutesByTo {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/liikkumavara': typeof LiikkumavaraRoute
+  '/maasto': typeof MaastoRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -300,6 +316,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
   '/kasvun-kuntotesti': typeof KasvunKuntotestiRoute
@@ -307,6 +324,7 @@ export interface FileRoutesById {
   '/kuntotestit': typeof KuntotestitRoute
   '/lampokartta': typeof LampokarttaRoute
   '/liikkumavara': typeof LiikkumavaraRoute
+  '/maasto': typeof MaastoRoute
   '/maavertailu': typeof MaavertailuRoute
   '/mikroskooppi': typeof MikroskooppiRoute
   '/mitajos': typeof MitajosRoute
@@ -339,6 +357,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aikakartta'
+    | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -346,6 +365,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/liikkumavara'
+    | '/maasto'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -376,6 +396,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aikakartta'
+    | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -383,6 +404,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/liikkumavara'
+    | '/maasto'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -413,6 +435,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aikakartta'
+    | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
     | '/kasvun-kuntotesti'
@@ -420,6 +443,7 @@ export interface FileRouteTypes {
     | '/kuntotestit'
     | '/lampokartta'
     | '/liikkumavara'
+    | '/maasto'
     | '/maavertailu'
     | '/mikroskooppi'
     | '/mitajos'
@@ -451,6 +475,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AikakarttaRoute: typeof AikakarttaRoute
+  AtlasRoute: typeof AtlasRoute
   ErkaantuminenRoute: typeof ErkaantuminenRoute
   HeijastuksetRoute: typeof HeijastuksetRoute
   KasvunKuntotestiRoute: typeof KasvunKuntotestiRoute
@@ -458,6 +483,7 @@ export interface RootRouteChildren {
   KuntotestitRoute: typeof KuntotestitRoute
   LampokarttaRoute: typeof LampokarttaRoute
   LiikkumavaraRoute: typeof LiikkumavaraRoute
+  MaastoRoute: typeof MaastoRoute
   MaavertailuRoute: typeof MaavertailuRoute
   MikroskooppiRoute: typeof MikroskooppiRoute
   MitajosRoute: typeof MitajosRoute
@@ -500,6 +526,13 @@ declare module '@tanstack/react-router' {
       path: '/aikakartta'
       fullPath: '/aikakartta'
       preLoaderRoute: typeof AikakarttaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atlas': {
+      id: '/atlas'
+      path: '/atlas'
+      fullPath: '/atlas'
+      preLoaderRoute: typeof AtlasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/erkaantuminen': {
@@ -549,6 +582,13 @@ declare module '@tanstack/react-router' {
       path: '/liikkumavara'
       fullPath: '/liikkumavara'
       preLoaderRoute: typeof LiikkumavaraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maasto': {
+      id: '/maasto'
+      path: '/maasto'
+      fullPath: '/maasto'
+      preLoaderRoute: typeof MaastoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/maavertailu': {
@@ -739,6 +779,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AikakarttaRoute: AikakarttaRoute,
+  AtlasRoute: AtlasRoute,
   ErkaantuminenRoute: ErkaantuminenRoute,
   HeijastuksetRoute: HeijastuksetRoute,
   KasvunKuntotestiRoute: KasvunKuntotestiRoute,
@@ -746,6 +787,7 @@ const rootRouteChildren: RootRouteChildren = {
   KuntotestitRoute: KuntotestitRoute,
   LampokarttaRoute: LampokarttaRoute,
   LiikkumavaraRoute: LiikkumavaraRoute,
+  MaastoRoute: MaastoRoute,
   MaavertailuRoute: MaavertailuRoute,
   MikroskooppiRoute: MikroskooppiRoute,
   MitajosRoute: MitajosRoute,
@@ -776,13 +818,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
