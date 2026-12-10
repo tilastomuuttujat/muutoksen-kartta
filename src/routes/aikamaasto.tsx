@@ -115,8 +115,8 @@ function AikamaastoPage() {
                     const s = A.series[si]!;
                     const flagged = [...A.bySeries[si]!.values()].filter((p) => p.f >= 2);
                     return (
-                      <li key={si}>
-                        {s.t} <span className="text-muted-foreground">
+                      <li key={si} title={s.n !== s.t ? `Lähteen nimi: ${s.t}` : undefined}>
+                        {s.n} <span className="text-muted-foreground">
                           · poikkeavat vuodet: {flagged.length ? flagged.map((p) => `${p.year}${p.z < 0 ? "↓" : "↑"}`).join(", ") : "ei yhtään"}
                         </span>
                       </li>

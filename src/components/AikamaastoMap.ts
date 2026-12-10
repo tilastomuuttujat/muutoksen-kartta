@@ -4,7 +4,7 @@ import { select } from "d3-selection";
 import { zoom, zoomIdentity, type ZoomTransform } from "d3-zoom";
 import { scaleLinear, scaleSymlog } from "d3-scale";
 import { interpolateRgb } from "d3-interpolate";
-import { END, FLAG, HISTORY_END, START, bandShade, levelOfRowPx, type AikaNode, type AikaPoint, type Aikamaasto, type Band, type YearCell } from "@/lib/aikamaasto";
+import { END, FLAG, HISTORY_END, START, bandShade, layoutRows, levelOfRowPx, type Layout, type AikaNode, type AikaPoint, type Aikamaasto, type Band, type YearCell } from "@/lib/aikamaasto";
 
 export const AREA_COL = ["#3a78c4", "#c98a2a", "#c0487e", "#4a4c6e", "#3f8f5f"];
 /** Suunnan värit ovat arvoneutraaleja: nousu ei ole hyvä eikä lasku huono. */
@@ -18,8 +18,15 @@ export function mountAikamaasto(root: HTMLElement, A: Aikamaasto): () => void {
 const $ = (id: string) => root.querySelector<HTMLElement>(`#am-${id}`)!;
 const ac = new AbortController(), signal = ac.signal;
 const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, f: (e: HTMLElementEventMap[K]) => void, opts: AddEventListenerOptions = {}) => el.addEventListener(type, f, { signal, ...opts });
-const { perYear, flagged, bySeries, rowU, subBands, areaBands } = A;
-const TOTAL_U = A.totalU;
+const { perYear, flagged, bySeries } = A;
+// Asettelu lasketaan näkyvän aikavälin mukaan: tilastot, joilla ei ole havaintoja näkyvissä, eivät saa riviä.
+let L: Layout = layoutRows(A), layoutKey = "";
+function relayout(xa: number, xb: number) {
+  const a = Math.floor(Math.max(START, xa)), b = Math.ceil(Math.min(END, xb)), key = `${a}-${b}-${[...hidden].join(",")}`;
+  if (key === layoutKey) return;
+  const before = L.totalU; layoutKey = key; L = layoutRows(A, a, b, hidden);
+  if (before !== L.totalU && Ty.k > 1) setTyQuiet(Ty.k, Ty.t);
+}
 let yMode: "alueet" | "poikkeama" = "alueet";
 const W = 1200, H = 720;
 const mg = { l: 56, r: 16 };
@@ -47,11 +54,11 @@ const xs = () => T.rescaleX(X0);
 // Näin aikaa voi lähentää ilman, että ääripäät katoavat, ja tavallisten vuosien tiheää keskikaistaa voi silti tutkia.
 let Ty = { k: 1, t: 0 };
 const ys = () => Y0.copy().range([PLOT.b * Ty.k + Ty.t, PLOT.t * Ty.k + Ty.t]);
-function setTy(k: number, t: number) {
+function setTyQuiet(k: number, t: number) {
   k = Math.max(1, Math.min(40, k));
   Ty = { k, t: Math.min(PLOT.t * (1 - k), Math.max(PLOT.b * (1 - k), t)) };
-  render();
 }
+function setTy(k: number, t: number) { setTyQuiet(k, t); render(); }
 /** Lähennä pystysuunnassa kertoimella f niin, että osoittimen kohta pysyy paikallaan. */
 function zoomY(f: number, at = (PLOT.t + PLOT.b) / 2) {
   const k = Math.max(1, Math.min(40, Ty.k * f));
@@ -196,10 +203,10 @@ function render() {
   modeEl.textContent = `${vis.length.toLocaleString("fi-FI")} havaintoa näkyvissä · ${mode === "bins" ? "tiheysruudut – lähennä nähdäksesi yksittäiset tilastot" : "yksittäiset tilastot – napsauta pistettä"}`;
 }
 // Maailman pystyyksikkö → näyttö (sama Ty-lähennys kuin poikkeamatilassa)
-const baseY = (u: number) => PLOT.t + 6 + (u / TOTAL_U) * (PLOT.b - PLOT.t - 12);
+const baseY = (u: number) => PLOT.t + 6 + (u / L.totalU) * (PLOT.b - PLOT.t - 12);
 const screenY = (u: number) => baseY(u) * Ty.k + Ty.t;
-const worldU = (py: number) => (((py - Ty.t) / Ty.k - PLOT.t - 6) / (PLOT.b - PLOT.t - 12)) * TOTAL_U;
-const rowPx = () => ((PLOT.b - PLOT.t - 12) / TOTAL_U) * Ty.k;
+const worldU = (py: number) => (((py - Ty.t) / Ty.k - PLOT.t - 6) / (PLOT.b - PLOT.t - 12)) * L.totalU;
+const rowPx = () => ((PLOT.b - PLOT.t - 12) / L.totalU) * Ty.k;
 type Level = ReturnType<typeof levelOfRowPx>;
 const levelNow = (): Level => levelOfRowPx(rowPx());
 let selRow: number | null = null;
@@ -220,13 +227,14 @@ function backed(text: string, x0: number, y0: number, color: string, font: strin
 }
 
 function renderAreas(x: ReturnType<typeof xs>, xa: number, xb: number) {
+  relayout(xa, xb);
   const level = levelNow();
   const y0v = Math.floor(Math.max(START, xa)) - 1, y1v = Math.ceil(Math.min(END, xb)) + 1;
   const cellW = (yr: number) => [x(yr - 0.5), Math.max(1, x(yr + 0.5) - x(yr - 0.5) - (x(1) - x(0) > 6 ? 1 : 0))] as const;
   c.save(); c.beginPath(); c.rect(mg.l, PLOT.t, W - mg.l - mg.r, PLOT.b - PLOT.t); c.clip();
   let cells = 0;
   if (level !== "tilastot") {
-    const bands = level === "alueet" ? areaBands : subBands;
+    const bands = level === "alueet" ? L.areaBands : L.subBands;
     for (const b of bands) {
       if (hidden.has(b.area)) continue;
       const top = screenY(b.y0), bot = screenY(b.y1);
@@ -239,8 +247,8 @@ function renderAreas(x: ReturnType<typeof xs>, xa: number, xb: number) {
     }
   } else {
     A.series.forEach((s, i) => {
-      if (hidden.has(s.a)) return;
-      const cy = screenY(rowU[i]!), h = rowPx();
+      if (hidden.has(s.a) || !(L.rowU[i]! >= 0)) return;
+      const cy = screenY(L.rowU[i]!), h = rowPx();
       if (cy + h < PLOT.t || cy - h > PLOT.b) return;
       for (let yr = y0v; yr <= y1v; yr++) {
         const p = bySeries[i]!.get(yr); if (!p) continue;
@@ -249,21 +257,21 @@ function renderAreas(x: ReturnType<typeof xs>, xa: number, xb: number) {
         if (p.f >= 2 && h >= 10 && cw >= 8) { c.fillStyle = INK; c.beginPath(); c.arc(cx + cw / 2, cy, 1.8, 0, Math.PI * 2); c.fill(); }
       }
     });
-    if (selRow !== null) { const cy = screenY(rowU[selRow]!), h = rowPx(); c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(mg.l, cy - h / 2, W - mg.l - mg.r, h); }
+    if (selRow !== null && L.rowU[selRow]! >= 0) { const cy = screenY(L.rowU[selRow]!), h = rowPx(); c.strokeStyle = INK; c.lineWidth = 1.5; c.strokeRect(mg.l, cy - h / 2, W - mg.l - mg.r, h); }
   }
   // Alateemojen rajat ja nimet
   if (level !== "alueet") {
     c.fillStyle = RULE;
-    for (const b of subBands) { const yy = screenY(b.y0) - rowPx() * 0.4; if (yy > PLOT.t && yy < PLOT.b) c.fillRect(mg.l, Math.round(yy), W - mg.l - mg.r, 1); }
+    for (const b of L.subBands) { const yy = screenY(b.y0) - rowPx() * 0.4; if (yy > PLOT.t && yy < PLOT.b) c.fillRect(mg.l, Math.round(yy), W - mg.l - mg.r, 1); }
   }
   if (level === "tilastot" && rowPx() >= 11) {
     A.series.forEach((s, i) => {
-      if (hidden.has(s.a)) return;
-      const cy = screenY(rowU[i]!); if (cy < PLOT.t + 8 || cy > PLOT.b - 2) return;
-      backed(s.t.length > 70 ? s.t.slice(0, 69) + "…" : s.t, mg.l + 8, cy + 4, MUTED, "10.5px 'Source Sans 3', system-ui, sans-serif");
+      if (hidden.has(s.a) || !(L.rowU[i]! >= 0)) return;
+      const cy = screenY(L.rowU[i]!); if (cy < PLOT.t + 8 || cy > PLOT.b - 2) return;
+      backed(s.n.length > 80 ? s.n.slice(0, 79) + "…" : s.n, mg.l + 8, cy + 4, MUTED, "10.5px 'Source Sans 3', system-ui, sans-serif");
     });
   }
-  const labelBands = level === "alueet" ? areaBands : subBands;
+  const labelBands = level === "alueet" ? L.areaBands : L.subBands;
   for (const b of labelBands) {
     if (hidden.has(b.area)) continue;
     const top = Math.max(PLOT.t, screenY(b.y0)), bot = Math.min(PLOT.b, screenY(b.y1));
@@ -274,7 +282,7 @@ function renderAreas(x: ReturnType<typeof xs>, xa: number, xb: number) {
   }
   c.restore();
   // Alueiden värinauha vasemmassa reunassa
-  for (const b of areaBands) {
+  for (const b of L.areaBands) {
     const top = Math.max(PLOT.t, screenY(b.y0)), bot = Math.min(PLOT.b, screenY(b.y1));
     if (bot > top) { c.fillStyle = hidden.has(b.area) ? RULE : COL[b.area]!; c.fillRect(mg.l - 10, top, 5, bot - top); }
   }
@@ -295,10 +303,10 @@ function bandAt(py: number) {
   if (py < PLOT.t || py > PLOT.b) return null;
   const u = worldU(py), level = levelNow();
   if (level === "tilastot") {
-    const i = rowU.findIndex((r) => Math.abs(r - u) <= 0.5);
-    return i >= 0 && !hidden.has(A.series[i]!.a) ? { level, row: i, band: subBands.find((b) => b.series.includes(i))! } : null;
+    const i = L.rowU.findIndex((r) => Math.abs(r - u) <= 0.5);
+    return i >= 0 && !hidden.has(A.series[i]!.a) ? { level, row: i, band: L.subBands.find((b) => b.series.includes(i))! } : null;
   }
-  const band = (level === "alueet" ? areaBands : subBands).find((b) => u >= b.y0 - 0.4 && u <= b.y1 + 0.4 && !hidden.has(b.area));
+  const band = (level === "alueet" ? L.areaBands : L.subBands).find((b) => u >= b.y0 - 0.4 && u <= b.y1 + 0.4 && !hidden.has(b.area));
   return band ? { level, row: null as number | null, band } : null;
 }
 function fitBand(b: Band) {
@@ -345,12 +353,12 @@ on(canvas, "mousemove", (e) => {
   if (n) readout.textContent = `${n.y} · ${A.lanes[n.a]} · ${n.t}`;
   else if (hb && hb.row !== null) {
     const s = A.series[hb.row]!, q = bySeries[hb.row]!.get(hoverYear!);
-    readout.textContent = `${hoverYear} · ${s.t} · ${q ? `${FLAG[q.f]}, muutos ${q.z >= 0 ? "+" : ""}${fmt(q.z)}` : "ei havaintoa"}`;
+    readout.textContent = `${hoverYear} · ${s.n} · ${q ? `${FLAG[q.f]}, muutos ${q.z >= 0 ? "+" : ""}${fmt(q.z)}` : "ei havaintoa"}`;
   } else if (hb) {
     const e = hb.band.years.get(hoverYear!);
     readout.textContent = e ? `${hoverYear} · ${hb.band.label}: ${e.n} tilastossa havainto, ${e.fl} poikkesi (${Math.round((100 * e.fl) / e.n)} %) – ${e.dn} laskua, ${e.fl - e.dn} nousua` : `${hoverYear} · ${hb.band.label}: ei havaintoja`;
   }
-  else if (p) { const s = A.series[p.s]!; readout.textContent = `${p.year} · ${s.t} · ${FLAG[p.f]}`; }
+  else if (p) { const s = A.series[p.s]!; readout.textContent = `${p.year} · ${s.n} · ${FLAG[p.f]}`; }
   else if (hoverYear !== null) {
     const tot = perYear.get(hoverYear) ?? 0, fl = flagged.get(hoverYear) ?? 0;
     readout.textContent = tot ? `${hoverYear}: ${tot} tilastossa havainto, ${fl} poikkesi tavallisesta (${Math.round((100 * fl) / tot)} %)` : `${hoverYear}: ei mittauksia`;
@@ -372,7 +380,7 @@ on(canvas, "click", (e) => {
     if (hb.row === null) { fitBand(hb.band); info.textContent = `${hb.band.label}: lähennetty. Lähennä lisää, niin ruudut hajoavat yksittäisiksi tilastoiksi.`; return; }
     const yr = Math.round(xs().invert(px)), q = bySeries[hb.row]!.get(yr), s = A.series[hb.row]!;
     selRow = hb.row;
-    info.innerHTML = `<b>${esc(s.t)}</b><br>${esc(A.lanes[s.a]!)} › ${esc(s.s)}<br>` + (q
+    info.innerHTML = `<b>${esc(s.n)}</b><br>${esc(A.lanes[s.a]!)} › ${esc(s.s)}${s.n !== s.t ? `<br><span class="muted">Lähteen nimi: ${esc(s.t)}</span>` : ""}<br>` + (q
       ? `${yr}: ${q.v == null ? "arvo puuttuu" : `${fmt(q.v)} ${esc(s.u)}`} · ${FLAG[q.f]} · muutos ${q.z >= 0 ? "+" : ""}${fmt(q.z)} kertaa sarjan tavallinen vaihtelu`
       : `${yr}: ei havaintoa`);
     render(); return;
@@ -382,7 +390,7 @@ on(canvas, "click", (e) => {
   selected = p; selectedNode = null;
   if (p) {
     const s = A.series[p.s]!;
-    info.innerHTML = `<b>${esc(s.t)}</b><br>${esc(A.lanes[s.a]!)} › ${esc(s.s)}<br>` +
+    info.innerHTML = `<b>${esc(s.n)}</b><br>${esc(A.lanes[s.a]!)} › ${esc(s.s)}${s.n !== s.t ? `<br><span class="muted">Lähteen nimi: ${esc(s.t)}</span>` : ""}<br>` +
       `${p.year}: ${p.v == null ? "arvo puuttuu" : `${fmt(p.v)} ${esc(s.u)}`} · ${FLAG[p.f]} · ` +
       `muutos ${p.z >= 0 ? "+" : ""}${fmt(p.z)} kertaa sarjan tavallinen vaihtelu<br>` +
       `<span class="muted">Ohut viiva näyttää saman tilaston muut vuodet.</span>`;

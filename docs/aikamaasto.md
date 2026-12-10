@@ -30,3 +30,8 @@ Lähde: src/data/scanner.json (`ALL` src/lib/microscope.ts), vain ainutkertaiset
 - Nousu ei ole hyvä eikä lasku huono. Värit kertovat vain suunnan.
 - Tyhjä kohta tarkoittaa, ettei mittauksia ole, ei sitä, ettei mitään tapahtunut.
 - Vuodet 2026 jälkeen sisältävät vain skenaarioita, ei mittauksia.
+
+## Muutos 10.12.2026: tyhjät rivit ja nimet
+
+- **Tyhjät rivit**: Elämänalueet-tilassa rivin saa vain tilasto, jolla on vähintään yksi vuosimuutos näkyvällä aikavälillä (`layoutRows`). Alateemat ja alueet, joilla ei ole yhtään tällaista tilastoa, sekä piilotetut alueet jäävät pois. Asettelu lasketaan uudelleen, kun aikaväli muuttuu. Laskusäännöt, merkinnät ja värit eivät muutu.
+- **Nimet**: kartalla ja hakemistossa näytetään luettava nimi (`displayTitle`). Siitä poistetaan kansantalouden tilinpidon koodit (esim. B1GPH, P51K, E2, S13), toimialaluokan numerot ja sanat "menona" tai "tulona", ja hintaperuste lyhennetään muotoon "käyvin hinnoin 1960–1975". Eurostatin taulukkotunnukset korvataan suomenkielisellä nimellä. Lähteen alkuperäinen nimi näytetään tilaston tiedoissa. Testi varmistaa, että jokainen luettava nimi on yksiselitteinen.

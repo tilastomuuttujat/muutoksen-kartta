@@ -14,7 +14,8 @@ export const MIN_CHANGES = 15;
 export const Z_CLAMP = 99;
 export const FLAG = ["tavallinen vuosi", "suunta kääntyi", "poikkeava vuosi", "poikkeava vuosi ja käänne"] as const;
 
-export type AikaSeries = { t: string; u: string; a: number; s: string; sub: string };
+/** t = lähteen nimi, n = luettava nimi (displayTitle). */
+export type AikaSeries = { t: string; n: string; u: string; a: number; s: string; sub: string };
 /** s = sarjan indeksi, z = muutos sarjan tavallisina vaihteluina, f = skannerin merkintä (0–3), v = vuoden arvo. */
 export type AikaPoint = { s: number; year: number; z: number; f: number; v: number | null };
 export type AikaNode = { id: string; y: number; t: string; a: number; k: 0 | 1 | 2; i: number };
@@ -86,7 +87,7 @@ export function buildAikamaasto(nodes: MapNode[], all: ScanSeries[]): Aikamaasto
     const scale = robustScale(ch.map((d) => d.c));
     if (!scale) { skipped++; continue; }
     const idx = series.length;
-    series.push({ t: s.t, u: (s as { u?: string }).u ?? "", a: r.area, sub: r.sub, s: SUBTHEMES.find((x) => x.id === r.sub)?.label ?? "" });
+    series.push({ t: s.t, n: displayTitle(s.t), u: (s as { u?: string }).u ?? "", a: r.area, sub: r.sub, s: SUBTHEMES.find((x) => x.id === r.sub)?.label ?? "" });
     for (const d of ch) {
       points.push({ s: idx, year: d.year, z: Math.round(clampZ((d.c - scale.med) / scale.sc) * 100) / 100, f: cellOf(s, d.year) ?? 0, v: s.v[d.year - s.y0] ?? null });
     }
@@ -137,4 +138,72 @@ export function buildAikamaasto(nodes: MapNode[], all: ScanSeries[]): Aikamaasto
 /** Vuodet, joina poikkeavien osuus kaikista havainnoista on vähintään `min` (vähintään 10 havaintoa). */
 export function pillarYears(a: Aikamaasto, min = 0.25): number[] {
   return [...a.perYear].filter(([y, n]) => n >= 10 && (a.flagged.get(y) ?? 0) / n >= min).map(([y]) => y).sort((x, y) => x - y);
+}
+
+// ---- Luettavat nimet ----
+const NAMA: Record<string, string> = {
+  "nama_10r_3empers: Employed persons": "Työlliset (Eurostat, alueittain)",
+  "nama_10r_3gva: Current prices, million euro": "Arvonlisäys käyvin hinnoin (Eurostat, alueittain)",
+  "nama_10r_3gdp: Purchasing power standard (PPS, EU27 from 2020), per inhabitant in percentage of the EU27 (from 2020) average":
+    "BKT asukasta kohti ostovoimakorjattuna, EU27 = 100 (Eurostat)",
+};
+const BASIS: [RegExp, string][] = [
+  [/^Käyvin hinnoin, (\d{4})-(\d{4})?, milj\. (?:mk|euroa)(?: \(\w+\))?$/, "käyvin hinnoin $1–$2"],
+  [/^Viitevuoden (\d{4}) hinnoin, milj\. euroa$/, "vuoden $1 hinnoin"],
+  [/^(Volyymi-indeksi|Hintaindeksi|Työpanosindeksi|Indeksi) \((\d{4})=100\)$/, "$1, $2 = 100"],
+  [/^(Tuhatta henkilöä|Miljoonaa tuntia|Tuhatta työvuotta) \((ESA2010)\)$/, "$1 (ESA2010)"],
+];
+/**
+ * Lähteen tekninen nimi luettavaksi: kansantalouden tilinpidon koodit (B1GPH, P51K, E2, S13…), toimialaluokan
+ * numerot ja ", menona/tulona" pois, hintaperuste lyhyeksi ja vuosiväli näkyviin. Alkuperäinen nimi säilyy
+ * sarjassa (`t`) ja näytetään tilaston tiedoissa.
+ */
+export function displayTitle(t: string): string {
+  for (const [k, v] of Object.entries(NAMA)) if (t.startsWith(k)) { t = v + t.slice(k.length); break; }
+  const parts = t.split(" — ").map((p, i, all) => {
+    p = p.replace(/^(?:[A-Z][A-Z0-9_+]*\d[A-Z0-9_+]*|EP)(?: S1\d)?\s+(?=\S)/, "")       // koodi alussa
+      .replace(/^S1\d (\S)/, "$1")
+      .replace(/\s*\((?:S1\d(?:\+S1\d)?|\d{2}(?:-\d{2})?|1 ?000(?: 000)? [^)]*)\)/g, "")      // (S13), (05-39), (1000 henkeä)
+      .replace(/, (menona|tulona)\b/, "")
+      .replace(/^Bruttoarvonlisäys perushintaan$/, "Arvonlisäys")
+      .replace(/^(?:B-E )?Koko teollisuus$/, "Teollisuus")
+      .replace(/^[A-Z](?:-[A-Z])? (?=[A-ZÄÖ][a-zäö])/, "");                         // toimialakirjain (A, G-T)
+    if (i > 0) for (const [re, rep] of BASIS) if (re.test(p)) { p = p.replace(re, rep); break; }
+    if (i > 0 && /^(Volyymi-indeksi|Hintaindeksi|Työpanosindeksi|Indeksi|Tuhatta|Miljoonaa)/.test(p)) p = p[0]!.toLowerCase() + p.slice(1);
+    if (i === all.length - 1 && p === "osuus") p = "osuus neljän toimialan summasta";
+    return p.trim();
+  });
+  return parts.filter((p) => p && p !== "Yhteensä").join(" — ");
+}
+
+// ---- Asettelu näkyvän aikavälin mukaan ----
+export type Layout = { rowU: number[]; subBands: Band[]; areaBands: Band[]; totalU: number; shown: number };
+/**
+ * Pystysuunnan asettelu: vain tilastot, joilla on vähintään yksi havainto välillä [a, b] ja joiden alue ei ole
+ * piilotettu, saavat rivin. Tyhjät alateemat ja alueet putoavat pois. rowU = NaN, jos rivi ei näy.
+ */
+export function layoutRows(A: Aikamaasto, a = START, b = END, hidden: ReadonlySet<number> = new Set()): Layout {
+  const rowU = A.series.map(() => NaN);
+  const subBands: Band[] = [], areaBands: Band[] = [];
+  let u = 0, lastArea = -1, lastSub = "", shown = 0;
+  A.series.forEach((s, i) => {
+    if (hidden.has(s.a)) return;
+    let has = false;
+    for (const y of A.bySeries[i]!.keys()) if (y >= a && y <= b) { has = true; break; }
+    if (!has) return;
+    const src = (bands: Band[], pick: (x: Band) => boolean) => bands.find(pick)!;
+    if (s.a !== lastArea) {
+      if (lastArea >= 0) u += 2.5;
+      areaBands.push({ ...src(A.areaBands, (x) => x.area === s.a), y0: u, y1: u });
+      lastArea = s.a; lastSub = "";
+    }
+    if (s.sub !== lastSub) {
+      if (lastSub) u += 0.8;
+      subBands.push({ ...src(A.subBands, (x) => x.series.includes(i)), y0: u, y1: u });
+      lastSub = s.sub;
+    }
+    rowU[i] = u + 0.5; u += 1; shown++;
+    subBands.at(-1)!.y1 = u; areaBands.at(-1)!.y1 = u;
+  });
+  return { rowU, subBands, areaBands, totalU: Math.max(1, u), shown };
 }

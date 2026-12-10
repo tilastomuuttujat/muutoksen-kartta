@@ -3,7 +3,7 @@ import { loadMurrosData } from "./murros-data";
 import { ALL, cellOf } from "./microscope";
 import { buildMaasto } from "./maasto";
 import { LANES } from "./system-map";
-import { MIN_CHANGES, bandShade, buildAikamaasto, levelOfRowPx, pillarYears, robustScale, yearChanges } from "./aikamaasto";
+import { END, START, MIN_CHANGES, bandShade, displayTitle, layoutRows, buildAikamaasto, levelOfRowPx, pillarYears, robustScale, yearChanges } from "./aikamaasto";
 
 const data = loadMurrosData();
 const a = buildAikamaasto(data.nodes, ALL);
@@ -51,5 +51,29 @@ describe("aikamaasto", () => {
   it("tunnetut kriisivuodet erottuvat osuuspalkissa", () => {
     const p = pillarYears(a);
     for (const y of [1918, 1991]) expect(p).toContain(y);
+  });
+  it("nimet ovat luettavia: ei tilinpidon koodeja, ja jokainen nimi on yksiselitteinen", () => {
+    expect(displayTitle("B1GPH Bruttoarvonlisäys perushintaan — B-E Koko teollisuus (05-39) — Käyvin hinnoin, 1960-1975, milj. mk (SNA68) — osuus"))
+      .toBe("Arvonlisäys — Teollisuus — käyvin hinnoin 1960–1975 — osuus neljän toimialan summasta");
+    expect(displayTitle("P3KS14_S15 S15 Yksityiset kulutusmenot (S14+S15), menona — Yhteensä — Käyvin hinnoin, 1975-, milj. euroa (ESA2010)"))
+      .toBe("Yksityiset kulutusmenot — käyvin hinnoin 1975–");
+    expect(displayTitle("Työttömät maakunnittain")).toBe("Työttömät maakunnittain");
+    const names = a.series.map((s) => s.n);
+    expect(new Set(names).size).toBe(names.length);
+    for (const n of names) expect(n).not.toMatch(/(^|— )[A-Z][A-Z0-9_+]*\d[A-Z0-9_+]* |nama_|\(\d{2}-\d{2}\)|, (menona|tulona)/);
+  });
+  it("asettelu antaa rivin vain tilastoille, joilla on havaintoja näkyvällä aikavälillä", () => {
+    const full = layoutRows(a);
+    expect(full.shown).toBe(a.series.length);
+    expect(full.totalU).toBeCloseTo(a.totalU, 9);
+    const l = layoutRows(a, 1988, 1997);
+    a.series.forEach((_, i) => {
+      const has = [...a.bySeries[i]!.keys()].some((y) => y >= 1988 && y <= 1997);
+      expect(Number.isNaN(l.rowU[i])).toBe(!has);
+    });
+    expect(l.shown).toBeLessThan(a.series.length);
+    for (const b of [...l.subBands, ...l.areaBands]) expect(b.y1).toBeGreaterThan(b.y0);
+    const noWork = layoutRows(a, START, END, new Set([1]));
+    expect(noWork.areaBands.some((b) => b.area === 1)).toBe(false);
   });
 });
