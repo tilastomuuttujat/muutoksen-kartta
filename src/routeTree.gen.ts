@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AikakarttaRouteImport } from './routes/aikakartta'
+import { Route as AikamaastoRouteImport } from './routes/aikamaasto'
 import { Route as AtlasRouteImport } from './routes/atlas'
 import { Route as ErkaantuminenRouteImport } from './routes/erkaantuminen'
 import { Route as HeijastuksetRouteImport } from './routes/heijastukset'
@@ -55,6 +56,11 @@ const IndexRoute = IndexRouteImport.update({
 const AikakarttaRoute = AikakarttaRouteImport.update({
   id: '/aikakartta',
   path: '/aikakartta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AikamaastoRoute = AikamaastoRouteImport.update({
+  id: '/aikamaasto',
+  path: '/aikamaasto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AtlasRoute = AtlasRouteImport.update({
@@ -237,6 +243,7 @@ const VertailuRoute = VertailuRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/aikamaasto': typeof AikamaastoRoute
   '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
@@ -276,6 +283,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/aikamaasto': typeof AikamaastoRoute
   '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aikakartta': typeof AikakarttaRoute
+  '/aikamaasto': typeof AikamaastoRoute
   '/atlas': typeof AtlasRoute
   '/erkaantuminen': typeof ErkaantuminenRoute
   '/heijastukset': typeof HeijastuksetRoute
@@ -357,6 +366,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aikakartta'
+    | '/aikamaasto'
     | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
@@ -396,6 +406,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aikakartta'
+    | '/aikamaasto'
     | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
@@ -435,6 +446,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aikakartta'
+    | '/aikamaasto'
     | '/atlas'
     | '/erkaantuminen'
     | '/heijastukset'
@@ -475,6 +487,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AikakarttaRoute: typeof AikakarttaRoute
+  AikamaastoRoute: typeof AikamaastoRoute
   AtlasRoute: typeof AtlasRoute
   ErkaantuminenRoute: typeof ErkaantuminenRoute
   HeijastuksetRoute: typeof HeijastuksetRoute
@@ -526,6 +539,13 @@ declare module '@tanstack/react-router' {
       path: '/aikakartta'
       fullPath: '/aikakartta'
       preLoaderRoute: typeof AikakarttaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aikamaasto': {
+      id: '/aikamaasto'
+      path: '/aikamaasto'
+      fullPath: '/aikamaasto'
+      preLoaderRoute: typeof AikamaastoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atlas': {
@@ -779,6 +799,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AikakarttaRoute: AikakarttaRoute,
+  AikamaastoRoute: AikamaastoRoute,
   AtlasRoute: AtlasRoute,
   ErkaantuminenRoute: ErkaantuminenRoute,
   HeijastuksetRoute: HeijastuksetRoute,
@@ -818,3 +839,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
