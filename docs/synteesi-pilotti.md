@@ -137,6 +137,83 @@ Tämä on kuvaileva tarkastelu, ei testi.
 Mikään tulos ei ole syy-yhteys. "Toistui" tarkoittaa, että hypoteesi on valmis Näyttöverkon
 rekisteriin.
 
-## Tulokset
+## Tulokset — ajo 11.12.2026
 
-(Lisätään ajon jälkeen. Yllä olevaa ei muokata.)
+Yllä olevia sääntöjä ei muutettu ajon jälkeen. Luvut ovat tiedostossa `src/data/synteesi-pilotti.json`,
+ja `src/lib/synteesi-pilotti.test.ts` tarkistaa, että tämän osion luvut vastaavat sitä.
+
+### Kysymys 1: kestää
+
+Jakso on 2008–2025.
+
+**V1. Hintahajotelma.** Eriytyminen on d = 0,128 log-yksikköä:
+
+- kotitalouksien tulo asukasta kohti +0,110
+- BKT asukasta kohti −0,018
+
+Hintaero (BKT:n hintataso suhteessa elinkustannusindeksiin) selittää siitä 0,028 eli 22 %. Tulos on
+**osittain hintaero**. Loput 0,100 tulee siitä, että kotitalouksien käyttökelpoinen tulo kasvoi
+nopeammin kuin BKT: sen osuus BKT:sta nousi 46,8 prosentista 51,7 prosenttiin.
+
+**V2. Tulolajit.** Kotitalouksien nimellinen tulo kasvoi 60 %. Kasvun panokset:
+
+| Tulolaji | Panos, %-yks. |
+|---|---|
+| Palkat | +44,6 |
+| Etuudet | +27,2 |
+| Verot | −13,1 |
+| Muu | +1,6 |
+
+Etuuksien osuus kasvusta oli 45 %, mutta niiden osuus vuoden 2008 tulosta vain 32 %. Tulos:
+**tulonsiirrot kantoivat suhteessa enemmän**.
+
+**V3. Ikärakenne.**
+
+- 15–64-vuotiaiden osuus väestöstä pieneni, mikä selittää −0,072 log-yksikköä BKT:n asukaskohtaisesta
+  kehityksestä.
+- Työikäistä kohti BKT kasvoi +0,054.
+
+**Lisätieto (kuvaileva):** 25–34-vuotiaiden reaalinen mediaanitulo kasvoi vuosina 2008–2024 1 %,
+koko väestön tulo asukasta kohti 10 %.
+
+**Tulkinta:** eriytyminen ei ole pääosin mittausilmiö. Se on tulojen jaon muutos, jossa yhdistyvät
+väestön ikääntyminen ja tulonsiirtojen kasvava paino. Nuoret aikuiset eivät ole mukana koko väestön
+tulonkasvussa. Tämä on kuvaus, ei syy-yhteys.
+
+### Kysymys 4: vain Suomessa
+
+**V4. Monivertailu, Suomi.**
+
+- 25–29-vuotiaat, viive 2: r = 0,47, n = 26, q = 0,07. Testi läpäisee.
+- 30–34-vuotiaat, viive 0: r = 0,44, q = 0,07. Ei läpäise, koska viive ei ole ≥ 1.
+- Muut kuusi testiä: q ≥ 0,25.
+- Viive 1 on molemmissa ikäryhmissä negatiivinen (25–29: r = −0,25). Etumerkin vaihtuminen
+  viiveestä toiseen viittaa siihen, että yksittäinen viive voi olla kohinaa.
+
+**V5. Käänteinen suunta.** Suurin käänteisen suunnan r 25–29-vuotiailla on 0,10. Testi läpäisee,
+mutta viiveellä −2 korrelaatio on −0,41. Lyhyt sarja sisältää siis voimakkaita korrelaatioita
+kumpaankin suuntaan.
+
+**V6. Tanskan toisto: ei toistunut.** 25–29-vuotiaat, viive 2: r = 0,04, n = 25, yksisuuntainen
+p = 0,42.
+
+**Ruotsi ja Norja:** ei testattu (rajaus yllä).
+
+**V7. Tasot 2010–2024 (kuvaileva):**
+
+| Maa | Kokonaishedelmällisyys 2010 → 2024 | Nuorten reaalinen mediaanitulo |
+|---|---|---|
+| Suomi | 1,87 → 1,25 | +0,3 % |
+| Tanska | 1,87 → 1,47 | +8 % |
+| Ruotsi | 1,98 → 1,43 | ei tallennettu |
+| Norja | 1,95 → 1,45 | ei tallennettu |
+
+Syntyvyys laski kaikissa neljässä maassa, Tanskassa myös nuorten tulojen kasvaessa. Suomen lasku
+oli suurin.
+
+**Tulkinta:** pilotin kahden vuoden viive ei ole yleinen mekanismi, joka näkyisi myös toisessa
+Pohjoismaassa. Se voi olla Suomen oma piirre, sattumaa lyhyessä sarjassa tai toisen tekijän
+heijastus. Näyttöverkkoon se kuuluu korkeintaan muodossa "Suomessa havaittu, ei toistunut
+Tanskassa". Laajempi kysymys on, miksi Suomen syntyvyys laski muita Pohjoismaita enemmän ja voiko
+nuorten tulokehityksen ero selittää osan siitä. Sen testaamiseen tarvitaan Ruotsin ja Norjan
+reaaliset nuorten tulot.
