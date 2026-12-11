@@ -38,6 +38,7 @@ import { Route as SiirtymanKuntotestiRouteImport } from './routes/siirtyman-kunt
 import { Route as SkanneriRouteImport } from './routes/skanneri'
 import { Route as SolmukohdatRouteImport } from './routes/solmukohdat'
 import { Route as SukupolvetRouteImport } from './routes/sukupolvet'
+import { Route as SynteesiRouteImport } from './routes/synteesi'
 import { Route as TahtikarttaRouteImport } from './routes/tahtikartta'
 import { Route as TutkaRouteImport } from './routes/tutka'
 import { Route as UudistuksetRouteImport } from './routes/uudistukset'
@@ -194,6 +195,11 @@ const SukupolvetRoute = SukupolvetRouteImport.update({
   path: '/sukupolvet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SynteesiRoute = SynteesiRouteImport.update({
+  id: '/synteesi',
+  path: '/synteesi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TahtikarttaRoute = TahtikarttaRouteImport.update({
   id: '/tahtikartta',
   path: '/tahtikartta',
@@ -270,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/skanneri': typeof SkanneriRoute
   '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
+  '/synteesi': typeof SynteesiRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
   '/uudistukset': typeof UudistuksetRoute
@@ -310,6 +317,7 @@ export interface FileRoutesByTo {
   '/skanneri': typeof SkanneriRoute
   '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
+  '/synteesi': typeof SynteesiRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
   '/uudistukset': typeof UudistuksetRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/skanneri': typeof SkanneriRoute
   '/solmukohdat': typeof SolmukohdatRoute
   '/sukupolvet': typeof SukupolvetRoute
+  '/synteesi': typeof SynteesiRoute
   '/tahtikartta': typeof TahtikarttaRoute
   '/tutka': typeof TutkaRoute
   '/uudistukset': typeof UudistuksetRoute
@@ -393,6 +402,7 @@ export interface FileRouteTypes {
     | '/skanneri'
     | '/solmukohdat'
     | '/sukupolvet'
+    | '/synteesi'
     | '/tahtikartta'
     | '/tutka'
     | '/uudistukset'
@@ -433,6 +443,7 @@ export interface FileRouteTypes {
     | '/skanneri'
     | '/solmukohdat'
     | '/sukupolvet'
+    | '/synteesi'
     | '/tahtikartta'
     | '/tutka'
     | '/uudistukset'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/skanneri'
     | '/solmukohdat'
     | '/sukupolvet'
+    | '/synteesi'
     | '/tahtikartta'
     | '/tutka'
     | '/uudistukset'
@@ -514,6 +526,7 @@ export interface RootRouteChildren {
   SkanneriRoute: typeof SkanneriRoute
   SolmukohdatRoute: typeof SolmukohdatRoute
   SukupolvetRoute: typeof SukupolvetRoute
+  SynteesiRoute: typeof SynteesiRoute
   TahtikarttaRoute: typeof TahtikarttaRoute
   TutkaRoute: typeof TutkaRoute
   UudistuksetRoute: typeof UudistuksetRoute
@@ -730,6 +743,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SukupolvetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/synteesi': {
+      id: '/synteesi'
+      path: '/synteesi'
+      fullPath: '/synteesi'
+      preLoaderRoute: typeof SynteesiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tahtikartta': {
       id: '/tahtikartta'
       path: '/tahtikartta'
@@ -826,6 +846,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkanneriRoute: SkanneriRoute,
   SolmukohdatRoute: SolmukohdatRoute,
   SukupolvetRoute: SukupolvetRoute,
+  SynteesiRoute: SynteesiRoute,
   TahtikarttaRoute: TahtikarttaRoute,
   TutkaRoute: TutkaRoute,
   UudistuksetRoute: UudistuksetRoute,

@@ -229,6 +229,27 @@ def rnd(o):
     return o
 
 
+# ---------------------------------------------------------------- sivun kuvaajat (eivät vaikuta testeihin)
+def index(series, base):
+    return [[y, 100 * series[y] / series[base]] for y in sorted(series) if y >= base]
+
+
+yrs = [y for y in range(2000, Y1 + 1) if all(y in d for d in (B6N, CPI, POP, GDP_VOL, WS))]
+SARJAT_Q1 = {
+    "tulo_asukas": index({y: B6N[y] / (POP[y] * CPI[y]) for y in yrs}, 2008),
+    "bkt_asukas": index({y: GDP_VOL[y] / POP[y] for y in yrs}, 2008),
+    "bkt_tyoikainen": index({y: GDP_VOL[y] / (POP[y] * WS[y]) for y in yrs}, 2008),
+    "nuoret_25_34": index({y: v for y, v in FI_Y.items() if y >= 2000}, 2008),
+    "b6n_per_bkt": [[y, 100 * B6N[y] / GDP_NOM[y]] for y in yrs],
+}
+SARJAT_Q4 = {
+    "tfr": {g: [[y, v] for y, v in sorted(lv("E7", g).items()) if y >= 2000] for g in ("FI", "SE", "NO", "DK")},
+    "nuorten_tulo": {"FI": index({y: v for y, v in FI_Y.items() if y >= 2010}, 2010),
+                     "DK": index({y: v for y, v in DK_INC.items() if y >= 2010}, 2010)},
+}
+Q1["sarjat"] = SARJAT_Q1
+Q4["sarjat"] = SARJAT_Q4
+
 out = {"meta": {"rules": "docs/synteesi-pilotti.md", "sources": [
     "src/data/scanner.json", "src/data/erkaantuminen.json", "scripts/synteesi/neon-vaesto.json"]},
     "q1": rnd(Q1), "q4": rnd(Q4)}
