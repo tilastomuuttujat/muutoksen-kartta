@@ -48,3 +48,48 @@ v0.4:ssä kerroksen tai teeman ruutu on niiden sarjojen sarjakohtaisten mediaani
 - Nousu ei ole hyvä eikä lasku huono.
 - Tyhjä tai harmaa ruutu tarkoittaa, ettei mittauksia ole riittävästi, ei sitä, ettei mitään tapahtunut.
 - Lähdevariantteja ei edelleenkään ole yhdistetty semanttisesti.
+
+## Tulokset 12.12.2026 (ensimmäinen ajo)
+
+`python3 scripts/maasto-v05/build.py` → public/maasto-v05/dataset.bin ja src/data/maasto-v05-yhteenveto.json. Laatutieto on otettu vividin commitista bcbc282. Tila "kaikki sarjat" toistaa v0.4:n jokaisen L0-ruudun täsmälleen; skripti tarkistaa tämän ja pysähtyy, jos ero löytyy. Tässä luokassa olevat luvut on **tarkistettu datasta**, ja src/lib/maasto-v05.test.ts tarkistaa ne.
+
+**Laatu.** Valituista 1 029 sarjasta laaturekisterissä on 381:
+- luokka A: 289
+- luokka B: 21
+- luokka C: 49
+- luokka D: 22.
+
+Ilman luokitusta jää 648 sarjaa, joista 494 on Turson StatFin-vientejä. Suodattimiin jää:
+- "luokitellut A–B": 310 sarjaa
+- "skannerikelpoinen": 145 sarjaa, kaikki skannerin viennistä.
+
+Turson StatFin-sarjoja ei siis voi vielä käyttää skannerissa. Syy ei ole se, että ne olisivat huonoja, vaan ettei niitä ole auditoitu.
+
+**Vakiojoukot.** Trendipoikkeamassa sarjoja on aikakausittain:
+
+| Aikakausi | Sarjoja |
+|---|---|
+| 1850–1913 | 22 |
+| 1914–1949 | 115 |
+| 1950–1989 | 106 |
+| 1990–2025 | 347 |
+
+Vuoden 1990 jälkeinen vakiojoukko jättää pois lyhyet uudet sarjat. Esimerkiksi Instituutiot ja osaaminen putoaa 2020-luvulla 205 sarjasta 12:een, joten vakiotila on tällä aikakaudella kapeampi mutta vertailukelpoinen.
+
+**Ruutujen luotettavuus.** v0.4:n 144 L0-ruudusta (trendipoikkeama) sarjoja on:
+- alle 3 seitsemässä ruudussa
+- 3–4 kahdessatoista
+- 5–9 kahdessakymmenessäkolmessa
+- vähintään 10 sadassakahdessa.
+
+**Kokoonpanovaikutus.** Keskimääräinen itseisero kokoonpanojen välillä on 0,07–0,25 robustia z-yksikköä kerroksesta riippuen. Yksittäisissä ruuduissa ero on suuri, ja suunta vaihtuu:
+
+| Kerros ja ruutu | Kaikki sarjat | Vakiojoukko |
+|---|---|---|
+| Instituutiot ja osaaminen 1930–1939 | −1,66 (14 sarjaa) | +0,31 (8 sarjaa) |
+| Väestö ja perhe 1960–1969 | −0,49 | +0,39 |
+| Toimeentulo ja asuminen 2010–2019 | −0,10 | −0,71 |
+
+Sivu käyttää siksi oletuksena vakiojoukkoa.
+
+**Järjestys.** 1 817 rivistä 724 sai paikkansa klusteroinnissa. Loput eivät jaa vähintään 15 vuoden yhteistä jaksoa minkään saman teeman sarjan kanssa, ja ne ovat teeman lopussa aakkosjärjestyksessä.

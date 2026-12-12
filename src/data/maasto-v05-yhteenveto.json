@@ -1,0 +1,119 @@
+{
+  "laatu_lahde_commit": "bcbc282a9591cccd10616e5201fd1f3c5600917c",
+  "valitut_sarjat": 1029,
+  "laatuluokat": {
+    "-": 648,
+    "A": 289,
+    "B": 21,
+    "C": 49,
+    "D": 22
+  },
+  "havaintolajit": {
+    "havainto": 190,
+    "johdettu": 5,
+    "sis. arvioita": 192,
+    "sis. ennusteita": 1,
+    "tuntematon": 641
+  },
+  "suodattimet": {
+    "kaikki": 1029,
+    "ab": 310,
+    "skanneri": 145
+  },
+  "skannerikelpoiset_lahteittain": {
+    "scanner-export": 145
+  },
+  "ilman_luokitusta_lahteittain": {
+    "neon-live": 7,
+    "scanner-export": 139,
+    "turso-export": 494,
+    "vivid-finance-batch": 8
+  },
+  "vakiojoukot": {
+    "1850-1913": {
+      "0": 21,
+      "1": 22,
+      "2": 0,
+      "3": 0
+    },
+    "1914-1949": {
+      "0": 108,
+      "1": 115,
+      "2": 0,
+      "3": 0
+    },
+    "1950-1989": {
+      "0": 101,
+      "1": 106,
+      "2": 0,
+      "3": 0
+    },
+    "1990-2025": {
+      "0": 330,
+      "1": 347,
+      "2": 336,
+      "3": 600
+    }
+  },
+  "l0_ruudut_trendipoikkeama_n": {
+    "0-2": 7,
+    "3-4": 12,
+    "5-9": 23,
+    "10+": 102
+  },
+  "kokoonpanovaikutus_l0_trendipoikkeama": {
+    "Instituutiot ja osaaminen": {
+      "vertailtuja_ruutuja": 17,
+      "keskim_itseisero": 0.248512,
+      "suurin_itseisero": 1.971977,
+      "harvat_tai_poistuneet": 0
+    },
+    "Julkinen talous ja rahoitus": {
+      "vertailtuja_ruutuja": 11,
+      "keskim_itseisero": 0.183792,
+      "suurin_itseisero": 0.722906,
+      "harvat_tai_poistuneet": 4
+    },
+    "Muut / luokittelematon": {
+      "vertailtuja_ruutuja": 11,
+      "keskim_itseisero": 0.115429,
+      "suurin_itseisero": 0.63613,
+      "harvat_tai_poistuneet": 7
+    },
+    "Terveys ja hoiva": {
+      "vertailtuja_ruutuja": 17,
+      "keskim_itseisero": 0.161872,
+      "suurin_itseisero": 0.714576,
+      "harvat_tai_poistuneet": 0
+    },
+    "Toimeentulo ja asuminen": {
+      "vertailtuja_ruutuja": 11,
+      "keskim_itseisero": 0.178801,
+      "suurin_itseisero": 0.617634,
+      "harvat_tai_poistuneet": 5
+    },
+    "Työ ja tuotanto": {
+      "vertailtuja_ruutuja": 11,
+      "keskim_itseisero": 0.157403,
+      "suurin_itseisero": 0.577283,
+      "harvat_tai_poistuneet": 5
+    },
+    "Väestö ja perhe": {
+      "vertailtuja_ruutuja": 17,
+      "keskim_itseisero": 0.161456,
+      "suurin_itseisero": 0.883954,
+      "harvat_tai_poistuneet": 0
+    },
+    "Ympäristö ja resurssit": {
+      "vertailtuja_ruutuja": 11,
+      "keskim_itseisero": 0.066822,
+      "suurin_itseisero": 0.390142,
+      "harvat_tai_poistuneet": 7
+    }
+  },
+  "jarjestys": {
+    "teemoja": 65,
+    "klusteroituja_riveja": 724,
+    "riveja": 1817
+  }
+}
