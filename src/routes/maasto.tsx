@@ -74,6 +74,7 @@ function MaastoPage() {
             <Link to="/"><ArrowLeft /> Muutoksen kartta</Link>
           </Button>
           <div className="flex flex-wrap gap-1">
+            <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v04/`}>Tilastomaasto L0–L3 (v0.4)</a></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/atlas">Yhteiskunta-atlas</Link></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/mikroskooppi">Mikroskooppi</Link></Button>
           </div>
