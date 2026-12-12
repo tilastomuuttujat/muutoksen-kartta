@@ -1,0 +1,10249 @@
+{
+"commit": "bcbc282a9591cccd10616e5201fd1f3c5600917c",
+"lahde": "tilastomuuttujat/vivid-data-visions docs/data-readiness/series-ledger.json",
+"sarjat": {
+"crime.hcs.fi.conv_assault_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_fraud_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_homicide_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_infanticide_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_intoxication_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_negligent_homicide_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_robbery_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.conv_theft_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.deport_siberia_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_assault": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_fraud": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_manslaughter": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_murder": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_narcotics": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_robbery": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.police_theft_petty": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.prison_all_daily_average": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.prison_all_dec31": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.prison_sentenced_dec31": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_bread_water_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_civic_confidence_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_conditional_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"crime.hcs.fi.sentence_corporal_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_court_fines_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_death_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"crime.hcs.fi.sentence_imprisonment_total_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"crime.hcs.fi.sentence_penitentiary_1850_1926": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"debt.enforcement_open_balance_eur_2008_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"debt.enforcement_open_natural_persons_2008_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"debt.history.first_bailiff_received_1897_1904": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"debt.history.magistrate_incoming_selected_1903_1929": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"debt.history.magistrate_pending_end_selected_1903_1929": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"debt.history.magistrate_resolved_selected_1903_1929": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.adult.hours": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.adult.participants": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.employment_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.fulltime_students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.graduates": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.other": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.unemployment_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.placement.working_students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.sector_qualifications1995_2008": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.expansion.sector_students1995_2008": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.expansion.university_new1995_2008": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.expansion.vocational_forms.degrees": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.expansion.vocational_forms.students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.history.business_college1911": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.history.commercial_enrolled": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.history.industrial_general_students": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.history.maritime_enrolled": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.history.maritime_exams": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.history.matriculation1917": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.history.primary1917": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"education.history.secondary1917": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"education.history.secondary_schools1917": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.income.v20261025.factor_income_median": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.income.v20261025.fulltime_count": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.income.v20261025.household_median": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.income.v20261025.personal_disposable_median": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.income.v20261025.population": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.income.v20261025.wage_mean": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.income.v20261025.wage_median": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.institutions": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.primary_students_selected1939_1944": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.upper_seminary_graduates_selected1939_1944": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.upper_seminary_new1939_1944": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.upper_seminary_students1939_1944": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.interwar.upper_seminary_teachers1939_1944": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.modern.dropout.sector_share": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.employment_share": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.fulltime_students": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.graduates": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.other": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.unemployment_share": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.placement.working_students": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.sector.new_students": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.sector.qualifications": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.modern.sector.students": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.postwar.health_qualifications1950_1955": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.kindergarten_students1946_1956": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.matriculations1970_1975": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.primary_teacher_qualification1951_1956": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.secondary_students1946_1956": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.postwar.university1956.female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university1956.new": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university1956.total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university1976.female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university1976.new": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university1976.total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university_fields1975.degrees": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university_fields1975.female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.university_fields1975.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.upper_secondary_students1970_1975": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational1975.completed": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational1975.female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational1975.new": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational1975.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational_schools1951_1956": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.postwar.vocational_students1951_1956": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.graduate1989_1994.labour_index": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.graduate1989_1994.unemployment": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.primary1980_1994.completed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.primary1980_1994.first": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.primary1980_1994.schools": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.primary1980_1994.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.university1976.female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.university1976.new": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.university1976.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"education.transition.university1985_1994.degrees": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.university1985_1994.new": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.university1985_1994.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.vocational1985_1994.degrees": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.vocational1985_1994.female": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.vocational1985_1994.female_degrees": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"education.transition.vocational1985_1994.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.atlas1960.cash_benefits_to_disposable": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.cost_of_living_1951": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.atlas1960.domestic_employee_compensation": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.domestic_gva_nominal": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.employee_compensation_share_unadjusted": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.general_government_balance_gdp": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.hours_per_employed": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.household_benefits_nominal": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_direct_taxes": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_disposable_nominal": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_disposable_real_per_capita": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.household_social_contributions": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_social_transfers_in_kind": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_wages_nominal": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.atlas1960.household_wages_real": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.productivity_1960_1974": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.atlas1960.productivity_esa2010": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.archive2011.decile_mean": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.distribution.archive2011.decile_median": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.distribution.archive2011.decile_median_ratio_10_1": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.archive2011.decile_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.archive2011.s80s20": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.archive2011.socio_growth_1990_2009": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.archive2011.socio_growth_2000_2009": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.archive2011.socio_growth_2008_2009": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.decile_mean_real_growth2024": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.decile_median_cash_ratio_10_1": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.decile_median_cash_real2024": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.decile_median_ratio_10_1": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.decile_median_yearbook2023_gap": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.decile_median_yearbook2025": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.gini2020.disposable": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.distribution.gini2020.gross": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.distribution.gini2020.market": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.distribution.gini2020.redistribution_paid": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.gini2020.redistribution_received": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.gini2020.redistribution_total": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.gini2025.disposable": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.poverty2024.persons60": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.poverty2024.rate60": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.disposable": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.disposable_real2024": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.socio.entrepreneurial": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.gross": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.households": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.property": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.received_share": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.distribution.socio.transfers_paid": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.transfers_received": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.distribution.socio.wages": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.crude_mortality_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_centralheating": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_hotwater": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_running_water": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_sauna": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_sewer": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_washing": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.dwelling_wc": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.electricity_household_agriculture": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.electricity_industry": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.electricity_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_fossil_peat": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_hydro": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_netimport": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_nuclear": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_renewable": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_wind": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.energy_wood": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.forestry_land_vmi2019_2023": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.followup20261021.ghg_agriculture": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_energy": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_excl_lulucf": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_incl_lulucf": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_indirect": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_industry": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_lulucf": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.ghg_waste": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.growing_stock_vmi2019_2023": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.followup20261021.housing_area_household": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_area_person": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_households": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_overcrowded_household_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_overcrowded_households": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_overcrowded_person_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.housing_overcrowded_persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.turnout_municipal": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.followup20261021.turnout_parliament": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.groupdiff20261021.age_counts": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.groupdiff20261021.age_share": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.age_share_gap_f_m": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.female_share_residence": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.female_share_residence_gap": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.literacy_gap_f_m": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.literacy_gap_urban_rural": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.urban_share_by_sex": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.groupdiff20261021.urban_share_gap_f_m": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.census1983.activity.active.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.active.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.children.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.children.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.inactive.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.inactive.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.others.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.others.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.pensioners.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.pensioners.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.population.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.activity.population.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.employer.joint_stock.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.employer.municipal.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.employer.other.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.employer.private_person.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.employer.state.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.agriculture.female_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.agriculture.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.agriculture.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.manufacturing_construction.female_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.manufacturing_construction.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.manufacturing_construction.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.other.female_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.other.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.industry.other.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.agriculture.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.agriculture.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.agriculture.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.clerical.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.clerical.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.clerical.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.industrial.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.industrial.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.industrial.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.mining.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.mining.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.mining.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.sales.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.sales.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.sales.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.service.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.service.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.service.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.technical.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.technical.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.technical.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.total.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.total.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.total.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.transport.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.transport.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.transport.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.unknown.male_share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.unknown.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.occupation.unknown.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.status.employees.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.status.employers.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.status.family_workers.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.census1983.status.own_account.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.hh1978.chemical": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.clothing": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.food": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.handicraft": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.industry": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.leather_rubber": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.metal": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.mineral": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.mining": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.other": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.paper": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.printing": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.textile": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.total": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.utilities": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.hh1978.wood": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.lfs2019.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2019.employment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2019.labour_force_derived": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histlabour.lfs2019.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2019.unemployment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2021.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.employment_rate_15_64": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.employment_rate_20_64": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.labour_force": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.outside_labour_force": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.participation_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.population": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.lfs2021.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2021.unemployment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2021.youth_unemployment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histlabour.lfs2026_monthly.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.employment_rate_20_64": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.employment_rate_20_64_trend": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.labour_force": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.outside_labour_force": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.participation_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.population": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.unemployment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.unemployment_rate_trend": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.lfs2026_monthly.youth_unemployment_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"fi.histlabour.svt1923.livelihood.agriculture.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.agriculture.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.commerce.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.commerce.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.industry_crafts.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.industry_crafts.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.other.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.other.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.public_activity.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.public_activity.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.transport.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1923.livelihood.transport.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.agriculture": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.commerce": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.industry_crafts": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.other_occupations": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.public_liberal": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.total_i_vii": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.transport": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.active.unspecified_workers": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.agriculture.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.agriculture.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.commerce.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.commerce.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.industry_crafts.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.industry_crafts.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.other_occupations.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.other_occupations.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.public_liberal.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.public_liberal.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.transport.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.transport.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.unspecified_workers.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.unspecified_workers.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.without_occupation.permille": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1934.livelihood.without_occupation.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1942.industry.establishments": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1942.industry.wages": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1942.industry.workers": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.agriculture.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.agriculture.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.commerce.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.commerce.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.industry_crafts.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.industry_crafts.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.other.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.other.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.public_activity.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.public_activity.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.transport.persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histlabour.svt1944.livelihood.transport.share": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.births_annual1939": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histwellbeing20261021.births_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.deaths_annual1939": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.histwellbeing20261021.deaths_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.divorces_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.literacy_neither": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.literacy_other_readwrite": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.literacy_readonly": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.literacy_school": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.marriages_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.natural_growth_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.netmigration_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.population_growth_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.population_mean_period": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.primary_pupils_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.rural_female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.rural_male": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.rural_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.urban_female": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.urban_male": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.histwellbeing20261021.urban_share_calculated": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.histwellbeing20261021.urban_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.regional.children_count_no_migration2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.children_count_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.children_share_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.demographic_dependency_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.elderly_count_forecast2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.elderly_count_no_migration2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.elderly_count_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.elderly_share_forecast2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.elderly_share_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.employed_observed_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s1": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s10": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s11": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s13": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s14": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s2": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s4": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s6": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s7": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3empers_employed_s9": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gdp_per_capita": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gdp_pps_eu27": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gdp_total": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s1": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s10": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s11": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s13": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s14": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s2": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s4": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s6": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s7": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_nama_10r_3gva_current_s9": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.estat_proj25_depratio1": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_depratio3": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_fmedagepop": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_medagepop": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_mmedagepop": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_olddep1": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_olddep3": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y0_14": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y0_19": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y15_64": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y15_74": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y20_64": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y65_max": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_pc_y80_max": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_youngdep1": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.estat_proj25_youngdep3": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.hist_altp903_m00_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m00_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m01_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m01_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m02_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m02_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m03_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m03_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m04_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m04_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m05_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m05_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m06_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m06_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m07_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m07_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m08_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m08_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m09_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m10_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m11_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m12_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"fi.regional.hist_altp903_m13_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"fi.regional.hist_altp903_m14_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"fi.regional.hist_altp903_m15_current": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m15_previous_prices": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.hist_altp903_m16_physical": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_local_government_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_private_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_self_employed_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_state_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_state_owned_company_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_total_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.jobs_unknown_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.labour_population_observed_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.outside_labour_force_observed_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.population_forecast2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.population_no_migration2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.population_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_children_0_14_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_conscripts_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_labour_force_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_other_outside_labour_force_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_pensioners_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115b_students_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115x_economic_dependency_ratio": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115x_employment_rate_18_64": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin115x_unemployment_rate_18_64": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m01_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m02_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m03_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m04_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m05_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m06_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m07_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin118w_m08_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11ht_debt_adjustment_applications": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11ra_mean_age": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11ra_population_density": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11ra_urban_share": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_0_4_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_10_14_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_15_19_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_20_24_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_25_29_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_25_34_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_30_34_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_35_39_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_35_44_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_40_44_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_45_49_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_45_54_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_50_54_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_55_59_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_55_64_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_5_9_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_60_64_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_65_69_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_70_74_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_75__a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_domestic_age_total_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_0_4_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_10_14_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_15_19_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_20_24_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_25_29_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_25_34_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_30_34_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_35_39_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_35_44_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_40_44_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_45_49_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_45_54_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_50_54_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_55_59_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_55_64_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_5_9_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_60_64_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_65_69_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_70_74_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_75__a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin11rl_foreign_age_total_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_current": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_fi100": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_pps_ea100": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_pps_eu27_100": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_volume_2010": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_gdp_per_capita_volume_2015": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bc_mean_population": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gmh_i00_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gmh_i00_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i00_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i01_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i01_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i01_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i01_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i01_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i02_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i03_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i03_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i03_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i03_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i03_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i04_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i04_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i04_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i04_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i04_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i05_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i05_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i05_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i05_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i05_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i06_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i06_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i06_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i06_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i06_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i07_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i07_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i07_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i07_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i07_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i08_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i08_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i08_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i08_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i08_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i09_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i09_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i09_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i09_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i09_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i10_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i10_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i10_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i10_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i10_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i11_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i11_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i11_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i11_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i11_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i12_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i12_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i12_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i12_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i12_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i13_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i13_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i13_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i13_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i13_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i14_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.regional.statfin12bd_b1gph_i14_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i14_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i14_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i14_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i14_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i15_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i16_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_b1gph_i17_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i00_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i01_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i01_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i01_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i01_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i01_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i02_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i03_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i03_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i03_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i03_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i03_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i04_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i04_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i04_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i04_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i04_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i05_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i05_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i05_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i05_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i05_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i06_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i06_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i06_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i06_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i06_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i07_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i07_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i07_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i07_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i07_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i08_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i08_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i08_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i08_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i08_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i09_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i09_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i09_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i09_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i09_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i10_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i10_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i10_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i10_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i10_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i11_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i11_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i11_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i11_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i11_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i12_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i12_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i12_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i12_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i12_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i13_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i13_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i13_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i13_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i13_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i14_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.regional.statfin12bd_d1k_i14_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i14_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i14_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i14_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i14_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i15_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i16_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s13_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s13_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s1_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s1_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s1y_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bd_d1k_i17_s1y_eur_m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s13_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s13_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s13_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s13_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1y_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1y_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1y_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i00_s1y_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s13_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s13_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s13_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s13_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1y_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1y_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1y_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i01_s1y_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i02_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i02_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i02_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i03_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i03_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i03_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s13_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s13_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s13_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s13_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1y_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1y_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1y_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i04_s1y_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i05_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i05_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i05_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i06_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i06_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i06_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i07_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i07_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i07_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i08_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i08_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i08_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i09_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i09_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i09_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i10_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i10_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i10_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i11_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i11_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i11_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i12_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i12_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i12_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i13_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i13_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i13_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i14_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i14_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i14_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i15_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i15_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i15_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i16_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i16_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i16_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i17_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i17_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i17_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i18_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i18_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i18_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i19_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i19_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i19_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i20_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i20_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i20_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i21_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i21_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i21_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s13_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s13_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s13_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s13_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1y_n111": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1y_n112": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1y_n113": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i22_s1y_n114_n117": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i23_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i23_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i23_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i24_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i24_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i24_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i25_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i25_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i25_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i26_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i26_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i26_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i27_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i27_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i27_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i28_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i28_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i28_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i29_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i29_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i29_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i30_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i30_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i30_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i31_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i31_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i31_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i32_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i32_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i32_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i33_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i33_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i33_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i34_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i34_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i34_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i35_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i35_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i35_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i36_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i36_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i36_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i37_s13_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i37_s1_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12be_p51k_i37_s1y_n0": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_b2n": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_b3n": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_b5n": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_b6n": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d11r": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d12r": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d4k": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d4omr": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d5k": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d61k": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d62r": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d7k": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bf_d7r": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e11_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e12_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e1_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e21_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e22_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i00_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i00_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i00_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i01_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i01_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i01_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i02_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i02_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i02_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i03_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i03_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i03_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i04_s1": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i04_s13": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12bg_e2_i04_s1y": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12du_gross_reproduction_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12du_tfr_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m01_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m02_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m03_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m04_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m05_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m06_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m07_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m08_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m09_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m10_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m11_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m12_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m13_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m14_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m15_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m16_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m17_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m18_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m19_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m20_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin12dy_m21_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b1gph_current_eur": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b1gph_previous_year_prices_eur": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b1gph_price_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b1gph_value_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b1gph_volume_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b6n_current_eur": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_b6n_value_change_pct": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin13ee_mean_population": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m01_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m02_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m03_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m04_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m05_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m06_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m07_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m08_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m09_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m10_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m11_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m12_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m13_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m14_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m15_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m16_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m17_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m18_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m19_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m20_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m21_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m22_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m23_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m24_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m25_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.statfin14ww_m26_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.unemployed_observed_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.working_age_count_no_migration2024_a2024": {
+"kinds": [
+"projection"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.regional.working_age_count_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.regional.working_age_share_observed_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e1.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e11.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e12.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e2.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e21.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.f": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.g": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.h": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.i": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.j": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.k": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.l": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.m": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.n": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.o": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.p": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.q": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.r": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.s": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.t": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ab.e22.total": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.a.b1gph.1d2ac5b56a.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.a.b1gph.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.304b0eb25b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.622cfd945e.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.b1gph.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e1.e7490562ef": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e1.e7490562ef.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e1.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e1.fe4e7bf6af.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e2.44b95f3002": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.a.e2.44b95f3002.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.a.e2.4b3ed4f2b3": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e2.74806f3194": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e2.74806f3194.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e2.da65c3ed6b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.a.e2.da65c3ed6b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.b_e.b1gph.1d2ac5b56a.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.b_e.b1gph.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.304b0eb25b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.622cfd945e.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.b1gph.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e1.e7490562ef": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e1.e7490562ef.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e1.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e1.fe4e7bf6af.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e2.44b95f3002": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.b_e.e2.44b95f3002.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.b_e.e2.4b3ed4f2b3": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e2.74806f3194": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e2.74806f3194.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e2.da65c3ed6b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.b_e.e2.da65c3ed6b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.f.b1gph.1d2ac5b56a.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.f.b1gph.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.304b0eb25b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.622cfd945e.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.b1gph.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e1.e7490562ef": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e1.e7490562ef.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e1.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e1.fe4e7bf6af.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e2.44b95f3002": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.f.e2.44b95f3002.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.f.e2.4b3ed4f2b3": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e2.74806f3194": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e2.74806f3194.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e2.da65c3ed6b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.f.e2.da65c3ed6b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.g_t.b1gph.1d2ac5b56a.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.g_t.b1gph.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.304b0eb25b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.622cfd945e.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.b1gph.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e1.e7490562ef": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e1.e7490562ef.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e1.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e1.fe4e7bf6af.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e2.44b95f3002": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.g_t.e2.44b95f3002.share4": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.g_t.e2.4b3ed4f2b3": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e2.74806f3194": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e2.74806f3194.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e2.da65c3ed6b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.g_t.e2.da65c3ed6b.share4": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.b1gmh.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.b60cef008d": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.bdac8bb87c": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gmh.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gph.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.b1gph.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gph.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gph.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.b1gph.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d21k.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.d21k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d21k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d21k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d21k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d31r.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.d31r.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d31r.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d31r.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.d31r.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.e1.e7490562ef": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.e1.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.e2.44b95f3002": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.e2.4b3ed4f2b3": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.e2.74806f3194": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.e2.da65c3ed6b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.ep.256d919238": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.ep.fe4e7bf6af": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks13.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p3ks13.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks13.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks13.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks13.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks13.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks14_s15.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p3ks14_s15.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks14_s15.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks14_s15.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks14_s15.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p3ks14_s15.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51k.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p51k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51k.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51ks13.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51ks13.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51ks13.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51ks13.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51kxs13.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51kxs13.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51kxs13.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p51kxs13.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p52k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p52k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p52k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p52k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p52k_deb1g.28c8fa05ac": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p61k.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p61k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p61k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p61k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p61k.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p61k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p62k.28c8fa05ac": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p62k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p62k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p62k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p62k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p62n_p52k_deb1g.9f0939cd32": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p6k.28c8fa05ac": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p6k.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p6k.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p6k.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p6k.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p71r.1d2ac5b56a": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p71r.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p71r.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p71r.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p71r.eb971a1c0a": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p71r.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p72r.28c8fa05ac": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p72r.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p72r.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p72r.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p72r.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p7r.28c8fa05ac": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.statfin15ai.total.p7r.304b0eb25b": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p7r.622cfd945e": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p7r.b4193efcb2": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.statfin15ai.total.p7r.f6fe1d0517": {
+"kinds": [
+"estimate",
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.turning.index1975.hours_per_employed": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.turning.index1975.household_disposable_real_per_capita": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.turning.index1975.household_wages_real": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.turning.index1975.productivity_esa2010": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.turning.real_earnings_reconstructed_1975": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"fi.turning.wage_nominal_2010vintage": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.turning.wage_nominal_2015_yearbook2025": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.turning.wage_nominal_growth_2025_etk": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.turning.wage_nominal_helsinki2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"fi.turningdepth20261021.births_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.turningdepth20261021.crude_mortality": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.turningdepth20261021.deaths_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"fi.turningdepth20261021.population_mean": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"health_obesity_rate_adults": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"health_overweight_rate_adults": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"health_preobesity_rate_adults": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"housing.benefits.general_households": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.benefits.general_payments": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.benefits.pension_payments": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.benefits.pension_persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.finance_snapshot2025.new_drawdown_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.finance_snapshot2025.stock": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.finance_snapshot2025.stock_rate": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.all_dwellings_local": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.households_helsinki_1870_1900": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.primary_dwellings": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.sublet_dwellings": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.sublet_persons": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.workers_density1900": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.workers_dwellings1900": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.history.workers_water1900": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.homeless_longterm_snapshots": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"housing.homeless_single_1987_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.prices_13mz.ind00": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.prices_13mz.rind00": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.production_156f.stage1": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.production_156f.stage3": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.rents_11x5.keskivuokra": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.rents_11x5.ketj_Tor": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"housing.rents_archive1962": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.alle35_vuokra_asumisrasitus_netto": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.alle35_vuokra_jaljella_eur": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.asumisrasitus_vuokra_pari_alle35": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"indicator_import.asumisrasitus_vuokra_yh_alle35": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"indicator_import.elake_menot_yksityinen": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.erityinen_tuki_perusopetus": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.etk_elakevarat_hist": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.etk_palkkasumma_hist": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.ikaantyneet_tavallinen_palveluasuminen": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.ikaantyneet_ymparivuorokautinen_palveluasuminen": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.julkiset_menot_bktsta": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.kou_koulupudokkaat": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.lastensuojelu_menot_eurpcap": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"indicator_import.lastensuojelu_sijoitetut_pct": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.neet_osuus": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.nuorisotyottomyys_1524": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.os_velkaongelmat": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"indicator_import.osa_aikatyo_25_34_pct": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.syntyvyys_tfr": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"indicator_import.ttt_elavanasyntyneet": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.ttt_huoltosuhde": {
+"kinds": [
+"observed",
+"projection"
+],
+"readiness": "A_curve_candidate"
+},
+"indicator_import.valtionvelka_bktsta": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.dk_person_equivalised_disposable_income_median_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.dk_person_equivalised_disposable_income_median_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.fi_person_equivalised_disposable_cash_income_median_25_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.no_household_after_tax_income_median_main_earner_25_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.se_person_net_income_median_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordic_income.se_person_net_income_median_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.antidepressants_2000_2023": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.debt_gdp_1995_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.disability_benefit_replacement_100_2007_2023": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.govexp_social_protection_gdp_1995_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.health_expenditure_gdp_1990_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"nordics.health_nurses_per100k_2000_2023": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.health_physicians_per100k_2000_2023": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.oldage_pension_replacement_100_2007_2023": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.pisa_math_2003_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"nordics.pisa_reading_2000_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"nordics.pisa_science_2006_2025": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"nordics.tfr_1950_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"nordics.unemployment_rate_25_34_men_1990_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics.unemployment_rate_25_34_women_1990_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.alcohol_sales_1960_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.daycare_3_5_1990_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.education_expenditure_gdp_1995_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.family_children_expenditure_gdp_1995_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.old_age_expenditure_gdp_1995_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"nordics2.tertiary_attainment_1998_2024": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"oecd.education_below_upper_secondary_25_34": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.education_upper_secondary_25_34": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.employed_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.employed_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"oecd.employed_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.employment_rate_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"oecd.population_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.population_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"oecd.population_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.tertiary_attainment_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"oecd.unemployed_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.unemployed_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"oecd.unemployed_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"oecd.unemployment_rate_25_34": {
+"kinds": [
+"estimate"
+],
+"readiness": "C_model_or_estimate_review"
+},
+"police.capacity.fte_other": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.fte_police_excl_students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.fte_students": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.fte_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.hame_fte_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.headcount_by_group_sex": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.headcount_mean": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.local_departments_snapshots": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.salary_nominal": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.capacity.women_share_all": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.chamber": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.chiefs": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.constables_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.extra_constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1861_1904.senior_constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1919_1930.command_and_chancery": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1919_1930.constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1919_1930.constables_total": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1919_1930.extra_constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.helsinki_1919_1930.senior_constables": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.lpk_course_1933": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.early_staff.lpk_initial_1930": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"police.history.headcount_1994_2004.all": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"police.history.headcount_1994_2004.fulltime": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"police.history.headcount_1994_2004.parttime": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"police.history.service_locations_2001": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"power.redistribution_support": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"power.satisfaction_democracy": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"power.satisfaction_government": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"power.trust_legal": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"power.trust_parliament": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"power.trust_politicians": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"safe_corridor.arope_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.employment_rate_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.employment_rate_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.fertility_rate_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.fertility_rate_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.housing_cost_overburden_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.housing_cost_overburden_25_29_above60": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.housing_cost_overburden_25_29_below60": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.leaving_parental_home_age": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.living_with_parents_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.living_with_parents_25_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.long_term_unemployment_share_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.long_term_unemployment_share_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.unemployment_rate_25_29": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"safe_corridor.unemployment_rate_30_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"social.civic_participation": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"social.trust_social": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"statfin.12am.v20261019.eodote_0.sex1": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12am.v20261019.eodote_0.sex2": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12am.v20261019.eodote_0.sexSSS": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"statfin.12aq.v20261019.imr.sex1": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12aq.v20261019.imr.sex2": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12aq.v20261019.imr.sexSSS": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12aq.v20261019.vm11_0.sex1": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12aq.v20261019.vm11_0.sex2": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"statfin.12aq.v20261019.vm11_0.sexSSS": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.care.sotkanet_171": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.care.sotkanet_5439": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.care.sotkanet_5513": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.care.sotkanet_5679": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.care.sotkanet_6035": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.care.sotkanet_6037": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.age.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.age.outside": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.age.population": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.age.students": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.age.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.education.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.education.outside": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.education.population": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.education.students": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.education.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.income.median": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.income.poor": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.groups.income.population": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.housing_wealth.ages.median": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.housing_wealth.ages.owners": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.housing_wealth.housing.costShare": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.housing_wealth.housing.expenditureShare": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.housing_wealth.housing.income": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.housing_wealth.wealth.median": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.local.domesticNet": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.educationPopulation": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.employed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.higherEducation": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.internationalNet": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_A": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_C": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_F": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_J": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_M": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_Q": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobs_SSS": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.jobseekers": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.longTerm": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.naturalChange": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.outside": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.qualification": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.unemployed": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.local.workingAge": {
+"kinds": [
+"observed"
+],
+"readiness": "D_provenance_review"
+},
+"vivid.municipal.benefits_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.children_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.crowded_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.crowded_children_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.dependency_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.employment_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.gini_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.growth_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.higher_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.income_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.municipal.industry_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.jobs_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.localwork_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.migration_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.natural_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.older_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.population_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.municipal.poverty_a2025": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"vivid.municipal.primary_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.rental_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.secondary_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.services_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.unemployment_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.urban_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"vivid.municipal.voting_a2026": {
+"kinds": [
+"observed"
+],
+"readiness": "B_sparse_or_frequency_review"
+},
+"wellbeing.perceived_income": {
+"kinds": [
+"observed"
+],
+"readiness": "D_metadata_review"
+},
+"youth.mh_rehab_total_0_24": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"youth.psychiatric_wait_u23": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"youth.psychotherapy_18_24": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+},
+"youth.substance_mortality_15_34": {
+"kinds": [
+"observed"
+],
+"readiness": "A_curve_candidate"
+}
+}
+}
