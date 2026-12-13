@@ -143,3 +143,31 @@ Herkkyystarkastelut raportoidaan, mutta ne eivät muuta luokkia.
 - **Tulkinta:** tulokset ovat typologian testejä, eivät syy-yhteyksiä. Tyyppi kuvaa, miten kriisit eroavat keskimäärin, ei sitä, mikä yksittäisen kriisin aiheutti.
 - **Kaatuneet arkkityypit:** ne merkitään kaatuneiksi sivuston teksteissä. Niitä ei muotoilla uudelleen niin, että ne sopisivat tulokseen.
 - **Mitä testi ei kata:** arkkityypin 1 sota- ja nälkäkriisejä ei testata maavertailussa, koska GMD:ssä ei ole yhtenäistä sota- tai katastrofiluokitusta ja sotavuodet on rajattu pois. Niiden tuki nojaa edelleen Suomen jo nähtyyn aineistoon.
+
+## Täsmennykset ennen ajoa (13.12.2026)
+
+Kirjattu rekisteröinnin yhdistämisen jälkeen ja ennen yhdenkään tulosmuuttujan laskemista. Nämä täsmennykset ratkaisevat kohdat, joita yllä oleva teksti ei määrää yksiselitteisesti. Ne eivät muuta ennusteita tai luokkarajoja.
+
+1. **Huippujen väli:** 3 vuoden välisääntö sovelletaan kaikkiin huippuehdokkaisiin ennen data- ja sotarajauksia.
+2. **Tulotasoluokka:** `income_group` on GMD:ssä maakohtaisesti vakio. Mukana ovat maat, joiden luokka on "High income" (85 maata).
+3. **K ja sensurointi:** K lasketaan, jos `rGDP_pc` on havaittu toipumisvuoteen asti tai, jos toipumista ei tapahdu, vuoteen t+10 asti. Muuten K puuttuu.
+   - Vertailussa A9 P-ryhmän seuranta päättyy vuoteen 2024 (t+5). Siksi A9:ssä K lasketaan molemmille ryhmille ikkunassa t…t+5: raja on 5 vuotta, ja arvo on 6, jos tasoa ei saavuteta. Tämä vastaa A10:n jo kirjattua ratkaisua.
+4. **T:n aineistovaatimus:** `unemp` on oltava vuodelle t ja kaikille vuosille t+1…t+5.
+5. **V:n sarja:** `gen_govdebt_GDP`, jos se on sekä vuodelle t että t+5, muuten `cgovdebt_GDP` samoin ehdoin.
+6. **C:n aineistovaatimus:** `hcons`, `deflator` ja `rGDP_pc` kaikille vuosille t…t+3.
+7. **p-arvot:**
+   - Yksisuuntainen p = (1 + permutaatioiden määrä, joissa tunnusluku ≥ havaittu) / 10 001.
+   - Kaksisuuntainen p lasketaan samoin itseisarvoista.
+   - BH tehdään erikseen yksisuuntaisille p-arvoille (luokat "tukee" ja "suuntaa antava") ja kaksisuuntaisille p-arvoille (luokka "vastainen").
+   - Satunnaislukugeneraattori on numpy `default_rng(20261213)`, ja sitä käytetään järjestyksessä A1…A10.
+8. **A10:n tunnusluku:** median |J| F:ssä − median |J| P:ssä.
+9. **Osan B kerros** on aineiston kenttä `domain`. Kerros on testattava, jos sen vakiojoukossa on vähintään 5 sarjaa.
+10. **Osan B tavalliset ikkunat:**
+    - Ikkunat luetellaan v0.6:n `ordinary`-säännöllä (h = 5).
+    - Kunkin ikkunan kerroskohtainen iskuosuus lasketaan samalla `cohort`-säännöllä kuin kriisille, ja vain jos vakiojoukossa on vähintään 5 sarjaa.
+    - 95. persentiili lasketaan, jos ikkunoita on vähintään 5. Muuten kerros on "ei testattavissa" kyseiselle kriisille.
+11. **Osan B `firstSignal`:**
+    - v0.7:n `profile` lasketaan kerroksittain vuosille e.from−3…e.to, `fixed`-tilassa ja v0.7:n laatusäännöllä.
+    - `firstSignal(p, e.from, e.to)` lasketaan profiilille. Profiilin on sisällettävä vähintään 5 sarjaa.
+    - B3:ssa puuttuva signaali missä tahansa kolmesta kerroksesta tarkoittaa luokkaa "ei testattavissa".
+    - B4:ssä puuttuva signaali "Työ ja tuotanto" -kerroksessa tarkoittaa luokkaa "ei testattavissa". Muiden kerrosten puuttuva signaali lasketaan myöhemmäksi.
