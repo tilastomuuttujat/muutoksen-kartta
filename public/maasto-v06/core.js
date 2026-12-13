@@ -53,4 +53,30 @@ function trace(rows,e,h){
 function profile(rows,e,mode,h){
  const c=cohort(rows,e,mode,h);return {e,c,points:OFFSETS.map(t=>point(c,e.from+t)),traces:H.map(n=>trace(c,e,n))};
 }
-if(typeof module!=='undefined')module.exports={EPISODES,OFFSETS,H,series,quality,prepare,cohort,point,trace,profile,classify};
+// Tavalliset jaksot (docs/tilastomaasto-tutkivat-korjaukset.md): samanpituiset ikkunat, joiden
+// trendijakso, isku ja seuranta eivät osu mihinkään kriisiin; samat sarjat ja sama kokoonpanosääntö.
+const ORD_MIN_N=5, ORD_MIN_WINDOWS=5;
+function quantile(a,p){const s=[...a].sort((x,y)=>x-y);if(!s.length)return null;const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+function ordinary(rows,e,mode,h){
+ const L=e.to-e.from,shares=[];
+ for(let s=FIRST+12;s+L+h<=LAST;s++){
+  const w={from:s,to:s+L},end=Math.max(s+10,s+L+h);
+  if(EPISODES.some(x=>!(end<x.from||s-12>x.to)))continue;
+  const t=trace(cohort(rows,w,mode,h),w,h);
+  if(!t||t.n<ORD_MIN_N)continue;
+  shares.push(Object.fromEntries(Object.keys(t.counts).map(k=>[k,100*t.counts[k]/t.n])));
+ }
+ const ranges=shares.length>=ORD_MIN_WINDOWS?Object.fromEntries(['palasi','jalki','syveni','ylitti'].map(k=>{const v=shares.map(x=>x[k]);return [k,{lo:quantile(v,.05),hi:quantile(v,.95),med:median(v)}]})):null;
+ return {windows:shares.length,ranges};
+}
+function versus(t,o){
+ // ▲ yli tavallisten jaksojen 95 %:n, ▼ alle 5 %:n; null jos vertailua ei ole.
+ if(!t||t.n<3||!o?.ranges)return null;
+ return Object.fromEntries(Object.keys(t.counts).map(k=>{const v=100*t.counts[k]/t.n,r=o.ranges[k];return [k,v>r.hi?'yli':v<r.lo?'alle':'tavallinen']}));
+}
+function composition(c){
+ const n=new Map();for(const t of c){const k=t.s.r.theme||'Luokittelematon';n.set(k,(n.get(k)||0)+1)}
+ const themes=[...n].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'fi')).map(([theme,count])=>({theme,count,share:c.length?100*count/c.length:0}));
+ return {themes,top:themes[0]??null,dominated:!!themes[0]&&c.length>0&&themes[0].count/c.length>=.5};
+}
+if(typeof module!=='undefined')module.exports={EPISODES,OFFSETS,H,series,quality,prepare,cohort,point,trace,profile,classify,quantile,ordinary,versus,composition};

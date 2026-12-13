@@ -10,3 +10,7 @@ Kriisin etenemisnäkymä: seitsemän v0.6-jaksoa, kolme vuotta ennen, enintään
 
 ## Testaus
 node public/maasto-v07/test.cjs: kolmen vuoden viive molempiin suuntiin, yhteinen tuki, n-raja, vakioarvot, 80 % kokoonpano, kalenterivuosi, ennen kriisiä havaittu signaali. Testattu myös v0.4:n 1029 valitun sarjan aineistolla kaikissa 56 suunnatuissa kerrospareissa (1980–2025, ilman uutta laatuseulaa). Live-renderöinti ei ole vielä vahvistettu. V0.7 käyttää v0.5:n dataset.bin-tiedostoa eikä kopioi sitä.
+
+## Muutos 13.12.2026
+
+Katselmoinnin korjaukset (vertailu tavallisiin jaksoihin, teemakoostumus, sattumataso, testit vitestissä) on kirjattu tiedostoon docs/tilastomaasto-tutkivat-korjaukset.md. Tämän dokumentin tekstiä ei ole muutettu.

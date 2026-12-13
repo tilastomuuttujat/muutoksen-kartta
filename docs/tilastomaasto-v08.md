@@ -6,3 +6,7 @@ Valittu aikaväli, w=1/3/5 vuotta ja B:n päätevuoden viive 0/1/2/3/5 vuotta. M
 
 ## Toteutus ja testit
 node public/maasto-v08/test.cjs: suunta, ehto, viive, peitto, normi, jaksojen ryhmittely, suodatus. Kaikki kuusi täsmätunnisteparia löytyivät v0.4:n valituista sarjoista (sama havaintoaineisto kuin v0.5). Oletusajossa 1980–2025, 3 v, viive 0, kynnys 1: tuottavuus/työpanos 3/43 (1 jakso), tulo/velka 11/42 (3), työllisyys/pitkäaikaistyöttömyys 0/14, työllisyys/asumisrasitus 1/19, nuorisotyöttömyys/kuntoutus 2/16, tulo/etuusosuus 12/43 (4). Nämä ovat testaustuloksia, eivät väitteitä siirtymistä. Laatu ja maantiede tarkistettava v0.5:ssä. Selainjulkaisun renderöinti vielä varmistamatta. Ei muutoksia tietokantoihin tai havaintoihin.
+
+## Muutos 13.12.2026
+
+Katselmoinnin korjaukset (vertailu tavallisiin jaksoihin, teemakoostumus, sattumataso, testit vitestissä) on kirjattu tiedostoon docs/tilastomaasto-tutkivat-korjaukset.md. Tämän dokumentin tekstiä ei ole muutettu.

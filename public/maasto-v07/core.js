@@ -47,4 +47,19 @@ function firstSignal(p,start,end,threshold=25){
  const seen=years(start,end).find(y=>finite(p.points.get(y)?.stress)&&p.points.get(y).stress>=threshold);
  return {year:seen??null,preSignal,preN:pre.length,seenN:years(start,end).filter(y=>finite(p.points.get(y)?.stress)).length};
 }
-if(typeof module!=='undefined')module.exports={LAGS,MIN_PAIR,quality,value,profile,corr,lagScan,firstSignal};
+// Sattumakalibrointi (docs/tilastomaasto-tutkivat-korjaukset.md): B:n vuosiprofiili siirretään
+// kehämäisesti valitun jakson sisällä enintään 50 kiinteällä, erisuuruisella siirrolla (vähintään 5 v
+// kumpaankin suuntaan). Siirto, jolla vertailua ei voi laskea, ei kuulu kierroksiin.
+const CHANCE_RUNS=50;
+function offsets(len,runs=CHANCE_RUNS){const span=len-10;if(span<1)return [];return [...new Set(Array.from({length:runs},(_,j)=>5+Math.floor(j*span/runs)))]}
+function shiftProfile(p,from,to,off){
+ const ys=years(from,to),len=ys.length;
+ return {pool:p.pool,points:new Map(ys.map((y,i)=>[y,p.points.get(ys[(i+off)%len])]))};
+}
+function chance(a,b,from,to,metric,observed){
+ // Kuinka usein siirretty B antaa vähintään yhtä suuren vahvimman |r|:n kuin havaittu.
+ const offs=offsets(to-from+1);let runs=0,exceed=0;
+ for(const off of offs){const l=lagScan(a,shiftProfile(b,from,to,off),from,to,metric);if(!l.best)continue;runs++;if(Math.abs(l.best.r)>=Math.abs(observed))exceed++}
+ return {runs,exceed,share:runs?exceed/runs:null};
+}
+if(typeof module!=='undefined')module.exports={LAGS,MIN_PAIR,CHANCE_RUNS,quality,value,profile,corr,lagScan,firstSignal,offsets,shiftProfile,chance};

@@ -10,3 +10,7 @@ V0.6:n sarjakohtainen 12 v trendi (vähintään 8), suurin poikkeama iskujaksoll
 
 ## Testit
 node public/maasto-v10/test.cjs: suunta, konteksti, havaintopeitto, kiinteä joukko, harva joukko, kalenterivuosi, historiallinen tyhjä paneeli, vauhtivertailu. Alkuperäisellä 1029 valitun sarjan aineistolla kaikki 22 löytyivät. Oletusvertailu 1997–2007 / 2014–2024, kaikki laadut ja kiinteä joukko: yhteiset 16 sisältäen kontekstin. Suotuisaan suuntaan 3/4→4/4 suojaava, 3/3→2/3 palauttava, 2/2→2/2 uudistava, 2/2→0/2 rahoittava. Suotuisampi muutosvauhti B:ssä 1/4, 0/3, 0/2, 0/2 vastaavasti. Pieni mittarijoukko ja ajanjaksojen valinta rajaavat johtopäätökset. Testattu ohjelmallisesti, live-renderöinti vielä varmistamatta.
+
+## Muutos 13.12.2026
+
+Katselmoinnin korjaukset (vertailu tavallisiin jaksoihin, teemakoostumus, sattumataso, testit vitestissä) on kirjattu tiedostoon docs/tilastomaasto-tutkivat-korjaukset.md. Tämän dokumentin tekstiä ei ole muutettu.

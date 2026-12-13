@@ -11,3 +11,7 @@ Aiempi dokumentoitu vastakoe: synteesipilotin Q1 tilinpito- ja hintahajotelma ja
 
 ## Testit
 node public/maasto-v09/test.cjs. Testattu myös 1029 valitun v0.4-sarjan havaintoaineistolla, kaikki seitsemän kriisiä, kahdeksan kerrosta ja kuusi paria. Finanssikriisin testiajo (1980–2025, w=3, lag=0, h=10, kaikki laatu): tulo/velka ennen 0/7 ja jälkeen 4/7, tulo/etuudet 0/7 ja 3/7, tuottavuus/työpanos 0/7 ja 0/7; muut parit kärsivät osin puuttuvasta ennen-jaksosta. Kuvailevat testitulokset eivät todista siirtymistä. Live-renderöinti ei vielä vahvistettu.
+
+## Muutos 13.12.2026
+
+Katselmoinnin korjaukset (vertailu tavallisiin jaksoihin, teemakoostumus, sattumataso, testit vitestissä) on kirjattu tiedostoon docs/tilastomaasto-tutkivat-korjaukset.md. Tämän dokumentin tekstiä ei ole muutettu.

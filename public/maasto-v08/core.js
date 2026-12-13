@@ -31,7 +31,9 @@ function scan(a,b,o){
   let earlier=delta(b,y-w,w),prior=earlier===null?null:bd*earlier/sb.s;
   rows.push({y,by:y+lag,da,db,az,bz,good,worse,hit:good&&worse,prior});
  }
- return {rows,hits:rows.filter(r=>r.hit).length,n:rows.length,sa,sb};
+ // Odotettu osumamäärä, jos A:n ja B:n ehdot toteutuisivat toisistaan riippumatta samoissa ikkunoissa.
+ const n=rows.length,ga=rows.filter(r=>r.good).length,wb=rows.filter(r=>r.worse).length;
+ return {rows,hits:rows.filter(r=>r.hit).length,n,sa,sb,expected:n?ga*wb/n:null};
 }
 function runs(rows){let out=[];for(let r of rows.filter(x=>x.hit)){let last=out.at(-1);if(last&&last.to+1===r.y){last.to=r.y;last.n++;last.rows.push(r)}else out.push({from:r.y,to:r.y,n:1,rows:[r]})}return out}
 if(typeof module!=='undefined')module.exports={HYPOTHESES,eligible,get,delta,scale,scan,runs};

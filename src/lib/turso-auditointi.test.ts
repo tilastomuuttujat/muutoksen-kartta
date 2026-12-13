@@ -3,7 +3,15 @@ import audit from "../../scripts/maasto-v05/laatu-auditointi.json";
 
 // docs/turso-auditointi.md: tulososion luvut.
 const { yhteenveto: y, sarjat } = audit as unknown as {
-  yhteenveto: Record<string, unknown> & { sarjoja: number; skannerikelpoisia: number };
+  yhteenveto: {
+    sarjoja: number;
+    skannerikelpoisia: number;
+    luokat: Record<string, number>;
+    lahdeluokat: Record<string, number>;
+    aikaperusteet: Record<string, number>;
+    kaksoiskappaleita: number;
+    arvoja_tarkistettu: number;
+  };
   sarjat: Record<
     string,
     {

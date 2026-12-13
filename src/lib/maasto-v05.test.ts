@@ -53,7 +53,9 @@ describe("tilastomaasto v0.5", () => {
     expect(summary.valitut_sarjat).toBe(1029);
     expect(summary.laatuluokat).toEqual({ "-": 154, A: 741, B: 27, C: 82, D: 25 });
     expect(summary.suodattimet).toEqual({ kaikki: 1029, ab: 768, skanneri: 369 });
-    expect(summary.ilman_luokitusta_lahteittain["turso-export"]).toBeUndefined();
+    expect(
+      (summary.ilman_luokitusta_lahteittain as Record<string, number>)["turso-export"],
+    ).toBeUndefined();
     expect(summary.luokan_lahde).toEqual({ "-": 154, auditointi: 494, vivid: 381 });
     const sel = new Set(D.selected);
     const rows = D.rows.filter((r) => sel.has(r.id));
