@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { select } from "d3-selection";
 import { zoom, zoomIdentity, type ZoomBehavior, type D3ZoomEvent } from "d3-zoom";
@@ -171,7 +171,14 @@ type MapProps = {
   filter?: AtlasFilter;
   focus?: string | null;
   period?: { start: number; end: number };
+  /** Optional layers for /atlas: drawn in map coordinates (underlay) or screen coordinates (overlay). */
+  underlay?: (view: AtlasView) => ReactNode;
+  overlay?: (view: AtlasView) => ReactNode;
+  onYear?: (year: number) => void;
+  onScale?: (k: number) => void;
+  fit?: { start: number; end: number } | null;
 };
+export type AtlasView = { x: number; y: number; k: number };
 export function HistoryAtlasMap({
   data,
   selected,
@@ -180,6 +187,11 @@ export function HistoryAtlasMap({
   filter = "all",
   focus = null,
   period,
+  underlay,
+  overlay,
+  onYear,
+  onScale,
+  fit = null,
 }: MapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const behavior = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
@@ -248,6 +260,14 @@ export function HistoryAtlasMap({
       );
     }
   }, [focus, allPositions, filter]);
+  useEffect(() => {
+    if (!fit) return;
+    const k = Math.min(10, Math.max(1, ATLAS_W / (atlasX(fit.end + 1) - atlasX(fit.start))));
+    transformTo(-atlasX(fit.start) * k, (ATLAS_H * (1 - k)) / 2, k);
+  }, [fit]);
+  useEffect(() => {
+    onScale?.(view.k);
+  }, [view.k, onScale]);
   const stepZoom = (factor: number) => {
     const el = svgRef.current,
       b = behavior.current;
@@ -284,6 +304,13 @@ export function HistoryAtlasMap({
         className="atlas-map block w-full touch-none"
         aria-label="Lähennettävä kartta vuosilta 1850–2050"
         role="group"
+        onClick={(e) => {
+          const ctm = e.currentTarget.getScreenCTM();
+          if (!onYear || !ctm || (e.target as Element).closest("[role=button]")) return;
+          const sx = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse()).x;
+          const year = Math.round(atlasYear((sx - view.x) / view.k));
+          if (year >= ATLAS_START && year <= ATLAS_END) onYear(year);
+        }}
       >
         <defs>
           <pattern id="atlas-future" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -329,6 +356,7 @@ export function HistoryAtlasMap({
               strokeWidth={1 / view.k}
             />
           )}
+          {underlay?.(view)}
           {ticks.map((year) => (
             <line
               key={year}
@@ -497,6 +525,7 @@ export function HistoryAtlasMap({
             </text>
           ) : null;
         })}
+        {overlay?.(view)}
         {view.k === 1 && (
           <text
             x={atlasX(2038)}

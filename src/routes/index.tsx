@@ -173,6 +173,8 @@ function SystemMap() {
           <Link to="/vari-vai-valine" className="font-medium underline-offset-4 hover:underline">Väri vai väline? →</Link>
           <Link to="/varaa-lahtea" className="font-medium underline-offset-4 hover:underline">Kenellä on varaa lähteä? →</Link>
           <Link to="/liikkumavara" className="font-medium underline-offset-4 hover:underline">Liikkumavara →</Link>
+          <Link to="/voimavarat" className="font-medium underline-offset-4 hover:underline">Voimavarat →</Link>
+          <Link to="/veropohja" className="font-medium underline-offset-4 hover:underline">Veropohja →</Link>
           <Link to="/kasvun-kuntotesti" className="font-medium underline-offset-4 hover:underline">Kasvun kuntotesti →</Link>
           <Link to="/uudistuvuuden-kuntotesti" className="font-medium underline-offset-4 hover:underline">Uudistuvuuden kuntotesti →</Link>
           <Link to="/siirtyman-kuntotesti" className="font-medium underline-offset-4 hover:underline">Siirtymän kuntotesti →</Link>

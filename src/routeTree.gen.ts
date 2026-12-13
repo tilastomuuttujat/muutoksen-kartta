@@ -47,7 +47,9 @@ import { Route as VaestonKuntotestiRouteImport } from './routes/vaeston-kuntotes
 import { Route as VaraaLahteaRouteImport } from './routes/varaa-lahtea'
 import { Route as VariVaiValineRouteImport } from './routes/vari-vai-valine'
 import { Route as VelanKuntotestiRouteImport } from './routes/velan-kuntotesti'
+import { Route as VeropohjaRouteImport } from './routes/veropohja'
 import { Route as VertailuRouteImport } from './routes/vertailu'
+import { Route as VoimavaratRouteImport } from './routes/voimavarat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -240,9 +242,19 @@ const VelanKuntotestiRoute = VelanKuntotestiRouteImport.update({
   path: '/velan-kuntotesti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VeropohjaRoute = VeropohjaRouteImport.update({
+  id: '/veropohja',
+  path: '/veropohja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VertailuRoute = VertailuRouteImport.update({
   id: '/vertailu',
   path: '/vertailu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoimavaratRoute = VoimavaratRouteImport.update({
+  id: '/voimavarat',
+  path: '/voimavarat',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -285,7 +297,9 @@ export interface FileRoutesByFullPath {
   '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
+  '/veropohja': typeof VeropohjaRoute
   '/vertailu': typeof VertailuRoute
+  '/voimavarat': typeof VoimavaratRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -326,7 +340,9 @@ export interface FileRoutesByTo {
   '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
+  '/veropohja': typeof VeropohjaRoute
   '/vertailu': typeof VertailuRoute
+  '/voimavarat': typeof VoimavaratRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -368,7 +384,9 @@ export interface FileRoutesById {
   '/varaa-lahtea': typeof VaraaLahteaRoute
   '/vari-vai-valine': typeof VariVaiValineRoute
   '/velan-kuntotesti': typeof VelanKuntotestiRoute
+  '/veropohja': typeof VeropohjaRoute
   '/vertailu': typeof VertailuRoute
+  '/voimavarat': typeof VoimavaratRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -411,7 +429,9 @@ export interface FileRouteTypes {
     | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
+    | '/veropohja'
     | '/vertailu'
+    | '/voimavarat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -452,7 +472,9 @@ export interface FileRouteTypes {
     | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
+    | '/veropohja'
     | '/vertailu'
+    | '/voimavarat'
   id:
     | '__root__'
     | '/'
@@ -493,7 +515,9 @@ export interface FileRouteTypes {
     | '/varaa-lahtea'
     | '/vari-vai-valine'
     | '/velan-kuntotesti'
+    | '/veropohja'
     | '/vertailu'
+    | '/voimavarat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -535,7 +559,9 @@ export interface RootRouteChildren {
   VaraaLahteaRoute: typeof VaraaLahteaRoute
   VariVaiValineRoute: typeof VariVaiValineRoute
   VelanKuntotestiRoute: typeof VelanKuntotestiRoute
+  VeropohjaRoute: typeof VeropohjaRoute
   VertailuRoute: typeof VertailuRoute
+  VoimavaratRoute: typeof VoimavaratRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -806,11 +832,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VelanKuntotestiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/veropohja': {
+      id: '/veropohja'
+      path: '/veropohja'
+      fullPath: '/veropohja'
+      preLoaderRoute: typeof VeropohjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/vertailu': {
       id: '/vertailu'
       path: '/vertailu'
       fullPath: '/vertailu'
       preLoaderRoute: typeof VertailuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voimavarat': {
+      id: '/voimavarat'
+      path: '/voimavarat'
+      fullPath: '/voimavarat'
+      preLoaderRoute: typeof VoimavaratRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -855,7 +895,9 @@ const rootRouteChildren: RootRouteChildren = {
   VaraaLahteaRoute: VaraaLahteaRoute,
   VariVaiValineRoute: VariVaiValineRoute,
   VelanKuntotestiRoute: VelanKuntotestiRoute,
+  VeropohjaRoute: VeropohjaRoute,
   VertailuRoute: VertailuRoute,
+  VoimavaratRoute: VoimavaratRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

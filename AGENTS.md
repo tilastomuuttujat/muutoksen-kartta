@@ -32,4 +32,4 @@ use the editor.
 - Repository imports preserve local secrets and Lovable project identity, and leave routeTree.gen.ts to the TanStack generator; this keeps external source updates compatible with the running preview.
 - New routes must also be added to the route list in .github/workflows/static.yml.
 - Per-page rules (data sources, pre-registered docs, verdict wording) live in src/AGENTS.md; read it before changing any page.
-- The two history-atlas prototypes share browser-safe clustering, epoch and label helpers in src/lib/history-atlas.ts and one d3-zoom surface in src/components/HistoryAtlas.tsx; sharing preserves fixed node positions and consistent evidence boundaries.
+- The history-atlas views (/aikakartta, /solmukohdat, /atlas) share browser-safe clustering, epoch and label helpers in src/lib/history-atlas.ts and one d3-zoom surface in src/components/HistoryAtlas.tsx; sharing preserves fixed node positions and consistent evidence boundaries.

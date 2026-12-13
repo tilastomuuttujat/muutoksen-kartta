@@ -32,16 +32,16 @@ const D = JSON.parse(
 
 describe("tilastomaasto v0.5", () => {
   it("kaikki sarjat -tila toistaa v0.4:n ruudut", () => {
-    const v = D.v05.variants["kaikki|kaikki"].l0;
+    const v = D.v05.variants["kaikki|kaikki"]!.l0;
     D.l0.forEach((g, i) =>
-      expect(v[i].tiles.map((t) => t.metrics)).toEqual(g.tiles.map((t) => t.metrics)),
+      expect(v[i]!.tiles.map((t) => t.metrics)).toEqual(g.tiles.map((t) => t.metrics)),
     );
   });
 
   it("vakiojoukon ruudut eivät ylitä aikakauden rajaa", () => {
     const eras = D.v05.eras;
     for (const key of ["kaikki|vakio", "ab|vakio", "skanneri|vakio"]) {
-      for (const g of [...D.v05.variants[key].l0, ...D.v05.variants[key].l1]) {
+      for (const g of [...D.v05.variants[key]!.l0, ...D.v05.variants[key]!.l1]) {
         for (const t of g.tiles) {
           expect(eras.some(([a, b]) => a <= t.start && t.end <= b)).toBe(true);
         }
