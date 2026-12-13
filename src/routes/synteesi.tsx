@@ -263,6 +263,7 @@ function Page() {
         <Link to="/naytto" className="font-medium underline-offset-4 hover:underline">
           Näyttöverkko →
         </Link>
+        <a href={`${import.meta.env.BASE_URL}maasto-v09/`} className="font-medium underline-offset-4 hover:underline">Tilastomaaston tutkimussynteesi v0.9 →</a>
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Synteesi · pilotti

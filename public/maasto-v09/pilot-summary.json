@@ -1,0 +1,58 @@
+{
+  "source": "src/data/synteesi-pilotti.json",
+  "q1": {
+    "jakso": [
+      2008,
+      2025
+    ],
+    "arvio": "kestää",
+    "V1": {
+      "d_tulo_asukas": 0.1097,
+      "d_bkt_asukas": -0.018,
+      "eriytyminen_d": 0.1278,
+      "tulo_osuus_termi": 0.0995,
+      "hintaero_termi": 0.0283,
+      "hinnan_osuus": 0.2216,
+      "luokka": "osittain hintaero",
+      "b6n_per_bkt": {
+        "2008": 0.4684,
+        "2025": 0.5174
+      }
+    },
+    "V2": {
+      "kasvu_suhteessa_2008": 0.602,
+      "panokset": {
+        "palkat": 0.4456,
+        "etuudet": 0.2722,
+        "verot": -0.1312,
+        "muu": 0.0155
+      },
+      "etuuksien_osuus_kasvusta": 0.4521,
+      "etuuksien_osuus_2008": 0.3244,
+      "luokka": "tulonsiirrot kantoivat suhteessa enemmän"
+    },
+    "V3": {
+      "d_bkt_tyoikainen": 0.0544,
+      "ikarakenne_termi": -0.0724
+    }
+  },
+  "q4": {
+    "arvio": "vain Suomessa",
+    "fi": {
+      "k": 2,
+      "n": 26,
+      "r": 0.469,
+      "p2": 0.0147,
+      "p1": 0.0073,
+      "ika": "25_29",
+      "q": 0.07
+    },
+    "dk": {
+      "k": 2,
+      "n": 25,
+      "r": 0.0412,
+      "p2": 0.8466,
+      "p1": 0.4233
+    }
+  }
+}

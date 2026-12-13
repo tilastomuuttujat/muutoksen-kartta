@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),S=require('./synthesis.js');
+const mk=(id,sign)=>({id,key:id,domain:id,sk:true,cells:Object.fromEntries(Array.from({length:76},(_,i)=>[1950+i,[i,1000+sign*i,null,null,Math.sin(i),null,null,null,'ok']]))});
+let a=mk('a',1),b=mk('b',1),e=S.E.C6.EPISODES[5],o={from:1980,to:2025,w:3,lag:0,threshold:1,h:10,layerQuality:'scanner',pairQuality:'all'};
+let r=S.shift9(a,b,{ad:1,bd:1,mode:'improve'},e,o);
+assert.equal(r.pre.n,r.post.n);assert.equal(r.pre.hit,r.pre.n);assert.equal(r.post.hit,r.post.n);assert.ok(r.postRows.every(x=>x.y-3>e.to&&x.by<=e.to+10));assert.ok(r.preRows.every(x=>x.by<e.from));
+assert.equal(S.shift9(a,b,{ad:1,bd:-1,mode:'improve'},e,o).post.hit,0);
+assert.equal(S.resolve9([a,a],'a'),null);assert.equal(S.pairTrace9(null,e,5).state,'missing');
+let p=S.synth9([a,b],e,o);assert.equal(p.dossiers.length,6);assert.equal(p.candidates.length,0);
+assert.equal(S.cohort9([a],S.E.C6.EPISODES[6],10).t,null);
+console.log('PASS equal disjoint windows, contrary evidence, duplicate keys, sparse layers, unavailable future, integrated engine');
