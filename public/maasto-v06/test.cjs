@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'), C=require('./core.js');
+let c={};for(let y=1970;y<=2025;y++)c[y]=[y,100+(y-1970)*2+(y===2008?-20:0),null,null,null,null,null,null,'ok'];
+let r={cells:c,q:'A',sk:true};let s=C.series(r),e=C.EPISODES[5];let t=C.prepare(s,e);
+assert.ok(t.shock< -2);assert.equal(t.peak,2008);assert.equal(C.classify(t.dev(2015)/t.shock),'palasi');
+assert.equal(C.trace([t],e,5).counts.palasi,1);assert.equal(C.trace([t],C.EPISODES[6],10),null);
+assert.equal(C.point([t],2008).share,null);assert.equal(C.point([t,t,t],2008).share,100);
+assert.equal(C.quality(r,'scanner'),true);assert.equal(C.quality({...r,sk:false},'scanner'),false);
+assert.equal(C.profile([s],e,'fixed',5).c.length,1);
+assert.equal(C.point([t],2026),null);
+let sparse={...r,cells:Object.fromEntries(Object.entries(c).filter(([y])=>+y<2009))};assert.equal(C.cohort([C.series(sparse)],e,'fixed',5).length,0);
+console.log('PASS synthetic trend, shock, recovery, missing future, cohort, minimum n, quality');
