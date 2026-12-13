@@ -51,12 +51,13 @@ describe("tilastomaasto v0.5", () => {
 
   it("laatuluokat ja suodattimet vastaavat tekstiä", () => {
     expect(summary.valitut_sarjat).toBe(1029);
-    expect(summary.laatuluokat).toEqual({ "-": 648, A: 289, B: 21, C: 49, D: 22 });
-    expect(summary.suodattimet).toEqual({ kaikki: 1029, ab: 310, skanneri: 145 });
-    expect(summary.ilman_luokitusta_lahteittain["turso-export"]).toBe(494);
+    expect(summary.laatuluokat).toEqual({ "-": 154, A: 741, B: 27, C: 82, D: 25 });
+    expect(summary.suodattimet).toEqual({ kaikki: 1029, ab: 768, skanneri: 369 });
+    expect(summary.ilman_luokitusta_lahteittain["turso-export"]).toBeUndefined();
+    expect(summary.luokan_lahde).toEqual({ "-": 154, auditointi: 494, vivid: 381 });
     const sel = new Set(D.selected);
     const rows = D.rows.filter((r) => sel.has(r.id));
-    expect(rows.filter((r) => r.sk).length).toBe(145);
+    expect(rows.filter((r) => r.sk).length).toBe(369);
     expect(rows.every((r) => !r.sk || (r.q === "A" && r.hl === "havainto"))).toBe(true);
   });
 

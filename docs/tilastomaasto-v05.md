@@ -93,3 +93,24 @@ Vuoden 1990 jälkeinen vakiojoukko jättää pois lyhyet uudet sarjat. Esimerkik
 Sivu käyttää siksi oletuksena vakiojoukkoa.
 
 **Järjestys.** 1 817 rivistä 724 sai paikkansa klusteroinnissa. Loput eivät jaa vähintään 15 vuoden yhteistä jaksoa minkään saman teeman sarjan kanssa, ja ne ovat teeman lopussa aakkosjärjestyksessä.
+
+## Muutos 13.12.2026: Turso-sarjojen laatuluokat
+
+- **Mitä muuttui:** Turson 494 sarjaa saivat luokkansa auditoinnista, jonka säännöt on lukittu tiedostoon docs/turso-auditointi.md. Build-skripti lukee tiedoston scripts/maasto-v05/laatu-auditointi.json niille sarjoille, joita vividin rekisterissä ei ole.
+- **Skannerikelpoisuus:** Turso-sarjoille se tulee auditoinnista, jossa vaatimuksena ovat lisäksi kalenterivuosi ja se, ettei sarja ole kaksoiskappale. Vividin kautta luokiteltujen sarjojen sääntö ei muutu.
+- **Mikä pysyi:** kokoonpano, ruudut ja rivijärjestys.
+
+Uudet luvut, jotka korvaavat 12.12. merkinnän laatuluvut:
+
+| | Ennen | Nyt |
+|---|---|---|
+| Laatuluokka A | 289 | 741 |
+| B | 21 | 27 |
+| C | 49 | 82 |
+| D | 22 | 25 |
+| Ei luokitusta | 648 | 154 |
+| Luokitellut A–B | 310 | 768 |
+| Skannerikelpoiset | 145 | 369 (145 skannerin viennistä, 224 Tursosta) |
+
+Ilman luokitusta jäävät 139 skannerin vientisarjaa, 7 Neon-sarjaa ja 8 rahoitussarjaa. L3 näyttää luokan lähteen, ja Turso-sarjoille lisäksi aikaperusteen, lähdeluokan, kaksoiskappaleen ja huomiot.
+- Turso-sarjojen yksikkö puuttui v0.4:n viennistä. Se täydennetään tiedostosta src/data/perinto-turso.json, jos v0.4:ssä yksikkö on tyhjä. Arvoihin tämä ei vaikuta.

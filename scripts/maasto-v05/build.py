@@ -21,6 +21,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "public/maasto-v04/dataset.bin"
 LAATU = ROOT / "scripts/maasto-v05/laatu.json"
+AUDIT = ROOT / "scripts/maasto-v05/laatu-auditointi.json"  # docs/turso-auditointi.md
 OUT = ROOT / "public/maasto-v05/dataset.bin"
 SUMMARY = ROOT / "src/data/maasto-v05-yhteenveto.json"
 
@@ -41,8 +42,12 @@ def r6(x):
 
 # ---------- laatu ----------
 
-def quality(row, ledger, observations):
+def quality(row, ledger, observations, audit=None):
+    """Palauttaa (luokka, havaintolaji, skannerikelpoinen, luokan lähde)."""
     rec = ledger.get(row["key"])
+    if not rec and audit and row["key"] in audit:
+        a = audit[row["key"]]
+        return a["readiness"], a["hl"], a["sk"], "auditointi"
     if rec:
         grade = rec["readiness"][0]
         kinds = set(rec["kinds"])
@@ -69,7 +74,7 @@ def quality(row, ledger, observations):
             kind = "johdettu"
         else:
             kind = "tuntematon"
-    return grade, kind
+    return grade, kind, grade == "A" and kind == "havainto", ("vivid" if rec else "-")
 
 
 def passes(row, f):
@@ -77,7 +82,7 @@ def passes(row, f):
         return True
     if f == "ab":
         return row["q"] in ("A", "B")
-    return row["q"] == "A" and row["hl"] == "havainto"
+    return row["sk"]
 
 
 # ---------- ruudut ----------
@@ -237,12 +242,22 @@ def main():
     D = json.loads(gzip.open(SRC).read())
     ledger_doc = json.loads(LAATU.read_text())
     ledger = ledger_doc["sarjat"]
+    audit = json.loads(AUDIT.read_text())["sarjat"] if AUDIT.exists() else {}
+    units = {
+        x["key"]: x["unit"]
+        for x in json.loads((ROOT / "src/data/perinto-turso.json").read_text())["series"]
+        if x.get("unit")
+    }
     obs = D["observations"]
     selected = set(D["selected"])
 
     for r in D["rows"]:
-        r["q"], r["hl"] = quality(r, ledger, obs)
-        r["sk"] = r["q"] == "A" and r["hl"] == "havainto"
+        r["q"], r["hl"], r["sk"], r["qsrc"] = quality(r, ledger, obs, audit)
+        if r["source"] == "turso-export" and not r.get("unit") and r["key"] in units:
+            r["unit"] = units[r["key"]]
+        if r["qsrc"] == "auditointi":
+            a = audit[r["key"]]
+            r["audit"] = {k: a[k] for k in ("aikaperuste", "lahdeluokka", "kaksoiskappale", "liput")}
 
     sel_rows = [r for r in D["rows"] if r["id"] in selected]
     domains = [x["id"] for x in D["l0"]]
@@ -341,6 +356,7 @@ def main():
         "suodattimet": {f: sum(passes(r, f) for r in sel_rows) for f in FILTERS},
         "skannerikelpoiset_lahteittain": count([r for r in sel_rows if r["sk"]], "source"),
         "ilman_luokitusta_lahteittain": count([r for r in sel_rows if r["q"] == "-"], "source"),
+        "luokan_lahde": count(sel_rows, "qsrc"),
         "vakiojoukot": panel_sizes,
         "l0_ruudut_trendipoikkeama_n": reliability,
         "kokoonpanovaikutus_l0_trendipoikkeama": effect,

@@ -1,0 +1,7506 @@
+{
+"sarjat": {
+"eurostat.demo_fordagec.1": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.demo_fordagec.2": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.demo_fordagec.3": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.demo_fordagec.ge4": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.demo_fordagec.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.demo_fordagec.unk": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "B",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.ei_bsin_q_r2.bs_icu_pc.sa.annual": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.demo_find.e7": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.demo_find.e8": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.demo_gind.e10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.demo_mlexpec.e11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.demo_nind.e9": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.edat_lfse_03.e20": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.edat_lfse_14.e18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.gov_10a_exp.e26": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.gov_10a_main.e25": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.gov_10dd_edpt1.e24": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.hlth_silc_02.e13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.hlth_silc_08.e12": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.ilc_di12.e15": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.ilc_li02.e14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.ilc_lvho07a.e16": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.ilc_mdes03.e19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.lfsa_ergan.e1": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.lfsa_ergan.e2": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.lfsa_urgan.e3": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "indicator_import.nuorisotyottomyys_1524",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.lfsi_jhh_a.e17": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.nama_10_lp_ulc.e5": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.nasa_10_ki.e21": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.nasa_10_ki.e22": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.nasa_10_ki.e23": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.rd_e_gerdtot.e6": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.erkaantuminen.une_ltu_a.e4": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.ert_eff_ic_a.neer_ic37": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.ert_eff_ic_a.reer_ic37_ulct": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.lfsa_ewhan2.c.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.lfsa_ewhun2.c.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_a64.clv15_mnac.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_a64.cp_mnac.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "fi.regional.estat_nama_10r_3gdp_per_capita",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_a64_e.ths_hw.c": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_a64_e.ths_per.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "fi.regional.estat_nama_10r_3empers_employed_s0",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.clv15_mnac.p31_s14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.clv15_mnac.p31_s15": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.clv15_mnac.p3_s13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.clv15_mnac.p51g": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.clv15_mnac.p6": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.cp_mnac.d1": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.p6": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "eurostat.nama_10_gdp.clv15_mnac.p6",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_gdp.pd15_nac.b1gq": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_nfa_st.n11n_clv15_mnac.c17": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_nfa_st.n11n_clv15_mnac.c26": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nama_10_nfa_st.n11n_clv15_mnac.total": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.edat_lfse_24.recent_graduates": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.edat_lfse_24.recent_graduates.dk": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.edat_lfse_24.recent_graduates.se": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y25_29": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "safe_corridor.employment_rate_25_29",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y25_29.dk": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y25_29.se": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "safe_corridor.employment_rate_30_34",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y30_34.dk": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_ergan.y30_34.se": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_urgan.y30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "safe_corridor.unemployment_rate_30_34",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_urgan.y30_34.dk": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.nordics.lfsa_urgan.y30_34.se": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.tps00014.fi.fagemar1": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"eurostat.tps00014.fi.magemar1": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.from.15_19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.from.20_24": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.from.25_29": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.from.30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.to.15_19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.to.20_24": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.to.25_29": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"fi.korkiasaari.fi_se.1970_1980.to.30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"foodaid.fead.persons": {
+"aikaperuste": "calendar",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"foodaid.fead.share": {
+"aikaperuste": "calendar",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"foodaid.fead.tonnes": {
+"aikaperuste": "calendar",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": false,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"gmd.2026_09.ca_gdp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.exports_gdp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.gen_govdebt_gdp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.gen_govexp_gdp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.inv_gdp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.reer": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.rgdp_pc": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.rhpi": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"gmd.2026_09.unemp": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"hfd.splash.cohort_childlessness.fi": {
+"aikaperuste": "birth",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.15_24.over52w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over104w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over104w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over104w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over104w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.25_49.over52w.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.25_49.over52w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.25_49.over52w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over104w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.50_.over52w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.count.fi-13",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.count.fi-19",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.share.fi-13",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.share.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over104w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over104w.share.fi-19",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.count.fi-10",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.share",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "kehakeskus.12ta.50_.over52w.share.fi-13",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.sss.over52w.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12ta.total.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12tn.all.all_exits": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12tn.all.employment": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"kehakeskus.12tn.all.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"naytto.derived.v20261129.h42.productivity": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "muu",
+"liput": [],
+"readiness": "D",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "muu",
+"metatiedot": true
+}
+},
+"naytto.derived.v20261129.h42.real_compensation": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "muu",
+"liput": [],
+"readiness": "D",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "muu",
+"metatiedot": true
+}
+},
+"naytto.derived.v20261129.h44.relative_income": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "muu",
+"liput": [],
+"readiness": "D",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "muu",
+"metatiedot": true
+}
+},
+"owid.hfd.completed_fertility.birth_cohort": {
+"aikaperuste": "birth",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "tutkimus",
+"liput": [],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "tutkimus",
+"metatiedot": true
+}
+},
+"statfin.11x4.ksu.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.11x4.ksu.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.11x4.msu.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.11x4.msu.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.11x4.pks.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.11x4.pks.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"arkistoitu taulu",
+"koostumus muuttuu"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.ksu.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.ksu.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.13mz.ksu.01",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.msu.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.13mz.ksu.01",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.msu.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.pks.01": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.13mz.ksu.01",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.13mz.pks.02": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.13mz.ksu.01",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.asas.first_home_buyer_age": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.eot13wm.2.pt_aste60": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.eot13wm.2.pt_henkiloita60": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.eot13wm.2.pt_aste60",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.eot13wm.81.pt_aste60": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.eot13wm.81.pt_henkiloita60": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.khi.11xt.0_2010": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11a4.age20_24": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11a4.age25_29": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11a4.age30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.752.15_24.vm41": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.752.15_24.vm42": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.752.25_34.vm41": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.752.25_34.vm42": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.sss.15_24.vm41": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.sss.15_24.vm42": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.sss.25_34.vm41": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.muutl11aa.sss.25_34.vm42": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.c.employed": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.c.gva_per_hour": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.c.hours": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.c.real_gva": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.f.employed": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.f.gva_per_hour": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.f.hours": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.f.real_gva": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.gtt.employed": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.gtt.gva_per_hour": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.gtt.hours": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.gtt.real_gva": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.sss.employed": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.sss.gva_per_hour": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.sss.hours": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.ntp.productionwork.sss.real_gva": {
+"aikaperuste": "calendar",
+"hl": "sis. ennakkotietoja",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.31.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.32.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.62.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.63.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.71.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.72.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto1vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tutkinto3vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen1vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyollinen3vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton1vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.32.tyoton3vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto1vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tutkinto3vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen1vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyollinen3vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton1vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.62.tyoton3vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto1vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tutkinto3vaiemmin.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen1vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyollinen3vpaastayhtosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton1vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-09": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-10": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-11": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-14": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-18": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.regional.sss.tyoton3vpaastaosuus.fi-19": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.opiskelija1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.opiskelija3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tutkinto1vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tutkinto3vaiemmin": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tyollinen1vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tyollinen3vpaastayhtosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tyoton1vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk111l.cohort.sss.tyoton3vpaastaosuus": {
+"aikaperuste": "graduation",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk11lb.age25_29.employment_1y": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.sijk11lb.age30_34.employment_1y": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age15_19": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age20_24": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age25_29": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age30_34": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age35_39": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age40_44": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.age45_49": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.cumulative_before_25": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.cumulative_before_30": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.cumulative_before_35": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.cohort.cumulative_before_40": {
+"aikaperuste": "birth",
+"hl": "sis. arvioita",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "C",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age15_19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age20_24": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age25_29": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age30_34": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age35_39": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age40_44": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.synt12dm.first.period.age45_49": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [
+"useasta taulusta yhdistetty"
+],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.gini": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "fi.distribution.gini2020.disposable",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.p10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.p50": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.s80s20": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.tjt-keskiarvo": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.11x3.sl1tjkt.tjt-p90": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.15bu.1.tjt-ekvikturaha_mean": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.15bu.1.tjt-ekvikturaha_med": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.15bu.ss.tjt-ekvikturaha_mean": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt.15bu.ss.tjt-ekvikturaha_med": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt128j.total.pit_rpt_aste": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt128j.total.pit_rpt_henkilo": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.2.ekvikvkturaha_mean": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.2.ekvikvkturaha_med": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.2.tjt-kotital": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.81.ekvikvkturaha_mean": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.81.ekvikvkturaha_med": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12ci.81.tjt-kotital": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12g9.10.2.askpros2": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "indicator_import.alle35_vuokra_asumisrasitus_netto",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12g9.10.2.askras41": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12g9.10.2.cost_mean_income_difference": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tjt12g9.10.2.kvkturahamod": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti.13at.vuosityoaika_tyol.c.*": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti.13at.vuosityoaika_tyol.c.3": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.tyti.13at.vuosityoaika_tyol.c.*",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti.13at.vuosityoaika_tyol.sss.*": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti.13at.vuosityoaika_tyol.sss.3": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti.13at.vuosityoaika_tyol.sss.js": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti15h5.1.a18_0.employment": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti15h5.1.a18_v.employment": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti15h5.2.a18_0.employment": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"statfin.tyti15h5.2.a18_v.employment": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"tem.hist.long_unemployment.over1y": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "statfin.tjt12ci.81.tjt-kotital",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"tem.hist.long_unemployment.over2y": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.1248.months4_9.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4018.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count.fi-10",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count.fi-13",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4019.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.1248.count.fi-19",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4022.count.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count.fi-10",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count.fi-13",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.persons.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count.fi-19",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-10": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-11": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4769.persons.fi-11",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-13": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-14": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-18": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": "thl.sotkanet.4022.count.fi-18",
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": false,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+},
+"thl.sotkanet.4769.share.fi-19": {
+"aikaperuste": "calendar",
+"hl": "havainto",
+"kaksoiskappale": null,
+"lahdeluokka": "virallinen",
+"liput": [],
+"readiness": "A",
+"sk": true,
+"tarkistukset": {
+"arvot_tasmaavat": true,
+"kattavuus": true,
+"lahde": "virallinen",
+"metatiedot": true
+}
+}
+},
+"yhteenveto": {
+"aikaperusteet": {
+"birth": 13,
+"calendar": 317,
+"graduation": 164
+},
+"arvoja_tarkistettu": 11445,
+"havaintolajit": {
+"havainto": 464,
+"sis. arvioita": 14,
+"sis. ennakkotietoja": 16
+},
+"kaksoiskappaleita": 48,
+"lahdeluokat": {
+"muu": 3,
+"tutkimus": 19,
+"virallinen": 472
+},
+"liput": {
+"-": 467,
+"arkistoitu taulu,koostumus muuttuu": 6,
+"useasta taulusta yhdistetty": 21
+},
+"luokat": {
+"A": 452,
+"B": 6,
+"C": 33,
+"D": 3
+},
+"sarjoja": 494,
+"skannerikelpoisia": 224
+}
+}

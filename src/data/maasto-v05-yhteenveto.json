@@ -2,32 +2,38 @@
   "laatu_lahde_commit": "bcbc282a9591cccd10616e5201fd1f3c5600917c",
   "valitut_sarjat": 1029,
   "laatuluokat": {
-    "-": 648,
-    "A": 289,
-    "B": 21,
-    "C": 49,
-    "D": 22
+    "-": 154,
+    "A": 741,
+    "B": 27,
+    "C": 82,
+    "D": 25
   },
   "havaintolajit": {
-    "havainto": 190,
+    "havainto": 654,
     "johdettu": 5,
-    "sis. arvioita": 192,
+    "sis. arvioita": 206,
+    "sis. ennakkotietoja": 16,
     "sis. ennusteita": 1,
-    "tuntematon": 641
+    "tuntematon": 147
   },
   "suodattimet": {
     "kaikki": 1029,
-    "ab": 310,
-    "skanneri": 145
+    "ab": 768,
+    "skanneri": 369
   },
   "skannerikelpoiset_lahteittain": {
-    "scanner-export": 145
+    "scanner-export": 145,
+    "turso-export": 224
   },
   "ilman_luokitusta_lahteittain": {
     "neon-live": 7,
     "scanner-export": 139,
-    "turso-export": 494,
     "vivid-finance-batch": 8
+  },
+  "luokan_lahde": {
+    "-": 154,
+    "auditointi": 494,
+    "vivid": 381
   },
   "vakiojoukot": {
     "1850-1913": {
