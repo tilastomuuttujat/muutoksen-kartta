@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),C=require('./core.js');
+const s={...C.SPEC[0],row:{cells:Object.fromEntries(Array.from({length:11},(_,i)=>[2000+i,[i,100-i,null,null,null,null,null,null,'ok']]))}};
+assert.equal(C.measure10(s,2000,2010).state,'favorable');assert.equal(C.measure10({...s,direction:1},2000,2010).state,'unfavorable');assert.equal(C.measure10({...s,direction:0},2000,2010).state,'context');
+assert.equal(C.measure10(s,1999,2010).state,'missing');delete s.row.cells[2004];delete s.row.cells[2005];delete s.row.cells[2006];assert.equal(C.measure10(s,2000,2010).state,'missing');
+let r={...s,row:{cells:Object.fromEntries(Array.from({length:21},(_,i)=>[2000+i,[i,i,null,null,null,null,null,null,'ok']]))}};
+let x=C.compare10([r], [2000,2010],[2010,2020],'fixed');assert.equal(x.common.size,1);assert.equal(x.summary[0].a.usable,false);
+assert.equal(C.compare10([r],[1990,2000],[2010,2020],'fixed').summary[0].b.n,0);
+assert.equal(C.checkQuality({sk:true,audit:{aikaperuste:'birth'}},'all'),false);
+assert.equal(C.timeline10([r],10,'fixed').every(w=>w.summary[0].n===0),true);
+assert.equal(C.pace10([{s:{ability:'protect',theme:'t',direction:1},a:{state:'favorable',delta:5},b:{state:'favorable',delta:2}}],'protect').down,1);
+console.log('PASS direction, neutral context, endpoint/coverage, common panel, sparse summary, calendar, historical missing data');

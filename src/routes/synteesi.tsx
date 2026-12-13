@@ -264,6 +264,7 @@ function Page() {
           Näyttöverkko →
         </Link>
         <a href={`${import.meta.env.BASE_URL}maasto-v09/`} className="font-medium underline-offset-4 hover:underline">Tilastomaaston tutkimussynteesi v0.9 →</a>
+        <a href={`${import.meta.env.BASE_URL}maasto-v10/`} className="font-medium underline-offset-4 hover:underline">Neljä yhteiskunnallista kykyä v1.0 →</a>
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Synteesi · pilotti
