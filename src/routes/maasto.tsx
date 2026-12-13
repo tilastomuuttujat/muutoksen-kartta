@@ -81,6 +81,7 @@ function MaastoPage() {
             <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v08/`}>Siirtymät</a></Button>
             <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v09/`}>Synteesi</a></Button>
             <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v10/`}>Neljä kykyä</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v20/`}>Tutkimuksesta ratkaisuihin v2.0</a></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/atlas">Yhteiskunta-atlas</Link></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/mikroskooppi">Mikroskooppi</Link></Button>
           </div>

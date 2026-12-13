@@ -275,6 +275,7 @@ function Page() {
         >
           Neljä yhteiskunnallista kykyä v1.0 (tutkiva, ei esirekisteröity) →
         </a>
+        <a href={`${import.meta.env.BASE_URL}maasto-v20/`} className="font-medium underline-offset-4 hover:underline">Tutkimuksesta ratkaisuihin v2.0 (tutkiva) →</a>
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Synteesi · pilotti
