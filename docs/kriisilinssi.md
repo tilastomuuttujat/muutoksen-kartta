@@ -241,3 +241,10 @@ Ajettu rekisteröinnin (7d68e26) ja täsmennysten (d48669a) jälkeen. Tulokset o
 - **Arkkityyppi 2:** "Hissillä kellariin" on tuettu. Rahoituskriisitaantumat ovat syvempiä ja pidempiä, jättävät suuremman jäljen ja nostavat työttömyyttä ja velkaa enemmän. Tulos toistaa tunnetun havainnon, joten se on toisto, ei löytö.
 - **Arkkityyppi 3:** "Hiipuva tasanko" kaatui rekisteröidyssä muodossaan. Sivuston teksteissä se merkitään kaatuneeksi. Jäljelle jää kuvaileva havainto, ettei ura palannut, mutta ei väitettä puskuroiduista kotitalouksista tai vähäisestä työttömyysvaikutuksesta.
 - **Arkkityyppi 1:** Tuki koskee vain pandemiaa. Sotien ja nälkävuosien osalta arkkityyppi on yhä Suomen aineiston varassa ja siten tutkiva.
+
+## Muutos 13.12.2026: tulokset sivustolle
+
+- **Sijainti:** Skannerin "Kriisin jälki" -näkymään (`/skanneri?nakyma=jalki`) lisättiin osio "Kolmesta kriisityypistä kaksi sai tukea, yksi kaatui".
+- **Toteutus:** osio on `src/components/CrisisArchetypes.tsx`. Sen tekstit johdetaan tiedostosta `src/data/kriisilinssi.json` (`src/lib/kriisilinssi.ts`), ja testi `src/lib/kriisilinssi.test.ts` tarkistaa luokat ja lainatut luvut.
+- **Arkkityyppi 3** merkitään kaatuneeksi rekisteröinnin mukaisesti. Sivu kertoo, että Suomen 2008 luokittui ulkoiseksi taantumaksi, mutta tyyppi ei eroa muista kotitalouksien puskurin osalta.
+- **Arkkityyppi 1:** tuki rajataan pandemiaan, ja sotien ja nälkävuosien osuus merkitään tutkivaksi.

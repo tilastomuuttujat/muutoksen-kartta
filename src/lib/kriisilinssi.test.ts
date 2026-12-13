@@ -106,3 +106,18 @@ describe("kriisilinssi, osa B", () => {
     });
   });
 });
+
+describe("sivuston arkkityyppitekstit", () => {
+  it("seuraavat tuloksia", async () => {
+    const { archetypes } = await import("./kriisilinssi");
+    const a = archetypes();
+    expect(a.map((x) => [x.id, x.verdict, x.badge])).toEqual([
+      [1, "tukee", "Sai tukea vain pandemian osalta"],
+      [2, "tukee", "Sai tukea (5/5 ennustetta)"],
+      [3, "kaatuu", "Kaatui"],
+    ]);
+    expect(a[0]!.text[0]).toContain("mediaanina 2 vuodessa, pankkikriisitaantumat 4 vuodessa");
+    expect(a[1]!.text[0]).toContain("laski mediaanina 5,2 %, tavallisissa taantumissa (573) 3,5 %");
+    expect(a[2]!.text[1]).toContain("laski 8,5 % eikä palannut");
+  });
+});

@@ -69,3 +69,12 @@ Osumat eivät siis kerro siirtymästä enempää kuin samanaikaisuus sattumalta 
 ## Mitä tästä seuraa
 
 Tutkivat näkymät eivät tällä hetkellä tue arkkityyppien 2 ja 3 erottelua ("hissi kellariin" vuonna 1990 ja "hiipuva tasanko" vuonna 2008), eivätkä ne tue v0.8:n siirtymähypoteeseja. Arkkityyppi 1, fyysisten kriisien tavallista yleisempi paluu trendiin, saa tukea. Kunnollinen testi vaatii ennen ajoa kirjatut ennusteet (ks. kriisilinssi docs/:ssa, kun se kirjataan).
+
+## Muutos 13.12.2026: kriisilinssin tulos
+
+Yllä mainittu kriisilinssi on kirjattu ja ajettu (docs/kriisilinssi.md).
+- **Arkkityyppi 2** sai maavertailussa tukea (5/5 ennustetta).
+- **Arkkityyppi 3** kaatui: kotitalouksia ei puskuroitu, eikä työttömyys noussut vähemmän.
+- **Arkkityyppi 1** sai tukea vain pandemian osalta.
+
+Tutkivien näkymien havainto, että arkkityypit 2 ja 3 eivät erotu Suomen aineistossa, on siis sopusoinnussa maavertailun kanssa. Erottelua ei ole olemassa siinä muodossa kuin se ennustettiin.
