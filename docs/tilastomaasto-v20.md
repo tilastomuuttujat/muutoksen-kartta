@@ -19,3 +19,19 @@ Neljä ratkaisuhypoteesia (yhteisökortteli, palvelusopimus työpaikkana, resurs
 
 ## Tekninen ylläpito ja testit
 node scripts/maasto-v20/build-data.mjs → public/maasto-v20/data.json (tiivistelmä alkuperäisistä repo-JSON:eista ja lähdekoodista). Päivitä SOURCE-commit, kun aineistot vaihtuvat. node public/maasto-v20/test.mjs, lisäksi src/lib/maasto-v20.test.ts. Testattu yhteinen peitto, valuuttaneutraali muutos, puuttuva verrokki, alkuperäiset kriisiluokat ja vastanäyttö, kustannusten siirtymä, tavoitesuunta ja luonnoksen skeema. Paikallinen simuloidun DOM:n käynnistys läpäisty v0.4:n havaintojen testikorvikkeella; tuotanto käyttää v0.5:ttä. Todellista live-selainrenderöintiä ei vielä varmistettu. Ei tietokantamuutoksia tai uutta ulkoista tietoa.
+
+## Muutos 13.12.2026: arvioinnin korjaukset
+
+- **v1.1, alkuvuoden herkkyys.**
+  - Oletusikkunan alkuvuosi 2008 on Suomen BKT:n asukasta kohti huippuvuosi, ja se antaa vaihteluvälin ääripään.
+  - Taulukkoon lisättiin sarake "Alkuvuosi ±3": sama vertailu alkuvuosilla a−3…a+3, loppuvuosi kiinteä (`startRange` tiedostossa core.mjs).
+  - Oletusikkunalla (2005–2011 → 2024) tulokset ovat:
+    - BKT asukasta kohti: Suomi − verrokkien mediaani −14,3 … −8,8 %-yks.
+    - velka/BKT: +33,9 … +51,5 %-yks.
+  - Yllä mainitut −14,29 ja +51,48 ovat siis vaihteluvälin ääripäitä. Suunta säilyy kaikilla alkuvuosilla.
+- **v1.1, puuttuva maa.** Jos valitulta maalta ei ole sarjaa lainkaan, taulukossa lukee "ei aineistoa: maa" eikä vain "ei vertailua". Esimerkiksi vastavalmistuneiden työllisyydestä puuttuu Norja.
+- **v1.3, pienet mittarimäärät.** Lisättiin huomautus: kussakin kyvyssä on tyypillisesti 2–4 mittaria, joten 12 rajauksen yhtäpitävyys ei ole luotettavuusnäyttöä.
+- **v1.3, kriisilinssi.**
+  - A9:n mittari näytetään nimellä "Palautumisaika ikkunassa t…t+5 (raja 5 v)" ja A10:n nimellä "Jäljen itseisarvo |J|". Aiemmin niiden kohdalla näkyivät raakatunnukset K5 ja absJ.
+  - Arkkityyppien arviot (1 tukee vain pandemian osalta, 2 tukee, 3 kaatui) näytetään taulukon yläpuolella kriisilinssi.json-tiedostosta.
+- **Selaintarkistus.** Sivu on ladattu selaimessa (Chromium) ilman konsolivirheitä, ja kaikki osiot piirtyvät. Yllä oleva maininta, ettei selainrenderöintiä ole varmistettu, ei enää pidä paikkaansa.

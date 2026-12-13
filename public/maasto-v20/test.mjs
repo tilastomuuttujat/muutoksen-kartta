@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import {compareCountries,outcome,resourceCost,resultCounts,sensitivity,validDraft} from './core.mjs';
+import assert from 'node:assert/strict';import {compareCountries,startRange,outcome,resourceCost,resultCounts,sensitivity,validDraft} from './core.mjs';
 let s={id:'G1',levels:{FI:Array.from({length:11},(_,i)=>[2000+i,100+i]),SE:Array.from({length:11},(_,i)=>[2000+i,1000+20*i])}};
 let r=compareCountries(s,2000,2010,['FI','SE']);assert.equal(r.ok,true);assert.ok(Math.abs(r.gap+10)<1e-8);assert.equal(compareCountries(s,2000,2010,['FI','NO']).ok,false);
 assert.equal(compareCountries({...s,id:'E1'},2000,2010,['FI','SE']).changes.SE,200);
@@ -16,5 +16,11 @@ assert.ok(Math.abs(compareCountries(g1,2008,2024,['FI','SE','DK','NO']).gap+14.2
 assert.ok(Math.abs(compareCountries(g8,2008,2024,['FI','SE','DK','NO']).gap-51.48)<.02);
 assert.equal(compareCountries(data.nordic.series.find(x=>x.id==='E4'),2008,2024,['FI','SE','DK','NO']).ok,false);
 assert.equal(data.crisis.tests.find(x=>x.nro==='A6').luokka,'ei tue');
+assert.deepEqual(Object.fromEntries(Object.entries(data.crisis.archetypes).map(([k,v])=>[k,v.arvio])),{'1':'tukee','2':'tukee','3':'kaatuu'});
+// Alkuvuoden herkkyys 2005–2011: suunta säilyy, 2008 (BKT-huippu) on vaihteluvälin ääripää.
+const C4=['FI','SE','DK','NO'],rg1=startRange(g1,2008,2024,C4),rg8=startRange(g8,2008,2024,C4);
+assert.deepEqual([rg1.n,rg1.from,rg1.to,Math.round(rg1.lo*10)/10,Math.round(rg1.hi*10)/10],[7,2005,2011,-14.3,-8.8]);
+assert.deepEqual([Math.round(rg8.lo*10)/10,Math.round(rg8.hi*10)/10],[33.9,51.5]);
+assert.deepEqual(compareCountries(data.nordic.series.find(x=>x.id==='eurostat.nordics.edat_lfse_24.recent_graduates'),2008,2024,C4).missing,['NO']);
 assert.equal(data.register.items.find(x=>x.id==='h46').tests.some(t=>t.result==='kumoaa'),true);
 console.log('PASS repository snapshot: 20 Nordic indicators, 152 hypotheses, actual quoted data, missing endpoint and retained counterevidence');

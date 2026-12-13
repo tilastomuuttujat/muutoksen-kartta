@@ -10,7 +10,14 @@ export function compareCountries(s,a,b,countries){
  let changes={};for(let c of countries){let m=maps[c],x=m.get(a),y=m.get(b);changes[c]=ok&&(!relative||x>0)?relative?100*(y/x-1):y-x:null}
  const peers=countries.filter(c=>c!=='FI').map(c=>changes[c]);
  let gap=finite(changes.FI)&&peers.every(finite)&&peers.length?changes.FI-med(peers):null;
- return {a,b,common,N:years.length,ok,unit,relative,changes,gap,maps};
+ const missing=countries.filter(c=>!(s.levels[c]||[]).length);
+ return {a,b,common,N:years.length,ok,unit,relative,changes,gap,maps,missing};
+}
+// Alkuvuoden herkkyys: sama vertailu alkuvuosilla a−w…a+w (loppuvuosi kiinteä). Yksittäinen alkuvuosi voi osua
+// suhdannehuippuun tai -pohjaan, joten ero raportoidaan myös vaihteluvälinä.
+export function startRange(s,a,b,countries,w=3){
+ let gaps=[];for(let x=a-w;x<=a+w;x++){if(x>=b)continue;let g=compareCountries(s,x,b,countries).gap;if(finite(g))gaps.push([x,g])}
+ if(!gaps.length)return null;let v=gaps.map(g=>g[1]);return {lo:Math.min(...v),hi:Math.max(...v),n:gaps.length,from:gaps[0][0],to:gaps.at(-1)[0]};
 }
 export function resultCounts(item){let c={tukee:0,kumoaa:0,'ei-ratkea':0,'ei-testattu':0};for(let t of item.tests||[])if(Object.hasOwn(c,t.result))c[t.result]++;return c}
 export function sensitivity(resolved,compare,a,b,spans=[5,10,15,20]){
