@@ -171,3 +171,73 @@ Kirjattu rekisteröinnin yhdistämisen jälkeen ja ennen yhdenkään tulosmuuttu
     - `firstSignal(p, e.from, e.to)` lasketaan profiilille. Profiilin on sisällettävä vähintään 5 sarjaa.
     - B3:ssa puuttuva signaali missä tahansa kolmesta kerroksesta tarkoittaa luokkaa "ei testattavissa".
     - B4:ssä puuttuva signaali "Työ ja tuotanto" -kerroksessa tarkoittaa luokkaa "ei testattavissa". Muiden kerrosten puuttuva signaali lasketaan myöhemmäksi.
+
+## Tulokset (ajo 13.12.2026)
+
+Ajettu rekisteröinnin (7d68e26) ja täsmennysten (d48669a) jälkeen. Tulokset ovat tiedostossa `src/data/kriisilinssi.json`, ja testi `src/lib/kriisilinssi.test.ts` tarkistaa alla mainitut luvut.
+- Osa A: `python3 -I scripts/kriisilinssi/build.py <GMD_2026_09.dta>`. Tarkistussumma täsmäsi.
+- Osa B: `node scripts/kriisilinssi/osa-b.mjs`.
+
+### Osa A (tarkistettu datasta)
+
+**Aineisto ja ryhmät:**
+- 85 korkean tulotason maata, joista 83:lta löytyi vähintään yksi kelvollinen jakso.
+- 750 taantumajaksoa: F 120, N 573 ja P 57 (57 maata).
+- N jakautuu ryhmiin U 141 ja K 276. 156 N-jaksolta puuttui vienti- tai kulutustieto.
+
+| Nro | Ryhmät | n | Mediaanit | p | q | Luokka |
+|---|---|---|---|---|---|---|
+| A1 S | F / N | 120 / 573 | 5,18 / 3,51 % | 0,038 | 0,047 | tukee |
+| A2 K | F / N | 120 / 566 | 4 / 3 v | 0,038 | 0,047 | tukee |
+| A3 J | F / N | 120 / 573 | −0,104 / −0,063 | 0,001 | 0,003 | tukee |
+| A4 T | F / N | 81 / 258 | 3,93 / 1,72 %-yks. | 0,0001 | 0,0005 | tukee |
+| A5 V | F / N | 112 / 420 | 7,61 / 3,09 %-yks. | 0,0002 | 0,0007 | tukee |
+| A6 C | U / K | 141 / 276 | 0,224 / 0,137 | 0,69 | 0,76 | ei tue (väärä suunta, kaksisuuntainen q 0,62) |
+| A7 Tt | U / K | 79 / 157 | 0,645 / 0,604 | 0,76 | 0,76 | ei tue (väärä suunta, kaksisuuntainen q 0,62) |
+| A8 J | U / K | 141 / 276 | −0,083 / −0,061 | 0,028 | 0,047 | tukee |
+| A9 K (t…t+5) | P / F | 57 / 120 | 2 / 4 v | 0,006 | 0,013 | tukee |
+| A10 \|J\| | P / F | 57 / 120 | 0,054 / 0,122 | 0,0001 | 0,0005 | tukee |
+
+**Arkkityyppien arviot kirjattujen sääntöjen mukaan:**
+- **Arkkityyppi 2 (luotto- ja pankkikriisi): tukee** (5/5). Tulos toistaa kirjallisuuden tunnetun havainnon.
+- **Arkkityyppi 3 (ulkoinen kysyntäsokki): kaatuu.** A6 ja A7 ovat "ei tue", A8 "tukee". Ulkoisissa taantumissa kulutus ei ollut puskuroidumpaa eikä työttömyys joustanut vähemmän; molemmat erot olivat päinvastaiseen suuntaan, mutta eivät merkitseviä. Ainoa toteutunut osa on, että ura jäi selvemmin alle aiemman (L-muoto).
+- **Arkkityyppi 1 (fyysinen, tässä vain pandemia): tukee.** P-taantumat palautuivat lähtötasolle nopeammin ja jättivät pienemmän jäljen kuin pankkikriisit.
+
+**Herkkyystarkastelut.** Ne eivät muuta luokkia.
+- Arkkityypit 1 ja 2 saavat tuen kaikissa neljässä tarkastelussa.
+- Arkkityyppi 3 kaatuu tarkasteluissa 1950-, valuutta- ja velkakriisit pois sekä vientiraja 10 %.
+- Arkkityyppi 3 saa tuen vain, kun käytetään kokonais-BKT:tä: silloin A6 on "tukee" ja A8 "tukee", mutta A7 "ei tue".
+
+**Suomi:**
+- Suomen jakso 2008 kuuluu sääntöjen mukaan ryhmään **U** eli ulkoiset taantumat. Sen luvut ovat S 8,5 %, ei toipumista 10 vuodessa (K = 11), J −0,23, T 2,1 %-yks., V +26 %-yks. ja C 0,33.
+- Jakso 1989 on F: S 11,4 %, K 8, J −0,24 ja T 13,6 %-yks.
+- Pohjoismaiden kaikki jaksot ovat JSON-tiedoston kentässä `pohjoismaat`.
+
+**Varaukset (tulkinta):**
+- P-ryhmä on yksi maailmanlaajuinen tapahtuma, joka on havaittu 57 maassa. Jaksot eivät ole toisistaan riippumattomia, ja niihin liittyi poikkeuksellinen yhteinen finanssipoliittinen tuki. Permutaatiotesti olettaa riippumattomuuden, joten A9:n ja A10:n p-arvot ovat todellista pienempiä. Tulos kertoo, että pandemiataantuma erosi pankkikriiseistä. Se ei osoita, että fyysiset sokit yleensä olisivat V-muotoisia.
+- C on suhdeluku, jonka nimittäjä voi olla hyvin pieni. Jakauma on siksi pitkähäntäinen, ja mediaani on sen ainoa järkevä tiivistys.
+- Arkkityypin 3 kaatuminen koskee tässä kirjattua operationalisointia: ulkoinen = viennin lasku t → t+1. Rakennemuutosta (Suomen elektroniikka ja metsäteollisuus 2008–2015) tämä määritelmä ei tavoita erikseen.
+
+### Osa B (tarkistettu datasta, kuvaileva)
+
+| Ennuste | Skannerikelpoiset (ensisijainen) | Kaikki valitut (herkkyys) |
+|---|---|---|
+| B1 Laajuus | ei sovi (poikkeuksellisia kerroksia 0 / 0) | sopii (2 / 1) |
+| B2 Epäsymmetria | ei testattavissa | sopii (24,7 > 19,5) |
+| B3 Järjestys 1990 | ei testattavissa | ei sovi (Työ ja Toimeentulo 1990, Julkinen talous 1991) |
+| B4 Järjestys 2008 | ei sovi (Toimeentulo 2008, Työ 2009) | ei sovi (sama) |
+
+- **Skannerikelpoiset sarjat:**
+  - Testattavia kerroksia oli 1990-luvun lamassa kolme ja finanssikriisissä kolme.
+  - Tavallisten jaksojen 95. persentiili oli niissä kaikissa 100 %, joten iskuosuus ei voinut ylittää sitä.
+  - Mittari ei siis tällä aineistolla erottele kriisiä tavallisesta jaksosta. Tämä on sama havainto kuin korjausdokumentissa: |d| ≥ 2 täyttyy tavallisilla jaksoilla usein.
+- **Kaikki valitut sarjat:**
+  - Poikkeuksellisia kerroksia olivat 1990-luvulla Työ ja tuotanto (90,5 % > 77,8 %) sekä Julkinen talous ja rahoitus (82,9 % > 81,5 %).
+  - Vuonna 2008 poikkeuksellinen oli vain Työ ja tuotanto (81,0 % > 71,0 %).
+- **Johtopäätös:** osa B ei sääntöjen mukaan lisää painoa. Ensisijaisessa aineistossa se on enimmäkseen "ei testattavissa", ja järjestysennusteet B3 ja B4 eivät sovi kummassakaan aineistossa. Arkkityyppiä 3, joka kaatui osassa A, osa B ei myöskään pelasta: B2 sopii vain herkkyysaineistossa.
+
+### Johtopäätös ja seuraukset sivustolle
+
+- **Arkkityyppi 2:** "Hissillä kellariin" on tuettu. Rahoituskriisitaantumat ovat syvempiä ja pidempiä, jättävät suuremman jäljen ja nostavat työttömyyttä ja velkaa enemmän. Tulos toistaa tunnetun havainnon, joten se on toisto, ei löytö.
+- **Arkkityyppi 3:** "Hiipuva tasanko" kaatui rekisteröidyssä muodossaan. Sivuston teksteissä se merkitään kaatuneeksi. Jäljelle jää kuvaileva havainto, ettei ura palannut, mutta ei väitettä puskuroiduista kotitalouksista tai vähäisestä työttömyysvaikutuksesta.
+- **Arkkityyppi 1:** Tuki koskee vain pandemiaa. Sotien ja nälkävuosien osalta arkkityyppi on yhä Suomen aineiston varassa ja siten tutkiva.

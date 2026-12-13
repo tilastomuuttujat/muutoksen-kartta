@@ -1,0 +1,2166 @@
+{
+ "osaA": {
+  "aineisto": {
+   "tiedosto": "GMD_2026_09.dta",
+   "sha256": "7da344e1b8eb55bf6ab4369bc391d26093203a131117b09648a74e7d21b20470",
+   "maita": 85,
+   "maita_jaksoissa": 83
+  },
+  "ryhmat": {
+   "F": 120,
+   "N": 573,
+   "P": 57,
+   "U": 141,
+   "K": 276,
+   "N_ilman_alaryhmaa": 156,
+   "kaikki": 750,
+   "P_maita": 57
+  },
+  "ennusteet": [
+   {
+    "nro": "A1",
+    "arkkityyppi": 2,
+    "ryhmat": [
+     "F",
+     "N"
+    ],
+    "muuttuja": "S",
+    "n": [
+     120,
+     573
+    ],
+    "mediaanit": [
+     5.1791,
+     3.5074
+    ],
+    "testattavissa": true,
+    "tunnusluku": 1.6717,
+    "p": 0.0378,
+    "p2": 0.0378,
+    "q": 0.0472,
+    "q2": 0.0587,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A2",
+    "arkkityyppi": 2,
+    "ryhmat": [
+     "F",
+     "N"
+    ],
+    "muuttuja": "K",
+    "n": [
+     120,
+     566
+    ],
+    "mediaanit": [
+     4,
+     3
+    ],
+    "testattavissa": true,
+    "tunnusluku": 1,
+    "p": 0.0377,
+    "p2": 0.0411,
+    "q": 0.0472,
+    "q2": 0.0587,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A3",
+    "arkkityyppi": 2,
+    "ryhmat": [
+     "F",
+     "N"
+    ],
+    "muuttuja": "J",
+    "n": [
+     120,
+     573
+    ],
+    "mediaanit": [
+     -0.1037,
+     -0.0631
+    ],
+    "testattavissa": true,
+    "tunnusluku": 0.0406,
+    "p": 0.0013,
+    "p2": 0.0078,
+    "q": 0.0032,
+    "q2": 0.0195,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A4",
+    "arkkityyppi": 2,
+    "ryhmat": [
+     "F",
+     "N"
+    ],
+    "muuttuja": "T",
+    "n": [
+     81,
+     258
+    ],
+    "mediaanit": [
+     3.9252,
+     1.7197
+    ],
+    "testattavissa": true,
+    "tunnusluku": 2.2055,
+    "p": 0.0001,
+    "p2": 0.0001,
+    "q": 0.0005,
+    "q2": 0.001,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A5",
+    "arkkityyppi": 2,
+    "ryhmat": [
+     "F",
+     "N"
+    ],
+    "muuttuja": "V",
+    "n": [
+     112,
+     420
+    ],
+    "mediaanit": [
+     7.6128,
+     3.094
+    ],
+    "testattavissa": true,
+    "tunnusluku": 4.5188,
+    "p": 0.0002,
+    "p2": 0.0042,
+    "q": 0.0007,
+    "q2": 0.014,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A6",
+    "arkkityyppi": 3,
+    "ryhmat": [
+     "U",
+     "K"
+    ],
+    "muuttuja": "C",
+    "n": [
+     141,
+     276
+    ],
+    "mediaanit": [
+     0.2245,
+     0.1366
+    ],
+    "testattavissa": true,
+    "tunnusluku": -0.0879,
+    "p": 0.686,
+    "p2": 0.6222,
+    "q": 0.7604,
+    "q2": 0.6222,
+    "luokka": "ei tue"
+   },
+   {
+    "nro": "A7",
+    "arkkityyppi": 3,
+    "ryhmat": [
+     "U",
+     "K"
+    ],
+    "muuttuja": "Tt",
+    "n": [
+     79,
+     157
+    ],
+    "mediaanit": [
+     0.6446,
+     0.6039
+    ],
+    "testattavissa": true,
+    "tunnusluku": -0.0407,
+    "p": 0.7604,
+    "p2": 0.5696,
+    "q": 0.7604,
+    "q2": 0.6222,
+    "luokka": "ei tue"
+   },
+   {
+    "nro": "A8",
+    "arkkityyppi": 3,
+    "ryhmat": [
+     "U",
+     "K"
+    ],
+    "muuttuja": "J",
+    "n": [
+     141,
+     276
+    ],
+    "mediaanit": [
+     -0.083,
+     -0.0606
+    ],
+    "testattavissa": true,
+    "tunnusluku": 0.0223,
+    "p": 0.0284,
+    "p2": 0.0735,
+    "q": 0.0472,
+    "q2": 0.0919,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A9",
+    "arkkityyppi": 1,
+    "ryhmat": [
+     "P",
+     "F"
+    ],
+    "muuttuja": "K5",
+    "n": [
+     57,
+     120
+    ],
+    "mediaanit": [
+     2,
+     4
+    ],
+    "testattavissa": true,
+    "tunnusluku": 2,
+    "p": 0.0063,
+    "p2": 0.0153,
+    "q": 0.0126,
+    "q2": 0.0306,
+    "luokka": "tukee"
+   },
+   {
+    "nro": "A10",
+    "arkkityyppi": 1,
+    "ryhmat": [
+     "P",
+     "F"
+    ],
+    "muuttuja": "absJ",
+    "n": [
+     57,
+     120
+    ],
+    "mediaanit": [
+     0.0541,
+     0.1219
+    ],
+    "testattavissa": true,
+    "tunnusluku": 0.0677,
+    "p": 0.0001,
+    "p2": 0.0005,
+    "q": 0.0005,
+    "q2": 0.0025,
+    "luokka": "tukee"
+   }
+  ],
+  "arkkityypit": {
+   "1": {
+    "luokat": [
+     "tukee",
+     "tukee"
+    ],
+    "arvio": "tukee"
+   },
+   "2": {
+    "luokat": [
+     "tukee",
+     "tukee",
+     "tukee",
+     "tukee",
+     "tukee"
+    ],
+    "arvio": "tukee"
+   },
+   "3": {
+    "luokat": [
+     "ei tue",
+     "ei tue",
+     "tukee"
+    ],
+    "arvio": "kaatuu"
+   }
+  },
+  "herkkyys": {
+   "1950-": {
+    "ryhmat": {
+     "F": 60,
+     "N": 413,
+     "P": 57,
+     "U": 131,
+     "K": 260,
+     "N_ilman_alaryhmaa": 22,
+     "kaikki": 530,
+     "P_maita": 57
+    },
+    "ennusteet": {
+     "A1": {
+      "luokka": "suuntaa antava",
+      "n": [
+       60,
+       413
+      ],
+      "tunnusluku": 1.2569,
+      "p": 0.0911,
+      "q": 0.1139
+     },
+     "A2": {
+      "luokka": "tukee",
+      "n": [
+       60,
+       406
+      ],
+      "tunnusluku": 2,
+      "p": 0.009,
+      "q": 0.018
+     },
+     "A3": {
+      "luokka": "tukee",
+      "n": [
+       60,
+       413
+      ],
+      "tunnusluku": 0.0413,
+      "p": 0.0171,
+      "q": 0.0259
+     },
+     "A4": {
+      "luokka": "tukee",
+      "n": [
+       58,
+       221
+      ],
+      "tunnusluku": 1.6918,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A5": {
+      "luokka": "tukee",
+      "n": [
+       57,
+       282
+      ],
+      "tunnusluku": 10.7469,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A6": {
+      "luokka": "ei tue",
+      "n": [
+       131,
+       260
+      ],
+      "tunnusluku": -0.0985,
+      "p": 0.6888,
+      "q": 0.7004
+     },
+     "A7": {
+      "luokka": "ei tue",
+      "n": [
+       70,
+       151
+      ],
+      "tunnusluku": -0.05,
+      "p": 0.7004,
+      "q": 0.7004
+     },
+     "A8": {
+      "luokka": "tukee",
+      "n": [
+       131,
+       260
+      ],
+      "tunnusluku": 0.0287,
+      "p": 0.0181,
+      "q": 0.0259
+     },
+     "A9": {
+      "luokka": "tukee",
+      "n": [
+       57,
+       60
+      ],
+      "tunnusluku": 3,
+      "p": 0.0003,
+      "q": 0.0007
+     },
+     "A10": {
+      "luokka": "tukee",
+      "n": [
+       57,
+       60
+      ],
+      "tunnusluku": 0.0717,
+      "p": 0.0001,
+      "q": 0.0003
+     }
+    },
+    "arviot": {
+     "1": "tukee",
+     "2": "tukee",
+     "3": "kaatuu"
+    }
+   },
+   "rGDP": {
+    "ryhmat": {
+     "F": 104,
+     "N": 433,
+     "P": 64,
+     "U": 126,
+     "K": 182,
+     "N_ilman_alaryhmaa": 125,
+     "kaikki": 601,
+     "P_maita": 64
+    },
+    "ennusteet": {
+     "A1": {
+      "luokka": "tukee",
+      "n": [
+       104,
+       433
+      ],
+      "tunnusluku": 1.8924,
+      "p": 0.0088,
+      "q": 0.0126
+     },
+     "A2": {
+      "luokka": "tukee",
+      "n": [
+       104,
+       427
+      ],
+      "tunnusluku": 1,
+      "p": 0.0087,
+      "q": 0.0126
+     },
+     "A3": {
+      "luokka": "suuntaa antava",
+      "n": [
+       104,
+       433
+      ],
+      "tunnusluku": 0.0279,
+      "p": 0.0511,
+      "q": 0.0568
+     },
+     "A4": {
+      "luokka": "tukee",
+      "n": [
+       71,
+       184
+      ],
+      "tunnusluku": 2.1433,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A5": {
+      "luokka": "tukee",
+      "n": [
+       100,
+       317
+      ],
+      "tunnusluku": 6.6741,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A6": {
+      "luokka": "tukee",
+      "n": [
+       126,
+       182
+      ],
+      "tunnusluku": 0.4733,
+      "p": 0.0167,
+      "q": 0.0209
+     },
+     "A7": {
+      "luokka": "ei tue",
+      "n": [
+       68,
+       97
+      ],
+      "tunnusluku": 0.2011,
+      "p": 0.1415,
+      "q": 0.1415
+     },
+     "A8": {
+      "luokka": "tukee",
+      "n": [
+       126,
+       182
+      ],
+      "tunnusluku": 0.049,
+      "p": 0.0038,
+      "q": 0.0095
+     },
+     "A9": {
+      "luokka": "tukee",
+      "n": [
+       64,
+       104
+      ],
+      "tunnusluku": 1,
+      "p": 0.0076,
+      "q": 0.0126
+     },
+     "A10": {
+      "luokka": "tukee",
+      "n": [
+       64,
+       104
+      ],
+      "tunnusluku": 0.0792,
+      "p": 0.0001,
+      "q": 0.0003
+     }
+    },
+    "arviot": {
+     "1": "tukee",
+     "2": "tukee",
+     "3": "tukee"
+    }
+   },
+   "ilman_valuutta_ja_velkakriiseja": {
+    "ryhmat": {
+     "F": 92,
+     "N": 496,
+     "P": 55,
+     "U": 124,
+     "K": 242,
+     "N_ilman_alaryhmaa": 130,
+     "kaikki": 643,
+     "P_maita": 55
+    },
+    "ennusteet": {
+     "A1": {
+      "luokka": "ei tue",
+      "n": [
+       92,
+       496
+      ],
+      "tunnusluku": 0.9744,
+      "p": 0.1511,
+      "q": 0.1889
+     },
+     "A2": {
+      "luokka": "tukee",
+      "n": [
+       92,
+       489
+      ],
+      "tunnusluku": 1.5,
+      "p": 0.0006,
+      "q": 0.0012
+     },
+     "A3": {
+      "luokka": "tukee",
+      "n": [
+       92,
+       496
+      ],
+      "tunnusluku": 0.0389,
+      "p": 0.0018,
+      "q": 0.003
+     },
+     "A4": {
+      "luokka": "tukee",
+      "n": [
+       62,
+       218
+      ],
+      "tunnusluku": 1.7275,
+      "p": 0.0003,
+      "q": 0.0007
+     },
+     "A5": {
+      "luokka": "tukee",
+      "n": [
+       86,
+       356
+      ],
+      "tunnusluku": 6.6698,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A6": {
+      "luokka": "ei tue",
+      "n": [
+       124,
+       242
+      ],
+      "tunnusluku": -0.1276,
+      "p": 0.7654,
+      "q": 0.7654
+     },
+     "A7": {
+      "luokka": "ei tue",
+      "n": [
+       71,
+       134
+      ],
+      "tunnusluku": -0.0353,
+      "p": 0.7434,
+      "q": 0.7654
+     },
+     "A8": {
+      "luokka": "suuntaa antava",
+      "n": [
+       124,
+       242
+      ],
+      "tunnusluku": 0.019,
+      "p": 0.0669,
+      "q": 0.0956
+     },
+     "A9": {
+      "luokka": "tukee",
+      "n": [
+       55,
+       92
+      ],
+      "tunnusluku": 2.5,
+      "p": 0.0001,
+      "q": 0.0003
+     },
+     "A10": {
+      "luokka": "tukee",
+      "n": [
+       55,
+       92
+      ],
+      "tunnusluku": 0.0623,
+      "p": 0.0001,
+      "q": 0.0003
+     }
+    },
+    "arviot": {
+     "1": "tukee",
+     "2": "tukee",
+     "3": "kaatuu"
+    }
+   },
+   "vientiraja_10": {
+    "ryhmat": {
+     "F": 120,
+     "N": 573,
+     "P": 57,
+     "U": 83,
+     "K": 334,
+     "N_ilman_alaryhmaa": 156,
+     "kaikki": 750,
+     "P_maita": 57
+    },
+    "ennusteet": {
+     "A1": {
+      "luokka": "tukee",
+      "n": [
+       120,
+       573
+      ],
+      "tunnusluku": 1.6717,
+      "p": 0.0378,
+      "q": 0.0472
+     },
+     "A2": {
+      "luokka": "tukee",
+      "n": [
+       120,
+       566
+      ],
+      "tunnusluku": 1,
+      "p": 0.0377,
+      "q": 0.0472
+     },
+     "A3": {
+      "luokka": "tukee",
+      "n": [
+       120,
+       573
+      ],
+      "tunnusluku": 0.0406,
+      "p": 0.0013,
+      "q": 0.0032
+     },
+     "A4": {
+      "luokka": "tukee",
+      "n": [
+       81,
+       258
+      ],
+      "tunnusluku": 2.2055,
+      "p": 0.0001,
+      "q": 0.0005
+     },
+     "A5": {
+      "luokka": "tukee",
+      "n": [
+       112,
+       420
+      ],
+      "tunnusluku": 4.5188,
+      "p": 0.0002,
+      "q": 0.0007
+     },
+     "A6": {
+      "luokka": "ei tue",
+      "n": [
+       83,
+       334
+      ],
+      "tunnusluku": -0.0383,
+      "p": 0.5569,
+      "q": 0.6188
+     },
+     "A7": {
+      "luokka": "ei tue",
+      "n": [
+       43,
+       193
+      ],
+      "tunnusluku": -0.0136,
+      "p": 0.6552,
+      "q": 0.6552
+     },
+     "A8": {
+      "luokka": "tukee",
+      "n": [
+       83,
+       334
+      ],
+      "tunnusluku": 0.032,
+      "p": 0.0128,
+      "q": 0.0213
+     },
+     "A9": {
+      "luokka": "tukee",
+      "n": [
+       57,
+       120
+      ],
+      "tunnusluku": 2,
+      "p": 0.0063,
+      "q": 0.0126
+     },
+     "A10": {
+      "luokka": "tukee",
+      "n": [
+       57,
+       120
+      ],
+      "tunnusluku": 0.0677,
+      "p": 0.0001,
+      "q": 0.0005
+     }
+    },
+    "arviot": {
+     "1": "tukee",
+     "2": "tukee",
+     "3": "kaatuu"
+    }
+   }
+  },
+  "suomi_2008": {
+   "iso": "FIN",
+   "maa": "Finland",
+   "t": 2008,
+   "ryhma": "N",
+   "ala": "U",
+   "S": 8.5146,
+   "K": 11,
+   "K5": 6,
+   "J": -0.2263,
+   "T": 2.075,
+   "V": 26.0967,
+   "Vsarja": "gen_govdebt_GDP",
+   "C": 0.3303,
+   "Tt": 0.2437
+  },
+  "pohjoismaat": [
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1883,
+    "ryhma": "F",
+    "ala": null,
+    "S": 0.986,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0163,
+    "T": 0.3645,
+    "V": -0.307,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.3697
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1920,
+    "ryhma": "F",
+    "ala": null,
+    "S": 4.1889,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0522,
+    "T": 2.5879,
+    "V": 4.9094,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.6178
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1923,
+    "ryhma": "N",
+    "ala": null,
+    "S": 4.0544,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0293,
+    "T": 1.7184,
+    "V": 6.6664,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.4238
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1931,
+    "ryhma": "N",
+    "ala": null,
+    "S": 3.5112,
+    "K": 3,
+    "K5": 3,
+    "J": -0.1279,
+    "T": 2.2549,
+    "V": -4.2128,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.6422
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1950,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.5061,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0621,
+    "T": 1.3217,
+    "V": -16.4918,
+    "Vsarja": "cgovdebt_GDP",
+    "C": 1.2071,
+    "Tt": 0.8776
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1954,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.9698,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0218,
+    "T": 1.0479,
+    "V": -6.0051,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 1.0805
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1962,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.1526,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0031,
+    "T": 0.6,
+    "V": -5.2456,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.933,
+    "Tt": 3.9313
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1973,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 3.2945,
+    "K": 3,
+    "K5": 3,
+    "J": -0.1352,
+    "T": 5.3468,
+    "V": 16.9045,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.1399,
+    "Tt": 1.623
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1979,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.2226,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0009,
+    "T": 3.2861,
+    "V": 47.2712,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.0588,
+    "Tt": 2.6879
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1987,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.0585,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0703,
+    "T": 3.6083,
+    "V": 5.8651,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 26.8056,
+    "Tt": 61.6848
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 1992,
+    "ryhma": "F",
+    "ala": null,
+    "S": 0.4309,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0183,
+    "T": 0.925,
+    "V": -2.4712,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.2026,
+    "Tt": 2.1468
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 2007,
+    "ryhma": "F",
+    "ala": null,
+    "S": 6.4365,
+    "K": 9,
+    "K5": 6,
+    "J": -0.1364,
+    "T": 2.4583,
+    "V": 19.2286,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.5859,
+    "Tt": 0.3819
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 2011,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.3731,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0288,
+    "T": 0.125,
+    "V": -8.2943,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 0.335
+   },
+   {
+    "iso": "DNK",
+    "maa": "Denmark",
+    "t": 2019,
+    "ryhma": "P",
+    "ala": null,
+    "S": 1.9951,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0026,
+    "T": 1,
+    "V": -7.791,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 2.0587,
+    "Tt": 0.5012
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1883,
+    "ryhma": "N",
+    "ala": null,
+    "S": 0.8018,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0488,
+    "T": null,
+    "V": null,
+    "Vsarja": null,
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1890,
+    "ryhma": "N",
+    "ala": null,
+    "S": 8.1592,
+    "K": 4,
+    "K5": 4,
+    "J": -0.0228,
+    "T": null,
+    "V": null,
+    "Vsarja": null,
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1898,
+    "ryhma": "F",
+    "ala": null,
+    "S": 6.0542,
+    "K": 6,
+    "K5": 6,
+    "J": -0.1346,
+    "T": null,
+    "V": null,
+    "Vsarja": null,
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1929,
+    "ryhma": "F",
+    "ala": null,
+    "S": 6.2423,
+    "K": 5,
+    "K5": 5,
+    "J": -0.1574,
+    "T": 3.4,
+    "V": 1.5484,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.5447
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1952,
+    "ryhma": "N",
+    "ala": "U",
+    "S": 0.4526,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0187,
+    "T": 1.8,
+    "V": -3.0115,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 3.9773
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1957,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.6522,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0095,
+    "T": 0,
+    "V": -2.4955,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 3.8325,
+    "Tt": 0
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1975,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.1378,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0662,
+    "T": 4.8863,
+    "V": 4.7115,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 35.4696
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 1989,
+    "ryhma": "F",
+    "ala": null,
+    "S": 11.4016,
+    "K": 8,
+    "K5": 6,
+    "J": -0.2409,
+    "T": 13.5917,
+    "V": 41.9523,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.1594,
+    "Tt": 1.1921
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 2008,
+    "ryhma": "N",
+    "ala": "U",
+    "S": 8.5146,
+    "K": 11,
+    "K5": 6,
+    "J": -0.2263,
+    "T": 2.075,
+    "V": 26.0967,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.3303,
+    "Tt": 0.2437
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 2011,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 4.2716,
+    "K": 6,
+    "K5": 6,
+    "J": -0.0871,
+    "T": 1.675,
+    "V": 16.6247,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.0855,
+    "Tt": 0.3921
+   },
+   {
+    "iso": "FIN",
+    "maa": "Finland",
+    "t": 2019,
+    "ryhma": "P",
+    "ala": null,
+    "S": 2.6506,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0578,
+    "T": 1.65,
+    "V": 17.0433,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.7459,
+    "Tt": 0.6225
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1880,
+    "ryhma": "N",
+    "ala": null,
+    "S": 2.265,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0596,
+    "T": null,
+    "V": 0.9593,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1883,
+    "ryhma": "N",
+    "ala": null,
+    "S": 2.9644,
+    "K": 5,
+    "K5": 5,
+    "J": -0.0045,
+    "T": null,
+    "V": 3.0845,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1890,
+    "ryhma": "N",
+    "ala": null,
+    "S": 0.0508,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0371,
+    "T": null,
+    "V": 4.673,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1898,
+    "ryhma": "F",
+    "ala": null,
+    "S": 0.6228,
+    "K": 4,
+    "K5": 4,
+    "J": -0.1072,
+    "T": null,
+    "V": 5.1929,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": null
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1920,
+    "ryhma": "F",
+    "ala": null,
+    "S": 10.7276,
+    "K": 3,
+    "K5": 3,
+    "J": -0.1136,
+    "T": 5.8,
+    "V": 13.8977,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.5407
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1923,
+    "ryhma": "N",
+    "ala": null,
+    "S": 3.4851,
+    "K": 4,
+    "K5": 4,
+    "J": 0.0066,
+    "T": 3.3,
+    "V": 6.9273,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.9469
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1930,
+    "ryhma": "F",
+    "ala": null,
+    "S": 8.7117,
+    "K": 5,
+    "K5": 5,
+    "J": -0.0597,
+    "T": 3.8,
+    "V": 1.1164,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": null,
+    "Tt": 0.4362
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1957,
+    "ryhma": "N",
+    "ala": "U",
+    "S": 1.2005,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0098,
+    "T": 1.2,
+    "V": 0.3799,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 0.9996
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1981,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.123,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0084,
+    "T": 1.4251,
+    "V": 2.6102,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 11.5829
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 1987,
+    "ryhma": "F",
+    "ala": null,
+    "S": 0.8511,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0908,
+    "T": 3.8312,
+    "V": 6.6363,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 2.9441,
+    "Tt": 4.5017
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 2007,
+    "ryhma": "F",
+    "ala": null,
+    "S": 3.4957,
+    "K": 9,
+    "K5": 6,
+    "J": -0.1181,
+    "T": 1.2547,
+    "V": -18.7211,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.4693,
+    "Tt": 0.3589
+   },
+   {
+    "iso": "NOR",
+    "maa": "Norway",
+    "t": 2019,
+    "ryhma": "P",
+    "ala": null,
+    "S": 1.9291,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0095,
+    "T": 0.8668,
+    "V": 13.8121,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 10.8751,
+    "Tt": 0.4493
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1883,
+    "ryhma": "N",
+    "ala": "U",
+    "S": 2.408,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0609,
+    "T": null,
+    "V": 4.6317,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.0871,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1886,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 2.9718,
+    "K": 4,
+    "K5": 4,
+    "J": 0.0516,
+    "T": null,
+    "V": -1.7714,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.5635,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1891,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.2125,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0314,
+    "T": null,
+    "V": -0.1093,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.1038,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1901,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.3172,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0097,
+    "T": null,
+    "V": -0.9842,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1904,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.5348,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0273,
+    "T": null,
+    "V": 1.9453,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.6267,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1907,
+    "ryhma": "F",
+    "ala": null,
+    "S": 3.0808,
+    "K": 4,
+    "K5": 4,
+    "J": -0.0833,
+    "T": null,
+    "V": 1.2323,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.8537,
+    "Tt": null
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1920,
+    "ryhma": "F",
+    "ala": null,
+    "S": 4.5713,
+    "K": 2,
+    "K5": 2,
+    "J": 0.0611,
+    "T": 6.1,
+    "V": 9.2369,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 2.167,
+    "Tt": 1.3344
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1930,
+    "ryhma": "N",
+    "ala": "U",
+    "S": 7.403,
+    "K": 4,
+    "K5": 4,
+    "J": -0.1279,
+    "T": 4.7,
+    "V": 8.843,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.3693,
+    "Tt": 0.6349
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1950,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.541,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0725,
+    "T": 0.6,
+    "V": -7.971,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 12.4319,
+    "Tt": 1.1091
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1976,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 1.9421,
+    "K": 3,
+    "K5": 3,
+    "J": -0.085,
+    "T": 1.2864,
+    "V": 21.7458,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.4216,
+    "Tt": 0.6623
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 1989,
+    "ryhma": "F",
+    "ala": null,
+    "S": 6.0087,
+    "K": 6,
+    "K5": 6,
+    "J": -0.1339,
+    "T": 9.125,
+    "V": 28.109,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.0612,
+    "Tt": 1.5186
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 2007,
+    "ryhma": "F",
+    "ala": null,
+    "S": 6.7637,
+    "K": 7,
+    "K5": 6,
+    "J": -0.1566,
+    "T": 2.4583,
+    "V": -1.1573,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0.0714,
+    "Tt": 0.3635
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 2011,
+    "ryhma": "N",
+    "ala": "K",
+    "S": 0.7862,
+    "K": 3,
+    "K5": 3,
+    "J": -0.0341,
+    "T": 0.2333,
+    "V": 5.3826,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 0,
+    "Tt": 0.2968
+   },
+   {
+    "iso": "SWE",
+    "maa": "Sweden",
+    "t": 2019,
+    "ryhma": "P",
+    "ala": null,
+    "S": 2.7671,
+    "K": 2,
+    "K5": 2,
+    "J": -0.0541,
+    "T": 1.9833,
+    "V": -1.8018,
+    "Vsarja": "gen_govdebt_GDP",
+    "C": 1.4369,
+    "Tt": 0.7168
+   }
+  ]
+ },
+ "osaB": {
+  "skanneri": {
+   "kerrokset": {
+    "lama": {
+     "Työ ja tuotanto": {
+      "n": 6,
+      "osuma": 6,
+      "osuus": 100,
+      "ikkunoita": 10,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Toimeentulo ja asuminen": {
+      "n": 2,
+      "osuma": null,
+      "osuus": null,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Väestö ja perhe": {
+      "n": 9,
+      "osuma": 5,
+      "osuus": 55.6,
+      "ikkunoita": 12,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Julkinen talous ja rahoitus": {
+      "n": 5,
+      "osuma": 4,
+      "osuus": 80,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Instituutiot ja osaaminen": {
+      "n": 10,
+      "osuma": 7,
+      "osuus": 70,
+      "ikkunoita": 48,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Terveys ja hoiva": {
+      "n": 1,
+      "osuma": null,
+      "osuus": null,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Ympäristö ja resurssit": {
+      "n": 0,
+      "osuma": null,
+      "osuus": null,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Muut / luokittelematon": {
+      "n": 1,
+      "osuma": null,
+      "osuus": null,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     }
+    },
+    "finanssikriisi": {
+     "Työ ja tuotanto": {
+      "n": 37,
+      "osuma": 34,
+      "osuus": 91.9,
+      "ikkunoita": 10,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Toimeentulo ja asuminen": {
+      "n": 38,
+      "osuma": 27,
+      "osuus": 71.1,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Väestö ja perhe": {
+      "n": 28,
+      "osuma": 11,
+      "osuus": 39.3,
+      "ikkunoita": 12,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Julkinen talous ja rahoitus": {
+      "n": 17,
+      "osuma": 15,
+      "osuus": 88.2,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Instituutiot ja osaaminen": {
+      "n": 15,
+      "osuma": 8,
+      "osuus": 53.3,
+      "ikkunoita": 48,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Terveys ja hoiva": {
+      "n": 6,
+      "osuma": 3,
+      "osuus": 50,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Ympäristö ja resurssit": {
+      "n": 0,
+      "osuma": null,
+      "osuus": null,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     },
+     "Muut / luokittelematon": {
+      "n": 26,
+      "osuma": 14,
+      "osuus": 53.8,
+      "ikkunoita": 0,
+      "p95": null,
+      "testattava": false,
+      "poikkeuksellinen": null
+     }
+    }
+   },
+   "signaalit": {
+    "lama": {
+     "Työ ja tuotanto": {
+      "N": 6,
+      "vuosi": 1991,
+      "ennen": true,
+      "testattava": true
+     },
+     "Toimeentulo ja asuminen": {
+      "N": 2,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Väestö ja perhe": {
+      "N": 9,
+      "vuosi": null,
+      "ennen": true,
+      "testattava": true
+     },
+     "Julkinen talous ja rahoitus": {
+      "N": 4,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Instituutiot ja osaaminen": {
+      "N": 10,
+      "vuosi": 1990,
+      "ennen": true,
+      "testattava": true
+     },
+     "Terveys ja hoiva": {
+      "N": 1,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Ympäristö ja resurssit": {
+      "N": 0,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Muut / luokittelematon": {
+      "N": 1,
+      "vuosi": null,
+      "testattava": false
+     }
+    },
+    "finanssikriisi": {
+     "Työ ja tuotanto": {
+      "N": 35,
+      "vuosi": 2009,
+      "ennen": false,
+      "testattava": true
+     },
+     "Toimeentulo ja asuminen": {
+      "N": 35,
+      "vuosi": 2008,
+      "ennen": false,
+      "testattava": true
+     },
+     "Väestö ja perhe": {
+      "N": 28,
+      "vuosi": null,
+      "ennen": false,
+      "testattava": true
+     },
+     "Julkinen talous ja rahoitus": {
+      "N": 14,
+      "vuosi": 2009,
+      "ennen": false,
+      "testattava": true
+     },
+     "Instituutiot ja osaaminen": {
+      "N": 15,
+      "vuosi": 2009,
+      "ennen": false,
+      "testattava": true
+     },
+     "Terveys ja hoiva": {
+      "N": 3,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Ympäristö ja resurssit": {
+      "N": 0,
+      "vuosi": null,
+      "testattava": false
+     },
+     "Muut / luokittelematon": {
+      "N": 1,
+      "vuosi": null,
+      "testattava": false
+     }
+    }
+   },
+   "ennusteet": {
+    "B1": {
+     "lama": 0,
+     "finanssikriisi": 0,
+     "luokka": "ei sovi"
+    },
+    "B2": {
+     "lama": null,
+     "finanssikriisi": 36.7,
+     "luokka": "ei testattavissa"
+    },
+    "B3": {
+     "vuodet": {
+      "Julkinen talous ja rahoitus": null,
+      "Työ ja tuotanto": 1991,
+      "Toimeentulo ja asuminen": null
+     },
+     "luokka": "ei testattavissa"
+    },
+    "B4": {
+     "vuodet": {
+      "Työ ja tuotanto": 2009,
+      "Toimeentulo ja asuminen": 2008,
+      "Väestö ja perhe": null,
+      "Julkinen talous ja rahoitus": 2009,
+      "Instituutiot ja osaaminen": 2009
+     },
+     "luokka": "ei sovi"
+    }
+   }
+  },
+  "kaikki_valitut": {
+   "kerrokset": {
+    "lama": {
+     "Työ ja tuotanto": {
+      "n": 148,
+      "osuma": 134,
+      "osuus": 90.5,
+      "ikkunoita": 48,
+      "p95": 77.8,
+      "testattava": true,
+      "poikkeuksellinen": true
+     },
+     "Toimeentulo ja asuminen": {
+      "n": 9,
+      "osuma": 7,
+      "osuus": 77.8,
+      "ikkunoita": 48,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Väestö ja perhe": {
+      "n": 14,
+      "osuma": 9,
+      "osuus": 64.3,
+      "ikkunoita": 22,
+      "p95": 94.1,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Julkinen talous ja rahoitus": {
+      "n": 35,
+      "osuma": 29,
+      "osuus": 82.9,
+      "ikkunoita": 48,
+      "p95": 81.5,
+      "testattava": true,
+      "poikkeuksellinen": true
+     },
+     "Instituutiot ja osaaminen": {
+      "n": 12,
+      "osuma": 9,
+      "osuus": 75,
+      "ikkunoita": 48,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Terveys ja hoiva": {
+      "n": 14,
+      "osuma": 4,
+      "osuus": 28.6,
+      "ikkunoita": 48,
+      "p95": 88.9,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Ympäristö ja resurssit": {
+      "n": 8,
+      "osuma": 2,
+      "osuus": 25,
+      "ikkunoita": 48,
+      "p95": 86.9,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Muut / luokittelematon": {
+      "n": 42,
+      "osuma": 32,
+      "osuus": 76.2,
+      "ikkunoita": 48,
+      "p95": 87,
+      "testattava": true,
+      "poikkeuksellinen": false
+     }
+    },
+    "finanssikriisi": {
+     "Työ ja tuotanto": {
+      "n": 195,
+      "osuma": 158,
+      "osuus": 81,
+      "ikkunoita": 48,
+      "p95": 71,
+      "testattava": true,
+      "poikkeuksellinen": true
+     },
+     "Toimeentulo ja asuminen": {
+      "n": 53,
+      "osuma": 37,
+      "osuus": 69.8,
+      "ikkunoita": 48,
+      "p95": 100,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Väestö ja perhe": {
+      "n": 42,
+      "osuma": 18,
+      "osuus": 42.9,
+      "ikkunoita": 22,
+      "p95": 94.1,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Julkinen talous ja rahoitus": {
+      "n": 48,
+      "osuma": 34,
+      "osuus": 70.8,
+      "ikkunoita": 48,
+      "p95": 80,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Instituutiot ja osaaminen": {
+      "n": 18,
+      "osuma": 11,
+      "osuus": 61.1,
+      "ikkunoita": 48,
+      "p95": 91.4,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Terveys ja hoiva": {
+      "n": 20,
+      "osuma": 6,
+      "osuus": 30,
+      "ikkunoita": 48,
+      "p95": 85.3,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Ympäristö ja resurssit": {
+      "n": 9,
+      "osuma": 3,
+      "osuus": 33.3,
+      "ikkunoita": 48,
+      "p95": 82,
+      "testattava": true,
+      "poikkeuksellinen": false
+     },
+     "Muut / luokittelematon": {
+      "n": 75,
+      "osuma": 47,
+      "osuus": 62.7,
+      "ikkunoita": 48,
+      "p95": 80.6,
+      "testattava": true,
+      "poikkeuksellinen": false
+     }
+    }
+   },
+   "signaalit": {
+    "lama": {
+     "Työ ja tuotanto": {
+      "N": 148,
+      "vuosi": 1990,
+      "ennen": false,
+      "testattava": true
+     },
+     "Toimeentulo ja asuminen": {
+      "N": 10,
+      "vuosi": 1990,
+      "ennen": false,
+      "testattava": true
+     },
+     "Väestö ja perhe": {
+      "N": 17,
+      "vuosi": 1992,
+      "ennen": true,
+      "testattava": true
+     },
+     "Julkinen talous ja rahoitus": {
+      "N": 34,
+      "vuosi": 1991,
+      "ennen": true,
+      "testattava": true
+     },
+     "Instituutiot ja osaaminen": {
+      "N": 12,
+      "vuosi": 1990,
+      "ennen": true,
+      "testattava": true
+     },
+     "Terveys ja hoiva": {
+      "N": 14,
+      "vuosi": 1993,
+      "ennen": false,
+      "testattava": true
+     },
+     "Ympäristö ja resurssit": {
+      "N": 9,
+      "vuosi": null,
+      "ennen": true,
+      "testattava": true
+     },
+     "Muut / luokittelematon": {
+      "N": 42,
+      "vuosi": 1992,
+      "ennen": true,
+      "testattava": true
+     }
+    },
+    "finanssikriisi": {
+     "Työ ja tuotanto": {
+      "N": 188,
+      "vuosi": 2009,
+      "ennen": false,
+      "testattava": true
+     },
+     "Toimeentulo ja asuminen": {
+      "N": 46,
+      "vuosi": 2008,
+      "ennen": false,
+      "testattava": true
+     },
+     "Väestö ja perhe": {
+      "N": 42,
+      "vuosi": null,
+      "ennen": false,
+      "testattava": true
+     },
+     "Julkinen talous ja rahoitus": {
+      "N": 44,
+      "vuosi": 2008,
+      "ennen": false,
+      "testattava": true
+     },
+     "Instituutiot ja osaaminen": {
+      "N": 16,
+      "vuosi": 2009,
+      "ennen": false,
+      "testattava": true
+     },
+     "Terveys ja hoiva": {
+      "N": 17,
+      "vuosi": 2009,
+      "ennen": true,
+      "testattava": true
+     },
+     "Ympäristö ja resurssit": {
+      "N": 10,
+      "vuosi": 2008,
+      "ennen": true,
+      "testattava": true
+     },
+     "Muut / luokittelematon": {
+      "N": 43,
+      "vuosi": 2008,
+      "ennen": true,
+      "testattava": true
+     }
+    }
+   },
+   "ennusteet": {
+    "B1": {
+     "lama": 2,
+     "finanssikriisi": 1,
+     "luokka": "sopii"
+    },
+    "B2": {
+     "lama": 19.5,
+     "finanssikriisi": 24.7,
+     "luokka": "sopii"
+    },
+    "B3": {
+     "vuodet": {
+      "Julkinen talous ja rahoitus": 1991,
+      "Työ ja tuotanto": 1990,
+      "Toimeentulo ja asuminen": 1990
+     },
+     "luokka": "ei sovi"
+    },
+    "B4": {
+     "vuodet": {
+      "Työ ja tuotanto": 2009,
+      "Toimeentulo ja asuminen": 2008,
+      "Väestö ja perhe": null,
+      "Julkinen talous ja rahoitus": 2008,
+      "Instituutiot ja osaaminen": 2009,
+      "Terveys ja hoiva": 2009,
+      "Ympäristö ja resurssit": 2008,
+      "Muut / luokittelematon": 2008
+     },
+     "luokka": "ei sovi"
+    }
+   }
+  }
+ }
+}
