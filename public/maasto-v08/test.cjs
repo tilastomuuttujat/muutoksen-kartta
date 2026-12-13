@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),C=require('./core.js');
+const mk=(id,step)=>({id,sk:true,cells:Object.fromEntries(Array.from({length:41},(_,i)=>[1980+i,[i,100+step*i,null,null,null,null,null,null,'ok']]))});
+let a=mk('a',2),b=mk('b',-3),o={from:1980,to:2020,w:3,lag:2,ad:1,bd:-1,mode:'improve',threshold:1};
+let r=C.scan(a,b,o);assert.equal(r.n,36);assert.equal(r.hits,r.n);assert.equal(r.rows[0].by,1985);assert.equal(C.runs(r.rows).length,1);
+assert.equal(C.scan(a,b,{...o,bd:1}).hits,0);
+assert.equal(C.scan(a,b,{...o,ad:-1,mode:'maintain'}).hits,0);
+assert.equal(C.scan(a,a,o).n,0);assert.equal(C.scan(a,b,{...o,to:1988}).n,0);
+delete b.cells[1990];assert.equal(C.delta(b,1992,3),null);
+assert.equal(C.eligible({...a,audit:{aikaperuste:'birth'}},'all'),false);
+assert.equal(C.eligible({...a,sk:false},'scanner'),false);
+console.log('PASS directions, window, lag, no fabricated gaps, scale, grouping, filters');
