@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),C=require('./core.js');
+const x=Array.from({length:81},(_,i)=>Math.sin(i*i*1.234)+Math.cos(i*3.487));
+const mk=(lag=0)=>({points:new Map(x.map((_,i)=>[1900+i,{stress:x[i-lag]??null}]))});
+let q=C.lagScan(mk(),mk(3),1900,1980,'stress');
+assert.equal(q.best.k,3);assert.ok(q.best.r>0.999);assert.ok(q.anchors.length>=20);assert.ok(q.split.every(v=>v>.999));
+assert.equal(C.lagScan(mk(3),mk(),1900,1980,'stress').best.k,-3);
+assert.equal(C.lagScan(mk(),mk(),1900,1920,'stress').best,null);
+assert.equal(C.corr(Array(20).fill(1),Array(20).fill(2)),null);
+const row=(v,missing=[])=>({sk:true,cells:Object.fromEntries(Array.from({length:11},(_,i)=>[2000+i,[i,1,null,null,missing.includes(i)?null:v,null,null,null,'ok']]))});
+let p=C.profile([row(3),row(3),row(0),row(2,[1,2,3,4])],2000,2010,'fixed');assert.equal(p.pool.length,3);assert.equal(p.points.get(2000).stress,100*2/3);
+assert.equal(C.profile([row(3),row(3)],2000,2010,'fixed').points.get(2000).stress,null);
+assert.equal(C.quality({sk:true,audit:{aikaperuste:'birth'}},'all'),false);
+assert.equal(C.firstSignal(p,2003,2007).preSignal,true);assert.equal(C.firstSignal(p,2003,2007).year,2003);
+console.log('PASS lag sign, common support, split check, insufficient series, panel, calendar, pre-signal');

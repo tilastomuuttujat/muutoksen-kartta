@@ -76,6 +76,7 @@ function MaastoPage() {
           <div className="flex flex-wrap gap-1">
             <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v05/`}>Tilastomaasto L0–L3 (v0.5)</a></Button>
             <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v06/`}>Kriisiprofiilit (v0.6)</a></Button>
+            <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v07/`}>Viiveet ja yhteisliike (v0.7)</a></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/atlas">Yhteiskunta-atlas</Link></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/mikroskooppi">Mikroskooppi</Link></Button>
           </div>
