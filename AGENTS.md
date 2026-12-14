@@ -33,3 +33,5 @@ use the editor.
 - New routes must also be added to the route list in .github/workflows/static.yml.
 - Per-page rules (data sources, pre-registered docs, verdict wording) live in src/AGENTS.md; read it before changing any page.
 - The history-atlas views (/aikakartta, /solmukohdat, /atlas) share browser-safe clustering, epoch and label helpers in src/lib/history-atlas.ts and one d3-zoom surface in src/components/HistoryAtlas.tsx; sharing preserves fixed node positions and consistent evidence boundaries.
+
+- Links to standalone public HTML views must include index.html explicitly; the preview server does not resolve directory indexes, while explicit files also work on GitHub Pages.
