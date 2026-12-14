@@ -66,3 +66,12 @@ Ikkunan pituus (5 + 5 vuotta) on valinta. Monien sosiaalilakien vaikutus näkyis
 - Tapahtuman vuosi, nimi ja tyyppi ovat **lähteen varassa** (Turson lakikartta- ja selitysatlas-taulut).
 - Kytkentä klusteriin on **tulkinta**.
 - Ennen/jälkeen-luvut ja persentiili ovat **tarkistettu datasta**. Kortissa lukee aina: "Samanaikaisuus, ei vaikutusarvio."
+
+## Merkintä 14.12.2026 (aineiston koonnin jälkeen, ennen julkaisua)
+
+- Otoksessa on 66 lakia, 6 päätöstä tai sokkia ja 77 hallitusta. Kytkemättä jää 12 lakia, esimerkiksi rikoslaki, perustuslaki, tasa-arvolaki ja asevelvollisuuslaki.
+- Sanataulukon klusterinimet tarkennetaan vastaamaan sivua: `tyo` on "Työ" ja `rahoitus` on "Rahoitus, korot ja hinnat". Säännöt ja tunnisteet eivät muutu.
+- **Rajoitus:**
+  - Väestö- ja terveysklusterin ainoa arvotettu mittari (elinajanodote) alkaa 1980, ja tulonjakoklusterin sarjat alkavat 1980 (palkkaosuus 1950). Siksi useimmille ennen 1980 voimaan tulleille sosiaali- ja terveyslaeille ikkuna jää tyhjäksi. Tämä näytetään kortissa tekstillä "ei laskettavissa", eikä sääntöjä muuteta.
+  - Kun klusterissa on yksi arvotettu mittari, osuus on 0 tai 1. Silloin Δ = 0 on tavallinen, ja kortti näyttää "Ei muutosta".
+- **Käyttöliittymä:** merkit ovat vuoden levyisiä. Osoitin valitsee lähimmän tapahtumavuoden (enintään ±3 v), koska vierekkäiset vuodet ovat kapeilla näytöillä vain muutaman pikselin levyisiä. Näppäimistöllä jokainen vuosi on oma painikkeensa.

@@ -1,0 +1,1120 @@
+{
+ "kuvaus": "docs/tapahtumakaista.md",
+ "lahde": "Turso: lakikartta__historical_legal_events, lakikartta__historical_statute_snapshots, lakikartta__statute_catalog, lakikartta__ministerial_governments, selitysatlas__decisions, selitysatlas__exogenous_events",
+ "lait": [
+  {
+   "id": "1873/40-000",
+   "vuosi": 1873,
+   "pvm": "1873-12-08",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Asetus kunnallishallituksesta kaupungissa (kumottu)",
+   "huom": "Antopäivä tai jäljennöksen päiväys; ei sellaisenaan voimaantulo- tai toimeenpanopäivä."
+  },
+  {
+   "id": "1879/12",
+   "vuosi": 1879,
+   "pvm": "1879-03-31",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Asetus elinkeinoista",
+   "huom": "Myöhempi virallinen nimike varmentaa antopäivän ja numeron; alkuperäissäännöksiä ei ole tästä lähteestä varmennettu."
+  },
+  {
+   "id": "1883/17",
+   "vuosi": 1883,
+   "pvm": "1883-07-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Asetus irtolaisista ja niiden kanssa menettelemisestä",
+   "huom": "Voimaantulo erikseen antopäivästä 2.4.1883."
+  },
+  {
+   "id": "1883/17:julistus",
+   "vuosi": 1883,
+   "pvm": "1883-07-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Julistus erinäisistä vaarinotoista irtolaisten kanssa menettelemisessä",
+   "huom": "Voimaantulo erikseen antopäivästä 2.4.1883."
+  },
+  {
+   "id": "1889/39-001",
+   "vuosi": 1894,
+   "pvm": null,
+   "laji": "voimaan",
+   "tyyppi": "actual_commencement",
+   "nimi": "Rikoslaki",
+   "huom": "Voimaantulovuosi varmennettu myöhemmästä virallisesta lähteestä; ei johdettu säädösvuodesta."
+  },
+  {
+   "id": "1895/37-001",
+   "vuosi": 1895,
+   "pvm": "1895-12-03",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Ulosottolaki",
+   "huom": "Antopäivä tai jäljennöksen päiväys; ei sellaisenaan voimaantulo- tai toimeenpanopäivä."
+  },
+  {
+   "id": "1896/37-000",
+   "vuosi": 1896,
+   "pvm": "1896-10-31",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Ulosottoasetus",
+   "huom": "Antopäivä tai jäljennöksen päiväys; ei sellaisenaan voimaantulo- tai toimeenpanopäivä."
+  },
+  {
+   "id": "1895/historical-employer-liability-12-05",
+   "vuosi": 1898,
+   "pvm": "1898-01-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Laki, koskeva työnantajan vastuunalaisuutta työntekijää kohtaavasta ruumiinvammasta",
+   "huom": "Rajoitettu soveltamisala eräisiin vaarallisimpiin ruumiillisiin töihin; ei koko työvoiman kattava vakuutus."
+  },
+  {
+   "id": "1898/20",
+   "vuosi": 1898,
+   "pvm": "1898-05-24",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Asetus ylempien kansakoulujen perustamisen edistämisestä Suomen maalaiskunnissa",
+   "huom": "Antopäivä tai jäljennöksen päiväys; ei sellaisenaan voimaantulo- tai toimeenpanopäivä."
+  },
+  {
+   "id": "1899/3",
+   "vuosi": 1899,
+   "pvm": "1899-02-15",
+   "laji": "annettu",
+   "tyyppi": "issued_gregorian",
+   "nimi": "Keisarillisen Majesteetin armollinen julistuskirja (Helmikuun manifesti)",
+   "huom": "3./15.2.1899: 3.2. juliaanista, 15.2. gregoriaanista kalenteria."
+  },
+  {
+   "id": "1898/34-001",
+   "vuosi": 1900,
+   "pvm": "1900-01-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Holhouslaki",
+   "huom": "Holhouslain voimaantulo on tarkastelujakson ulkopuolella; sitä ennen sallittiin täytäntöönpanoa valmistelevia toimia."
+  },
+  {
+   "id": "1918/135-001",
+   "vuosi": 1918,
+   "pvm": "1918-10-15",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Laki vuokra-alueiden lunastamisesta",
+   "huom": "Lain antopäivä tekstijäljennöksessä; ei voimaantulopäivä."
+  },
+  {
+   "id": "1919/46-001",
+   "vuosi": 1919,
+   "pvm": "1919-05-01",
+   "laji": "voimaan",
+   "tyyppi": "implementation_commencement",
+   "nimi": "Asetus vuokra-alueiden lunastamisesta 15 p:nä lokakuuta 1918 annetun lain täytäntöönpanosta",
+   "huom": "Asetuksen voimaantulo ja lunastusasioiden viranomaiskäsittelyn aloitus."
+  },
+  {
+   "id": "1922/267",
+   "vuosi": 1923,
+   "pvm": "1923-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Uskonnonvapauslaki",
+   "huom": "Alkuperäisessä uskonnonvapauslaissa säädetty voimaantulo."
+  },
+  {
+   "id": "1929/235",
+   "vuosi": 1930,
+   "pvm": "1930-01-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Laki avioliittolain voimaanpanosta",
+   "huom": "Avioliittolain ja voimaanpanolain alku."
+  },
+  {
+   "id": "1936/52",
+   "vuosi": 1937,
+   "pvm": "1937-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Lastensuojelulaki",
+   "huom": "Alkuperäisen lastensuojelulain voimaantulosäännös."
+  },
+  {
+   "id": "1937/322",
+   "vuosi": 1938,
+   "pvm": "1938-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Äitiysavustuslaki",
+   "huom": "Äitiysavustuslain voimaantulosäännös; alkuperäinen etuus vähävaraisille."
+  },
+  {
+   "id": "1937/248",
+   "vuosi": 1939,
+   "pvm": "1939-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Kansaneläkelaki",
+   "huom": "Alkuperäiseen vuoden 1937 kansaneläkelakiin kirjoitettu voimaantulo; valmistelut sallittu aiemmin. Myöhempiä muutoksia ja tosiasiallista etuuksien maksamista ei tällä tapahtumalla vahvisteta."
+  },
+  {
+   "id": "1939/110",
+   "vuosi": 1939,
+   "pvm": "1939-05-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työntekijäin vuosilomalaki",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1944/224",
+   "vuosi": 1944,
+   "pvm": "1944-07-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki kunnallisista äitiys- ja lastenneuvoloista",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1945/396",
+   "vuosi": 1945,
+   "pvm": "1945-05-05",
+   "laji": "annettu",
+   "tyyppi": "issued",
+   "nimi": "Maanhankintalaki",
+   "huom": "Antopäivä; ei tässä varmennettu lain voimaantuloksi."
+  },
+  {
+   "id": "1946/436",
+   "vuosi": 1946,
+   "pvm": "1946-07-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työehtosopimuslaki",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1946/604",
+   "vuosi": 1947,
+   "pvm": "1947-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työaikalaki",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1948/541",
+   "vuosi": 1948,
+   "pvm": "1948-10-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Lapsilisälaki",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1948/608",
+   "vuosi": 1949,
+   "pvm": "1949-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Tapaturmavakuutuslaki",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1949/224",
+   "vuosi": 1949,
+   "pvm": "1949-04-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki asuntolainoista, -takuista ja -avustuksista",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1949/347",
+   "vuosi": 1949,
+   "pvm": "1949-07-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki äitiysavustuslain muuttamisesta",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1951/141",
+   "vuosi": 1951,
+   "pvm": "1951-10-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki yleisestä lääkärinhoidosta",
+   "huom": "Alkuperäisessä lähdeversiossa säädetty voimaantulo; toteutunut kattavuus ja mahdolliset lykkäykset erotettava."
+  },
+  {
+   "id": "1956/116",
+   "vuosi": 1957,
+   "pvm": "1957-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Huoltoapulaki",
+   "huom": "Huoltoapulain voimaantulo."
+  },
+  {
+   "id": "1956/347",
+   "vuosi": 1957,
+   "pvm": "1957-01-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Kansaneläkelaki",
+   "huom": "Uusi kansaneläkelaki ja vuoden 1937 lain kumoaminen; siirtymäpoikkeukset erikseen."
+  },
+  {
+   "id": "1956/49",
+   "vuosi": 1957,
+   "pvm": "1957-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Sairaalalaki",
+   "huom": "Sairaalalain voimaantulo."
+  },
+  {
+   "id": "1958/184",
+   "vuosi": 1959,
+   "pvm": "1959-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki ammattioppilaitoksista",
+   "huom": "Ammattioppilaitoslain voimaantulo."
+  },
+  {
+   "id": "1958/299",
+   "vuosi": 1959,
+   "pvm": "1959-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työturvallisuuslaki",
+   "huom": "Työturvallisuuslain voimaantulo."
+  },
+  {
+   "id": "1958/370",
+   "vuosi": 1959,
+   "pvm": "1959-07-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Rakennuslaki",
+   "huom": "Rakennuslain voimaantulo."
+  },
+  {
+   "id": "1960/322",
+   "vuosi": 1960,
+   "pvm": "1960-07-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki työttömyyskorvauksesta",
+   "huom": "Työttömyyskorvauslain voimaantulo; alkuperäinen kolmen vuoden voimassaolo, myöhempiä jatkoja ei tarkistettu."
+  },
+  {
+   "id": "1961/395",
+   "vuosi": 1962,
+   "pvm": "1962-07-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Työntekijäin eläkelaki",
+   "huom": "TEL:n alku; työnantajien järjestämisajan pituus kaksi vuotta, turva takautuu alkuun."
+  },
+  {
+   "id": "1962/134",
+   "vuosi": 1962,
+   "pvm": "1962-07-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Lyhytaikaisissa työsuhteissa olevien työntekijäin eläkelaki",
+   "huom": "LEL:n ja työnantajan maksuvelvollisuuden alku."
+  },
+  {
+   "id": "1962/420",
+   "vuosi": 1962,
+   "pvm": "1962-10-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki työriitojen sovittelusta",
+   "huom": "Työriitojen sovittelulain voimaantulo."
+  },
+  {
+   "id": "1961/236",
+   "vuosi": 1963,
+   "pvm": "1963-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki eräistä kirjailijoille ja kääntäjille suoritettavista apurahoista ja avustuksista",
+   "huom": "Kirjailijoiden ja kääntäjien apurahalain voimaantulo."
+  },
+  {
+   "id": "1963/365",
+   "vuosi": 1964,
+   "pvm": "1964-04-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki sairausvakuutuslain voimaantulosta",
+   "huom": "Sairausvakuutuksen yleinen voimaantulo ja valmistelun järjestäminen."
+  },
+  {
+   "id": "1970/320",
+   "vuosi": 1971,
+   "pvm": "1971-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työsopimuslaki",
+   "huom": "Työsopimuslain voimaantulo; vanhojen työsopimusten soveltamiseen erilliset siirtymäsäännökset. Rajattu indeksoitu alkuperäistekstipoiminta."
+  },
+  {
+   "id": "1972/67",
+   "vuosi": 1972,
+   "pvm": "1972-04-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki kansanterveyslain voimaanpanosta",
+   "huom": "Kansanterveyslain yleinen voimaantulo poikkeuksineen. Palveluverkon valmistumista tai maksuttomuuden täydellistä toteutumista ei päätellä päivämäärästä."
+  },
+  {
+   "id": "1973/36",
+   "vuosi": 1973,
+   "pvm": "1973-04-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki lasten päivähoidosta",
+   "huom": "Päivähoitolain yleinen voimaantulo ja aiempien laitosten siirtymäsäännökset; ei myöhemmän subjektiivisen oikeuden alkupäivä."
+  },
+  {
+   "id": "1975/701",
+   "vuosi": 1976,
+   "pvm": "1976-10-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki isyyslain voimaanpanosta",
+   "huom": "Isyyslain ja voimaanpanolain voimaantulo; ennen voimaantuloa syntyneiden lasten siirtymäsäännökset erikseen."
+  },
+  {
+   "id": "1978/743",
+   "vuosi": 1979,
+   "pvm": "1979-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työterveyshuoltolaki",
+   "huom": "Työterveyshuoltolain yleinen voimaantulo; toimeenpano toimialoittain ja työpaikoittain erillisten päätösten ja voimavarojen mukaan."
+  },
+  {
+   "id": "1982/710",
+   "vuosi": 1984,
+   "pvm": "1984-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Sosiaalihuoltolaki",
+   "huom": "Sosiaalihuoltolain voimaantulo; ei osoita palveluverkon toteutunutta kattavuutta."
+  },
+  {
+   "id": "1983/683",
+   "vuosi": 1984,
+   "pvm": "1984-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Lastensuojelulaki",
+   "huom": "Lastensuojelulain voimaantulo ja siirtymät; vanhan lain vireillä oleville asioille omat säännöt."
+  },
+  {
+   "id": "1986/609",
+   "vuosi": 1987,
+   "pvm": "1987-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki naisten ja miesten välisestä tasa-arvosta",
+   "huom": "Tasa-arvolaki annettu 1986; voimaantulo vasta 1987, pykälän sopimus- ja toimielinsiirtymät säilytetty. Rajattu indeksoitu alkuperäistekstipoiminta."
+  },
+  {
+   "id": "1987/380",
+   "vuosi": 1988,
+   "pvm": "1988-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki vammaisuuden perusteella järjestettävistä palveluista ja tukitoimista",
+   "huom": "Vammaispalvelulain yleinen voimaantulo; palvelukohtaisia alkuperäisiä vaiheita ei tulkita toteumiksi."
+  },
+  {
+   "id": "1993/1501",
+   "vuosi": 1994,
+   "pvm": "1994-06-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Arvonlisäverolaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: ALV tuli yleisesti voimaan 1.6.1994, ei vuoden alussa. 102 § osoittaa vähennysoikeuden. 222 § sisältää palvelukohtaisia poikkeuksia."
+  },
+  {
+   "id": "1999/731",
+   "vuosi": 2000,
+   "pvm": "2000-03-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Suomen perustuslaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: Vallanjako, eduskunnan luottamus ja pääministerin valinta vastaavat korttia. Voimaantulo 1.3.2000."
+  },
+  {
+   "id": "2001/1383",
+   "vuosi": 2002,
+   "pvm": "2002-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työterveyshuoltolaki",
+   "huom": "Uuden työterveyshuoltolain voimaantulo ja vuoden 1978 lain kumoaminen."
+  },
+  {
+   "id": "2002/1290",
+   "vuosi": 2003,
+   "pvm": "2003-01-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Työttömyysturvalaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: Myöhempi työttömyysturvarakenne. 15 luvun 2 § kumoaa vuoden 1984 ja myöhempiä lakeja, ei yksilöi vuoden 1960 alkuperäisuudistusta. Yleinen voimaantulo 1.1.2003 ja poikkeuksia 1.7.2003."
+  },
+  {
+   "id": "2003/13",
+   "vuosi": 2003,
+   "pvm": "2003-02-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki sähköisestä asioinnista viranomaistoiminnassa",
+   "huom": "Sähköisen viranomaisasioinnin lain voimaantulo; ei asiointipalvelujen täyden kattavuuden päivä."
+  },
+  {
+   "id": "2003/14",
+   "vuosi": 2003,
+   "pvm": "2003-02-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki sähköisistä allekirjoituksista",
+   "huom": "Sähköisiä allekirjoituksia koskevan lain voimaantulo; aiemmille varmentajille ilmoitussiirtymä."
+  },
+  {
+   "id": "2006/396",
+   "vuosi": 2007,
+   "pvm": "2007-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Työntekijän eläkelain voimaanpanolaki",
+   "huom": "TyEL:n voimaantulo siirtymineen; erotettava vuoden 2005 eläkeuudistuksesta."
+  },
+  {
+   "id": "2007/1438",
+   "vuosi": 2008,
+   "pvm": "2008-01-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Asevelvollisuuslaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: Myöhempi vertailukehys. 128 § kumoaa vuoden 1950 lain, ei vuoden 1918 tai 1922 säädöstä. Ei näyttö puolustusvoimien perustamisajankohdasta tai varhaisesta säädösketjusta."
+  },
+  {
+   "id": "2007/417",
+   "vuosi": 2008,
+   "pvm": "2008-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Lastensuojelulaki",
+   "huom": "Vuonna 2007 annetun lastensuojelulain voimaantulo vasta 2008 siirtymäsäännöksin."
+  },
+  {
+   "id": "2007/569",
+   "vuosi": 2008,
+   "pvm": "2008-01-01",
+   "laji": "voimaan",
+   "tyyppi": "commencement",
+   "nimi": "Laki kansaneläkelain voimaanpanosta",
+   "huom": "Lain 568/2007 ja sen voimaanpanolain alku."
+  },
+  {
+   "id": "2010/1326",
+   "vuosi": 2011,
+   "pvm": "2011-05-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Terveydenhuoltolaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: 1 § viittaa suoraan kansanterveyslakiin 66/1972. Myöhempi palvelusisällön ja toteuttamisen kehys, ei vuoden 1972 lain yksinkertainen korvaaminen. 79 § sisältää porrastettuja soveltamisaikoja."
+  },
+  {
+   "id": "2016/1528",
+   "vuosi": 2017,
+   "pvm": "2017-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki perustulokokeilusta",
+   "huom": "Määräaikaisen perustulokokeilulain voimaantulo."
+  },
+  {
+   "id": "2017/531",
+   "vuosi": 2018,
+   "pvm": "2018-01-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Laki ammatillisesta koulutuksesta",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: Henkilökohtainen osaamisen kehittämissuunnitelma, osaamisen tunnistaminen ja työpaikalla järjestettävä koulutus vastaavat reformikorttia. Yleinen voimaantulo 1.1.2018; tutkintoperusteiden siirtymät erikseen."
+  },
+  {
+   "id": "2018/540",
+   "vuosi": 2018,
+   "pvm": "2018-09-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Varhaiskasvatuslaki",
+   "huom": "Alkuperäisversion yleinen voimaantulo; poikkeukset ja kytkentä: 74 § kumoaa lain 36/1973 myöhempine muutoksineen. Seuraantoyhteys varmennettu. Yleinen voimaantulo 1.9.2018; alkuperäisversion henkilöstö-, kelpoisuus- ja tietovarantoaikataulut erikseen."
+  },
+  {
+   "id": "2020/1214",
+   "vuosi": 2021,
+   "pvm": "2021-08-01",
+   "laji": "voimaan",
+   "tyyppi": "general_commencement",
+   "nimi": "Oppivelvollisuuslaki",
+   "huom": "Yleinen voimaantulo; pykälässä erilliset poikkeukset ja kohorttirajaus."
+  },
+  {
+   "id": "2021/616",
+   "vuosi": 2023,
+   "pvm": "2023-01-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki sosiaali- ja terveydenhuoltoa ja pelastustoimea koskevan uudistuksen toimeenpanosta ja sitä koskevan lainsäädännön voimaanpanosta",
+   "huom": "Järjestämislain yleinen voimaantulo; ei kaikkien toimeenpanovaiheiden valmistumispäivä."
+  },
+  {
+   "id": "2023/383",
+   "vuosi": 2023,
+   "pvm": "2023-04-01",
+   "laji": "voimaan",
+   "tyyppi": "statutory_commencement",
+   "nimi": "Laki työvoimapalveluiden järjestämisestä annetun lain ja eräiden siihen liittyvien lakien voimaanpanosta",
+   "huom": "Voimaanpanolain voimaantulo ja TE-palvelulain valittujen valmistelupykälien aikaisempi voimaantulo."
+  }
+ ],
+ "paatokset": [
+  {
+   "id": "D03",
+   "vuosi": 1968,
+   "laji": "päätös",
+   "nimi": "Peruskoulujärjestelmästä säätäminen",
+   "kuvaus": "Laki peruskoululaitoksesta (1968) korvasi rinnakkaiskoulujärjestelmän yhtenäisellä peruskoululla; toimeenpano vaiheittain 1972-1977.",
+   "naytto": "documented",
+   "tulos": "goal_achieved"
+  },
+  {
+   "id": "D01",
+   "vuosi": 1972,
+   "laji": "päätös",
+   "nimi": "Kansanterveyslain hyväksyminen",
+   "kuvaus": "Laki (66/1972) velvoitti kunnat järjestämään perusterveydenhuollon terveyskeskusten kautta ja siirsi painopisteen ennaltaehkäisyyn.",
+   "naytto": "documented",
+   "tulos": "goal_achieved"
+  },
+  {
+   "id": "X01",
+   "vuosi": 1991,
+   "laji": "ulkoinen",
+   "nimi": "Neuvostoliiton hajoaminen ja idänkaupan romahdus",
+   "kuvaus": "Neuvostoliiton hajoaminen (joulukuu 1991) päätti bilateraalisen clearing-kaupan, joka oli kattanut noin viidenneksen Suomen viennistä 1980-luvulla.",
+   "naytto": "verified",
+   "tulos": null
+  },
+  {
+   "id": "D04",
+   "vuosi": 1994,
+   "laji": "päätös",
+   "nimi": "Päätös hakea Euroopan unionin jäsenyyttä",
+   "kuvaus": "Hakemus jätettiin 1992, kansanäänestyksessä 1994 kannatus 57 %, jäsenyys voimaan 1.1.1995.",
+   "naytto": "verified",
+   "tulos": "goal_achieved"
+  },
+  {
+   "id": "D02",
+   "vuosi": 1998,
+   "laji": "päätös",
+   "nimi": "Valtiontalouden kehysmenettelyn käyttöönotto",
+   "kuvaus": "1990-luvun laman jälkeen käyttöönotettu monivuotinen menokehys, joka sitoo hallituksen kehyskauden menokaton.",
+   "naytto": "documented",
+   "tulos": "partially_achieved"
+  },
+  {
+   "id": "X02",
+   "vuosi": 2008,
+   "laji": "ulkoinen",
+   "nimi": "Kansainvälinen finanssikriisi",
+   "kuvaus": "Yhdysvaltain asuntoluottokriisistä alkanut globaali finanssikriisi (syyskuu 2008) romahdutti kansainvälisen kaupan ja käynnisti pitkän eurooppalaisen taantuman.",
+   "naytto": "verified",
+   "tulos": null
+  }
+ ],
+ "hallitukset": [
+  {
+   "nro": 1,
+   "nimi": "Svinhufvudin hallitus",
+   "alku": "1917-11-27",
+   "loppu": "1918-05-26"
+  },
+  {
+   "nro": 2,
+   "nimi": "Paasikiven hallitus",
+   "alku": "1918-05-27",
+   "loppu": "1918-11-26"
+  },
+  {
+   "nro": 3,
+   "nimi": "Ingmanin hallitus",
+   "alku": "1918-11-27",
+   "loppu": "1919-04-16"
+  },
+  {
+   "nro": 4,
+   "nimi": "Castren K.:n hallitus",
+   "alku": "1919-04-17",
+   "loppu": "1919-08-14"
+  },
+  {
+   "nro": 5,
+   "nimi": "Vennolan hallitus",
+   "alku": "1919-08-15",
+   "loppu": "1920-03-14"
+  },
+  {
+   "nro": 6,
+   "nimi": "Erichin hallitus",
+   "alku": "1920-03-15",
+   "loppu": "1921-04-08"
+  },
+  {
+   "nro": 7,
+   "nimi": "Vennolan II hallitus",
+   "alku": "1921-04-09",
+   "loppu": "1922-06-01"
+  },
+  {
+   "nro": 8,
+   "nimi": "Cajanderin hallitus",
+   "alku": "1922-06-02",
+   "loppu": "1922-11-13"
+  },
+  {
+   "nro": 9,
+   "nimi": "Kallion hallitus",
+   "alku": "1922-11-14",
+   "loppu": "1924-01-17"
+  },
+  {
+   "nro": 10,
+   "nimi": "Cajanderin II hallitus",
+   "alku": "1924-01-18",
+   "loppu": "1924-05-30"
+  },
+  {
+   "nro": 11,
+   "nimi": "Ingmanin II hallitus",
+   "alku": "1924-05-31",
+   "loppu": "1925-03-30"
+  },
+  {
+   "nro": 12,
+   "nimi": "Tulenheimon hallitus",
+   "alku": "1925-03-31",
+   "loppu": "1925-12-30"
+  },
+  {
+   "nro": 13,
+   "nimi": "Kallion II hallitus",
+   "alku": "1925-12-31",
+   "loppu": "1926-12-12"
+  },
+  {
+   "nro": 14,
+   "nimi": "Tannerin hallitus",
+   "alku": "1926-12-13",
+   "loppu": "1927-12-16"
+  },
+  {
+   "nro": 15,
+   "nimi": "Sunilan hallitus",
+   "alku": "1927-12-17",
+   "loppu": "1928-12-21"
+  },
+  {
+   "nro": 16,
+   "nimi": "Mantereen hallitus",
+   "alku": "1928-12-22",
+   "loppu": "1929-08-15"
+  },
+  {
+   "nro": 17,
+   "nimi": "Kallion III hallitus",
+   "alku": "1929-08-16",
+   "loppu": "1930-07-03"
+  },
+  {
+   "nro": 18,
+   "nimi": "Svinhufvudin II hallitus",
+   "alku": "1930-07-04",
+   "loppu": "1931-03-20"
+  },
+  {
+   "nro": 19,
+   "nimi": "Sunilan II hallitus",
+   "alku": "1931-03-21",
+   "loppu": "1932-12-13"
+  },
+  {
+   "nro": 20,
+   "nimi": "Kivimäen hallitus",
+   "alku": "1932-12-14",
+   "loppu": "1936-10-06"
+  },
+  {
+   "nro": 21,
+   "nimi": "Kallion IV hallitus",
+   "alku": "1936-10-07",
+   "loppu": "1937-03-11"
+  },
+  {
+   "nro": 22,
+   "nimi": "Cajanderin III hallitus",
+   "alku": "1937-03-12",
+   "loppu": "1939-12-01"
+  },
+  {
+   "nro": 23,
+   "nimi": "Rytin hallitus",
+   "alku": "1939-12-01",
+   "loppu": "1940-03-26"
+  },
+  {
+   "nro": 24,
+   "nimi": "Rytin II hallitus",
+   "alku": "1940-03-27",
+   "loppu": "1941-01-03"
+  },
+  {
+   "nro": 25,
+   "nimi": "Rangellin hallitus",
+   "alku": "1941-01-04",
+   "loppu": "1943-03-04"
+  },
+  {
+   "nro": 26,
+   "nimi": "Linkomiehen hallitus",
+   "alku": "1943-03-05",
+   "loppu": "1944-08-07"
+  },
+  {
+   "nro": 27,
+   "nimi": "Hackzellin hallitus",
+   "alku": "1944-08-08",
+   "loppu": "1944-09-20"
+  },
+  {
+   "nro": 28,
+   "nimi": "Castren U.:n hallitus",
+   "alku": "1944-09-21",
+   "loppu": "1944-11-16"
+  },
+  {
+   "nro": 29,
+   "nimi": "Paasikiven II hallitus",
+   "alku": "1944-11-17",
+   "loppu": "1945-04-16"
+  },
+  {
+   "nro": 30,
+   "nimi": "Paasikiven III hallitus",
+   "alku": "1945-04-17",
+   "loppu": "1946-03-25"
+  },
+  {
+   "nro": 31,
+   "nimi": "Pekkalan hallitus",
+   "alku": "1946-03-26",
+   "loppu": "1948-07-28"
+  },
+  {
+   "nro": 32,
+   "nimi": "Fagerholmin hallitus",
+   "alku": "1948-07-29",
+   "loppu": "1950-03-16"
+  },
+  {
+   "nro": 33,
+   "nimi": "Kekkosen hallitus",
+   "alku": "1950-03-17",
+   "loppu": "1951-01-16"
+  },
+  {
+   "nro": 34,
+   "nimi": "Kekkosen II hallitus",
+   "alku": "1951-01-17",
+   "loppu": "1951-09-19"
+  },
+  {
+   "nro": 35,
+   "nimi": "Kekkosen III hallitus",
+   "alku": "1951-09-20",
+   "loppu": "1953-07-08"
+  },
+  {
+   "nro": 36,
+   "nimi": "Kekkosen IV hallitus",
+   "alku": "1953-07-09",
+   "loppu": "1953-11-16"
+  },
+  {
+   "nro": 37,
+   "nimi": "Tuomiojan hallitus",
+   "alku": "1953-11-17",
+   "loppu": "1954-05-04"
+  },
+  {
+   "nro": 38,
+   "nimi": "Törngrenin hallitus",
+   "alku": "1954-05-05",
+   "loppu": "1954-10-19"
+  },
+  {
+   "nro": 39,
+   "nimi": "Kekkosen V hallitus",
+   "alku": "1954-10-20",
+   "loppu": "1956-03-02"
+  },
+  {
+   "nro": 40,
+   "nimi": "Fagerholmin II hallitus",
+   "alku": "1956-03-03",
+   "loppu": "1957-05-26"
+  },
+  {
+   "nro": 41,
+   "nimi": "Sukselaisen hallitus",
+   "alku": "1957-05-27",
+   "loppu": "1957-11-28"
+  },
+  {
+   "nro": 42,
+   "nimi": "von Fieandtin hallitus",
+   "alku": "1957-11-29",
+   "loppu": "1958-04-25"
+  },
+  {
+   "nro": 43,
+   "nimi": "Kuuskosken hallitus",
+   "alku": "1958-04-26",
+   "loppu": "1958-08-28"
+  },
+  {
+   "nro": 44,
+   "nimi": "Fagerholmin III hallitus",
+   "alku": "1958-08-29",
+   "loppu": "1959-01-12"
+  },
+  {
+   "nro": 45,
+   "nimi": "Sukselaisen II hallitus",
+   "alku": "1959-01-13",
+   "loppu": "1961-07-13"
+  },
+  {
+   "nro": 46,
+   "nimi": "Miettusen hallitus",
+   "alku": "1961-07-14",
+   "loppu": "1962-04-12"
+  },
+  {
+   "nro": 47,
+   "nimi": "Karjalaisen hallitus",
+   "alku": "1962-04-13",
+   "loppu": "1963-12-17"
+  },
+  {
+   "nro": 48,
+   "nimi": "Lehdon hallitus",
+   "alku": "1963-12-18",
+   "loppu": "1964-09-12"
+  },
+  {
+   "nro": 49,
+   "nimi": "Virolaisen hallitus",
+   "alku": "1964-09-12",
+   "loppu": "1966-05-26"
+  },
+  {
+   "nro": 50,
+   "nimi": "Paasion hallitus",
+   "alku": "1966-05-27",
+   "loppu": "1968-03-21"
+  },
+  {
+   "nro": 51,
+   "nimi": "Koiviston hallitus",
+   "alku": "1968-03-22",
+   "loppu": "1970-05-13"
+  },
+  {
+   "nro": 52,
+   "nimi": "Auran hallitus",
+   "alku": "1970-05-14",
+   "loppu": "1970-07-14"
+  },
+  {
+   "nro": 53,
+   "nimi": "Karjalaisen II hallitus",
+   "alku": "1970-07-15",
+   "loppu": "1971-10-29"
+  },
+  {
+   "nro": 54,
+   "nimi": "Auran II hallitus",
+   "alku": "1971-10-29",
+   "loppu": "1972-02-23"
+  },
+  {
+   "nro": 55,
+   "nimi": "Paasion II hallitus",
+   "alku": "1972-02-23",
+   "loppu": "1972-09-04"
+  },
+  {
+   "nro": 56,
+   "nimi": "Sorsan hallitus",
+   "alku": "1972-09-04",
+   "loppu": "1975-06-13"
+  },
+  {
+   "nro": 57,
+   "nimi": "Liinamaan hallitus",
+   "alku": "1975-06-13",
+   "loppu": "1975-11-29"
+  },
+  {
+   "nro": 58,
+   "nimi": "Miettusen II hallitus",
+   "alku": "1975-11-30",
+   "loppu": "1976-09-28"
+  },
+  {
+   "nro": 59,
+   "nimi": "Miettusen III hallitus",
+   "alku": "1976-09-29",
+   "loppu": "1977-05-14"
+  },
+  {
+   "nro": 60,
+   "nimi": "Sorsan II hallitus",
+   "alku": "1977-05-15",
+   "loppu": "1979-05-25"
+  },
+  {
+   "nro": 61,
+   "nimi": "Koiviston II hallitus",
+   "alku": "1979-05-26",
+   "loppu": "1982-02-18"
+  },
+  {
+   "nro": 62,
+   "nimi": "Sorsan III hallitus",
+   "alku": "1982-02-19",
+   "loppu": "1983-05-06"
+  },
+  {
+   "nro": 63,
+   "nimi": "Sorsan IV hallitus",
+   "alku": "1983-05-06",
+   "loppu": "1987-04-30"
+  },
+  {
+   "nro": 64,
+   "nimi": "Holkerin hallitus",
+   "alku": "1987-04-30",
+   "loppu": "1991-04-26"
+  },
+  {
+   "nro": 65,
+   "nimi": "Ahon hallitus",
+   "alku": "1991-04-26",
+   "loppu": "1995-04-13"
+  },
+  {
+   "nro": 66,
+   "nimi": "Lipposen hallitus",
+   "alku": "1995-04-13",
+   "loppu": "1999-04-14"
+  },
+  {
+   "nro": 67,
+   "nimi": "Lipposen II hallitus",
+   "alku": "1999-04-15",
+   "loppu": "2003-04-17"
+  },
+  {
+   "nro": 68,
+   "nimi": "Jäätteenmäen hallitus",
+   "alku": "2003-04-17",
+   "loppu": "2003-06-23"
+  },
+  {
+   "nro": 69,
+   "nimi": "Vanhasen hallitus",
+   "alku": "2003-06-24",
+   "loppu": "2007-04-18"
+  },
+  {
+   "nro": 70,
+   "nimi": "Vanhasen II hallitus",
+   "alku": "2007-04-19",
+   "loppu": "2010-06-21"
+  },
+  {
+   "nro": 71,
+   "nimi": "Kiviniemen hallitus",
+   "alku": "2010-06-22",
+   "loppu": "2011-06-21"
+  },
+  {
+   "nro": 72,
+   "nimi": "Kataisen hallitus",
+   "alku": "2011-06-22",
+   "loppu": "2014-06-23"
+  },
+  {
+   "nro": 73,
+   "nimi": "Stubbin hallitus",
+   "alku": "2014-06-24",
+   "loppu": "2015-05-29"
+  },
+  {
+   "nro": 74,
+   "nimi": "Sipilän hallitus",
+   "alku": "2015-05-29",
+   "loppu": "2019-06-05"
+  },
+  {
+   "nro": 75,
+   "nimi": "Rinteen hallitus",
+   "alku": "2019-06-06",
+   "loppu": "2019-12-09"
+  },
+  {
+   "nro": 76,
+   "nimi": "Marinin hallitus",
+   "alku": "2019-12-10",
+   "loppu": "2023-06-20"
+  },
+  {
+   "nro": 77,
+   "nimi": "Orpon hallitus",
+   "alku": "2023-06-20",
+   "loppu": null
+  }
+ ]
+}
