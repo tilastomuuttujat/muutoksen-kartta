@@ -22,8 +22,7 @@ import {
   type Verrokki,
 } from "@/lib/klusterit";
 import { tummuus } from "@/lib/raitakartta";
-import { Tapahtumakaista, TapahtumaKortti, type IkkunaIdx } from "./Tapahtumakaista";
-import { TAPAHTUMAT as KAISTAN_TAPAHTUMAT, hallitus } from "@/lib/tapahtumakaista";
+import { hallitus } from "@/lib/tapahtumakaista";
 
 // Kiinteät värit, jotta merkitys pysyy samana molemmissa teemoissa; sekoitetaan sivun taustaan.
 const VARI = {
@@ -111,14 +110,12 @@ function Raita({
   korkeus,
   onValitse,
   ohut = false,
-  ikkuna,
 }: {
   varit: string[][];
   sel: number;
   korkeus: number;
   onValitse: (j: number) => void;
   ohut?: boolean;
-  ikkuna?: IkkunaIdx | null;
 }) {
   const pick = (e: PointerEvent<HTMLDivElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
@@ -133,23 +130,6 @@ function Raita({
         if (e.pointerType === "mouse" || e.buttons) pick(e);
       }}
     >
-      {ikkuna &&
-        (
-          [
-            [ikkuna.a, ikkuna.t - 1],
-            [ikkuna.t + 1, ikkuna.b],
-          ] as const
-        ).map(([a, b]) => (
-          <div
-            key={a}
-            aria-hidden
-            className="pointer-events-none absolute -inset-y-1 rounded-sm border border-dashed border-foreground/70"
-            style={{
-              left: `${(100 * Math.max(0, a)) / N}%`,
-              width: `${(100 * (Math.min(N - 1, b) - Math.max(0, a) + 1)) / N}%`,
-            }}
-          />
-        ))}
       {varit.map((v, k) => (
         <div
           key={k}
@@ -246,17 +226,6 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
   const [valitut, setValitut] = useState<Set<string>>(() => new Set(OLETUS));
   const [auki, setAuki] = useState<Set<string>>(() => new Set());
   const [sel, setSel] = useState(N - 1);
-  const [tapahtuma, setTapahtuma] = useState<string | null>(null);
-  const valittuT = KAISTAN_TAPAHTUMAT.find((t) => t.avain === tapahtuma) ?? null;
-  const ikkunaIdx: IkkunaIdx | null = valittuT
-    ? { a: valittuT.vuosi - ALKU - 5, t: valittuT.vuosi - ALKU, b: valittuT.vuosi - ALKU + 5 }
-    : null;
-  const kytketty = (id: string) => !!valittuT?.klusterit.includes(id);
-  const valitseTapahtuma = (avain: string | null) => {
-    setTapahtuma(avain);
-    const t = KAISTAN_TAPAHTUMAT.find((x) => x.avain === avain);
-    if (t) setSel(t.vuosi - ALKU);
-  };
   const R = useMemo(() => ruudukko(verrokit, erikseen), [verrokit, erikseen]);
   const K = R.vertailut.length;
   const vuosi = ALKU + sel;
@@ -441,11 +410,7 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
                     <span aria-hidden className="inline-block w-3 text-muted-foreground">
                       {on ? "▾" : "▸"}
                     </span>
-                    <span
-                      className={kytketty(kl.id) ? "underline decoration-2 underline-offset-4" : ""}
-                    >
-                      {kl.nimi}
-                    </span>
+                    {kl.nimi}
                   </button>
                   {mod && (
                     <button
@@ -463,7 +428,6 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
                     sel={sel}
                     korkeus={korkeus + 6}
                     onValitse={valitse}
-                    ikkuna={kytketty(kl.id) ? ikkunaIdx : null}
                   />
                   {mod && (
                     <div title="Oletuskoostumus">
@@ -512,12 +476,6 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
               </div>
             );
           })}
-          <Tapahtumakaista
-            sel={sel}
-            valittu={tapahtuma}
-            onValitse={valitseTapahtuma}
-            onVuosi={valitse}
-          />
           <div className="mt-4 text-sm font-semibold sm:self-start sm:pt-4 sm:text-right">
             Paremmin, osuus kaikista
           </div>
@@ -534,15 +492,6 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
         </div>
       </div>
 
-      {valittuT && (
-        <TapahtumaKortti
-          tapahtuma={valittuT}
-          R={R}
-          valitut={valitut}
-          nimet={R.vertailut.map((v) => v.map((m) => NIMI[m as Verrokki].nimi).join(" + "))}
-          onValitse={valitseTapahtuma}
-        />
-      )}
       <div aria-live="polite" className="mt-4 rounded-xl border bg-card p-4 sm:p-6">
         <h3 className="flex flex-wrap items-baseline gap-3 font-display text-2xl">
           {vuosi}
@@ -685,20 +634,13 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
           <li>
             Kuva näyttää, milloin ja millä mittareilla erot syntyivät, ei sitä, mikä ne aiheutti.
           </li>
-          <li>
-            <strong className="text-foreground">Tapahtumakaista ei todista syytä.</strong> Lait,
-            päätökset ja sokit on kytketty klustereihin nimen sanoista tai käsin (tulkinta), ja
-            ennen/jälkeen-luvut kertovat vain, mitä raidassa tapahtui samaan aikaan. Lakivalikoima
-            on Turson lakikartan otos, ei kattava luettelo.
-          </li>
         </ul>
       </details>
       <p className="mt-2 text-xs text-muted-foreground">
         Lähteet: Global Macro Database 2026_09; Long-Term Productivity Database v2.7 (Bergeaud,
         Cette &amp; Lecat); Penn World Table 11.0; Jordà–Schularick–Taylor Macrohistory Database R6
         (CC BY-NC-SA 4.0); World Inequality Database; Nordic Statistics; Eurostat. Kuvaus:
-        docs/pohjoismaat-taydennys.md. Tapahtumat: Turson lakikartta- ja selitysatlas-taulut
-        (docs/tapahtumakaista.md).
+        docs/pohjoismaat-taydennys.md.
       </p>
     </section>
   );

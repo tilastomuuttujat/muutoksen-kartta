@@ -11,6 +11,7 @@ import {
   type PeiliRivi,
 } from "@/lib/pohjoismainen-peili";
 import { Klusterikartta } from "@/components/Klusterikartta";
+import { Poikkeamakayrat } from "@/components/Poikkeamakayrat";
 
 const description =
   "Suomen pitkä kehitys Ruotsin ja Tanskan vaihteluvälissä. Tutkiva vertailupilotti vuosilta 1860–2024.";
@@ -91,6 +92,7 @@ function PeiliPage() {
           document.getElementById("mittari-h")?.scrollIntoView({ behavior: "smooth" });
         }}
       />
+      <Poikkeamakayrat />
       <h2 id="mittari-h" className="mb-4 border-t pt-8 font-display text-3xl">
         Mittari kerrallaan
       </h2>
