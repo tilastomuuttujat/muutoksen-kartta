@@ -172,3 +172,95 @@ Kirjattu ennen ajoa. Mitään tuloksia ei ole laskettu.
 2. **Vuosi 2025.** Aiempi perustelu oli epätarkka. GMD merkitsee näissä maissa ennusteeksi
    vuodelta 2025 vain Norjan velkasarjat. Vuosi 2025 jätetään silti pois, koska poiminta päättyy
    vuoteen 2024. Säännöt eivät muutu.
+
+## Tulokset (ajo 14.12.2026)
+
+Ajettu rekisteröinnin (dce1378) ja täsmennyksen (35db975) jälkeen komennolla
+`python3 -I scripts/gmd-pohjoismaat/kriisisopeutuminen.py`. Tulokset ovat tiedostossa
+`src/data/kriisisopeutuminen.json`, ja `src/lib/kriisisopeutuminen.test.ts` tarkistaa alla
+lainatut luvut.
+
+### Esitarkistus ja toteutustulkinnat
+
+- **Merkkisääntö:** B(2007) oli Suomella +5,1, Ruotsilla +3,4, Norjalla +16,8 ja Tanskalla +5,3.
+  Yhtään sarjaa ei käännetty.
+- **Permutaatiotesti:** p = (1 + osumat) / 10 001.
+- **Kahden mittarin ennuste:** jos S1 tai S2 on "ei testattavissa" molemmilla mittareilla, luokka on
+  "ei testattavissa". Muuten noudatetaan kirjattua sääntöä. Tämä tarkennus tehtiin ajon aikana,
+  kun S2 osoittautui testikelvottomaksi. Se ei muuta kokonaisarviota, koska kumpikaan luokka ei tue
+  eikä kumoa.
+- **Herkkyys 1:** regressio sovitettiin kaikkiin jaksoihin, joissa M on määritelty. Jäännöksiin
+  sovellettiin S1:n sääntöä.
+- **Suomen jakso 1929:** julkisyhteisöjen ja valtion rahoitusjäämä ovat GMD:ssä samat, joten
+  B = Bv.
+
+### Jaksot (tarkistettu datasta)
+
+12 jaksoa:
+- Suomi: 1929, 1989, 2008 ja 2011.
+- Ruotsi: 1930, 1989 ja 2007.
+- Tanska: 1923, 1973 ja 2007.
+- Norja: 1923 ja 1930.
+
+Kriisilinssin rajaus vuoteen t+8 < 1975 poisti Norjan myöhemmät jaksot.
+
+### Ennusteet (tarkistettu datasta)
+
+| Ennuste | Suomi (mediaani, n) | Muut (mediaani, n) | Ero | p | Luokka |
+|---|---|---|---|---|---|
+| S1 B, %-yks. | −4,27 (4) | −1,14 (8) | −3,12 | 0,24 | ei ratkea |
+| S1 Bv, %-yks. | −2,80 (4) | −0,58 (8) | −2,22 | 0,26 | ei ratkea |
+| S2 B / Bv | 0,22 (3) / 0,23 (2) | 0,38 (6) / 0,24 (6) | – | – | ei testattavissa |
+| S3 V8, %-yks. | +23,9 (4) | +7,0 (8) | +17,0 | 0,13 | ei ratkea |
+| S4 X8, %-yks. | +4,49 (4) | +1,06 (8) | +3,43 | 0,29 | ei ratkea |
+
+- **Luokat:** S1 ei ratkea, S2 ei testattavissa, S3 ei ratkea, S4 ei ratkea.
+- **Kokonaisarvio: kesken.**
+  - Kaikki erot ovat väitteen suuntaisia ja suurempia kuin kirjatut kynnykset.
+  - Suomen jaksoja on kuitenkin vain neljä, eikä mikään ero ole merkitsevä (p < 0,10).
+- **Suomen jaksot:**
+
+  | Jakso | M (B) | Velka t−1 → t+8 | Menot |
+  |---|---|---|---|
+  | 1989 | −6,9 | +35,7 | +12,1 |
+  | 2008 | −6,3 | +32,6 | +8,3 |
+  | 2011 | −0,5 | +15,2 | +0,7 |
+  | 1929 | −2,2 | −1,1 | −0,8 |
+
+  Vertailun suurin jakso on Tanska 1973: M −6,9, velka +41,5 ja menot +16,5.
+
+### Herkkyystarkastelut (eivät muuta luokkia)
+
+1. **Kasvun vaikutus: S1 kumoaa molemmilla mittareilla.**
+   - Kaikissa jaksoissa M = 2,2 + 39,2 × J. Kun kriisin BKT-jälki on 10 % syvempi, rahoitusjäämä on
+     noin 3,9 %-yks. heikompi.
+   - Jäännöksillä Suomen mediaani on +0,52 ja muiden +0,08 (B), sekä +2,69 ja +0,75 (Bv).
+   - Suomen rahoitusjäämä jäi siis kriisin jälkeen paremmaksi kuin sen BKT:n jäljen perusteella
+     olisi odotettu.
+2. **Norjan kaikki jaksot:** S3 tukee (+21,4 %-yks., p 0,091). Kokonaisarvio on kesken.
+3. **Pysyvä taso t+4…t+6:** kaikki "ei ratkea", kokonaisarvio kesken.
+4. **Ei syvyysrajaa:** Suomen jaksoja 7 ja vertailujaksoja 16. Kaikki "ei ratkea", kokonaisarvio
+   kesken.
+5. **Sodanjälkeiset:** vertailujaksoja on 4, joten ei testattavissa.
+
+### Pandemia 2020 (kuvaileva)
+
+| Maa | B 2017–2019 → 2023–2024 | Velka 2019 → 2024 |
+|---|---|---|
+| Suomi | −0,8 → −3,6 | 65,3 → 82,4 |
+| Ruotsi | +0,8 → −1,3 | 36,0 → 34,2 |
+| Tanska | +2,3 → +3,9 | 38,3 → 30,5 |
+| Norja | +6,2 → +14,3 | 39,0 → 52,8 |
+
+### Johtopäätös
+
+- **Kokonaisarvio: kesken.**
+  - Suomessa rahoitusjäämä heikkeni kriisien jälkeen enemmän, velka nousi enemmän ja menosuhde jäi
+    korkeammaksi kuin vertailumaissa. Ero on suuri, mutta se perustuu neljään jaksoon, eikä se ole
+    tilastollisesti erotettavissa sattumasta.
+- **Herkkyys 1 (tulkinta):** kun kriisin BKT-jälki otetaan huomioon, ero häviää ja kääntyy.
+  - Tämä sopii H75:n tulokseen. Suhdannekorjattuna Suomen perusjäämä ei heikentynyt naapureita
+    enemmän.
+  - Suomen heikompi julkinen talous kriisien jälkeen näyttää seuraavan heikommasta kasvusta, ei
+    poikkeuksellisesta finanssipoliittisesta reaktiosta.
+  - Samanaikaisuus ei osoita syy-yhteyttä kumpaankaan suuntaan.

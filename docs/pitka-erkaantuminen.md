@@ -190,3 +190,132 @@ Kirjattu ennen ajoa. Mitään tuloksia ei ole laskettu.
    näissä maissa ennusteeksi vuodet 2026– ja vuodelta 2025 vain Norjan velkasarjat. Vuosi 2025
    jätetään silti pois, koska poiminta päättyy vuoteen 2024 ja vuoden 2025 luvut ovat ennakollisia.
    Säännöt eivät muutu.
+
+## Tulokset (ajo 14.12.2026)
+
+Ajettu rekisteröinnin (dce1378) ja täsmennyksen (35db975) jälkeen komennolla
+`python3 -I scripts/gmd-pohjoismaat/pitka-erkaantuminen.py`. Tulokset ovat tiedostossa
+`src/data/pitka-erkaantuminen.json`, ja `src/lib/pitka-erkaantuminen.test.ts` tarkistaa alla
+lainatut luvut.
+
+### Esitarkistus
+
+- REER-suunta: ln REER_FI(1993) − ln REER_FI(1991) = −0,30. Suunta (nousu = vahvistuminen) on
+  vahvistettu, joten sarjaa ei käännetty.
+
+### Toteutustulkinnat
+
+Nämä ovat tulkintoja, joita kirjaus ei ratkaissut yksiselitteisesti. Kohdat 2–6 tehtiin
+laskentakoodiin ennen ajoa. Kohta 1 havaittiin ajossa.
+
+1. **E1:n vertailujaksojen määrä:** niitä on 85, ei "enintään 82". Kirjauksen laskelma oli
+   virheellinen: myös sotien väliset jaksot a = 1920–1922 (vuodet 1920–1938) täyttävät säännön.
+   Sääntöä noudatettiin, ja määrä korjattiin.
+2. **E1:n luvut:**
+   - Sijoitus = 1 + niiden vertailujaksojen määrä, joissa W on kohdejaksoa pienempi.
+   - 10. persentiili lasketaan lineaarisella interpoloinnilla (numpy).
+   - 10 vuoden kuvailevan vertailun vertailujaksot päättyvät ennen kohdejaksoa (a ≤ 2003).
+3. **E2:n permutaatiotesti:** tunnusluku on vertailumaiden mediaani Q miinus Suomen mediaani Q.
+   p = (1 + osumat) / 10 001.
+4. **E3:n tunnusluku:** d:n keskiarvo lasketaan tapahtumajaksojen t+1…t+3 yhdisteestä.
+   - Syklinen siirto tehdään 72 vuoden kehällä 1950–2021, siirrot k = 0…71.
+   - p on niiden siirtojen osuus, joissa D on vähintään havaittu, havaittu itse mukaan lukien.
+5. **E4:n mallinvalinta:**
+   - BIC:n parametrimäärä on 2 + 2m: vakio ja kulmakerroin, sekä kustakin katkoksesta sijainti ja
+     kulmakertoimen muutos.
+   - Haku on tyhjentävä, kun m ≤ 2. Kun m = 3–5, katkos lisätään ahneesti edelliseen ratkaisuun ja
+     paikat hiotaan koordinaattihaulla. Tämä ei takaa globaalia optimia.
+6. **Herkkyystarkastelut:**
+   - Herkkyys 1 laskee E2:n symmetrisen eron neljän maan joukossa.
+   - Herkkyys 2 käyttää kokonais-BKT:tä kaikissa osissa (E1–E4).
+
+### E1: vuodesta 2008 alkanut jälkeen jääminen (tarkistettu datasta)
+
+- **W(2008, 2024) = −0,146.**
+  - Suomen BKT asukasta kohden laski 2,8 % (ln), kun se kasvoi Ruotsissa 10,9 % ja Tanskassa
+    12,6 %.
+- **Sijoitus:** 2. heikoin 85 rauhan ajan 16 vuoden jaksosta. Ainoa heikompi on 1876–1892
+  (−0,152).
+  - Seuraavat ovat 1877–1893 (−0,118), 1869–1885 (−0,104), 1868–1884 (−0,098) ja 1890–1906
+    (−0,091).
+  - 10. persentiili on −0,070.
+- **E1: ei ratkea.** Jakso kuuluu selvästi heikoimpaan kymmenykseen, mutta se ei ole heikoin.
+- **Kuvaileva, 10 vuotta (W(2014, 2024) = −0,057):** sijoitus 13. 109 jaksosta, 10. persentiili
+  −0,060. Ilman vuosia 2008–2013 jakso ei olisi poikkeuksellinen. Jälkeen jäämisestä suuri osa
+  kertyi 2008–2014.
+
+### E2: jääkö kriisitappio pysyväksi (tarkistettu datasta)
+
+- **Palautusosuudet Q, Suomen 8 jaksoa:**
+
+  | Huippuvuosi | 1860 | 1864 | 1876 | 1890 | 1898 | 1989 | 2008 | 2011 |
+  |---|---|---|---|---|---|---|---|---|
+  | Q | 1,89 | 0,89 | −0,63 | 0,81 | −1,77 | 0,53 | −1,36 | −1,37 |
+
+  - Mediaani on −0,05.
+  - Vuoden 1989 lamasta Suomi palautti 53 % tappiostaan.
+  - Jaksoissa 2008 ja 2011 Suomi menetti tappion jälkeen vielä lisää (Q < 0).
+- **Vertailujaksot (6):** mediaani 0,24.
+  - Ruotsi 1860: 0,12; 1886: 0,10; 1920: 1,36.
+  - Tanska 1920: −1,68; 1923: 0,36; 1973: 0,51.
+  - Ruotsin ja Tanskan kahdeksassa muussa jaksossa ei ollut tappiota suhteessa muihin
+    (L > −0,01), joten Q:ta ei laskettu.
+- **p = 0,35.**
+- **E2: ei ratkea.** Suunta on väitteen mukainen, mutta ero ei ole merkitsevä, ja vertailujaksoja on
+  vähän.
+
+### E3: kurotus reaalisen devalvaation jälkeen (tarkistettu datasta)
+
+- **Tapahtumavuodet:** 1950, 1959, 1968, 1978 ja 1992. Ne vastaavat devalvaatioita 1949, 1957,
+  1967, 1977–1978 ja markan kellutusta 1991–1992.
+- **Kasvuero t+1…t+3** (%-yks. vuodessa): 1950 +2,0; 1959 +1,1; 1968 +3,2; 1978 +2,6; 1992 +0,1.
+- **D = +1,7 %-yks. vuodessa, p = 0,056** (4 siirtoa 72:sta).
+- **E3: ei ratkea.** Merkitsevyysraja jäi niukasti saavuttamatta.
+
+### E4: vaiheet (kuvaileva, tarkistettu datasta)
+
+- **BIC valitsi neljä katkosta:** 1910, 1918, 1926 ja 2008. BIC-arvot olivat m = 0…5: −718, −910,
+  −952, −982, −993 ja −986.
+
+| Vaihe | Kulmakerroin (%-yks. vuodessa) |
+|---|---|
+| 1860–1910 | −0,14 |
+| 1910–1918 | −2,82 |
+| 1918–1926 | +1,94 |
+| 1926–2008 | +0,63 |
+| 2008–2024 | −0,68 |
+
+- **d:n keskiarvo (%-yks. vuodessa):** 1861–1913 −0,09; 1920–1938 +1,63; 1948–1990 +1,02;
+  1991–2007 +0,33; 2008–2024 −0,75.
+
+### Herkkyystarkastelut (eivät muuta luokkia)
+
+| Tarkastelu | E1 | E2 | E3 |
+|---|---|---|---|
+| 1 Norja mukaan | ei ratkea (W −0,134, sija 2.) | ei ratkea (mediaani −0,24 vs 0,07, p 0,16) | ei ratkea (D +1,5, p 0,097) |
+| 2 Kokonais-BKT | tukee (W −0,203, heikoin) | kumoaa (0,11 vs −0,33) | tukee (D +1,7, p 0,028) |
+| 3 E3 ilman lamojen pohjia | – | – | tukee (1959 pois; D +1,8, p 0,014) |
+| 4 E1 sotavuodet mukana | sija 8. 132:sta | – | – |
+| 5 E2 palautus t+8 | – | ei ratkea (−0,48 vs 0,27, p 0,24) | – |
+
+- **E4:n katkokset herkkyystarkasteluissa:**
+  - Kokonais-BKT: samat vuodet kuin pääanalyysissä.
+  - Norja mukana: 1909, 1917, 1925 ja 1983, eli viimeinen katkos on vuodessa 1983 eikä 2008.
+    Tulkinta: Norjan öljytalouden kasvu alkaa näkyä vertailussa.
+
+### Johtopäätös
+
+- **Pääluokat:** E1, E2 ja E3 ovat kaikki "ei ratkea". Yhtäkään väitettä ei voi tämän rekisteröinnin
+  perusteella pitää tuettuna eikä kumottuna.
+- **E1:** jälkeen jääminen vuodesta 2008 on rauhan ajan toiseksi heikoin 16 vuoden jakso vuodesta
+  1860. Heikompi oli vain 1870–1890-luvun taite. Kokonais-BKT:llä mitattuna jakso on heikoin, koska
+  Suomen väestö kasvoi hitaammin kuin Ruotsin ja Tanskan.
+- **E4 (tulkinta, kuvaileva):**
+  - Suomi kurottui Ruotsia ja Tanskaa kiinni vuodesta 1926 vuoteen 2008 tasaisesti, keskimäärin
+    0,6 prosenttiyksikköä vuodessa.
+  - Vuosi 2008 on ainoa katkos vuoden 1926 jälkeen. Se ei ole kuopan jälkeinen palautuminen, vaan
+    kulmakertoimen merkki vaihtui.
+- **E3:** devalvaatioita seurasi keskimäärin nopeampi kasvu, mutta tulos jää rajalle. Vuoden 1992
+  kellutusta ei seurannut kurotus kolmen vuoden kuluessa.
+- **Varaus:** E3:n tulos ei osoita, että devalvaatio aiheutti kurotuksen (ks. Mitä tulos ei
+  tarkoita).
