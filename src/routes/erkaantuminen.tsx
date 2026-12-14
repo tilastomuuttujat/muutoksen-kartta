@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { CNAME, COUNTRIES, ERK, divergences, domainMedians, gapShown, natureOf, shockName, type Series } from "@/lib/erkaantuminen";
+import { LongDivergence } from "@/components/LongDivergence";
 
 export const Route = createFileRoute("/erkaantuminen")({
   head: () => ({
@@ -63,6 +64,8 @@ function DivergencePage() {
           kun satunnainen ajoitus tuottaisi keskimäärin {nf(cl.nullMean ?? 0)} (p = {nf(cl.p ?? 1, 2)}). Yhtä yhteistä juurta ei siis näy; sen sijaan näkyy kaksi kerrosta. Osa erkaantumisista on jyrkkiä (korkea-asteen tutkinnot, julkinen talous, pitkäaikaistyöttömyys), osa on aiemman lähentymisen pysähtymistä ja loivaa erkanemista (esimerkiksi 25–29-vuotiaiden työttömyys): kaavio näyttää kummasta on kyse.
         </p>
       </section>
+
+      <LongDivergence />
 
       <section className="mt-6 rounded-xl border bg-card p-5" aria-labelledby="tl-h">
         <h2 id="tl-h" className="font-display text-xl">Suomen erkaantumiset aikajärjestyksessä</h2>

@@ -41,16 +41,48 @@ describe("pitkä erkaantuminen: dokumentissa lainatut luvut", () => {
     expect(v[3]).toBeCloseTo(0.627, 2);
     expect(v[4]).toBeCloseTo(-0.676, 2);
     const k = p.E4.jaksokeskiarvot.map((x: { d_pp: number }) => x.d_pp);
-    expect(k.map((x: number) => Math.round(x * 100) / 100)).toEqual([-0.09, 1.63, 1.02, 0.33, -0.75]);
+    expect(k.map((x: number) => Math.round(x * 100) / 100)).toEqual([
+      -0.09, 1.63, 1.02, 0.33, -0.75,
+    ]);
   });
 
   it("herkkyystarkastelut", () => {
     const h = r.herkkyys;
-    expect([h["1_norja"].E1.luokka, h["1_norja"].E2.luokka, h["1_norja"].E3.luokka]).toEqual(["ei ratkea", "ei ratkea", "ei ratkea"]);
-    expect([h["2_kokonaisBKT"].E1.luokka, h["2_kokonaisBKT"].E2.luokka, h["2_kokonaisBKT"].E3.luokka]).toEqual(["tukee", "kumoaa", "tukee"]);
+    expect([h["1_norja"].E1.luokka, h["1_norja"].E2.luokka, h["1_norja"].E3.luokka]).toEqual([
+      "ei ratkea",
+      "ei ratkea",
+      "ei ratkea",
+    ]);
+    expect([
+      h["2_kokonaisBKT"].E1.luokka,
+      h["2_kokonaisBKT"].E2.luokka,
+      h["2_kokonaisBKT"].E3.luokka,
+    ]).toEqual(["tukee", "kumoaa", "tukee"]);
     expect(h["3_E3_ilman_lamanpohjia"].poistetut).toEqual([1959]);
     expect(h["3_E3_ilman_lamanpohjia"].luokka).toBe("tukee");
     expect(h["4_E1_sotavuodet_mukana"].sijoitus).toBe(8);
     expect(h["5_E2_palautus_t8"].luokka).toBe("ei ratkea");
+  });
+});
+
+import { cards, fitSeries, gapSeries } from "./pitka-erkaantuminen";
+
+describe("pitkä erkaantuminen: sivuston tekstit", () => {
+  it("kortit lukevat luvut datasta", () => {
+    const c = cards();
+    expect(c.map((k) => k.luokka)).toEqual(["ei ratkea", "ei ratkea", "ei ratkea"]);
+    expect(c[0]!.teksti[0]).toContain("−2,8 %");
+    expect(c[0]!.teksti[0]).toContain("+10,9 %");
+    expect(c[0]!.teksti[1]).toContain("2. heikoin 85");
+    expect(c[0]!.teksti[1]).toContain("1876–1892");
+    expect(c[1]!.teksti[1]).toContain("53 %");
+    expect(c[1]!.teksti[1]).toContain("1876, 1898, 2008, 2011");
+    expect(c[2]!.teksti[0]).toContain("1950, 1959, 1968, 1978, 1992");
+    expect(c[2]!.teksti[1]).toContain("p = 0,056");
+  });
+  it("käyrä ja sovite kattavat 1860–2024", () => {
+    expect(gapSeries().length).toBe(165);
+    expect(fitSeries().length).toBe(165);
+    expect(gapSeries().at(-1)![1]).toBeCloseTo(fitSeries().at(-1)![1], -1);
   });
 });

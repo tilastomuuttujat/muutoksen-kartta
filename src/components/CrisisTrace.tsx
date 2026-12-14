@@ -21,6 +21,7 @@ import {
 } from "@/lib/crisis-trace";
 import { LANES, SCANNER } from "@/lib/scanner";
 import { CrisisArchetypes } from "./CrisisArchetypes";
+import { FiscalAdjustment } from "./FiscalAdjustment";
 
 const pct = (v: number) => `${Math.round(v * 100)} %`;
 const nf = (v: number, d = 1) => v.toLocaleString("fi-FI", { maximumFractionDigits: d });
@@ -61,6 +62,7 @@ export function CrisisTrace() {
       <Overview h={hh} selected={ep.id} onPick={setEpId} />
       <EpisodeView key={`${ep.id}-${hh}`} e={ep} h={hh} />
       <CrisisArchetypes />
+      <FiscalAdjustment />
 
       <details className="rounded-xl border bg-card p-5 text-sm">
         <summary className="cursor-pointer font-medium">Laskenta ja rajaukset</summary>

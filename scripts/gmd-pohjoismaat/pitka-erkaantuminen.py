@@ -205,7 +205,10 @@ def e4(G):
         if i > 0:
             s += beta[1 + i]
         slopes.append({"alku": pts[i], "loppu": pts[i + 1], "kulmakerroin_pp": 100 * float(s)})
+    X = np.column_stack([np.ones_like(x), x] + [np.maximum(x - b, 0) for b in br])
+    sovite = {str(int(t)): float(v) for t, v in zip(x, X @ beta)}
     return {"bic": {str(k): v for k, v in bic.items()}, "katkoksia": m, "katkosvuodet": br, "vaiheet": slopes,
+            "sovite": sovite,
             "vaihtoehdot": {str(k): list(best[k][0]) for k in best}}
 
 
@@ -272,6 +275,7 @@ def main():
         herk[k].pop("G")
         for e in ("E4",):
             herk[k][e].pop("vaihtoehdot", None)
+            herk[k][e].pop("sovite", None)
     out = {
         "rekisterointi": "docs/pitka-erkaantuminen.md",
         "aineisto": "src/data/pohjoismaat-macro.json",
