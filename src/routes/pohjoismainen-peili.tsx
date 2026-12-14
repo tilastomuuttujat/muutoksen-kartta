@@ -10,6 +10,7 @@ import {
   ulkojaksot,
   type PeiliRivi,
 } from "@/lib/pohjoismainen-peili";
+import { Raitakartta } from "@/components/Raitakartta";
 
 const description =
   "Suomen pitkä kehitys Ruotsin ja Tanskan vaihteluvälissä. Tutkiva vertailupilotti vuosilta 1860–2024.";
@@ -80,6 +81,19 @@ function PeiliPage() {
           verrokin vaikutus toisistaan.
         </p>
       </header>
+      <Raitakartta
+        onAvaa={(mittari) => {
+          void navigate({
+            to: ".",
+            search: (prev) => ({ ...prev, mittari, alku: 1860 }),
+            replace: true,
+          });
+          document.getElementById("mittari-h")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
+      <h2 id="mittari-h" className="mb-4 border-t pt-8 font-display text-3xl">
+        Mittari kerrallaan
+      </h2>
       <section
         aria-label="Vertailun valinnat"
         className="grid gap-4 rounded-xl border bg-card p-5 sm:grid-cols-3"
