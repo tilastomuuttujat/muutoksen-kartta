@@ -157,3 +157,18 @@ Herkkyystarkastelut raportoidaan, mutta ne eivät muuta luokkia.
 - `src/lib/kriisisopeutuminen.test.ts` tarkistaa tähän dokumenttiin lisättävät luvut.
 - Tulokset lisätään tämän dokumentin loppuun ja H75:n jatkoksi docs/naytto-rekisteri.md:hen.
   Sivustolle niitä viedään vasta erillisellä päätöksellä.
+
+## Täsmennys ennen ajoa (14.12.2026)
+
+Kirjattu ennen ajoa. Mitään tuloksia ei ole laskettu.
+
+1. **Aineistotiedosto.** Laskenta lukee repoon tallennettua poimintaa
+   `src/data/pohjoismaat-macro.json`, ei Tursoa (ks. docs/pitka-erkaantuminen.md, täsmennys 1).
+   - Muuttujat ovat tiedoston nimillä: `gen_govdef_GDP` (B), `cgovdef_GDP` (Bv),
+     `gen_govexp_GDP` (X), `gen_govrev_GDP` (Rv), `gen_govdebt_GDP` (V) ja `rGDP_pc`.
+   - Poiminnan dokumentti nimeää rahoitusjäämän "ylijäämäksi tai alijäämäksi". Se on sama asia
+     kuin tässä kirjattu merkkisääntö (+ = ylijäämä). Tarkistus B(2007) > 0 tehdään silti.
+   - Skripti on `scripts/gmd-pohjoismaat/kriisisopeutuminen.py`. Hakua ei tarvita.
+2. **Vuosi 2025.** Aiempi perustelu oli epätarkka. GMD merkitsee näissä maissa ennusteeksi
+   vuodelta 2025 vain Norjan velkasarjat. Vuosi 2025 jätetään silti pois, koska poiminta päättyy
+   vuoteen 2024. Säännöt eivät muutu.

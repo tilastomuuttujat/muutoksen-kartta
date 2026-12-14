@@ -39,3 +39,19 @@ Kirjattu 14.12.2026. Tämä on aineistopoiminta, ei analyysi: tiedostossa ei ole
 | Julkinen velka | 1914 |
 | Työttömyysaste | 1920 |
 | Kulutuserät (yksityinen, julkinen), keskuspankkikorko | 1950 |
+
+## Tarkistus 14.12.2026
+
+- **Arvot:** poiminnan kaikki 24 327 arvoa täsmäsivät saman julkaisun Stata-tiedostoon
+  `GMD_2026_09.dta` (sha256 `7da344e1…b20470`) ja Turson sarjoihin `gmd.2026_09.nordic.*`.
+- **Ennustemerkinnät:** näissä maissa ennusteeksi on merkitty vuodet 2026–. Vuodelta 2025 on
+  merkitty vain Norjan velkasarjat (`gen_govdebt`, `govdebt`), joten vuoden 2025 rajaus on
+  perusteltu.
+- **Dollarimääräinen BKT asukasta kohden** (`rGDP_pc_USD`, "taso") on muunnettu vuoden 2015
+  markkinavaluuttakursseilla, ei ostovoimakorjattu. Maiden välinen tasoero riippuu siksi vuoden
+  2015 kursseista. Kasvuvertailuun se ei vaikuta.
+- **Norja:** öljytulot nostavat vuodesta 1975 alkaen Norjan rahoitusjäämää, vaihtotasetta ja
+  vientiä. `eroVerrokkeihin` laskee keskiarvon kolmesta verrokista, joten näillä muuttujilla ero
+  kannattaa näyttää myös ilman Norjaa.
+- **Työttömyysaste:** historialliset sarjat on koottu eri lähteistä, ja määritelmät vaihtelevat
+  ajassa ja maiden välillä. Pitkän ajan tasovertailu maiden välillä on siksi suuntaa antava.

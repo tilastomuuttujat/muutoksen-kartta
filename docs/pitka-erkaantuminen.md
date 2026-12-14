@@ -173,3 +173,20 @@ Herkkyystarkastelut raportoidaan, mutta ne eivät muuta luokkia.
 - `src/lib/pitka-erkaantuminen.test.ts` tarkistaa tähän dokumenttiin lisättävät luvut.
 - Tulokset lisätään tämän dokumentin loppuun päivättynä merkintänä luokkineen. Sivustolle niitä
   viedään vasta erillisellä päätöksellä.
+
+## Täsmennys ennen ajoa (14.12.2026)
+
+Kirjattu ennen ajoa. Mitään tuloksia ei ole laskettu.
+
+1. **Aineistotiedosto.** Päähaaraan tuli 14.12.2026 repoon tallennettu poiminta
+   `src/data/pohjoismaat-macro.json` (docs/pohjoismaat-macro.md). Sen lähde on saman julkaisun
+   `GMD.csv`, ja tiedosto on lukittu tarkistussummalla.
+   - Laskenta lukee tätä tiedostoa eikä Tursoa, jolloin ajo toistuu ilman verkkoyhteyttä.
+   - Muuttujat ovat tiedoston nimillä: `rGDP_pc`, `rGDP` ja `REER`.
+   - Tarkistus 14.12.2026: tiedoston kaikki 24 327 arvoa täsmäsivät `GMD_2026_09.dta`:han.
+     Pyöristys on kuusi merkitsevää numeroa, mikä on tässä merkityksetöntä.
+   - Erillistä hakuskriptiä `scripts/gmd-pohjoismaat/fetch.py` ei tehdä.
+2. **Vuosi 2025.** Aiempi perustelu ("2025 on GMD:ssä arvio") oli epätarkka. GMD merkitsee
+   näissä maissa ennusteeksi vuodet 2026– ja vuodelta 2025 vain Norjan velkasarjat. Vuosi 2025
+   jätetään silti pois, koska poiminta päättyy vuoteen 2024 ja vuoden 2025 luvut ovat ennakollisia.
+   Säännöt eivät muutu.
