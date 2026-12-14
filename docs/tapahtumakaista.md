@@ -75,3 +75,7 @@ Ikkunan pituus (5 + 5 vuotta) on valinta. Monien sosiaalilakien vaikutus näkyis
   - Väestö- ja terveysklusterin ainoa arvotettu mittari (elinajanodote) alkaa 1980, ja tulonjakoklusterin sarjat alkavat 1980 (palkkaosuus 1950). Siksi useimmille ennen 1980 voimaan tulleille sosiaali- ja terveyslaeille ikkuna jää tyhjäksi. Tämä näytetään kortissa tekstillä "ei laskettavissa", eikä sääntöjä muuteta.
   - Kun klusterissa on yksi arvotettu mittari, osuus on 0 tai 1. Silloin Δ = 0 on tavallinen, ja kortti näyttää "Ei muutosta".
 - **Käyttöliittymä:** merkit ovat vuoden levyisiä. Osoitin valitsee lähimmän tapahtumavuoden (enintään ±3 v), koska vierekkäiset vuodet ovat kapeilla näytöillä vain muutaman pikselin levyisiä. Näppäimistöllä jokainen vuosi on oma painikkeensa.
+
+## Merkintä 14.12.2026: kortti ja kytkentä korvattu
+
+Sivulla tapahtumakaistan kortti, sanasääntöihin ja käsin tehtyyn taulukkoon perustuva kytkentä klustereihin sekä klusteriarvon ±5 vuoden ikkuna on korvattu poikkeamakäyrillä (docs/poikkeamakayrat.md). Käyttäjä piti korttia liian valmiiksi tulkittuna. Aineiston valintasäännöt (lait, päätökset ja sokit, hallitukset) pysyvät ennallaan, ja otos `src/data/tapahtumat.json` on edelleen käytössä. Kytkentätaulukot jäävät tähän dokumenttiin historiaksi, mutta niitä ei enää käytetä.
