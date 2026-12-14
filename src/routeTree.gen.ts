@@ -27,6 +27,7 @@ import { Route as MitajosRouteImport } from './routes/mitajos'
 import { Route as NayttoRouteImport } from './routes/naytto'
 import { Route as PaatoksetRouteImport } from './routes/paatokset'
 import { Route as PalloRouteImport } from './routes/pallo'
+import { Route as PohjoismainenPeiliRouteImport } from './routes/pohjoismainen-peili'
 import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
 import { Route as PolkuKaupungistuminenRouteImport } from './routes/polku-kaupungistuminen'
 import { Route as PolkuLamaRouteImport } from './routes/polku-lama'
@@ -140,6 +141,11 @@ const PaatoksetRoute = PaatoksetRouteImport.update({
 const PalloRoute = PalloRouteImport.update({
   id: '/pallo',
   path: '/pallo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PohjoismainenPeiliRoute = PohjoismainenPeiliRouteImport.update({
+  id: '/pohjoismainen-peili',
+  path: '/pohjoismainen-peili',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoikkeamatRoute = PoikkeamatRouteImport.update({
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
@@ -320,6 +327,7 @@ export interface FileRoutesByTo {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
@@ -364,6 +372,7 @@ export interface FileRoutesById {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
@@ -409,6 +418,7 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
@@ -452,6 +462,7 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
@@ -495,6 +506,7 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
@@ -539,6 +551,7 @@ export interface RootRouteChildren {
   NayttoRoute: typeof NayttoRoute
   PaatoksetRoute: typeof PaatoksetRoute
   PalloRoute: typeof PalloRoute
+  PohjoismainenPeiliRoute: typeof PohjoismainenPeiliRoute
   PoikkeamatRoute: typeof PoikkeamatRoute
   PolkuKaupungistuminenRoute: typeof PolkuKaupungistuminenRoute
   PolkuLamaRoute: typeof PolkuLamaRoute
@@ -690,6 +703,13 @@ declare module '@tanstack/react-router' {
       path: '/pallo'
       fullPath: '/pallo'
       preLoaderRoute: typeof PalloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pohjoismainen-peili': {
+      id: '/pohjoismainen-peili'
+      path: '/pohjoismainen-peili'
+      fullPath: '/pohjoismainen-peili'
+      preLoaderRoute: typeof PohjoismainenPeiliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/poikkeamat': {
@@ -875,6 +895,7 @@ const rootRouteChildren: RootRouteChildren = {
   NayttoRoute: NayttoRoute,
   PaatoksetRoute: PaatoksetRoute,
   PalloRoute: PalloRoute,
+  PohjoismainenPeiliRoute: PohjoismainenPeiliRoute,
   PoikkeamatRoute: PoikkeamatRoute,
   PolkuKaupungistuminenRoute: PolkuKaupungistuminenRoute,
   PolkuLamaRoute: PolkuLamaRoute,
