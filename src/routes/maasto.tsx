@@ -74,14 +74,14 @@ function MaastoPage() {
             <Link to="/"><ArrowLeft /> Muutoksen kartta</Link>
           </Button>
           <div className="flex flex-wrap gap-1">
-            <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v05/`}>Tilastomaasto L0–L3 (v0.5)</a></Button>
+            <Button asChild variant="default" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v05/index.html`}>Tilastomaasto L0–L3 (v0.5)</a></Button>
             <span className="self-center px-1 text-xs text-muted-foreground">Tutkivat, ei esirekisteröity:</span>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v06/`}>Kriisiprofiilit</a></Button>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v07/`}>Viiveet</a></Button>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v08/`}>Siirtymät</a></Button>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v09/`}>Synteesi</a></Button>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v10/`}>Neljä kykyä</a></Button>
-            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v20/`}>Tutkimuksesta ratkaisuihin v2.0</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v06/index.html`}>Kriisiprofiilit</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v07/index.html`}>Viiveet</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v08/index.html`}>Siirtymät</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v09/index.html`}>Synteesi</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v10/index.html`}>Neljä kykyä</a></Button>
+            <Button asChild variant="outline" size="sm"><a href={`${import.meta.env.BASE_URL}maasto-v20/index.html`}>Tutkimuksesta ratkaisuihin v2.0</a></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/atlas">Yhteiskunta-atlas</Link></Button>
             <Button asChild variant="ghost" size="sm"><Link to="/mikroskooppi">Mikroskooppi</Link></Button>
           </div>
