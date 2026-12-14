@@ -100,3 +100,13 @@ Käyttäjä voi valita klusterin mittarit valintaruuduilla; oletuksena kaikki ov
 Syitä. Klusterin väri on kuvaileva yhteenveto valituista mittareista; kun valintaa muutetaan, se näytetään.
 Lähteiden rajoitukset ovat docs/pohjoismaat-macro.md:ssä ja docs/pohjoismaat-taydennys.md:ssä (JST-luotot
 CC BY-NC-SA 4.0, WID vasta 1980, PWT 2023 asti).
+
+## Muutos 14.12.2026 (kuvan nähtyä, ennen julkaisua)
+
+- **Tummuus painotetaan arvotettujen havaintojen määrällä.** Klusteririvin tummuus on nyt
+  |2 · osuus − 1|^0,8 · min(1, n / 3), jossa n on niiden arvotettujen mittarien määrä, joilla on havainto.
+  Peruste: kuvassa klusterit, joissa on vain yksi arvotettu mittari (rahoitus, korot ja hinnat: pitkä korko;
+  väestö ja terveys: elinajanodote), näkyivät aina täysin värein, koska osuus voi olla vain 0 tai 1. Ne
+  näyttivät vahvemmilta kuin usean mittarin klusterit, vaikka niiden takana on vähemmän tietoa. Osuus,
+  osuusviiva, jaksoluvut ja otsikko eivät muutu.
+- **Puuttuva havainto viivoitetaan,** jotta se erottuu osuudesta 0,5 (taustaväri).

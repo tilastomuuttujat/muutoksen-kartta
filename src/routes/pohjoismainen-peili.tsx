@@ -10,7 +10,7 @@ import {
   ulkojaksot,
   type PeiliRivi,
 } from "@/lib/pohjoismainen-peili";
-import { Raitakartta } from "@/components/Raitakartta";
+import { Klusterikartta } from "@/components/Klusterikartta";
 
 const description =
   "Suomen pitkä kehitys Ruotsin ja Tanskan vaihteluvälissä. Tutkiva vertailupilotti vuosilta 1860–2024.";
@@ -81,7 +81,7 @@ function PeiliPage() {
           verrokin vaikutus toisistaan.
         </p>
       </header>
-      <Raitakartta
+      <Klusterikartta
         onAvaa={(mittari) => {
           void navigate({
             to: ".",

@@ -66,3 +66,12 @@ julkisyhteisöjen sarjoja (`gen_*`); arvot voivat siksi poiketa hieman.
 
 Syitä. Samanaikaisuutta ei esitetä syynä. Tulotason dollarimuunnokseen liittyy valuutta- ja
 hintatasoepävarmuutta (docs/pohjoismaat-macro.md, Tarkistus 14.12.2026).
+
+## Merkintä 14.12.2026: korvattu klusterinäkymällä
+
+Peilisivun alun raitakartta korvattiin klusterinäkymällä (docs/klusterinakyma.md). Tämän dokumentin
+säännöt (verrokit, keskiarvo- ja erillistila, rivikohtainen asteikko, värit, otsikon kynnykset) pätevät
+klusterinäkymän yksittäisiin mittareihin. Arvotettuja mittareita on nyt 12 kuuden sijaan, ja osuudet
+lasketaan niistä kaikista. Tällä säännöllä 1970–1989 osuus Ruotsia ja Tanskaa vastaan on 48 % eli alle
+otsikon kynnyksen 0,5, joten otsikko on "Suomi oli Ruotsia ja Tanskaa jäljessä jo 1970–1990". Kuuden rivin
+raitakartan "kulki edellä" -otsikko riippui siis rivivalinnasta.
