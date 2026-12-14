@@ -32,6 +32,7 @@ import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
 import { Route as PolkuKaupungistuminenRouteImport } from './routes/polku-kaupungistuminen'
 import { Route as PolkuLamaRouteImport } from './routes/polku-lama'
 import { Route as PolkuPeruskouluRouteImport } from './routes/polku-peruskoulu'
+import { Route as SeisminenProfiiliRouteImport } from './routes/seisminen-profiili'
 import { Route as SelittamatonRouteImport } from './routes/selittamaton'
 import { Route as SelityksetRouteImport } from './routes/selitykset'
 import { Route as SeulaRouteImport } from './routes/seula'
@@ -168,6 +169,11 @@ const PolkuPeruskouluRoute = PolkuPeruskouluRouteImport.update({
   path: '/polku-peruskoulu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SeisminenProfiiliRoute = SeisminenProfiiliRouteImport.update({
+  id: '/seisminen-profiili',
+  path: '/seisminen-profiili',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SelittamatonRoute = SelittamatonRouteImport.update({
   id: '/selittamaton',
   path: '/selittamaton',
@@ -288,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -377,6 +385,7 @@ export interface FileRoutesById {
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -423,6 +432,7 @@ export interface FileRouteTypes {
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -467,6 +477,7 @@ export interface FileRouteTypes {
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -511,6 +522,7 @@ export interface FileRouteTypes {
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -556,6 +568,7 @@ export interface RootRouteChildren {
   PolkuKaupungistuminenRoute: typeof PolkuKaupungistuminenRoute
   PolkuLamaRoute: typeof PolkuLamaRoute
   PolkuPeruskouluRoute: typeof PolkuPeruskouluRoute
+  SeisminenProfiiliRoute: typeof SeisminenProfiiliRoute
   SelittamatonRoute: typeof SelittamatonRoute
   SelityksetRoute: typeof SelityksetRoute
   SeulaRoute: typeof SeulaRoute
@@ -740,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolkuPeruskouluRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seisminen-profiili': {
+      id: '/seisminen-profiili'
+      path: '/seisminen-profiili'
+      fullPath: '/seisminen-profiili'
+      preLoaderRoute: typeof SeisminenProfiiliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/selittamaton': {
       id: '/selittamaton'
       path: '/selittamaton'
@@ -900,6 +920,7 @@ const rootRouteChildren: RootRouteChildren = {
   PolkuKaupungistuminenRoute: PolkuKaupungistuminenRoute,
   PolkuLamaRoute: PolkuLamaRoute,
   PolkuPeruskouluRoute: PolkuPeruskouluRoute,
+  SeisminenProfiiliRoute: SeisminenProfiiliRoute,
   SelittamatonRoute: SelittamatonRoute,
   SelityksetRoute: SelityksetRoute,
   SeulaRoute: SeulaRoute,
