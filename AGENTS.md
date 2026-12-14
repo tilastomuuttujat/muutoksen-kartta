@@ -36,4 +36,3 @@ use the editor.
 
 - Links to standalone public HTML views must include index.html explicitly; the preview server does not resolve directory indexes, while explicit files also work on GitHub Pages.
 
-- The exploratory Nordic mirror (/pohjoismainen-peili) uses pure helpers in src/lib/pohjoismainen-peili.ts and the stored GMD extract; fixed comparator membership, common calendar years and own-base growth prevent currency-level and missing-data artefacts. Ten-year outside-band runs are descriptive, never policy verdicts.

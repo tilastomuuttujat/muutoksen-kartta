@@ -40,7 +40,7 @@ function DivergencePage() {
           tavallinen vaihtelu tuottaisi. Sama menettely ajetaan vertailuksi Ruotsille, Norjalle ja Tanskalle.
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sarjat, suunnat ja säännöt kirjattiin ennen laskentaa: <a href={DOCS} className="underline underline-offset-4">docs/erkaantuminen.md</a>. Samanaikaisuus ei ole syy; kartta tuottaa ehdokkaita <Link to="/naytto" className="underline underline-offset-4">Näyttöverkkoon</Link>.
+          Sarjat, suunnat ja säännöt kirjattiin ennen laskentaa: <a href={DOCS} className="underline underline-offset-4">docs/erkaantuminen.md</a>. Samanaikaisuus ei ole syy; kartta tuottaa ehdokkaita <Link to="/naytto" className="underline underline-offset-4">Näyttöverkkoon</Link>. Suomen pitkiä sarjoja voi verrata Ruotsin ja Tanskan vaihteluväliin vapaasti <Link to="/pohjoismainen-peili" className="underline underline-offset-4">Pohjoismaisessa peilissä</Link> (tutkiva, ei ennalta kirjattu).
         </p>
       </header>
 
