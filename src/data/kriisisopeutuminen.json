@@ -1,0 +1,599 @@
+{
+ "rekisterointi": "docs/kriisisopeutuminen.md",
+ "aineisto": "src/data/pohjoismaat-macro.json",
+ "esitarkistus": {
+  "B_2007": {
+   "FIN": 5.1,
+   "SWE": 3.4,
+   "DNK": 5.3,
+   "NOR": 16.8
+  },
+  "kaannetty": []
+ },
+ "jaksot": [
+  {
+   "maa": "FIN",
+   "t": 1929,
+   "S": 6.2424,
+   "J": -0.1574,
+   "M_B": -2.2337,
+   "D_B": -0.8497,
+   "P_B": null,
+   "M_Bv": -2.2337,
+   "D_Bv": -0.8497,
+   "P_Bv": null,
+   "V8": -1.0959,
+   "X8": -0.7971,
+   "R8": -3.6646
+  },
+  {
+   "maa": "FIN",
+   "t": 1989,
+   "S": 10.2709,
+   "J": -0.2409,
+   "M_B": -6.8667,
+   "D_B": -8.8,
+   "P_B": 0.2197,
+   "M_Bv": -8.0,
+   "D_Bv": -8.6333,
+   "P_Bv": 0.0734,
+   "V8": 35.7225,
+   "X8": 12.0709,
+   "R8": 4.9
+  },
+  {
+   "maa": "FIN",
+   "t": 2008,
+   "S": 8.5147,
+   "J": -0.2263,
+   "M_B": -6.3,
+   "D_B": -6.5333,
+   "P_B": 0.0357,
+   "M_Bv": -3.3667,
+   "D_Bv": -5.5333,
+   "P_Bv": 0.3916,
+   "V8": 32.6499,
+   "X8": 8.2734,
+   "R8": 1.9333
+  },
+  {
+   "maa": "FIN",
+   "t": 2011,
+   "S": 4.2717,
+   "J": -0.0871,
+   "M_B": -0.5,
+   "D_B": -2.7,
+   "P_B": 0.8148,
+   "M_Bv": 1.7,
+   "D_Bv": -0.7,
+   "P_Bv": null,
+   "V8": 15.2151,
+   "X8": 0.7094,
+   "R8": 0.2
+  },
+  {
+   "maa": "SWE",
+   "t": 1930,
+   "S": 7.4031,
+   "J": -0.1279,
+   "M_B": 0.4468,
+   "D_B": -3.5684,
+   "P_B": 1.1252,
+   "M_Bv": 0.0819,
+   "D_Bv": -3.1041,
+   "P_Bv": 1.0264,
+   "V8": 2.1866,
+   "X8": 2.7621,
+   "R8": 3.2431
+  },
+  {
+   "maa": "SWE",
+   "t": 1989,
+   "S": 3.5416,
+   "J": -0.1339,
+   "M_B": -6.2754,
+   "D_B": -10.2938,
+   "P_B": 0.3904,
+   "M_Bv": -2.9229,
+   "D_Bv": -3.5662,
+   "P_Bv": 0.1804,
+   "V8": 22.0297,
+   "X8": 4.8693,
+   "R8": -1.372
+  },
+  {
+   "maa": "SWE",
+   "t": 2007,
+   "S": 6.7638,
+   "J": -0.1566,
+   "M_B": -2.7333,
+   "D_B": -2.3667,
+   "P_B": -0.1549,
+   "M_Bv": -1.2333,
+   "D_Bv": -1.2,
+   "P_Bv": -0.0278,
+   "V8": 0.8607,
+   "X8": -0.6359,
+   "R8": -3.2
+  },
+  {
+   "maa": "DNK",
+   "t": 1923,
+   "S": 4.0545,
+   "J": -0.0293,
+   "M_B": 0.8986,
+   "D_B": -1.6954,
+   "P_B": 1.53,
+   "M_Bv": 1.7222,
+   "D_Bv": 0.8733,
+   "P_Bv": null,
+   "V8": 2.5435,
+   "X8": -1.1455,
+   "R8": -0.2424
+  },
+  {
+   "maa": "DNK",
+   "t": 1973,
+   "S": 3.2941,
+   "J": -0.1352,
+   "M_B": -6.9099,
+   "D_B": -5.5401,
+   "P_B": -0.2473,
+   "M_Bv": -20.5109,
+   "D_Bv": -9.5137,
+   "P_Bv": -1.1559,
+   "V8": 41.4675,
+   "X8": 16.5335,
+   "R8": 9.9467
+  },
+  {
+   "maa": "DNK",
+   "t": 2007,
+   "S": 6.4365,
+   "J": -0.1364,
+   "M_B": -4.3667,
+   "D_B": -6.9333,
+   "P_B": 0.3702,
+   "M_Bv": -4.8,
+   "D_Bv": -6.9,
+   "P_Bv": 0.3043,
+   "V8": 11.3594,
+   "X8": 3.8482,
+   "R8": -0.5667
+  },
+  {
+   "maa": "NOR",
+   "t": 1923,
+   "S": 3.4851,
+   "J": 0.0066,
+   "M_B": 2.821,
+   "D_B": 0.0491,
+   "P_B": null,
+   "M_Bv": 2.821,
+   "D_Bv": -1.0316,
+   "P_Bv": 3.7346,
+   "V8": 12.74,
+   "X8": -2.2769,
+   "R8": 0.5365
+  },
+  {
+   "maa": "NOR",
+   "t": 1930,
+   "S": 8.7117,
+   "J": -0.0597,
+   "M_B": 0.5216,
+   "D_B": -0.4958,
+   "P_B": null,
+   "M_Bv": 0.5216,
+   "D_Bv": -0.4958,
+   "P_Bv": null,
+   "V8": -10.2284,
+   "X8": -1.364,
+   "R8": -0.8432
+  }
+ ],
+ "paa": {
+  "testit": {
+   "S1_B": {
+    "mittari": "M_B",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": -4.2668,
+    "mediaaniMuut": -1.1433,
+    "ero": -3.1236,
+    "p": 0.2375,
+    "luokka": "ei ratkea"
+   },
+   "S1_Bv": {
+    "mittari": "M_Bv",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": -2.8002,
+    "mediaaniMuut": -0.5757,
+    "ero": -2.2244,
+    "p": 0.2571,
+    "luokka": "ei ratkea"
+   },
+   "S2_B": {
+    "mittari": "P_B",
+    "nFI": 3,
+    "nMuut": 6,
+    "mediaaniFI": 0.2197,
+    "mediaaniMuut": 0.3803,
+    "luokka": "ei testattavissa"
+   },
+   "S2_Bv": {
+    "mittari": "P_Bv",
+    "nFI": 2,
+    "nMuut": 6,
+    "mediaaniFI": 0.2325,
+    "mediaaniMuut": 0.2424,
+    "luokka": "ei testattavissa"
+   },
+   "S3": {
+    "mittari": "V8",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": 23.9325,
+    "mediaaniMuut": 6.9514,
+    "ero": 16.981,
+    "p": 0.1283,
+    "luokka": "ei ratkea"
+   },
+   "S4": {
+    "mittari": "X8",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": 4.4914,
+    "mediaaniMuut": 1.0631,
+    "ero": 3.4283,
+    "p": 0.2853,
+    "luokka": "ei ratkea"
+   }
+  },
+  "luokat": {
+   "S1": "ei ratkea",
+   "S2": "ei testattavissa",
+   "S3": "ei ratkea",
+   "S4": "ei ratkea"
+  },
+  "kokonaisarvio": "kesken"
+ },
+ "herkkyys": {
+  "1_kasvun_vaikutus": {
+   "M_B": {
+    "mittari": "r",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": 0.5222,
+    "mediaaniMuut": 0.0832,
+    "ero": 0.439,
+    "p": 0.8256,
+    "luokka": "kumoaa",
+    "a": 2.2206,
+    "b": 39.1799
+   },
+   "M_Bv": {
+    "mittari": "r",
+    "nFI": 4,
+    "nMuut": 8,
+    "mediaaniFI": 2.6944,
+    "mediaaniMuut": 0.7528,
+    "ero": 1.9417,
+    "p": 0.8881,
+    "luokka": "kumoaa",
+    "a": 1.9765,
+    "b": 40.389
+   },
+   "S1": "kumoaa"
+  },
+  "2_norja_kaikki": {
+   "testit": {
+    "S1_B": {
+     "mittari": "M_B",
+     "nFI": 4,
+     "nMuut": 9,
+     "mediaaniFI": -4.2668,
+     "mediaaniMuut": -2.7333,
+     "ero": -1.5335,
+     "p": 0.3265,
+     "luokka": "ei ratkea"
+    },
+    "S1_Bv": {
+     "mittari": "M_Bv",
+     "nFI": 4,
+     "nMuut": 9,
+     "mediaaniFI": -2.8002,
+     "mediaaniMuut": -1.2333,
+     "ero": -1.5668,
+     "p": 0.3244,
+     "luokka": "ei ratkea"
+    },
+    "S2_B": {
+     "mittari": "P_B",
+     "nFI": 3,
+     "nMuut": 7,
+     "mediaaniFI": 0.2197,
+     "mediaaniMuut": 0.3702,
+     "luokka": "ei testattavissa"
+    },
+    "S2_Bv": {
+     "mittari": "P_Bv",
+     "nFI": 2,
+     "nMuut": 7,
+     "mediaaniFI": 0.2325,
+     "mediaaniMuut": 0.1804,
+     "luokka": "ei testattavissa"
+    },
+    "S3": {
+     "mittari": "V8",
+     "nFI": 4,
+     "nMuut": 9,
+     "mediaaniFI": 23.9325,
+     "mediaaniMuut": 2.5435,
+     "ero": 21.389,
+     "p": 0.0912,
+     "luokka": "tukee"
+    },
+    "S4": {
+     "mittari": "X8",
+     "nFI": 4,
+     "nMuut": 9,
+     "mediaaniFI": 4.4914,
+     "mediaaniMuut": 2.335,
+     "ero": 2.1564,
+     "p": 0.3455,
+     "luokka": "ei ratkea"
+    }
+   },
+   "luokat": {
+    "S1": "ei ratkea",
+    "S2": "ei testattavissa",
+    "S3": "tukee",
+    "S4": "ei ratkea"
+   },
+   "kokonaisarvio": "kesken"
+  },
+  "3_taso_t4_t6": {
+   "testit": {
+    "S1_B": {
+     "mittari": "M_B",
+     "nFI": 4,
+     "nMuut": 8,
+     "mediaaniFI": -3.8833,
+     "mediaaniMuut": -1.7865,
+     "ero": -2.0968,
+     "p": 0.3216,
+     "luokka": "ei ratkea"
+    },
+    "S1_Bv": {
+     "mittari": "M_Bv",
+     "nFI": 4,
+     "nMuut": 8,
+     "mediaaniFI": -2.4764,
+     "mediaaniMuut": -1.464,
+     "ero": -1.0124,
+     "p": 0.5321,
+     "luokka": "ei ratkea"
+    },
+    "S2_B": {
+     "mittari": "P_B",
+     "nFI": 3,
+     "nMuut": 6,
+     "mediaaniFI": 0.0051,
+     "mediaaniMuut": 0.1774,
+     "luokka": "ei testattavissa"
+    },
+    "S2_Bv": {
+     "mittari": "P_Bv",
+     "nFI": 2,
+     "nMuut": 6,
+     "mediaaniFI": -0.0515,
+     "mediaaniMuut": -0.0568,
+     "luokka": "ei testattavissa"
+    },
+    "S3": {
+     "mittari": "V8",
+     "nFI": 4,
+     "nMuut": 8,
+     "mediaaniFI": 23.9325,
+     "mediaaniMuut": 6.9514,
+     "ero": 16.981,
+     "p": 0.1283,
+     "luokka": "ei ratkea"
+    },
+    "S4": {
+     "mittari": "X8",
+     "nFI": 4,
+     "nMuut": 8,
+     "mediaaniFI": 5.7478,
+     "mediaaniMuut": 2.1223,
+     "ero": 3.6254,
+     "p": 0.2935,
+     "luokka": "ei ratkea"
+    }
+   },
+   "luokat": {
+    "S1": "ei ratkea",
+    "S2": "ei testattavissa",
+    "S3": "ei ratkea",
+    "S4": "ei ratkea"
+   },
+   "kokonaisarvio": "kesken"
+  },
+  "4_ei_syvyysrajaa": {
+   "testit": {
+    "S1_B": {
+     "mittari": "M_B",
+     "nFI": 7,
+     "nMuut": 16,
+     "mediaaniFI": -0.5,
+     "mediaaniMuut": 0.4842,
+     "ero": -0.9842,
+     "p": 0.3766,
+     "luokka": "ei ratkea"
+    },
+    "S1_Bv": {
+     "mittari": "M_Bv",
+     "nFI": 7,
+     "nMuut": 16,
+     "mediaaniFI": -2.2337,
+     "mediaaniMuut": 0.7482,
+     "ero": -2.9818,
+     "p": 0.1355,
+     "luokka": "ei ratkea"
+    },
+    "S2_B": {
+     "mittari": "P_B",
+     "nFI": 3,
+     "nMuut": 12,
+     "mediaaniFI": 0.2197,
+     "mediaaniMuut": 0.7578,
+     "luokka": "ei testattavissa"
+    },
+    "S2_Bv": {
+     "mittari": "P_Bv",
+     "nFI": 5,
+     "nMuut": 11,
+     "mediaaniFI": 0.0734,
+     "mediaaniMuut": 1.0264,
+     "ero": -0.953,
+     "p": 0.1547,
+     "luokka": "ei ratkea"
+    },
+    "S3": {
+     "mittari": "V8",
+     "nFI": 7,
+     "nMuut": 17,
+     "mediaaniFI": 9.2153,
+     "mediaaniMuut": 2.1866,
+     "ero": 7.0287,
+     "p": 0.2912,
+     "luokka": "ei ratkea"
+    },
+    "S4": {
+     "mittari": "X8",
+     "nFI": 7,
+     "nMuut": 17,
+     "mediaaniFI": 5.6795,
+     "mediaaniMuut": 3.8482,
+     "ero": 1.8313,
+     "p": 0.4225,
+     "luokka": "ei ratkea"
+    }
+   },
+   "luokat": {
+    "S1": "ei ratkea",
+    "S2": "ei ratkea",
+    "S3": "ei ratkea",
+    "S4": "ei ratkea"
+   },
+   "kokonaisarvio": "kesken"
+  },
+  "5_sodanjalkeiset": {
+   "testit": {
+    "S1_B": {
+     "mittari": "M_B",
+     "nFI": 3,
+     "nMuut": 4,
+     "mediaaniFI": -6.3,
+     "mediaaniMuut": -5.321,
+     "luokka": "ei testattavissa"
+    },
+    "S1_Bv": {
+     "mittari": "M_Bv",
+     "nFI": 3,
+     "nMuut": 4,
+     "mediaaniFI": -3.3667,
+     "mediaaniMuut": -3.8615,
+     "luokka": "ei testattavissa"
+    },
+    "S2_B": {
+     "mittari": "P_B",
+     "nFI": 3,
+     "nMuut": 4,
+     "mediaaniFI": 0.2197,
+     "mediaaniMuut": 0.1076,
+     "luokka": "ei testattavissa"
+    },
+    "S2_Bv": {
+     "mittari": "P_Bv",
+     "nFI": 2,
+     "nMuut": 4,
+     "mediaaniFI": 0.2325,
+     "mediaaniMuut": 0.0763,
+     "luokka": "ei testattavissa"
+    },
+    "S3": {
+     "mittari": "V8",
+     "nFI": 3,
+     "nMuut": 4,
+     "mediaaniFI": 32.6499,
+     "mediaaniMuut": 16.6945,
+     "luokka": "ei testattavissa"
+    },
+    "S4": {
+     "mittari": "X8",
+     "nFI": 3,
+     "nMuut": 4,
+     "mediaaniFI": 8.2734,
+     "mediaaniMuut": 4.3588,
+     "luokka": "ei testattavissa"
+    }
+   },
+   "luokat": {
+    "S1": "ei testattavissa",
+    "S2": "ei testattavissa",
+    "S3": "ei testattavissa",
+    "S4": "ei testattavissa"
+   },
+   "kokonaisarvio": "kesken"
+  }
+ },
+ "pandemia2020": [
+  {
+   "maa": "FIN",
+   "B_2017_2019": -0.8,
+   "B_2023_2024": -3.6,
+   "Bv_2017_2019": -1.4,
+   "Bv_2023_2024": -3.55,
+   "V_2019": 65.328,
+   "V_2024": 82.3713,
+   "X_2017_2019": 52.705,
+   "X_2023_2024": 56.8246
+  },
+  {
+   "maa": "SWE",
+   "B_2017_2019": 0.8,
+   "B_2023_2024": -1.25,
+   "Bv_2017_2019": 1.4333,
+   "Bv_2023_2024": -0.65,
+   "V_2019": 36.0141,
+   "V_2024": 34.2124,
+   "X_2017_2019": 50.295,
+   "X_2023_2024": 50.235
+  },
+  {
+   "maa": "DNK",
+   "B_2017_2019": 2.2667,
+   "B_2023_2024": 3.85,
+   "Bv_2017_2019": 2.1333,
+   "Bv_2023_2024": 3.55,
+   "V_2019": 38.3347,
+   "V_2024": 30.5437,
+   "X_2017_2019": 50.3877,
+   "X_2023_2024": 47.3638
+  },
+  {
+   "maa": "NOR",
+   "B_2017_2019": 6.2,
+   "B_2023_2024": 14.3,
+   "Bv_2017_2019": 6.8,
+   "Bv_2023_2024": 15.2,
+   "V_2019": 39.0061,
+   "V_2024": 52.8182,
+   "X_2017_2019": 48.1341,
+   "X_2023_2024": 46.3718
+  }
+ ]
+}

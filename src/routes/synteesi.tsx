@@ -264,18 +264,18 @@ function Page() {
           Näyttöverkko →
         </Link>
         <a
-          href={`${import.meta.env.BASE_URL}maasto-v09/`}
+          href={`${import.meta.env.BASE_URL}maasto-v09/index.html`}
           className="font-medium underline-offset-4 hover:underline"
         >
           Tilastomaaston tutkimussynteesi v0.9 (tutkiva, ei esirekisteröity) →
         </a>
         <a
-          href={`${import.meta.env.BASE_URL}maasto-v10/`}
+          href={`${import.meta.env.BASE_URL}maasto-v10/index.html`}
           className="font-medium underline-offset-4 hover:underline"
         >
           Neljä yhteiskunnallista kykyä v1.0 (tutkiva, ei esirekisteröity) →
         </a>
-        <a href={`${import.meta.env.BASE_URL}maasto-v20/`} className="font-medium underline-offset-4 hover:underline">Tutkimuksesta ratkaisuihin v2.0 (tutkiva) →</a>
+        <a href={`${import.meta.env.BASE_URL}maasto-v20/index.html`} className="font-medium underline-offset-4 hover:underline">Tutkimuksesta ratkaisuihin v2.0 (tutkiva) →</a>
       </div>
       <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
         Synteesi · pilotti

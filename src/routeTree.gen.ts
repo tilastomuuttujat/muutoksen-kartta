@@ -27,10 +27,12 @@ import { Route as MitajosRouteImport } from './routes/mitajos'
 import { Route as NayttoRouteImport } from './routes/naytto'
 import { Route as PaatoksetRouteImport } from './routes/paatokset'
 import { Route as PalloRouteImport } from './routes/pallo'
+import { Route as PohjoismainenPeiliRouteImport } from './routes/pohjoismainen-peili'
 import { Route as PoikkeamatRouteImport } from './routes/poikkeamat'
 import { Route as PolkuKaupungistuminenRouteImport } from './routes/polku-kaupungistuminen'
 import { Route as PolkuLamaRouteImport } from './routes/polku-lama'
 import { Route as PolkuPeruskouluRouteImport } from './routes/polku-peruskoulu'
+import { Route as SeisminenProfiiliRouteImport } from './routes/seisminen-profiili'
 import { Route as SelittamatonRouteImport } from './routes/selittamaton'
 import { Route as SelityksetRouteImport } from './routes/selitykset'
 import { Route as SeulaRouteImport } from './routes/seula'
@@ -142,6 +144,11 @@ const PalloRoute = PalloRouteImport.update({
   path: '/pallo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PohjoismainenPeiliRoute = PohjoismainenPeiliRouteImport.update({
+  id: '/pohjoismainen-peili',
+  path: '/pohjoismainen-peili',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoikkeamatRoute = PoikkeamatRouteImport.update({
   id: '/poikkeamat',
   path: '/poikkeamat',
@@ -160,6 +167,11 @@ const PolkuLamaRoute = PolkuLamaRouteImport.update({
 const PolkuPeruskouluRoute = PolkuPeruskouluRouteImport.update({
   id: '/polku-peruskoulu',
   path: '/polku-peruskoulu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeisminenProfiiliRoute = SeisminenProfiiliRouteImport.update({
+  id: '/seisminen-profiili',
+  path: '/seisminen-profiili',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SelittamatonRoute = SelittamatonRouteImport.update({
@@ -277,10 +289,12 @@ export interface FileRoutesByFullPath {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -320,10 +334,12 @@ export interface FileRoutesByTo {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -364,10 +380,12 @@ export interface FileRoutesById {
   '/naytto': typeof NayttoRoute
   '/paatokset': typeof PaatoksetRoute
   '/pallo': typeof PalloRoute
+  '/pohjoismainen-peili': typeof PohjoismainenPeiliRoute
   '/poikkeamat': typeof PoikkeamatRoute
   '/polku-kaupungistuminen': typeof PolkuKaupungistuminenRoute
   '/polku-lama': typeof PolkuLamaRoute
   '/polku-peruskoulu': typeof PolkuPeruskouluRoute
+  '/seisminen-profiili': typeof SeisminenProfiiliRoute
   '/selittamaton': typeof SelittamatonRoute
   '/selitykset': typeof SelityksetRoute
   '/seula': typeof SeulaRoute
@@ -409,10 +427,12 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -452,10 +472,12 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -495,10 +517,12 @@ export interface FileRouteTypes {
     | '/naytto'
     | '/paatokset'
     | '/pallo'
+    | '/pohjoismainen-peili'
     | '/poikkeamat'
     | '/polku-kaupungistuminen'
     | '/polku-lama'
     | '/polku-peruskoulu'
+    | '/seisminen-profiili'
     | '/selittamaton'
     | '/selitykset'
     | '/seula'
@@ -539,10 +563,12 @@ export interface RootRouteChildren {
   NayttoRoute: typeof NayttoRoute
   PaatoksetRoute: typeof PaatoksetRoute
   PalloRoute: typeof PalloRoute
+  PohjoismainenPeiliRoute: typeof PohjoismainenPeiliRoute
   PoikkeamatRoute: typeof PoikkeamatRoute
   PolkuKaupungistuminenRoute: typeof PolkuKaupungistuminenRoute
   PolkuLamaRoute: typeof PolkuLamaRoute
   PolkuPeruskouluRoute: typeof PolkuPeruskouluRoute
+  SeisminenProfiiliRoute: typeof SeisminenProfiiliRoute
   SelittamatonRoute: typeof SelittamatonRoute
   SelityksetRoute: typeof SelityksetRoute
   SeulaRoute: typeof SeulaRoute
@@ -692,6 +718,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PalloRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pohjoismainen-peili': {
+      id: '/pohjoismainen-peili'
+      path: '/pohjoismainen-peili'
+      fullPath: '/pohjoismainen-peili'
+      preLoaderRoute: typeof PohjoismainenPeiliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poikkeamat': {
       id: '/poikkeamat'
       path: '/poikkeamat'
@@ -718,6 +751,13 @@ declare module '@tanstack/react-router' {
       path: '/polku-peruskoulu'
       fullPath: '/polku-peruskoulu'
       preLoaderRoute: typeof PolkuPeruskouluRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seisminen-profiili': {
+      id: '/seisminen-profiili'
+      path: '/seisminen-profiili'
+      fullPath: '/seisminen-profiili'
+      preLoaderRoute: typeof SeisminenProfiiliRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/selittamaton': {
@@ -875,10 +915,12 @@ const rootRouteChildren: RootRouteChildren = {
   NayttoRoute: NayttoRoute,
   PaatoksetRoute: PaatoksetRoute,
   PalloRoute: PalloRoute,
+  PohjoismainenPeiliRoute: PohjoismainenPeiliRoute,
   PoikkeamatRoute: PoikkeamatRoute,
   PolkuKaupungistuminenRoute: PolkuKaupungistuminenRoute,
   PolkuLamaRoute: PolkuLamaRoute,
   PolkuPeruskouluRoute: PolkuPeruskouluRoute,
+  SeisminenProfiiliRoute: SeisminenProfiiliRoute,
   SelittamatonRoute: SelittamatonRoute,
   SelityksetRoute: SelityksetRoute,
   SeulaRoute: SeulaRoute,

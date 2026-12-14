@@ -6577,3 +6577,23 @@ julkaistu), B kaikki 144.
    lisäpäivien poistuvan, joten arvo korjattiin −1:ksi ennen otostarkistusta ja testejä.
 9. **Asiakirjojen ero 2022:** elpymis- ja palautumissuunnitelman (RRF) erät ovat vain hallituksen
    esityksessä, eivät VM:n ehdotuksessa. Tämä vaikuttaa B-arvoihin S22-2, S22-9 ja E22-5.
+
+## H75 jatko: kriisisopeutuminen 1921–2024 (14.12.2026)
+
+- **Rekisteröinti ja tulokset:** docs/kriisisopeutuminen.md (rekisteröity 13.12.2026, ajettu
+  14.12.2026).
+- **Asetelma:** H75:n väite yleistettiin kaikkiin Pohjoismaiden taantumiin, joissa BKT asukasta
+  kohden laski vähintään 2 % ja joiden ikkuna t−3…t+8 on sotavuosien ulkopuolella. Aineistona oli
+  GMD 2026_09. Jaksoja oli 12, joista Suomen 4.
+- **Tulokset:**
+  - S1 (rahoitusjäämä t+6…t+8 vs. t−3…t−1): ei ratkea. Suomi −3,1 %-yks. (B) ja −2,2 (Bv)
+    vertailumaita heikompi, p 0,24–0,26.
+  - S2 (palautusosuus): ei testattavissa.
+  - S3 (velan nousu): ei ratkea, +17,0 %-yks., p 0,13.
+  - S4 (menosuhde): ei ratkea, +3,4 %-yks., p 0,29.
+  - Kokonaisarvio on kesken.
+- **Herkkyys (kasvun jälki huomioitu):** S1 kumoaa. Suomen heikompi kriisin jälkeinen rahoitusjäämä
+  vastaa sen syvempää BKT-jälkeä.
+- **H75:n tila ei muutu** (kumottu). Tämä testi ei tue väitettä, että Suomen julkinen talous
+  reagoisi kriisiin naapureita heikommin. Ero näkyy kokonaisjäljessä, joka seuraa heikommasta
+  kasvusta.
