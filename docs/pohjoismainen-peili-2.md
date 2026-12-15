@@ -1,0 +1,165 @@
+# Pohjoismainen peili 2 – säännöt
+
+Kirjattu 15.12.2026 ennen kuin yhtään tämän näkymän lukua (ulkona-osuudet, jaksot, ryhmät) on laskettu tai
+katsottu. Näkymä on **tutkiva ja kuvaileva**: se ei anna tukee- tai kumoaa-luokkia, ei arvota suuntaa eikä
+esitä syitä. Myöhemmät muutokset ja tulokset lisätään loppuun päivättyinä; vanhaa tekstiä ei muokata.
+
+Sivu `/pohjoismainen-peili-2` on oma kokeilusivunsa. `/pohjoismainen-peili` ja sen aineistot säilyvät ennallaan.
+
+## Aineisto
+
+- Käyttäjän työkirja `pohjoismaiden-sarjat-1850-2024-laajennettu-karsittu.xlsx` (sha256 lukittu
+  skriptissä): 153 sarjaa, Suomi, Ruotsi, Tanska ja Norja, 1850–2024. Työkirjaa ei tallenneta repoon.
+- `scripts/peili2/build.py` → `src/data/peili2.json`. Arvot kuuteen merkitsevään numeroon; tyhjä solu on
+  puuttuva havainto. Mitään ei interpoloida eikä ennusteta.
+- Teema tulee työkirjan Täydennykset-välilehdeltä; ensimmäisille 55 sarjalle se on kirjattu skriptiin.
+
+## Muunnos (kiinteä sarjakohtaisesti, lista skriptissä)
+
+- **taso**: osuudet, asteet, prosentit, vuodet ja väkilukuun suhteutetut luvut verrataan sellaisinaan.
+- **log**: maiden välillä vertailukelpoiset positiiviset tasot (dollarit, kWh, tonnit, tunnit) verrataan
+  suhteena: 100 · ln(arvo).
+- **kasvu10**: sarjat, joiden tasoa ei voi verrata maiden välillä (kansallinen valuutta, indeksit,
+  lukumäärät): 100 · [ln x(t) − ln x(t−10)] / 10, % vuodessa.
+
+## Vertailu
+
+- Verrokit: Ruotsi ja Tanska (oletus) tai Ruotsi, Tanska ja Norja. Vain vuodet, joilta Suomella ja
+  kaikilla valituilla verrokeilla on havainto.
+- **Vaihteluväli** = verrokkien pienin ja suurin muunnettu arvo. Suomi on **ulkona**, kun se on välin ylä- tai
+  alapuolella. **Ero** = Suomi − verrokkien keskiarvo.
+- Värin voimakkuus: ero jaettuna rivin omien itseisarvoisten erojen 90. persentiilillä, rajattuna välille −1…1.
+  Värit ovat arvottamattomat: sininen = Suomi ylempänä, oranssi = alempana.
+- **Pitkä jakso** = vähintään 10 peräkkäistä kalenterivuotta ulkona samalla puolella. **Ero juuri nyt** =
+  pitkä jakso, joka ulottuu sarjan viimeiseen yhteiseen vuoteen, ja tuo vuosi on 2020 tai myöhempi.
+  Harvoin havaituille sarjoille (ei peräkkäisiä vuosia) jaksoja ei muodostu.
+
+## Perustaso (aina näkyvissä ulkona-osuuden rinnalla)
+
+- Jos maat olisivat keskenään vaihdettavissa, yksi kolmesta olisi kahden muun välin ulkopuolella 2/3
+  ajasta ja yksi neljästä kolmen muun välin ulkopuolella 1/2 ajasta. Ulkona oleminen ei siis yksin ole poikkeama.
+- Sama laskenta tehdään Ruotsille ja Tanskalle (ja Norjalle, kun se on mukana) niin, että kukin on vuorollaan
+  tarkasteltava maa ja muut verrokkeja. Suomen osuus ja pitkien jaksojen määrä näytetään näiden rinnalla.
+
+## Laskennasta pois jäävät
+
+- **Rinnakkaiset sarjat** (toisen sarjan osa tai lähes kopio työkirjan Päällekkäisyys-sarakkeen mukaan):
+  CPI, deflator, HPI, cgovexp_GDP, cgovrev_GDP, cgovtax_GDP, cgovdef_GDP, cgovdebt_GDP, jst_asuntol. Ne
+  näkyvät kartassa merkittyinä, mutta eivät ole mukana osuuksissa, jaksolaskuissa eivätkä ryhmissä.
+- Sarja, jolla on alle 15 yhteistä vuotta (Suomi, Ruotsi, Tanska), jää pois ja lasketaan sivulla.
+
+## Ryhmittely (klusterointi)
+
+- Jokaiselle sarjalle lasketaan skaalattu ero (−1…1) vuosittain. Kahden sarjan samankaltaisuus on näiden
+  käyrien Pearsonin korrelaatio yhteisiltä vuosilta (vähintään 15 vuotta, muuten ei samankaltaisuutta).
+- Etäisyys = 1 − |r|: peilikuvana liikkuvat sarjat (esim. työttömyys ja työllisyys) kuuluvat samaan ryhmään,
+  ja käänteinen jäsen merkitään.
+- Keskiarvolinkitys (UPGMA); yhdistäminen lopetetaan, kun pienin etäisyys ylittää 0,5. Ryhmä = vähintään
+  kolme sarjaa; muut ovat "omia polkujaan".
+- Ryhmän käyrä = jäsenten skaalattujen erojen keskiarvo, kun käänteiset jäsenet on käännetty ryhmän
+  keskeisimmän sarjan suuntaan; vuosi näytetään, kun vähintään puolet jäsenistä on havaittu.
+- Ryhmä kertoo, että erot **liikkuivat samaan aikaan**. Pitkillä sarjoilla yhteinen trendi riittää tuottamaan
+  korkean korrelaation, joten ryhmä on lukuapu ja ehdokas /naytto-rekisteriin, ei koskaan syy tai yhteinen selitys.
+
+## Mitä sivu ei tee
+
+- Ei summaa eikä järjestä maita paremmuuteen, ei nimeä päätöksiä erojen syiksi.
+- Mallinnetut ja arvioidut sarjat (V-Dem, ILO-estimaatit, historialliset arviot) näytetään lajimerkinnällä.
+- JST-sarjat (jst_*) ovat CC BY-NC-SA 4.0 ja V-Dem CC BY-SA 4.0: lähde näkyy sivulla.
+
+## Tulokset 15.12.2026 (ensimmäinen ajo, säännöt yllä muuttamatta)
+
+Verrokit Ruotsi ja Tanska. Luvut tarkistaa `src/lib/peili2.test.ts`.
+
+- Kaikilla 153 sarjalla on vähintään 15 yhteistä vuotta; laskennassa 144 (9 rinnakkaista pois).
+- Vertailuvuosi 2022 (viimeisin, jolta on vähintään 90 % sarjoista): Suomi välin ulkopuolella 93 sarjassa
+  135:stä (69 %). Samalla laskennalla Ruotsi 77 ja Tanska 95; vaihdettavien maiden odotus 67 %.
+  Suomen ulkona-osuus ei siis erotu perustasosta.
+- Pitkä ero juuri nyt: Suomi 65 sarjaa, Tanska 54, Ruotsi 38. Pisin on reaalinen BKT asukasta kohden (USD),
+  alapuolella vuodesta 1860.
+- Ryhmittely: 10 ryhmää ja 23 omaa polkuaan kulkevaa sarjaa. Suurin ryhmä kattaa 62 sarjaa (mm. vanhuus- ja
+  sosiaaliturvamenot, julkinen velka, ikärakenne, sekä peilikuvana BKT:n ja kokonaistuottavuuden kasvu ja
+  teollisuuden arvonlisäosuus). Varaus: näin suuri ryhmä syntyy osin siitä, että monen sarjan ero on kulkenut
+  pitkään yhteen suuntaan; ryhmä kuvaa samanaikaisuutta, ei yhteistä syytä.
+
+## Lisäys 15.12.2026: erokäyrät (kirjattu ennen käyrien ensimmäistä laskentaa)
+
+Sivun alkuun tulee käyränäkymä; aiemmat säännöt, osuudet, jaksot ja ryhmittely pysyvät muuttamatta.
+
+- **Teeman käyrä** = teeman laskettavien sarjojen skaalatun eron (−1…1) keskiarvo vuosittain. Vuosi näytetään,
+  kun vähintään puolet teeman sarjoista ja vähintään kaksi on havaittu. Teema, jossa on alle kaksi
+  laskettavaa sarjaa, jää pois.
+- Etumerkkiä ei käännetä eikä sarjoja arvoteta: nollan yläpuolella = Suomen luvut ovat teemassa keskimäärin
+  verrokkeja suurempia, ei parempia. Teeman sisällä vastakkaisiin suuntiin poikkeavat sarjat kumoavat
+  toisiaan, joten käyrä lähellä nollaa ei tarkoita, ettei teemassa ole eroja. Tämä sanotaan sivulla.
+- **Ryhmän käyrä** on sama kuin ryhmittelyssä (käänteiset jäsenet käännetty keskeisimmän sarjan suuntaan).
+- **Tasoitus**: keskitetty viiden vuoden liukuva keskiarvo (vuodet t−2…t+2); arvo näytetään, kun vuodelta t on
+  havainto ja ikkunassa on vähintään kolme havaintoa. Tasoitus on oletuksena päällä ja vaihdettavissa
+  vuosittaisiin arvoihin. Se koskee vain tämän näkymän piirtoa ja lukemia, ei osuuksia, jaksoja eikä ryhmittelyä.
+- **Kaartuva viiva**: pisteet yhdistetään monotonisella kuutiointerpoloinnilla (src/lib/curve.ts), joka ei
+  nouse eikä laske havaintojen ohi. Puuttuva vuosi katkaisee viivan. Sama piirtotapa otetaan käyttöön sivun
+  muissa viivakuvissa; niiden arvoja ei tasoiteta.
+- Oletuksena näytetään neljä käyrää, joiden viimeisin arvo on itseisarvoltaan suurin; lukija voi valita muut.
+- Käyrä kuvaa eron suuntaa ja kestoa, ei syytä, eikä käyriä lasketa yhteen kokonaisluvuksi.
+
+## Lisäys 15.12.2026: tapahtumat käyrien alla (kirjattu ennen ensimmäistä laskentaa)
+
+Käyränäkymän alle tulee samalle aika-akselille tapahtumakaista ja tulkintapaneeli. Käyrien laskenta ei muutu.
+Tarkoitus on antaa lukijalle historiallinen yhteys käyrän muutoksen tulkintaan, ei nimetä syitä.
+
+**Aineisto (ei uutta hakua, vain projektin omat tiedostot)**
+
+| Kaista | Lähde | Valinta |
+| --- | --- | --- |
+| Kriisit ja sokit | kartan ilmiöt (`src/data/murros-data.json`), laji `kriisi`, kesto enintään 10 v; `tapahtumat.json` ulkoiset sokit | palkki alkuvuodesta loppuvuoteen |
+| Uudistukset ja päätökset | kartan ilmiöt, lajit `uudistus`, `instituutio`, `tapahtuma`, `onnistuminen`; `tapahtumat.json` päätökset | merkki alkuvuodella |
+| Pitkät muutokset | kartan ilmiöt, lajit `rakennemuutos`, `pitkä kaari`, `teknologinen murros`, `väestömuutos` sekä yli 10 v kestävät `kriisi`-ilmiöt | merkki alkuvuodella |
+| Lait | `tapahtumat.json` lait (yksi merkki säädöstä kohden, docs/tapahtumakaista.md) | merkki vuodella |
+| Hallitukset | `tapahtumat.json` hallitukset | palkit, ei valittavia |
+
+- Pois jäävät kartan `tulevaisuusskenaario`- ja `analyyttinen kehys` -ilmiöt sekä ilmiöt, joiden alkuvuosi on
+  ennen 1850 tai vuoden 2024 jälkeen.
+- `tapahtumat.json`-päätöksistä D01 (kansanterveyslaki), D03 (peruskoulu), D04 (EU-jäsenyys) ja X02
+  (finanssikriisi) jätetään pois, koska sama tapahtuma on jo kartan ilmiönä. Mukaan jäävät D02 ja X01.
+- Ilmiön vuosi, nimi ja kuvaus ovat kartan toimituksellista sisältöä (lähteen varassa), eivät mittauksia.
+
+**Lähellä-sääntö.** Tapahtuma on tarkasteluvuoden t lähellä, jos sen alkuvuosi on välillä t−3…t+3. Kriisit ja
+sokit -kaistan palkki on lähellä myös, kun t osuu sen alku- ja loppuvuoden väliin ("käynnissä").
+
+**Perustaso.** Sivu näyttää, montako tapahtumaa osuu seitsemän vuoden ikkunaan keskimäärin valitulla
+aikajaksolla, ja kuinka suuressa osassa vuosista ikkunassa on vähintään yksi kriisi, sokki, uudistus tai
+päätös. Näin lukija näkee, että jokin tapahtuma löytyy lähes aina, eikä samanaikaisuus yksin kerro yhteydestä.
+
+**Käyrän muutos tarkasteluvuoden ympärillä.** Sama ikkuna kuin docs/tapahtumakaista.md:ssä: ennen = keskiarvo
+vuosilta t−5…t−1, jälkeen = keskiarvo vuosilta t+1…t+5, kummassakin vähintään 3 havaintoa, Δ = jälkeen − ennen.
+Lasketaan aina vuosittaisista arvoista, ei tasoitetusta viivasta. Tavallisuus = niiden vuosien osuus saman
+käyrän kaikista vuosista (koko 1850–2024), joilla |Δ| on pienempi. Alle 80 % sanotaan tavalliseksi vaihteluksi.
+
+**Suurimmat muutokset.** Näkyvien käyrien kaikista (käyrä, vuosi) -pareista valitulta aikajaksolta poimitaan
+suurimman |Δ|:n mukaan enintään kuusi vuotta niin, että poimittujen vuosien väli on vähintään 8 vuotta. Ne
+näytetään pikavalintoina ja renkaina käyrällä. Pikavalinnat lasketaan käyristä, eikä niitä valita tapahtumien
+perusteella.
+
+**Sarjat muutoksen takana.** Teeman tai ryhmän käyrälle näytetään enintään kolme sarjaa, joiden oman skaalatun
+eron Δ on itseisarvoltaan suurin samalla ikkunalla. Luettelo on kirjanpitoa (mistä sarjoista keskiarvon muutos
+koostuu), ei selitys.
+
+**Aihepiiri (tulkinta).** Teemanäkymässä tapahtuma saa merkinnän "sama aihepiiri", kun kartan ilmiön
+aluesanoista jokin kuuluu näkyvän teeman sanalistaan (taulukko `AIHEET` tiedostossa
+src/lib/peili2-tapahtumat.ts); laeilla haetaan sanoja nimestä (`LAKISANAT`). Merkintä vain järjestää listaa.
+Se ei väitä, että tapahtuma vaikutti käyrään. Ryhmänäkymässä merkintää ei käytetä.
+
+**Mitä ei tehdä.** Tapahtumia ei yhdistetä käyrän muutokseen viivalla, nuolella eikä sanalla "siksi".
+Paneelissa lukee aina: "Samanaikaisuus, ei vaikutusarvio." Tarkasteluvuosi valitaan napauttamalla tai
+vetämällä kuvaa, liukusäätimellä, nuolinäppäimillä tai pikavalinnoilla.
+
+### Tarkennus 15.12.2026 (ensimmäisen laskennan jälkeen, ennen julkaisua)
+
+- **Suurimmat muutokset:** ensimmäinen ajo poimi kuudenneksi vuodeksi muutoksen, joka oli lähes nolla
+  (Työ 1979, Δ = 0,01), koska suurempia ei ollut jäljellä 8 vuoden välin päässä. Pikavalintoihin otetaan siksi
+  vain muutokset, jotka ovat suurempia kuin 80 % saman käyrän kaikista muutoksista. Vuosia voi tulla alle kuusi.
+- **Perustaso (verrokit Ruotsi ja Tanska ei vaikuta):** aineistossa on 319 tapahtumaa (14 kriisiä tai sokkia,
+  106 uudistusta tai päätöstä, 133 pitkää muutosta, 66 lakia). Seitsemän vuoden ikkunaan osuu aikajaksolla
+  1950–2024 keskimäärin 17 tapahtumaa (vähintään 8), ja jokaisen vuoden lähellä on kriisi, sokki, uudistus tai
+  päätös. Tapahtuman löytyminen muutoksen läheltä ei siis yksin kerro mitään. Siksi paneeli näyttää kaistaa
+  kohden ensin kolme tapahtumaa (sama aihepiiri, sitten kartan tärkeysluokka) ja loput pyydettäessä.
