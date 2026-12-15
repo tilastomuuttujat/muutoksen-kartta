@@ -139,3 +139,10 @@ Säännöt (osuus, otsikko ja kynnykset) eivät muutu. Lisätty arvotettu mittar
 | Norja | 40 % → 11 % | 43 % → 16 % |
 
 - Otsikko pysyy ennallaan, paitsi Ruotsi-verrokilla: "Nyt se on jäljessä useimmissa" (aiemmin "lähes kaikessa"), koska 2015–2024 ylittää nyt kynnyksen 0,2. Syy on lapsikuolleisuus, joka on Suomessa verrokkeja pienempi.
+
+## Muutos 15.12.2026: täydennys 3 (kirjattu ennen aineiston koontia)
+
+- Väestö ja terveys -klusterin `tfr` vaihtaa lähteekseen `gm_tfr` (1870–), jos ristiintarkistus menee läpi (docs/pohjoismaat-taydennys.md, Täydennys 3).
+  - Arvotus säilyy ennallaan (0): hedelmällisyys ei ole parempi korkeampana eikä matalampana.
+  - Arvotettujen mittarien määrä ei siis muutu, eikä otsikon pitäisi muuttua. Tämä tarkistetaan.
+- Koulutusindeksiä ja patentteja ei lisätä. Perusteet ovat täydennyksen merkinnässä.

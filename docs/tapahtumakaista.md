@@ -79,3 +79,9 @@ Ikkunan pituus (5 + 5 vuotta) on valinta. Monien sosiaalilakien vaikutus näkyis
 ## Merkintä 14.12.2026: kortti ja kytkentä korvattu
 
 Sivulla tapahtumakaistan kortti, sanasääntöihin ja käsin tehtyyn taulukkoon perustuva kytkentä klustereihin sekä klusteriarvon ±5 vuoden ikkuna on korvattu poikkeamakäyrillä (docs/poikkeamakayrat.md). Käyttäjä piti korttia liian valmiiksi tulkittuna. Aineiston valintasäännöt (lait, päätökset ja sokit, hallitukset) pysyvät ennallaan, ja otos `src/data/tapahtumat.json` on edelleen käytössä. Kytkentätaulukot jäävät tähän dokumenttiin historiaksi, mutta niitä ei enää käytetä.
+
+## Merkintä 15.12.2026: pankkikriisit
+
+- Tapahtumiin lisätään kaista `kriisi`: JST R6 `crisisJST`, alkuvuodet neljälle maalle.
+- Lähde on `src/data/pohjoismaat-taydennys.json` (kenttä `kriisit`), ei Turso.
+- Kriisi on tapahtuma "pankkikriisi alkaa", ja maa mainitaan. Kriisin kestoa ei esitetä.

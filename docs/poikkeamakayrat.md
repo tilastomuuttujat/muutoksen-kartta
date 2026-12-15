@@ -48,3 +48,12 @@ Näkymä korvaa klusterikartan tapahtumakaistan kortin ja sanasääntöihin peru
 | Kaikki kolme | 1920 | 1948 |
 
 Tanska (1923) ja Norja (2023) pysyivät ennallaan.
+
+## Merkintä 15.12.2026: täydennys 3 (kirjattu ennen koontia)
+
+- **Pankkikriisit tapahtumakaistaksi.** JST:n `crisisJST`-alkuvuodet tulevat neljänneksi kaistaksi "Pankkikriisit". Kaistalla on oma rivi kullekin maalle (Suomi, Ruotsi, Tanska, Norja).
+  - Kriisit näkyvät valitun vuoden ±5 v tapahtumaluettelossa samoin kuin lait ja päätökset, ja maa mainitaan.
+  - Niitä ei kytketä käyriin.
+  - Vertailukohta (tavallisesti) lasketaan kaikista tapahtumista, kriisit mukaan lukien. Näin se on sama joukko kuin luettelossa.
+  - Muiden maiden kriisit ovat mukana, koska käyrät kuvaavat eroa juuri näihin maihin. Esimerkiksi Ruotsin kriisi voi siirtää käyrää yhtä hyvin kuin Suomen oma.
+- **Pitkä hedelmällisyyssarja** muuttaa väestö-klusterin käyrää ennen vuotta 1950. Kokonaiskäyrä ei muutu, koska `tfr` ei ole arvotettu.

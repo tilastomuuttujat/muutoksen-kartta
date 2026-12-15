@@ -129,3 +129,37 @@ Säännöt:
 - **`gm_elinaika` ja Eurostat:** suurin ero on 0,4 vuotta (Ruotsi 2024). Muissa maissa ero on enintään 0,3 vuotta (1960–2024). Raja (1 vuosi) ei ylity.
 - **Kopiotarkistus:** Suomen ja Tanskan `gm_elinaika` on sama seitsemänä vuonna (1983–1988 ja 2022). Myös Eurostatissa arvot ovat samat tai 0,1–0,2 vuoden päässä toisistaan, joten kyse on todellisesta yhtäläisyydestä eikä kopiosta. Muissa uusissa sarjoissa samoja arvoja ei ole.
 - **`jst_asuntohinta` jätetään pois.** Klusterikartassa on jo GMD:n `rHPI` (Asuntojen reaalihintojen kasvu, kasvu10). Sen ja JST-sarjan 10 vuoden log-kasvujen korrelaatio Suomessa 1980–2018 on 0,984, ja GMD ulottuu vuoteen 2024. Sarja olisi ollut päällekkäinen, ja tämän olisi pitänyt huomata ennen kirjausta.
+
+## Täydennys 3, 15.12.2026 (kirjattu ennen aineiston koontia)
+
+Ennen tätä merkintää katsottiin, mitä Gapminderin sarjoissa on saatavilla ja millä vuosilla. Siinä näkyivät jo koulutusindeksin ja patenttien arvot. Siksi näiden kahden hylkäys perustuu katsottuun aineistoon eikä ennalta kirjattuun sääntöön. Perusteet ovat alla.
+
+Uusi sarja:
+
+| Tunnus | Nimi | Lähde | Ryhmä | Vertailu |
+| --- | --- | --- | --- | --- |
+| `gm_tfr` | Kokonaishedelmällisyys (pitkä sarja) | Gapminder Fast Track `children_per_woman_total_fertility`, sama commit 1f82fd69 | vaesto | taso |
+
+Pankkikriisit tulevat tapahtumiksi, eivät sarjaksi:
+
+- Aineisto on JST R6 `crisisJST`, kriisin alkuvuodet maille FIN, SWE, DNK ja NOR. Ne tallennetaan json-tiedoston kenttään `kriisit`.
+- Viimeinen vuosi on 2020, koska aineisto päättyy siihen.
+
+Säännöt:
+
+- **Ristiintarkistus:** `gm_tfr` verrataan Nordic Statisticsin sarjaan (`tfr`, Turso) kaikilta vuosilta, joilla molemmat ovat.
+  - Jos ero on jonain vuonna yli 0,1, pitkää sarjaa ei oteta klusterikarttaan.
+  - Muuten klusterikartan mittari `tfr` vaihtaa lähteekseen `gm_tfr`. Nordic-sarja jää jsoniin vertailua varten.
+- **Kopiotarkistus:** sama kuin aiemmin.
+
+Hylätyt:
+
+- **OWID:n koulutusindeksi** (`owid_education_idx`, 1870–2017, keskimääräiset kouluvuodet). Syyt:
+  - Suomen arvo 1870 on 0,1 vuotta, kun Ruotsin on 3,5. Ero on epäuskottavan suuri.
+  - Suomen ja Ruotsin arvot ovat täsmälleen samat seitsemänä vuotena vuoden 2008 jälkeen.
+  - Tanskan sarja laskee 1950–1960.
+  - Ennen 1950-lukua havaintoja on vain joka viides vuosi.
+  - Indeksi kirjataan täältä mahdolliseksi myöhemmäksi lähteeksi. Ensin se pitää selvittää alkuperäislähteestä (Lee & Lee 2016).
+- **Patenttihakemukset** (Gapminder/WIPO, 1980–). Syyt:
+  - Luku on kansallisen viraston kaikki hakemukset, myös ulkomaisten hakijoiden, joten se ei mittaa kotimaista keksintötoimintaa.
+  - Sarja on lyhyt.
