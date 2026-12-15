@@ -93,3 +93,33 @@ muutosta omasta perusvuodesta.
   kyselyaineistoja ja verotilastoja; WID merkitsee jokaiselle havainnolle laatuluokan (0–5).
 - **JST:n luottosarjat** kattavat pankkiluotot; ne eivät ole täysin sama käsite kuin BIS:n kokonaisluotto.
 - **Viimeiset vuodet** (LTP 2024, WID 2024) voivat perustua alustaviin tietoihin, ja ne voivat tarkentua.
+
+## Täydennys 15.12.2026 (kirjattu ennen aineiston koontia)
+
+Uudet lähteet:
+
+| Tunnus | Aineisto | Lisenssi tai käyttöehto |
+| --- | --- | --- |
+| `gapminder` | Gapminder Fast Track, GitHub `open-numbers/ddf--gapminder--fasttrack`: `lex` (elinajanodote) ja `child_mortality_0_5_year_olds_dying_per_1000_born`. Gapminder kokoaa sarjat HMD:stä, kansallisista tilastoista ja YK:sta. | CC BY 4.0 Gapminderin käyttöehtojen mukaan (repossa ei lisenssitiedostoa; tarkistamatta) |
+| `owid` | Our World in Data, GitHub `owid/co2-data`: `co2_per_capita` (Global Carbon Budget 2026) ja `energy_per_capita` (EIA ja Energy Institute, 1965–) | CC BY 4.0 (OWID:n README, tarkistettu 15.12.2026); alkuperäislähteiden ehdot erikseen |
+| `oecd` | OECD Data Explorer, `OECD.ELS.SAE:DSD_TUD_CBC@DF_TUD`: ammattiliittojen järjestäytymisaste, % palkansaajista | OECD:n käyttöehdot |
+| `jst` (lisää) | JST R6: `hpnom` ja `cpi` | CC BY-NC-SA 4.0 |
+
+Uudet muuttujat:
+
+| Tunnus | Nimi | Yksikkö | Ryhmä | Vertailu |
+| --- | --- | --- | --- | --- |
+| `gm_elinaika` | Elinajanodote syntyessä (pitkä sarja) | vuotta | vaesto | taso |
+| `gm_lapsikuol` | Alle 5-vuotiaiden kuolleisuus | / 1 000 syntynyttä | vaesto | taso |
+| `jst_asuntohinta` | Asuntojen reaalihinta (hpnom / cpi) | indeksi | rahoitus | oma |
+| `oecd_tud` | Ammattiliittojen järjestäytymisaste | % palkansaajista | tyo | taso |
+| `owid_co2` | Hiilidioksidipäästöt asukasta kohden | t / asukas | ymparisto | taso |
+| `owid_energia` | Primäärienergian kulutus asukasta kohden | kWh / asukas | ymparisto | taso |
+
+Säännöt:
+
+- **Vuodet:** vain 1870–2024. Gapminderin myöhemmät vuodet ovat ennusteita ja jäävät pois.
+- **Raakatiedostot** tallennetaan tarkistussummineen kuten aiemmin. Niitä ei viedä repoon.
+- **Ristiintarkistus ennen käyttöä:** `gm_elinaika` verrataan Eurostatin sarjaan (`elinaika`, 1980–). Jos ero on jonain vuonna yli 1 vuoden jossain maassa, se kirjataan, eikä pitkää sarjaa oteta klusterikarttaan ennen selvitystä.
+- **Kopiotarkistus:** sama kuin WID:lle. Suomen pitkiä sarjoja verrataan vuosittain muihin maihin. Jos arvot ovat identtisiä useana vuonna, ne katkaistaan kuten WID.
+- **Pankkikriisit** (`crisisJST`) eivät ole jatkuvia sarjoja, joten niitä ei oteta tässä vaiheessa mukaan.

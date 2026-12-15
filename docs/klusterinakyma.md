@@ -110,3 +110,16 @@ CC BY-NC-SA 4.0, WID vasta 1980, PWT 2023 asti).
   näyttivät vahvemmilta kuin usean mittarin klusterit, vaikka niiden takana on vähemmän tietoa. Osuus,
   osuusviiva, jaksoluvut ja otsikko eivät muutu.
 - **Puuttuva havainto viivoitetaan,** jotta se erottuu osuudesta 0,5 (taustaväri).
+
+## Muutos 15.12.2026: täydennys 2 (kirjattu ennen aineiston koontia)
+
+Uudet sarjat on kuvattu tiedostossa docs/pohjoismaat-taydennys.md (täydennys 15.12.2026). Klusterit muuttuvat näin:
+
+- **Väestö ja terveys:**
+  - Elinajanodote (`elinaika`) luetaan pitkästä sarjasta `gm_elinaika` (1870–). Eurostatin sarja jää vain ristiintarkistukseen. Suunta ja muunnos pysyvät ennallaan (+1, taso).
+  - Lisätään alle 5-vuotiaiden kuolleisuus (`lapsikuol`, `gm_lapsikuol`): suunta −1, muunnos log, koska tasot vaihtelevat yli kaksi kertaluokkaa. Arvotettuja mittareita on nyt 13.
+- **Rahoitus, korot ja hinnat:** lisätään asuntojen reaalihinnan kasvu (`asuntohinta`, `jst_asuntohinta`): kasvu10, ei arvoteta. Indeksin tasoa ei voi verrata maiden välillä, koska perusvuosi on mielivaltainen.
+- **Työ:** lisätään järjestäytymisaste (`tud`, `oecd_tud`): taso, ei arvoteta.
+- **Uusi klusteri "Ympäristö ja energia" (`ymparisto`):** hiilidioksidipäästöt asukasta kohden (`co2`) ja primäärienergian kulutus asukasta kohden (`energia`), molemmat taso. Kumpaakaan ei arvoteta, koska pienempi ei ole yksiselitteisesti parempi koko jaksolla (teollistuminen ja lämmitys).
+
+Säännöt (osuus, otsikko ja kynnykset) eivät muutu. Lisätty arvotettu mittari voi muuttaa otsikkoa ja jaksolukuja. Jos ne muuttuvat, uusi otsikko kirjataan tähän ennen julkaisua eikä sääntöjä säädetä.
