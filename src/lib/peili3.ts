@@ -1,0 +1,116 @@
+// Pohjoismainen peili 3: peilien 1 ja 2 käyrät, tapahtumat ja tulkinta yhdellä näytöllä.
+// Säännöt: docs/pohjoismainen-peili-3.md; muu laskenta docs/pohjoismainen-peili-2.md.
+import type { Maa } from "./pohjoismaat-macro";
+import { ALKU, LOPPU, teemaKayrat, viimeisin, type Erokayra } from "./peili2";
+import {
+  kaikkiMuutokset,
+  lahella,
+  perustaso,
+  TAPAHTUMAT,
+  type Tapahtuma,
+} from "./peili2-tapahtumat";
+import { T_KRIISIT } from "./pohjoismaat-taydennys";
+
+export const PEILI3_DOC = "docs/pohjoismainen-peili-3.md";
+export const POIKKEAMA_KYNNYS = 0.9;
+
+export type Poikkeama = {
+  alku: number;
+  loppu: number;
+  suunta: 1 | -1;
+  huippu: { vuosi: number; d: number };
+  /** osuus käyrän vuosista, joilla |Δ| on pienempi kuin huipun */
+  harvinaisuus: number;
+};
+
+/** Peili 1:n poikkeamasääntö peili 2:n muutokselle: |Δ| yli 90. persentiilin, peräkkäiset vuodet jaksoksi. */
+export function poikkeamat(arvot: (number | null)[], eka = ALKU): Poikkeama[] {
+  const ms = kaikkiMuutokset(arvot, eka);
+  if (!ms.length) return [];
+  const abs = ms.map((m) => Math.abs(m.d)).sort((a, b) => a - b);
+  const q = abs[Math.min(abs.length - 1, Math.floor(POIKKEAMA_KYNNYS * abs.length))]!;
+  const harv = (d: number) => ms.filter((m) => Math.abs(m.d) < Math.abs(d)).length / ms.length;
+  const out: Poikkeama[] = [];
+  let cur: Poikkeama | null = null;
+  for (const m of ms) {
+    if (Math.abs(m.d) <= q) {
+      cur = null;
+      continue;
+    }
+    const suunta = m.d > 0 ? 1 : -1;
+    if (cur && cur.suunta === suunta && m.vuosi === cur.loppu + 1) {
+      cur.loppu = m.vuosi;
+      if (Math.abs(m.d) > Math.abs(cur.huippu.d)) cur.huippu = m;
+    } else {
+      cur = { alku: m.vuosi, loppu: m.vuosi, suunta, huippu: m, harvinaisuus: 0 };
+      out.push(cur);
+    }
+  }
+  for (const p of out) p.harvinaisuus = harv(p.huippu.d);
+  return out;
+}
+
+export const VERROKKI_NIMI: Record<Maa, string> = {
+  FIN: "Suomi",
+  SWE: "Ruotsi",
+  DNK: "Tanska",
+  NOR: "Norja",
+};
+export const VERROKKI_VIIVA: Record<Maa, string | undefined> = {
+  FIN: undefined,
+  SWE: undefined,
+  DNK: "7 4",
+  NOR: "2 3",
+};
+
+/** Kuhunkin erikseen: teemakäyrät Suomi–verrokki-pareille. */
+export function erikseen(verrokit: Maa[]): { maa: Maa; kayrat: Erokayra[] }[] {
+  return verrokit.map((maa) => ({ maa, kayrat: teemaKayrat(["FIN", maa]) }));
+}
+
+export type Tapahtuma3 = Omit<Tapahtuma, "lahde"> & {
+  lahde: Tapahtuma["lahde"] | "jst";
+  maa?: Maa;
+};
+
+/** JST:n pankkikriisien alkuvuodet tapahtumina (kriisit ja sokit -joukko, oma kaista). */
+export const PANKKIKRIISIT: Tapahtuma3[] = (Object.entries(T_KRIISIT) as [Maa, number[]][])
+  .flatMap(([maa, vs]) =>
+    vs.map((v): Tapahtuma3 => ({
+      avain: `jst:${maa}:${v}`,
+      kaista: "kriisi",
+      vuosi: v,
+      loppu: v,
+      nimi: `Pankkikriisi alkaa: ${VERROKKI_NIMI[maa]}`,
+      laji: "pankkikriisi (JST)",
+      teksti: "",
+      seuraus: "",
+      paino: maa === "FIN" ? 4 : 3,
+      teemat: ["Rahoitus"],
+      lahde: "jst",
+      maa,
+    })),
+  )
+  .filter((t) => t.vuosi >= ALKU && t.vuosi <= LOPPU)
+  .sort((a, b) => a.vuosi - b.vuosi);
+
+export const KAIKKI_TAPAHTUMAT: Tapahtuma3[] = [...TAPAHTUMAT, ...PANKKIKRIISIT].sort(
+  (a, b) => a.vuosi - b.vuosi || b.paino - a.paino,
+);
+
+export const lahella3 = (t: Tapahtuma3, vuosi: number) => lahella(t as Tapahtuma, vuosi);
+export const perustaso3 = (alku: number) =>
+  perustaso(alku, LOPPU, KAIKKI_TAPAHTUMAT as Tapahtuma[]);
+
+/** Kaistan nimilappu: "Ahon hallitus" → "Ahon", "Paasion II hallitus" → "Paasion II" (genetiivi säilyy). */
+export const lyhytHallitus = (nimi: string) => nimi.replace(/ hallitus$/, "");
+
+/** Otsikko: käyrä, jonka viimeisin arvo on itseisarvoltaan suurin. */
+export function karki(ks: Erokayra[]): { k: Erokayra; vuosi: number; v: number } | null {
+  let best: { k: Erokayra; vuosi: number; v: number } | null = null;
+  for (const k of ks) {
+    const p = viimeisin(k.arvot);
+    if (p && (!best || Math.abs(p.v) > Math.abs(best.v))) best = { k, ...p };
+  }
+  return best;
+}

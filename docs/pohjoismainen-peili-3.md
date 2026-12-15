@@ -58,3 +58,10 @@ Myöhemmät muutokset lisätään loppuun päivättyinä. `/pohjoismainen-peili`
   "Samanaikaisuus, ei vaikutusarvio" ja perustaso.
 - Ylempänä ei tarkoita parempaa. Värit ovat arvottamattomat.
 - JST-sarjat ja pankkikriisit ovat CC BY-NC-SA 4.0 ja V-Dem CC BY-SA 4.0: lähde näkyy sivulla.
+
+## Lisäys 15.12.2026: oletusvuosi
+
+Kun osoitteessa ei ole vuotta, tarkasteluvuodeksi valitaan näkyvien käyrien suurin laskettu muutos
+(sama `kaanteet`-lista kuin "Suurimmat muutokset"), ei viimeisintä vuotta: viimeisimmälle vuodelle
+muutosta ei voi laskea (t+1…t+5 puuttuu), jolloin paneeli olisi avautuessaan tyhjä. Vuotta ei
+koskaan valita tapahtumien perusteella.
