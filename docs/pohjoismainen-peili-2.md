@@ -197,3 +197,27 @@ Mitä ei tehdä nyt:
   Norjan lakivuodet on tarkistettu ensisijaisista lähteistä. Muistinvaraisia vuosia ei käytetä.
 - Ajankäyttötutkimukset (3–5 mittauskertaa) ovat liian harvoja käyräksi.
 - Lähteitä ei ketjuteta eri luokitusten tai tilastojen välillä.
+
+### Tarkennus 15.12.2026 (sarjojen haun jälkeen, ennen käyrien laskentaa)
+
+`estat_autot` jätetään pois. Eurostatin Suomen luku (664 / 1000 asukasta vuonna 2023) vastaa koko
+ajoneuvorekisteriä, johon kuuluvat myös liikennekäytöstä tilapäisesti poistetut autot, kun taas
+Ruotsin, Tanskan ja Norjan luvut (470–520) ovat lähempänä liikennekäytössä olevia autoja. Ero johtuisi
+määritelmästä, ei autoistumisesta. Teemaan jäävät `pwt_avh`, `oecd_eylme` ja `oecd_cp09`.
+
+### Tarkennus 2, 15.12.2026 (ennen julkaisua)
+
+`pwt_avh`-sarjaa ei siirretä. Siirto katkaisisi Työ-teeman käyrän ennen vuotta 1990: ilman sitä
+teemassa on ennen 1990 vain viisi havaittua sarjaa, kun käyrä vaatii puolet teeman sarjoista (6).
+`pwt_avh` pysyy Työ-teemassa (kartta, osuudet, ryhmät ennallaan) ja lasketaan *lisäksi*
+Vapaa-aika-teeman käyrään. Työ-teeman käyrä ei siis muutu. Vapaa-aika-käyrä on kolmen sarjan
+(`pwt_avh`, `oecd_eylme`, `oecd_cp09`) keskiarvo, kun vähintään kaksi on havaittu.
+
+### Tulos 15.12.2026: Vapaa-aika-teema (säännöt yllä muuttamatta)
+
+- Käyrä alkaa 1970 (eläkevuodet ja työtunnit). Ruotsi + Tanska: 1980 +0,45, 1995 +0,69,
+  2010 +0,78, 2024 +0,06. Norja mukana: 1980 +0,56, 1995 +0,62, 2010 +0,79, 2023 +0,01.
+- Sarjat vetävät eri suuntiin: suurempi työtuntimäärä tarkoittaa vähemmän vapaa-aikaa, pidempi
+  eläkeaika enemmän. Teemakäyrä on muiden teemojen tapaan arvottamaton keskiarvo, joten se voi jäädä
+  lähelle nollaa, vaikka sarjoissa on suuria eroja. Sarjat on luettava paneelista erikseen.
+- Työ-teeman käyrä, ulkona-osuudet ja ryhmät eivät muuttuneet (testit).

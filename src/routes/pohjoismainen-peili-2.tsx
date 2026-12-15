@@ -339,8 +339,9 @@ function Peili2Page() {
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           Kaikki kartan {NAKYVAT.length} sarjaa tekstinä. {LASKETTAVAT.length} on mukana osuuksissa ja ryhmissä;{" "}
-          {NAKYVAT.length - LASKETTAVAT.length} rinnakkaista sarjaa (toisen sarjan osa tai lähes kopio) näkyy vain
-          kartassa.
+          {NAKYVAT.filter((s) => s.rinnakkainen).length} rinnakkaista sarjaa (toisen sarjan osa tai lähes kopio) näkyy vain
+          kartassa. {NAKYVAT.filter((s) => s.taydennys).length} Vapaa-aika-teeman täydennystä on mukana kartassa ja
+          teemakäyrissä mutta ei osuuksissa eikä ryhmissä.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {kartta.map((l) => (

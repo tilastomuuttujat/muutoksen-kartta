@@ -914,7 +914,8 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                   Lähteet: käyttäjän 153 sarjan työkirja (mm. GMD, LTP, PWT, JST, WID, Gapminder,
                   OWID, OECD, Maailmanpankki, Eurostat, V-Dem, Maddison, Historical Criminal
                   Statistics). JST-sarjat ja pankkikriisit CC BY-NC-SA 4.0, V-Dem CC BY-SA 4.0.
-                  Tapahtumat: Murrosmatriisin kartta, lakikartta, selitysatlas. Säännöt:
+                  Vapaa-aika-teeman täydennykset: OECD (eläkevuodet, vapaa-ajan kulutusosuus), CC BY
+                  4.0. Tapahtumat: Murrosmatriisin kartta, lakikartta, selitysatlas. Säännöt:
                   docs/pohjoismainen-peili-3.md ja docs/pohjoismainen-peili-2.md.{" "}
                   <Link to="/pohjoismainen-peili" className="underline underline-offset-4">
                     Peili 1

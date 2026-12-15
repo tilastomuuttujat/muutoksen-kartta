@@ -1,6 +1,7 @@
 // Pohjoismainen peili 2: Suomen asema verrokkien vaihteluvälissä 153 pitkässä sarjassa ja sarjojen ryhmittely.
 // Säännöt: docs/pohjoismainen-peili-2.md (muutokset sinne ensin). Aineisto: scripts/peili2/build.py.
 import raw from "@/data/peili2.json";
+import lisa from "@/data/peili2-vapaa-aika.json";
 import type { Maa } from "./pohjoismaat-macro";
 
 export const PEILI2_DOC = "docs/pohjoismainen-peili-2.md";
@@ -16,6 +17,8 @@ export type Sarja = {
   huom: string;
   muunnos: Muunnos;
   rinnakkainen: boolean;
+  /** Työkirjan ulkopuolinen täydennys (Vapaa-aika): ei ulkona-osuuksissa, jaksoissa eikä ryhmittelyssä. */
+  taydennys?: boolean;
   d: Record<string, [number, (number | null)[]]>;
 };
 type Aineisto = {
@@ -27,12 +30,17 @@ type Aineisto = {
   sarjat: Sarja[];
 };
 const DATA = raw as unknown as Aineisto;
+type Taydennys = { teema: string; lisaksi: Record<string, string>; sarjat: Sarja[] };
+const LISA = lisa as unknown as Taydennys;
+/** Työkirjan sarjat (tarkistussummalla lukittu) ja Vapaa-aika-täydennys teemajärjestyksessä. */
+const TEEMAT0 = [...DATA.teemat, LISA.teema];
+const SARJAT0 = [...DATA.sarjat, ...LISA.sarjat].sort((a, b) => TEEMAT0.indexOf(a.teema) - TEEMAT0.indexOf(b.teema));
 
 export const ALKU = DATA.ensimmainen;
 export const LOPPU = DATA.viimeinen;
 export const VUODET = Array.from({ length: LOPPU - ALKU + 1 }, (_, i) => ALKU + i);
-export const TEEMAT = DATA.teemat;
-export const SARJAT = DATA.sarjat;
+export const TEEMAT = TEEMAT0;
+export const SARJAT = SARJAT0;
 export const MAAT = DATA.maat;
 export const MIN_VUODET = 15;
 export const PITKA = 10;
@@ -132,7 +140,13 @@ const PERUS: Maa[] = ["FIN", "SWE", "DNK"];
 export const NAKYVAT = SARJAT.filter((s) => rivi(s, PERUS).solut.length >= MIN_VUODET);
 export const POIS = SARJAT.filter((s) => !NAKYVAT.includes(s));
 /** Osuuksissa, jaksoissa ja ryhmissä mukana: näkyvät ilman rinnakkaisia sarjoja. */
-export const LASKETTAVAT = NAKYVAT.filter((s) => !s.rinnakkainen);
+export const LASKETTAVAT = NAKYVAT.filter((s) => !s.rinnakkainen && !s.taydennys);
+/** Sarjat, jotka pysyvät omassa teemassaan mutta lasketaan lisäksi toisen teeman käyrään. */
+export const LISATEEMA: Readonly<Record<string, string>> = LISA.lisaksi;
+/** Teemakäyrissä mukana: laskettavat ja täydennykset. */
+export const KAYRASARJAT = NAKYVAT.filter((s) => !s.rinnakkainen);
+/** Työkirjan ulkopuoliset täydennyssarjat. */
+export const TAYDENNYKSET = NAKYVAT.filter((s) => s.taydennys);
 
 export type Osuus = { vuosi: number; n: number; yla: number; ala: number };
 /** Kuinka moni laskettava sarja on vuosittain välin ylä- tai alapuolella. */
@@ -287,6 +301,7 @@ export function lohkot(jarjestys: "teemat" | "ryhmat", maat: Maa[]): Lohko[] {
     })),
     { otsikko: "Omat polkunsa", sarjat: plain(g.yksin) },
     { otsikko: "Rinnakkaiset sarjat", sarjat: plain(NAKYVAT.filter((s) => s.rinnakkainen)) },
+    { otsikko: "Täydennykset (eivät ryhmittelyssä)", sarjat: plain(TAYDENNYKSET) },
   ].filter((l) => l.sarjat.length);
 }
 
@@ -335,7 +350,7 @@ export type Erokayra = { id: string; nimi: string; sarjat: Sarja[]; arvot: (numb
 export function teemaKayrat(maat: Maa[]): Erokayra[] {
   const out: Erokayra[] = [];
   for (const teema of TEEMAT) {
-    const sarjat = LASKETTAVAT.filter((s) => s.teema === teema);
+    const sarjat = KAYRASARJAT.filter((s) => s.teema === teema || LISATEEMA[s.id] === teema);
     if (sarjat.length < 2) continue;
     const ks = sarjat.map((s) => kayra(rivi(s, maat)));
     const min = Math.max(2, Math.ceil(sarjat.length / 2));

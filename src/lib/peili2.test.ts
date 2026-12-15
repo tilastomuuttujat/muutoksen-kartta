@@ -2,10 +2,13 @@ import { expect, it } from "vitest";
 import { arvo as gmd } from "./pohjoismaat-macro";
 import {
   ALKU,
+  KAYRASARJAT,
   LASKETTAVAT,
+  LISATEEMA,
   NAKYVAT,
   POIS,
   SARJAT,
+  TEEMAT,
   arvo,
   asema,
   erotNyt,
@@ -32,9 +35,9 @@ const SEDK = maatOf("se-dk");
 const KAIKKI = maatOf("se-dk-no");
 
 it("aineistossa on työkirjan 153 sarjaa ja arvot vastaavat aiempaa GMD-otetta", () => {
-  expect(SARJAT.length).toBe(153);
-  expect(NAKYVAT.length + POIS.length).toBe(153);
-  expect(LASKETTAVAT.length).toBe(NAKYVAT.filter((s) => !s.rinnakkainen).length);
+  expect(SARJAT.filter((s) => !s.taydennys).length).toBe(153);
+  expect(NAKYVAT.length + POIS.length).toBe(SARJAT.length);
+  expect(LASKETTAVAT.length).toBe(NAKYVAT.filter((s) => !s.rinnakkainen && !s.taydennys).length);
   expect(SARJAT.filter((s) => s.rinnakkainen).length).toBe(9);
   for (const y of [1920, 1994, 2024]) expect(arvo(sarja("unemp")!, "FIN", y)).toBe(gmd("FIN", "unemp", y));
   expect(arvo(sarja("unemp")!, "FIN", 1919)).toBeNull();
@@ -131,7 +134,7 @@ it("teeman käyrä on sarjojen skaalatun eron keskiarvo, kun vähintään puolet
   expect(ks.length).toBeGreaterThan(5);
   for (const k of ks) {
     expect(k.sarjat.length).toBeGreaterThanOrEqual(2);
-    expect(k.sarjat.every((s) => s.teema === k.id && LASKETTAVAT.includes(s))).toBe(true);
+    expect(k.sarjat.every((s) => (s.teema === k.id || LISATEEMA[s.id] === k.id) && KAYRASARJAT.includes(s))).toBe(true);
     const min = Math.max(2, Math.ceil(k.sarjat.length / 2));
     const rivit = k.sarjat.map((s) => kayra(rivi(s, SEDK)));
     k.arvot.forEach((v, t) => {
@@ -153,4 +156,16 @@ it("oletuskäyrät ovat ne, joiden viimeisin arvo on kauimpana nollasta", () => 
   for (const k of ks.filter((k) => !ids.includes(k.id)))
     expect(Math.abs(viimeisin(k.arvot)?.v ?? 0)).toBeLessThanOrEqual(raja);
   expect(ryhmaKayrat(SEDK).map((k) => k.sarjat.length)).toEqual(ryhmittely(SEDK).ryhmat.map((r) => r.jasenet.length));
+});
+
+it("Vapaa-aika-täydennys: oma teema, pwt_avh lisäksi, ei osuuksissa eikä ryhmissä", () => {
+  expect(TEEMAT.at(-1)).toBe("Vapaa-aika");
+  const va = SARJAT.filter((s) => s.teema === "Vapaa-aika").map((s) => s.id);
+  expect(va.sort()).toEqual(["oecd_cp09", "oecd_eylme"]);
+  expect(sarja("pwt_avh")!.teema).toBe("Työ");
+  expect(SARJAT.filter((s) => s.taydennys).every((s) => !LASKETTAVAT.includes(s))).toBe(true);
+  expect(LASKETTAVAT.some((s) => s.id === "pwt_avh")).toBe(true);
+  const k = teemaKayrat(SEDK).find((x) => x.id === "Vapaa-aika")!;
+  expect(k.sarjat.map((s) => s.id).sort()).toEqual(["oecd_cp09", "oecd_eylme", "pwt_avh"]);
+  expect(k.arvot.findIndex((v) => v !== null) + ALKU).toBe(1970);
 });
