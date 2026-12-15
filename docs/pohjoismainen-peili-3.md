@@ -1,0 +1,60 @@
+# Pohjoismainen peili 3 – säännöt
+
+Kirjattu 15.12.2026 ennen sivun rakentamista. Peili 3 on **lukunäkymä**: se kokoaa peilien 1 ja 2 käyrät,
+tapahtumat ja tulkintapaneelin yhdelle näytölle. Uutta laskentaa on vähän: kaikki, mitä ei alla erikseen
+mainita, noudattaa docs/pohjoismainen-peili-2.md:tä (aineisto, muunnokset, teema- ja ryhmäkäyrät, tasoitus,
+tapahtumat, lähellä-sääntö, perustaso, käyrän muutos, sarjat muutoksen takana, suurimmat muutokset).
+Myöhemmät muutokset lisätään loppuun päivättyinä. `/pohjoismainen-peili` ja `/pohjoismainen-peili-2` säilyvät.
+
+## Mitä otetaan kummastakin
+
+| Osa | Lähde | Peili 3:ssa |
+| --- | --- | --- |
+| 153 sarjan teema- ja ryhmäkäyrät, tasoitus, kaartuva viiva | peili 2 | sellaisenaan |
+| Tapahtumakaistat (kriisit ja sokit, uudistukset ja päätökset, pitkät muutokset, lait) | peili 2 | sellaisenaan |
+| Hallitukset | peili 1 ja 2 | oma kaista nimineen; valitun vuoden hallitus näkyy aina vuoden otsikossa |
+| Pankkikriisit neljässä maassa (JST R6 `crisisJST`) | peili 1 | oma kaista, rivi kullekin maalle |
+| Poikkeamapallot käyrillä | peili 1 | sääntö alla |
+| "Kuhunkin erikseen" -verrokkitila | peili 1 | sääntö alla, vain teemakäyrille |
+| Tulkintapaneeli (käyrän muutos, sarjat muutoksen takana, tapahtumat, perustaso) | peili 2 | välilehdillä |
+| Kokonaiskäyrä arvotetuista mittareista | peili 1 | **ei mukana**: peili 2:n sarjat ovat arvottamattomia, eikä niitä summata |
+
+## Näkymä
+
+- Leveällä näytöllä (vähintään 1024 px) sivu täyttää ikkunan eikä vieritä: vasemmalla käyrien valinta,
+  keskellä käyrät ja kaistat koko jäljellä olevassa korkeudessa, oikealla tarkasteluvuoden paneeli. Pitkät
+  luettelot vierivät omassa laatikossaan.
+- Kapealla näytöllä osat ovat allekkain samassa järjestyksessä.
+- Vuoden voi valita napauttamalla tai vetämällä kuvaa, nuolinäppäimillä (PageUp/PageDown 10 v) tai
+  pikavalinnoista. Valinnat tallentuvat osoitteeseen.
+
+## Poikkeamapallot (peili 1:n sääntö teemakäyrille)
+
+- Muutos Δ lasketaan kuten peili 2:ssa vuosittaisista arvoista (ka. t+1…t+5 − ka. t−5…t−1, vähintään 3
+  havaintoa kummassakin).
+- Vuosi on poikkeuksellinen, kun |Δ| on suurempi kuin saman käyrän muutosten 90. persentiili (järjestysluku
+  floor(0,9 n)). Peräkkäiset saman suunnan vuodet yhdistetään jaksoksi, ja pallo piirretään suurimman |Δ|:n
+  vuodelle. Pallon koko kasvaa harvinaisuuden mukaan (osuus käyrän vuosista, joilla |Δ| on pienempi).
+- Pallot ovat käyrän omasta historiasta laskettuja; ne eivät kerro syystä.
+
+## Kuhunkin erikseen
+
+- Teemakäyrä lasketaan erikseen Suomi–Ruotsi- ja Suomi–Tanska-pareille (sekä Suomi–Norja, kun Norja on
+  verrokeissa) samalla teemasäännöllä kuin peili 2:ssa. Kahden maan rivillä verrokkien vaihteluväli on yksi
+  piste, joten skaalattu ero on Suomen ero tähän maahan jaettuna rivin omien erojen 90. persentiilillä.
+- Viivat erotetaan viivatyylillä (Ruotsi yhtenäinen, Tanska katkoviiva, Norja pisteviiva).
+- Ryhmäkäyrillä tilaa ei käytetä, koska ryhmät muodostetaan verrokkijoukon mukaan.
+
+## Pankkikriisit
+
+- Alkuvuodet tiedostosta src/data/pohjoismaat-taydennys.json (kenttä `kriisit`, JST R6, vuoteen 2020).
+- Ne näkyvät omalla kaistallaan ja tarkasteluvuoden tapahtumaluettelossa (lähellä = alkuvuosi t−3…t+3),
+  ja ne lasketaan perustasoon samoin kuin muut kriisit ja sokit.
+- Muiden maiden kriisit ovat mukana, koska käyrä kuvaa eroa juuri niihin maihin.
+
+## Mitä ei tehdä
+
+- Tapahtumaa ei yhdistetä käyrän muutokseen viivalla, nuolella eikä sanalla "siksi". Paneelissa lukee aina
+  "Samanaikaisuus, ei vaikutusarvio" ja perustaso.
+- Ylempänä ei tarkoita parempaa. Värit ovat arvottamattomat.
+- JST-sarjat ja pankkikriisit ovat CC BY-NC-SA 4.0 ja V-Dem CC BY-SA 4.0: lähde näkyy sivulla.
