@@ -65,3 +65,8 @@ Kun osoitteessa ei ole vuotta, tarkasteluvuodeksi valitaan näkyvien käyrien su
 (sama `kaanteet`-lista kuin "Suurimmat muutokset"), ei viimeisintä vuotta: viimeisimmälle vuodelle
 muutosta ei voi laskea (t+1…t+5 puuttuu), jolloin paneeli olisi avautuessaan tyhjä. Vuotta ei
 koskaan valita tapahtumien perusteella.
+
+## Lisäys 15.12.2026: Vapaa-aika-teema
+
+Peili 3 käyttää peili 2:n teemoja, joten uusi Vapaa-aika-teema (säännöt: docs/pohjoismainen-peili-2.md,
+lisäys 15.12.2026) näkyy myös täällä. Ryhmät ("Yhdessä liikkuvat") eivät muutu.

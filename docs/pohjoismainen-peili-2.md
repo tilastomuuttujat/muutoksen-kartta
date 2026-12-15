@@ -163,3 +163,37 @@ vetämällä kuvaa, liukusäätimellä, nuolinäppäimillä tai pikavalinnoilla.
   1950–2024 keskimäärin 17 tapahtumaa (vähintään 8), ja jokaisen vuoden lähellä on kriisi, sokki, uudistus tai
   päätös. Tapahtuman löytyminen muutoksen läheltä ei siis yksin kerro mitään. Siksi paneeli näyttää kaistaa
   kohden ensin kolme tapahtumaa (sama aihepiiri, sitten kartan tärkeysluokka) ja loput pyydettäessä.
+
+## Lisäys 15.12.2026: Vapaa-aika-teema (täydennys, kirjattu ennen ensimmäistä laskentaa)
+
+Käyttäjän pyynnöstä peiliin tulee uusi teema **Vapaa-aika**. Työkirjaa (tarkistussumma 0f4f5b7a…) ei
+muuteta. Uudet sarjat haetaan erillisellä skriptillä `scripts/peili2/vapaa-aika.py` tiedostoon
+`src/data/peili2-vapaa-aika.json`. Raakatiedostot tallennetaan hakemistoon `scan-data/peili2-vapaa-aika/`
+(ei versionhallintaan), ja niiden sha256-summat kirjataan JSON-tiedostoon.
+
+Teeman sarjat:
+
+| Tunnus | Sarja | Lähde | Muunnos | Huom. |
+|---|---|---|---|---|
+| `pwt_avh` | Vuosityötunnit työllistä kohden | PWT 11.0 (työkirjasta) | log | Siirretään Työ-teemasta. Työaika työllistä kohden kuvaa työssä olevien vapaa-aikaa; `ltp_h_pc` (tunnit asukasta kohden) jää Työ-teemaan, koska se kuvaa myös työllisyyttä. |
+| `oecd_eylme` | Odotettavissa olevat vuodet työelämästä poistumisen jälkeen | OECD Pensions at a Glance (DSD_PAG@DF_PAG, EYLME) | taso | Miesten ja naisten arvojen keskiarvo, vain kun molemmat ovat olemassa. |
+| `oecd_cp09` | Vapaa-aika, urheilu ja kulttuuri, % kotitalouksien kulutusmenoista | OECD (DSD_NAMAIN10@DF_TABLE5A_T501, COICOP 2018, CP09 / _T, käyvin hinnoin) | taso | Vain COICOP 2018 -taulu; vanhaa COICOP-luokitusta ei ketjuteta. |
+| `estat_autot` | Henkilöautot / 1000 asukasta | Eurostat road_eqs_carhab | taso | Vapaa-ajan liikkumisen mahdollisuus; mittaa myös työmatkoja. |
+
+Lisenssit: OECD CC BY 4.0, Eurostat CC BY 4.0 (lähde mainiten).
+
+Rajaus, jotta 15.12. kirjatut tulokset pysyvät:
+
+- Täydennyssarjat ovat mukana kartassa, teemakäyrissä, poikkeamissa ja tulkintapaneelissa.
+- Ne eivät ole mukana ulkona-osuuksissa, pitkissä jaksoissa eivätkä ryhmittelyssä
+  ("Yhdessä liikkuvat").
+- `pwt_avh` pysyy kaikissa laskelmissa kuten ennen; vain sen teema vaihtuu. Siksi Työ-teeman käyrä
+  muuttuu, ja muutos kirjataan tuloksiin.
+- Teemakäyrän sääntö on sama kuin muilla teemoilla (vähintään puolet teeman sarjoista, vähintään 2).
+
+Mitä ei tehdä nyt:
+
+- Lakisääteisen vuosiloman ja viikkotyöajan porrassarjat jäävät pois, kunnes Ruotsin, Tanskan ja
+  Norjan lakivuodet on tarkistettu ensisijaisista lähteistä. Muistinvaraisia vuosia ei käytetä.
+- Ajankäyttötutkimukset (3–5 mittauskertaa) ovat liian harvoja käyräksi.
+- Lähteitä ei ketjuteta eri luokitusten tai tilastojen välillä.
