@@ -26,6 +26,7 @@ const VARI: Record<string, string> = {
   rahoitus: "oklch(0.6 0.17 40)",
   tulonjako: "oklch(0.55 0.1 165)",
   vaesto: "oklch(0.55 0.07 75)",
+  ymparisto: "oklch(0.5 0.08 140)",
 };
 const HYVA = "oklch(0.5 0.13 250)";
 const HUONO = "oklch(0.6 0.16 42)";
@@ -482,11 +483,11 @@ export function Poikkeamakayrat() {
             käännetään, joten ylöspäin on aina Suomelle parempi.
           </li>
           <li>
-            Kokonaiskäyrä on 12 arvotetun mittarin keskiarvo, klusterikäyrä klusterin arvotettujen
-            mittarien keskiarvo. Kysynnässä, ulkoisessa tasapainossa ja tulonjaossa ei ole
-            arvotettuja mittareita, joten ylöspäin tarkoittaa niissä vain "Suomessa korkeampi".
-            Rahoituksessa on yksi arvotettu mittari (pitkä korko), väestössä yksi (elinajanodote,
-            1980–).
+            Kokonaiskäyrä on {KAYRAT[0]!.mittarit.length} arvotetun mittarin keskiarvo,
+            klusterikäyrä klusterin arvotettujen mittarien keskiarvo. Kysynnässä, ulkoisessa
+            tasapainossa, tulonjaossa sekä ympäristössä ja energiassa ei ole arvotettuja mittareita,
+            joten ylöspäin tarkoittaa niissä vain "Suomessa korkeampi". Rahoituksessa on yksi
+            arvotettu mittari (pitkä korko).
           </li>
           <li>
             Poikkeama: viiden vuoden keskiarvo jälkeen miinus viiden vuoden keskiarvo ennen. Jos

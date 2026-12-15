@@ -14,10 +14,10 @@ import {
 const MAAT = ["FIN", "SWE", "DNK", "NOR"] as const;
 
 describe("pohjoismaiden täydennysaineisto", () => {
-  it("rakenne: 20 muuttujaa, joka muuttujalla tunnettu ryhmä ja lähde", () => {
+  it("rakenne: 25 muuttujaa, joka muuttujalla tunnettu ryhmä ja lähde", () => {
     expect(T_ENSIMMAINEN).toBe(1870);
     expect(T_VIIMEINEN).toBe(2024);
-    expect(T_MUUTTUJAT).toHaveLength(20);
+    expect(T_MUUTTUJAT).toHaveLength(25);
     const ryhmat = new Set(T_RYHMAT.map((r) => r.id));
     for (const m of T_MUUTTUJAT) {
       expect(ryhmat.has(m.ryhma)).toBe(true);
@@ -53,6 +53,10 @@ describe("pohjoismaiden täydennysaineisto", () => {
       ika65: [3, 30],
       tfr: [1, 4],
       elinaika: [65, 90],
+      gm_elinaika: [25, 90],
+      gm_lapsikuol: [1, 400],
+      oecd_tud: [10, 95],
+      owid_co2: [0, 30],
     };
     for (const [id, [a, b]] of Object.entries(rajat)) {
       for (const maa of MAAT) {
@@ -62,6 +66,14 @@ describe("pohjoismaiden täydennysaineisto", () => {
         }
       }
     }
+  });
+
+  it("pitkä elinajanodote (Gapminder) poikkeaa Eurostatista enintään 0,5 vuotta", () => {
+    for (const maa of MAAT)
+      for (const p of tSarja(maa, "elinaika")) {
+        const g = tArvo(maa, "gm_elinaika", p.vuosi)!;
+        expect(Math.abs(g - p.arvo), `${maa} ${p.vuosi}`).toBeLessThanOrEqual(0.5);
+      }
   });
 
   it("LTP:n tuottavuus ja GMD:n BKT kasvavat Suomessa samaa tahtia pitkällä aikavälillä", () => {

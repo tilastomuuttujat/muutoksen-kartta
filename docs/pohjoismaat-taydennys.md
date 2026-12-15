@@ -123,3 +123,9 @@ Säännöt:
 - **Ristiintarkistus ennen käyttöä:** `gm_elinaika` verrataan Eurostatin sarjaan (`elinaika`, 1980–). Jos ero on jonain vuonna yli 1 vuoden jossain maassa, se kirjataan, eikä pitkää sarjaa oteta klusterikarttaan ennen selvitystä.
 - **Kopiotarkistus:** sama kuin WID:lle. Suomen pitkiä sarjoja verrataan vuosittain muihin maihin. Jos arvot ovat identtisiä useana vuonna, ne katkaistaan kuten WID.
 - **Pankkikriisit** (`crisisJST`) eivät ole jatkuvia sarjoja, joten niitä ei oteta tässä vaiheessa mukaan.
+
+### Tarkistukset ja muutos 15.12.2026 (koonnin jälkeen, ennen klusterikarttaa)
+
+- **`gm_elinaika` ja Eurostat:** suurin ero on 0,4 vuotta (Ruotsi 2024). Muissa maissa ero on enintään 0,3 vuotta (1960–2024). Raja (1 vuosi) ei ylity.
+- **Kopiotarkistus:** Suomen ja Tanskan `gm_elinaika` on sama seitsemänä vuonna (1983–1988 ja 2022). Myös Eurostatissa arvot ovat samat tai 0,1–0,2 vuoden päässä toisistaan, joten kyse on todellisesta yhtäläisyydestä eikä kopiosta. Muissa uusissa sarjoissa samoja arvoja ei ole.
+- **`jst_asuntohinta` jätetään pois.** Klusterikartassa on jo GMD:n `rHPI` (Asuntojen reaalihintojen kasvu, kasvu10). Sen ja JST-sarjan 10 vuoden log-kasvujen korrelaatio Suomessa 1980–2018 on 0,984, ja GMD ulottuu vuoteen 2024. Sarja olisi ollut päällekkäinen, ja tämän olisi pitänyt huomata ennen kirjausta.

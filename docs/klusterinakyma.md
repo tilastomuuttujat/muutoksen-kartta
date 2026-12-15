@@ -123,3 +123,19 @@ Uudet sarjat on kuvattu tiedostossa docs/pohjoismaat-taydennys.md (täydennys 15
 - **Uusi klusteri "Ympäristö ja energia" (`ymparisto`):** hiilidioksidipäästöt asukasta kohden (`co2`) ja primäärienergian kulutus asukasta kohden (`energia`), molemmat taso. Kumpaakaan ei arvoteta, koska pienempi ei ole yksiselitteisesti parempi koko jaksolla (teollistuminen ja lämmitys).
 
 Säännöt (osuus, otsikko ja kynnykset) eivät muutu. Lisätty arvotettu mittari voi muuttaa otsikkoa ja jaksolukuja. Jos ne muuttuvat, uusi otsikko kirjataan tähän ennen julkaisua eikä sääntöjä säädetä.
+
+**Korjaus 15.12.2026 (ennen klusterikartan laskentaa):** asuntojen reaalihinnan kasvua ei lisätä. Rahoitusklusterissa on jo GMD:n vastaava sarja (`asunto`, korrelaatio JST:n kanssa 0,984), ks. docs/pohjoismaat-taydennys.md.
+
+**Tulos 15.12.2026 (täydennys 2 laskettu, säännöt ennallaan):**
+
+- Mittareita on 43, niistä arvotettuja 13. Klustereita on 10.
+- Osuus "Suomi paremmin" (oletusvalinta) 1970–1989 → 2015–2024, ennen täydennystä → nyt:
+
+| Verrokki | Ennen täydennystä | Nyt |
+| --- | --- | --- |
+| Ruotsi + Tanska | 48 % → 5 % | 47 % → 13 % |
+| Ruotsi | 41 % → 16 % | 39 % → 22 % |
+| Tanska | 55 % → 8 % | 55 % → 16 % |
+| Norja | 40 % → 11 % | 43 % → 16 % |
+
+- Otsikko pysyy ennallaan, paitsi Ruotsi-verrokilla: "Nyt se on jäljessä useimmissa" (aiemmin "lähes kaikessa"), koska 2015–2024 ylittää nyt kynnyksen 0,2. Syy on lapsikuolleisuus, joka on Suomessa verrokkeja pienempi.

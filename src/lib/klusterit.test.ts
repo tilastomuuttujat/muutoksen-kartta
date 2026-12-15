@@ -21,11 +21,11 @@ const mm = (id: string) => MITTARIT.find((x) => x.id === id)!;
 const kl = (id: string) => KLUSTERIT.find((x) => x.id === id)!;
 
 describe("klusterinäkymä: säännöt", () => {
-  it("yhdeksän klusteria, 39 mittaria, 12 arvotettua, tunnisteet yksilöllisiä", () => {
-    expect(KLUSTERIT).toHaveLength(9);
-    expect(MITTARIT).toHaveLength(39);
-    expect(MITTARIT.filter((x) => x.suunta !== 0)).toHaveLength(12);
-    expect(new Set(MITTARIT.map((x) => x.id)).size).toBe(39);
+  it("kymmenen klusteria, 43 mittaria, 13 arvotettua, tunnisteet yksilöllisiä", () => {
+    expect(KLUSTERIT).toHaveLength(10);
+    expect(MITTARIT).toHaveLength(43);
+    expect(MITTARIT.filter((x) => x.suunta !== 0)).toHaveLength(13);
+    expect(new Set(MITTARIT.map((x) => x.id)).size).toBe(43);
   });
 
   it("jokaisella mittarilla on Suomelle havaintoja", () => {
@@ -91,7 +91,9 @@ describe("klusterinäkymä: säännöt", () => {
 
   it("osuusviiva vaatii neljä arvotettua havaintoa; otsikko seuraa sääntöä", () => {
     const R = ruudukko(["SWE", "DNK"], false);
-    expect(osuus(R, 0, OLETUS, 1871 - ALKU)).toBeNull();
+    const kolme = new Set(["kasvu", "taso", "elinaika"]);
+    expect(osuus(R, 0, kolme, 2000 - ALKU)).toBeNull();
+    expect(osuus(R, 0, new Set([...kolme, "lapsikuol"]), 2000 - ALKU)).not.toBeNull();
     const p70 = jakso(R, 0, OLETUS, 1970, 1989)!;
     const p15 = jakso(R, 0, OLETUS, 2015, 2024)!;
     expect(p70).toBeLessThan(0.5);

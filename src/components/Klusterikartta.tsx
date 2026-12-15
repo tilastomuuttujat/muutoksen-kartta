@@ -275,10 +275,10 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
         {otsikko(R, verrokit, valitut)}
       </h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        Yhdeksän klusteria, {MITTARIT.length} mittaria. Klusterin raita näyttää, kuinka suurella
-        osalla sen arvotetuista mittareista Suomi oli sinä vuonna verrokkia paremmin: sininen =
-        useimmilla, oranssi = harvoilla. Avaa klusteri nähdäksesi mittarit ja valitse, mitkä niistä
-        lasketaan mukaan.
+        {KLUSTERIT.length} klusteria, {MITTARIT.length} mittaria. Klusterin raita näyttää, kuinka
+        suurella osalla sen arvotetuista mittareista Suomi oli sinä vuonna verrokkia paremmin:
+        sininen = useimmilla, oranssi = harvoilla. Avaa klusteri nähdäksesi mittarit ja valitse,
+        mitkä niistä lasketaan mukaan.
       </p>
       <div className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-3">
         {R.vertailut.map((v, k) => (
@@ -613,10 +613,11 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
         <summary className="cursor-pointer py-2">Mitä klusterikartta ei kerro</summary>
         <ul className="mt-1 max-w-3xl list-disc space-y-1 pl-5">
           <li>
-            <strong className="text-foreground">Parempi on arvovalinta.</strong> Vain 12 mittaria
-            arvotetaan ({KLUSTERI_DOC}); muut näkyvät omalla värillään eivätkä vaikuta osuuksiin.
-            Klustereista neljä (kysyntä, ulkoinen tasapaino, tulonjako ja osin rahoitus) on siksi
-            kokonaan arvottamattomia.
+            <strong className="text-foreground">Parempi on arvovalinta.</strong> Vain{" "}
+            {MITTARIT.filter((x) => x.suunta !== 0).length} mittaria arvotetaan ({KLUSTERI_DOC});
+            muut näkyvät omalla värillään eivätkä vaikuta osuuksiin. Kysyntä, ulkoinen tasapaino,
+            tulonjako sekä ympäristö ja energia ovat siksi kokonaan arvottamattomia, ja
+            rahoituksessa on vain yksi arvotettu mittari (pitkä korko).
           </li>
           <li>
             <strong className="text-foreground">Valinta muuttaa kuvaa.</strong> Kun klusterin
@@ -628,8 +629,9 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
             persentiili). Klusteriraidan tummuus kertoo osuuden, ei eron suuruutta.
           </li>
           <li>
-            Mittarit alkavat eri vuosina: tulonjako vasta 1980, elinajanodote 1980, Penn World Table
-            1950–2023, luotot ja reaalipalkat 1870–2020. Tyhjä ruutu = tieto puuttuu.
+            Mittarit alkavat eri vuosina: tulonjako vasta 1980, järjestäytymisaste 1960, energia
+            1965, Penn World Table 1950–2023, luotot ja reaalipalkat 1870–2020. Tyhjä ruutu = tieto
+            puuttuu.
           </li>
           <li>
             Kuva näyttää, milloin ja millä mittareilla erot syntyivät, ei sitä, mikä ne aiheutti.
@@ -639,8 +641,9 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
       <p className="mt-2 text-xs text-muted-foreground">
         Lähteet: Global Macro Database 2026_09; Long-Term Productivity Database v2.7 (Bergeaud,
         Cette &amp; Lecat); Penn World Table 11.0; Jordà–Schularick–Taylor Macrohistory Database R6
-        (CC BY-NC-SA 4.0); World Inequality Database; Nordic Statistics; Eurostat. Kuvaus:
-        docs/pohjoismaat-taydennys.md.
+        (CC BY-NC-SA 4.0); World Inequality Database; Gapminder (elinajanodote, lapsikuolleisuus);
+        Our World in Data / Global Carbon Budget (päästöt, energia); OECD (järjestäytymisaste);
+        Nordic Statistics; Eurostat. Kuvaus: docs/pohjoismaat-taydennys.md.
       </p>
     </section>
   );

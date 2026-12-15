@@ -65,6 +65,15 @@ export const KLUSTERIT: Klusteri[] = [
       m("palkka", "Reaalipalkkojen kasvu", "tayd", "jst_rpalkka", "kasvu10", 1, KASVU),
       m("avh", "Vuosityötunnit per työllinen", "tayd", "pwt_avh", "taso", 0, "tuntia"),
       m("hpc", "Työtunnit asukasta kohden", "tayd", "ltp_h_pc", "taso", 0, "tuntia"),
+      m(
+        "tud",
+        "Ammattiliittojen järjestäytymisaste",
+        "tayd",
+        "oecd_tud",
+        "taso",
+        0,
+        "% palkansaajista",
+      ),
     ],
   },
   {
@@ -134,10 +143,35 @@ export const KLUSTERIT: Klusteri[] = [
     id: "vaesto",
     nimi: "Väestö ja terveys",
     mittarit: [
-      m("elinaika", "Elinajanodote", "tayd", "elinaika", "taso", 1, "vuotta"),
+      m("elinaika", "Elinajanodote", "tayd", "gm_elinaika", "taso", 1, "vuotta"),
+      m(
+        "lapsikuol",
+        "Alle 5-vuotiaiden kuolleisuus",
+        "tayd",
+        "gm_lapsikuol",
+        "log",
+        -1,
+        "/ 1 000 syntynyttä",
+      ),
       m("tfr", "Kokonaishedelmällisyys", "tayd", "tfr", "taso", 0, "lasta / nainen"),
       m("ika65", "65 vuotta täyttäneiden osuus", "tayd", "ika65", "taso", 0, "% väestöstä"),
       m("muutto", "Nettomuutto", "tayd", "nettomuutto", "taso", 0, "‰"),
+    ],
+  },
+  {
+    id: "ymparisto",
+    nimi: "Ympäristö ja energia",
+    mittarit: [
+      m("co2", "Hiilidioksidipäästöt asukasta kohden", "tayd", "owid_co2", "taso", 0, "t / asukas"),
+      m(
+        "energia",
+        "Energiankulutus asukasta kohden",
+        "tayd",
+        "owid_energia",
+        "taso",
+        0,
+        "kWh / asukas",
+      ),
     ],
   },
 ];

@@ -35,3 +35,16 @@ Näkymä korvaa klusterikartan tapahtumakaistan kortin ja sanasääntöihin peru
 - **Jos kokonaiskäyrä on viimeisenä vuonna (2024) negatiivinen:** "Suomi on nyt kauempana {verrokit} kuin kertaakaan sitten vuoden X". Tässä X on viimeisin aiempi vuosi, jolloin kokonaiskäyrä oli yhtä alhaalla tai alempana.
 - **Muuten:** "Suomi on nyt {verrokit} edellä".
 - **Kuhunkin erikseen -tila:** otsikko lasketaan Ruotsi + Tanska -keskiarvosta.
+
+## Merkintä 15.12.2026: täydennys 2
+
+- **Kokonaiskäyrä:** siihen kuuluu nyt 13 arvotettua mittaria, kun lapsikuolleisuus tuli mukaan (docs/klusterinakyma.md, muutos 15.12.2026). Lisäksi on uusi klusterikäyrä "Ympäristö ja energia", jota ei arvoteta.
+- **Otsikko** (säännöt ennallaan) muuttui näin:
+
+| Verrokki | Ennen | Nyt |
+| --- | --- | --- |
+| Ruotsi + Tanska | "sitten vuoden 1923" | "sitten vuoden 1948" |
+| Ruotsi | 1948 | 2018 |
+| Kaikki kolme | 1920 | 1948 |
+
+Tanska (1923) ja Norja (2023) pysyivät ennallaan.

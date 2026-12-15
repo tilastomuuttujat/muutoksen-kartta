@@ -2,7 +2,10 @@
 
 Käyttö: python3 -I build.py RAAKAKANSIO
 RAAKAKANSIO sisältää lähteiden alkuperäistiedostot (ei repossa):
-  JSTdatasetR6.xlsx, BCLDatabase_online_v2.7.xlsx, pwt110.xlsx, wid/WID_data_{FI,SE,DK,NO}.csv
+  JSTdatasetR6.xlsx, BCLDatabase_online_v2.7.xlsx, pwt110.xlsx, wid/WID_data_{FI,SE,DK,NO}.csv,
+  gapminder/lex.csv ja gapminder/cmr.csv (open-numbers/ddf--gapminder--fasttrack @ 1f82fd69,
+  countries_etc_datapoints/...--lex-- ja ...--child_mortality_0_5_year_olds_dying_per_1000_born--),
+  owid/owid-co2-data.csv (owid/co2-data), oecd_tud.csv (OECD DF_TUD, SDMX csv)
 Väestösarjat luetaan Tursosta (scripts/skannauskoe/fetch.py). Tulos: src/data/pohjoismaat-taydennys.json
 """
 import hashlib, json, os, sys
@@ -27,6 +30,10 @@ ODOTETUT = {
     "wid/WID_data_SE.csv": "8c86e98b2978679b3668ee6dc8730ff84f950d7f42269a785b82f16faa2c3399",
     "wid/WID_data_DK.csv": "60e4c6ef56f38210e86c01fab9d5e6a27cda2e6ca420354814f6cf7f363f0e60",
     "wid/WID_data_NO.csv": "f87d44975b052848c2271349f0c247203f6b55c41d4d88cb070dd11790078c96",
+    "gapminder/lex.csv": "c1223d486d43908bb1a8c1a55e5108f222159614edc3f951d53eb6afefa2484b",
+    "gapminder/cmr.csv": "4dfc53d1c139401af9b0522127a814195c0754a6b394c5969900c437785ce378",
+    "owid/owid-co2-data.csv": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7",
+    "oecd_tud.csv": "a8175b9b376333f4dea1668cb00013b9970a9c9a12706d3757da4e34e429f59a",
 }
 
 
@@ -128,6 +135,30 @@ lisaa("nettomuutto", "Nettomuutto", "‰ väestöstä", "vaesto", "taso", "euros
 lisaa("elinaika", "Elinajanodote syntyessä", "vuotta", "vaesto", "taso", "eurostat", turso("eurostat.erkaantuminen.demo_mlexpec.e11"),
       "Suomi Eurostatissa vasta vuodesta 1980.")
 
+# --- Gapminder Fast Track (elinajanodote, lapsikuolleisuus)
+def gm(f, col):
+    d = pd.read_csv(os.path.join(RAW, "gapminder", f))
+    return {m: {int(r.time): getattr(r, col) for r in d[d.country == m.lower()].itertuples() if r.time <= LOPPU} for m in MAAT}
+lisaa("gm_elinaika", "Elinajanodote syntyessä (pitkä sarja)", "vuotta", "vaesto", "taso", "gapminder", gm("lex.csv", "lex"),
+      "Gapminder kokoaa HMD:stä, kansallisista tilastoista ja YK:sta.")
+lisaa("gm_lapsikuol", "Alle 5-vuotiaiden kuolleisuus", "/ 1 000 syntynyttä", "vaesto", "taso", "gapminder",
+      gm("cmr.csv", "child_mortality_0_5_year_olds_dying_per_1000_born"))
+
+# --- OECD: ammattiliittojen järjestäytymisaste
+tud = pd.read_csv(os.path.join(RAW, "oecd_tud.csv"))
+tud = tud[(tud.MEASURE == "TUD") & (tud.UNIT_MEASURE == "PT_SAL")]
+lisaa("oecd_tud", "Ammattiliittojen järjestäytymisaste", "% palkansaajista", "tyo", "taso", "oecd",
+      {m: {int(r.TIME_PERIOD): r.OBS_VALUE for r in tud[tud.REF_AREA == m].itertuples()} for m in MAAT})
+
+# --- Our World in Data: päästöt ja energia
+owid = pd.read_csv(os.path.join(RAW, "owid", "owid-co2-data.csv"), usecols=["iso_code", "year", "co2_per_capita", "energy_per_capita"])
+def ow(col):
+    return {m: {int(r.year): getattr(r, col) for r in owid[owid.iso_code == m].itertuples() if r.year <= LOPPU} for m in MAAT}
+lisaa("owid_co2", "Hiilidioksidipäästöt asukasta kohden", "t / asukas", "ymparisto", "taso", "owid", ow("co2_per_capita"),
+      "Fossiiliset polttoaineet ja teollisuus, ei maankäyttöä (Global Carbon Budget).")
+lisaa("owid_energia", "Primäärienergian kulutus asukasta kohden", "kWh / asukas", "ymparisto", "taso", "owid", ow("energy_per_capita"),
+      "1965–.")
+
 LAHTEET = {
     "ltp": dict(nimi="Long-Term Productivity Database v2.7 (helmikuu 2026)", viite="Bergeaud, Cette & Lecat (2016), Review of Income and Wealth 62(3)",
                 url="https://www.longtermproductivity.com/download.html", sha256=sha("BCLDatabase_online_v2.7.xlsx")),
@@ -140,6 +171,13 @@ LAHTEET = {
                 sha256={m: sha(f"wid/WID_data_{ISO2[m]}.csv") for m in MAAT}),
     "nordic": dict(nimi="Nordic Statistics (Turso: nordics.tfr_1950_2024)", viite="Nordic Statistics database",
                    url="https://pxweb.nordicstatistics.org/"),
+    "gapminder": dict(nimi="Gapminder Fast Track (open-numbers/ddf--gapminder--fasttrack @ 1f82fd69)", viite="Gapminder",
+                      url="https://github.com/open-numbers/ddf--gapminder--fasttrack",
+                      sha256={f: sha(f"gapminder/{f}") for f in ["lex.csv", "cmr.csv"]}),
+    "owid": dict(nimi="Our World in Data, CO2 and Greenhouse Gas Emissions (owid/co2-data)", viite="Global Carbon Budget (2026); EIA; Energy Institute",
+                 url="https://github.com/owid/co2-data", sha256=sha("owid/owid-co2-data.csv")),
+    "oecd": dict(nimi="OECD Data Explorer, Trade union density (DF_TUD)", viite="OECD/AIAS ICTWSS",
+                 url="https://data-explorer.oecd.org/", sha256=sha("oecd_tud.csv")),
     "eurostat": dict(nimi="Eurostat demo_pjanbroad, demo_gind, demo_mlexpec (Turso)", viite="Eurostat",
                      url="https://ec.europa.eu/eurostat/"),
 }
@@ -147,6 +185,7 @@ RYHMAT = [
     dict(id="tuottavuus", nimi="Tuottavuus ja työtunnit"), dict(id="tyo", nimi="Työ ja palkat"),
     dict(id="koulutus", nimi="Koulutus"), dict(id="rahoitus", nimi="Rahoitus ja velkaantuminen"),
     dict(id="tuloerot", nimi="Tulonjako"), dict(id="vaesto", nimi="Väestö"),
+    dict(id="ymparisto", nimi="Ympäristö ja energia"),
 ]
 out = dict(lahteet=LAHTEET, ensimmainen=ALKU, viimeinen=LOPPU,
            maat=[dict(id=m, nimi=n) for m, n in zip(MAAT, ["Suomi", "Ruotsi", "Tanska", "Norja"])],

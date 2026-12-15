@@ -19,9 +19,10 @@ import { TAPAHTUMAT } from "./tapahtumakaista";
 const k = (id: string) => KAYRAT.find((x) => x.id === id)!;
 
 describe("poikkeamakäyrät: asteikko ja käyrät", () => {
-  it("kokonaiskäyrä + yhdeksän klusteria; kokonaiskäyrässä 12 arvotettua", () => {
-    expect(KAYRAT).toHaveLength(10);
-    expect(k("yht").mittarit).toHaveLength(12);
+  it("kokonaiskäyrä + kymmenen klusteria; kokonaiskäyrässä 13 arvotettua", () => {
+    expect(KAYRAT).toHaveLength(11);
+    expect(k("yht").mittarit).toHaveLength(13);
+    expect(k("ymparisto").arvotettu).toBe(false);
     expect(k("kysynta").arvotettu).toBe(false);
     expect(k("kysynta").mittarit).toHaveLength(3);
     expect(k("rahoitus").mittarit.map((m) => m.id)).toEqual(["korko"]);
@@ -43,7 +44,7 @@ describe("poikkeamakäyrät: asteikko ja käyrät", () => {
     const s = sarja(k("yht"), ["SWE", "DNK"]);
     expect(s).toHaveLength(VUODET.length);
     expect(s.every((v) => v === null || (v >= -1 && v <= 1))).toBe(true);
-    const v = sarja(k("vaesto"), ["SWE", "DNK"]);
+    const v = sarja(k("tulonjako"), ["SWE", "DNK"]);
     expect(v[1979 - ALKU]).toBeNull();
     expect(v[1990 - ALKU]).not.toBeNull();
   });
