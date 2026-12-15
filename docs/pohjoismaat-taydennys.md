@@ -163,3 +163,20 @@ Hylätyt:
 - **Patenttihakemukset** (Gapminder/WIPO, 1980–). Syyt:
   - Luku on kansallisen viraston kaikki hakemukset, myös ulkomaisten hakijoiden, joten se ei mittaa kotimaista keksintötoimintaa.
   - Sarja on lyhyt.
+
+### Tulos 15.12.2026 (täydennys 3, koonnin jälkeen)
+
+Tarkistettu datasta:
+
+- **Ristiintarkistus:** `gm_tfr` poikkeaa Nordic Statisticsista kaikkina 172 yhteisenä maa-vuotena enintään 0,05 (raja 0,1). Mittari `tfr` käyttää nyt pitkää sarjaa.
+- **Kopiotarkistus:** Suomen ja muun maan arvo on sama 1–4 vuotena 155:stä, Tanskalla eniten (4). Kyse on kahden desimaalin osumista eikä yhtenäisistä jaksoista, joten mitään ei katkaistu.
+- **Pankkikriisit (JST):**
+
+| Maa | Alkuvuodet |
+| --- | --- |
+| Suomi | 1877, 1900, 1921, 1931, 1991 |
+| Ruotsi | 1878, 1907, 1922, 1931, 1991, 2008 |
+| Tanska | 1877, 1885, 1908, 1921, 1987, 2008 |
+| Norja | 1899, 1922, 1931, 1988 |
+
+Muuttujia on nyt 26.

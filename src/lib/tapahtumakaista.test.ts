@@ -29,6 +29,18 @@ describe("tapahtumat: aineisto", () => {
     expect(hallitus(1910)).toBeNull();
   });
 
+  it("pankkikriisit neljästä maasta (JST), avain maa:vuosi", () => {
+    const k = TAPAHTUMAT.filter((x) => x.kaista === "kriisi");
+    expect(k).toHaveLength(21);
+    expect(t("kriisi:FIN:1991").nimi).toBe("Pankkikriisi alkaa: Suomi");
+    expect(t("kriisi:SWE:1991").maa).toBe("SWE");
+    expect(
+      vuosittain("kriisi")
+        .get(1931)
+        ?.map((x) => x.maa),
+    ).toEqual(["FIN", "SWE", "NOR"]);
+  });
+
   it("vuosittain ryhmittely säilyttää kaikki", () => {
     expect([...vuosittain("laki").values()].flat()).toHaveLength(raw.lait.length);
   });

@@ -153,7 +153,7 @@ export const KLUSTERIT: Klusteri[] = [
         -1,
         "/ 1 000 syntynyttä",
       ),
-      m("tfr", "Kokonaishedelmällisyys", "tayd", "tfr", "taso", 0, "lasta / nainen"),
+      m("tfr", "Kokonaishedelmällisyys", "tayd", "gm_tfr", "taso", 0, "lasta / nainen"),
       m("ika65", "65 vuotta täyttäneiden osuus", "tayd", "ika65", "taso", 0, "% väestöstä"),
       m("muutto", "Nettomuutto", "tayd", "nettomuutto", "taso", 0, "‰"),
     ],

@@ -22,6 +22,8 @@ type Aineisto = {
   ryhmat: { id: string; nimi: string }[];
   muuttujat: TaydennysMuuttuja[];
   sarjat: Record<string, Record<string, (number | null)[]>>;
+  /** JST crisisJST: pankkikriisien alkuvuodet maittain */
+  kriisit: Record<Maa, number[]>;
 };
 
 const DATA = raw as unknown as Aineisto;
@@ -32,6 +34,8 @@ export const T_ENSIMMAINEN = DATA.ensimmainen;
 export const T_VIIMEINEN = DATA.viimeinen;
 export const T_RYHMAT = DATA.ryhmat;
 export const T_MUUTTUJAT = DATA.muuttujat;
+/** Pankkikriisien alkuvuodet (JST R6 crisisJST, –2020). */
+export const T_KRIISIT = DATA.kriisit;
 
 export function tMuuttuja(id: string): TaydennysMuuttuja | undefined {
   return DATA.muuttujat.find((m) => m.id === id);

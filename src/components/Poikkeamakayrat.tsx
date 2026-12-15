@@ -30,6 +30,7 @@ const VARI: Record<string, string> = {
 };
 const HYVA = "oklch(0.5 0.13 250)";
 const HUONO = "oklch(0.6 0.16 42)";
+const KRIISIRIVI = ["FIN", "SWE", "DNK", "NOR"] as const;
 type Tila = "sedk" | "kaikki" | "erikseen";
 const MAAT: Record<Verrokki, [string, string]> = {
   SWE: ["Ruotsi", ""],
@@ -101,7 +102,8 @@ export function Poikkeamakayrat() {
   const evT = top + PH + 28;
   const yL = evT;
   const yP = evT + 34;
-  const yH = evT + 64;
+  const yK = evT + 64;
+  const yH = yK + 46;
   const H = yH + 40;
   const X = (v: number) => pl + ((v - ALKU + 0.5) / N) * (W - pl - pr);
   const Y = (v: number) => top + ((1 - v) / 2) * PH;
@@ -306,6 +308,21 @@ export function Poikkeamakayrat() {
           <text x={pl} y={yP - 3} fontSize={12} className="fill-muted-foreground">
             Päätökset ja sokit
           </text>
+          <text x={pl} y={yK - 3} fontSize={12} className="fill-muted-foreground">
+            {narrow
+              ? "Pankkikriisit: FI, SE, DK, NO"
+              : "Pankkikriisit, rivit ylhäältä: Suomi, Ruotsi, Tanska, Norja"}
+          </text>
+          {KRIISIRIVI.map((m, i) => (
+            <line
+              key={m}
+              x1={X(ALKU - 0.5)}
+              x2={X(LOPPU + 0.5)}
+              y1={yK + 3 + i * 7}
+              y2={yK + 3 + i * 7}
+              className="stroke-border"
+            />
+          ))}
           <text x={pl} y={yH - 2} fontSize={12} className="fill-muted-foreground">
             Hallitukset
           </text>
@@ -313,6 +330,20 @@ export function Poikkeamakayrat() {
             const lahi = Math.abs(t.vuosi - y) <= IKKUNA;
             const x = X(t.vuosi);
             const cls = lahi ? "fill-foreground" : "fill-muted-foreground";
+            if (t.kaista === "kriisi") {
+              const i = KRIISIRIVI.indexOf(t.maa!);
+              return (
+                <rect
+                  key={t.avain}
+                  x={x - 2.5}
+                  y={yK + i * 7}
+                  width={5}
+                  height={6}
+                  className={t.maa === "FIN" ? cls : "fill-muted-foreground"}
+                  opacity={lahi ? 1 : t.maa === "FIN" ? 0.7 : 0.45}
+                />
+              );
+            }
             return t.kaista === "laki" ? (
               <rect
                 key={t.avain}
@@ -497,7 +528,9 @@ export function Poikkeamakayrat() {
           <li>
             Tapahtumia ei kytketä käyriin. Lähes minkä tahansa vuoden lähellä on jokin laki tai
             päätös, joten vertailukohta näytetään aina. Lakivalikoima on Turson lakikartan otos, ei
-            kattava luettelo.
+            kattava luettelo. Pankkikriisit ovat Jordà–Schularick–Taylor-aineiston (R6) kriisien
+            alkuvuodet neljälle maalle vuoteen 2020; muiden maiden kriisit ovat mukana, koska käyrä
+            on ero juuri niihin.
           </li>
           <li>Säännöt: {POIKKEAMA_DOC} ja docs/tapahtumakaista.md.</li>
         </ul>

@@ -1,8 +1,10 @@
-// Tapahtumat (lait, päätökset ja sokit, hallitukset). Valinta: docs/tapahtumakaista.md;
+// Tapahtumat (lait, päätökset ja sokit, pankkikriisit, hallitukset). Valinta: docs/tapahtumakaista.md;
 // käyttö poikkeamakäyrissä: docs/poikkeamakayrat.md.
 // Aineisto: src/data/tapahtumat.json (scripts/tapahtumakaista/build.py, Turso, vain luku).
 import raw from "@/data/tapahtumat.json";
 import { ALKU, LOPPU } from "./klusterit";
+import { T_KRIISIT } from "./pohjoismaat-taydennys";
+import type { Maa } from "./pohjoismaat-macro";
 
 export const TAPAHTUMA_DOC = "docs/tapahtumakaista.md";
 
@@ -26,7 +28,7 @@ type Paatos = {
 };
 export type Hallitus = { nro: number; nimi: string; alku: string; loppu: string | null };
 
-export type Kaista = "laki" | "paatos";
+export type Kaista = "laki" | "paatos" | "kriisi";
 export type Tapahtuma = {
   /** yksilöllinen avain: kaista:id */
   avain: string;
@@ -36,6 +38,8 @@ export type Tapahtuma = {
   /** lyhyt kuvaus tyypistä, esim. "voimaan 1.1.1972" */
   tyyppi: string;
   teksti: string;
+  /** vain kriiseillä: maa */
+  maa?: Maa;
 };
 
 const D = raw as { lahde: string; lait: Laki[]; paatokset: Paatos[]; hallitukset: Hallitus[] };
@@ -46,6 +50,8 @@ const pvm = (s: string | null) => {
   const [y, m, d] = s.split("-").map(Number);
   return ` ${d}.${m}.${y}`;
 };
+
+const MAANIMI: Record<Maa, string> = { FIN: "Suomi", SWE: "Ruotsi", DNK: "Tanska", NOR: "Norja" };
 
 export const TAPAHTUMAT: Tapahtuma[] = [
   ...D.lait.map((l): Tapahtuma => ({
@@ -64,6 +70,17 @@ export const TAPAHTUMAT: Tapahtuma[] = [
     tyyppi: `${p.laji === "päätös" ? "päätös" : "ulkoinen sokki"} ${p.vuosi} · ${p.id}`,
     teksti: p.kuvaus,
   })),
+  ...(Object.entries(T_KRIISIT) as [Maa, number[]][]).flatMap(([maa, vs]) =>
+    vs.map((v): Tapahtuma => ({
+      avain: `kriisi:${maa}:${v}`,
+      kaista: "kriisi",
+      vuosi: v,
+      nimi: `Pankkikriisi alkaa: ${MAANIMI[maa]}`,
+      tyyppi: `pankkikriisi ${v} · ${MAANIMI[maa]} · JST`,
+      teksti: "",
+      maa,
+    })),
+  ),
 ].filter((t) => t.vuosi >= ALKU && t.vuosi <= LOPPU);
 
 /** Tapahtumat vuosittain kaistalla. */

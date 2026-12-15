@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { arvo } from "./pohjoismaat-macro";
 import {
   T_ENSIMMAINEN,
+  T_KRIISIT,
   T_LAHTEET,
   T_MUUTTUJAT,
   T_RYHMAT,
@@ -14,10 +15,10 @@ import {
 const MAAT = ["FIN", "SWE", "DNK", "NOR"] as const;
 
 describe("pohjoismaiden täydennysaineisto", () => {
-  it("rakenne: 25 muuttujaa, joka muuttujalla tunnettu ryhmä ja lähde", () => {
+  it("rakenne: 26 muuttujaa, joka muuttujalla tunnettu ryhmä ja lähde", () => {
     expect(T_ENSIMMAINEN).toBe(1870);
     expect(T_VIIMEINEN).toBe(2024);
-    expect(T_MUUTTUJAT).toHaveLength(25);
+    expect(T_MUUTTUJAT).toHaveLength(26);
     const ryhmat = new Set(T_RYHMAT.map((r) => r.id));
     for (const m of T_MUUTTUJAT) {
       expect(ryhmat.has(m.ryhma)).toBe(true);
@@ -55,6 +56,7 @@ describe("pohjoismaiden täydennysaineisto", () => {
       elinaika: [65, 90],
       gm_elinaika: [25, 90],
       gm_lapsikuol: [1, 400],
+      gm_tfr: [1, 6],
       oecd_tud: [10, 95],
       owid_co2: [0, 30],
     };
@@ -74,6 +76,24 @@ describe("pohjoismaiden täydennysaineisto", () => {
         const g = tArvo(maa, "gm_elinaika", p.vuosi)!;
         expect(Math.abs(g - p.arvo), `${maa} ${p.vuosi}`).toBeLessThanOrEqual(0.5);
       }
+  });
+
+  it("pitkä hedelmällisyys (Gapminder) poikkeaa Nordic Statisticsista enintään 0,1", () => {
+    let n = 0;
+    for (const maa of MAAT)
+      for (const p of tSarja(maa, "tfr")) {
+        const g = tArvo(maa, "gm_tfr", p.vuosi)!;
+        expect(Math.abs(g - p.arvo), `${maa} ${p.vuosi}`).toBeLessThanOrEqual(0.1);
+        n++;
+      }
+    expect(n).toBeGreaterThan(150);
+  });
+
+  it("pankkikriisit: JST:n alkuvuodet", () => {
+    expect(T_KRIISIT.FIN).toEqual([1877, 1900, 1921, 1931, 1991]);
+    expect(T_KRIISIT.SWE).toContain(1991);
+    expect(T_KRIISIT.DNK).toContain(2008);
+    for (const maa of MAAT) for (const y of T_KRIISIT[maa]) expect(y).toBeLessThanOrEqual(2020);
   });
 
   it("LTP:n tuottavuus ja GMD:n BKT kasvavat Suomessa samaa tahtia pitkällä aikavälillä", () => {

@@ -146,3 +146,8 @@ Säännöt (osuus, otsikko ja kynnykset) eivät muutu. Lisätty arvotettu mittar
   - Arvotus säilyy ennallaan (0): hedelmällisyys ei ole parempi korkeampana eikä matalampana.
   - Arvotettujen mittarien määrä ei siis muutu, eikä otsikon pitäisi muuttua. Tämä tarkistetaan.
 - Koulutusindeksiä ja patentteja ei lisätä. Perusteet ovat täydennyksen merkinnässä.
+
+### Tulos 15.12.2026: täydennys 3
+
+- `tfr` kattaa nyt vuodet 1870–2024 (aiemmin 1950–, osa vuosista puuttui).
+- Arvotettuja mittareita on edelleen 13, ja otsikko on ennallaan. Tarkistettu datasta.

@@ -57,3 +57,17 @@ Tanska (1923) ja Norja (2023) pysyivät ennallaan.
   - Vertailukohta (tavallisesti) lasketaan kaikista tapahtumista, kriisit mukaan lukien. Näin se on sama joukko kuin luettelossa.
   - Muiden maiden kriisit ovat mukana, koska käyrät kuvaavat eroa juuri näihin maihin. Esimerkiksi Ruotsin kriisi voi siirtää käyrää yhtä hyvin kuin Suomen oma.
 - **Pitkä hedelmällisyyssarja** muuttaa väestö-klusterin käyrää ennen vuotta 1950. Kokonaiskäyrä ei muutu, koska `tfr` ei ole arvotettu.
+
+### Tulos 15.12.2026: täydennys 3
+
+Tarkistettu datasta:
+
+- **Kokonaiskäyrä ja otsikko ovat ennallaan.** Ruotsi+Tanska ja kaikki verrokit: 1948.
+- **Väestö-klusterin käyrä ei muuttunut.** Ennakkokirjaus oletti, että pitkä hedelmällisyyssarja muuttaisi sitä, mutta se oli virhe. Klusterissa on arvotettuja mittareita (elinaika, lapsikuolleisuus), joten käyrä lasketaan vain niistä, eikä `tfr` vaikuta siihen.
+- **Pankkikriisejä on 21.** Vertailukohta kasvaa niiden myötä, esimerkiksi:
+
+| Vuosi | Ennen | Nyt |
+| --- | --- | --- |
+| 1931 | 4,1 | 6,1 |
+| 1991 | 6,0 | 7,6 |
+| 2008 | 6,3 | 7,7 |

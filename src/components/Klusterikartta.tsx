@@ -641,7 +641,7 @@ export function Klusterikartta({ onAvaa }: { onAvaa?: (mittari: string) => void 
       <p className="mt-2 text-xs text-muted-foreground">
         Lähteet: Global Macro Database 2026_09; Long-Term Productivity Database v2.7 (Bergeaud,
         Cette &amp; Lecat); Penn World Table 11.0; Jordà–Schularick–Taylor Macrohistory Database R6
-        (CC BY-NC-SA 4.0); World Inequality Database; Gapminder (elinajanodote, lapsikuolleisuus);
+        (CC BY-NC-SA 4.0); World Inequality Database; Gapminder (elinajanodote, lapsikuolleisuus, hedelmällisyys);
         Our World in Data / Global Carbon Budget (päästöt, energia); OECD (järjestäytymisaste);
         Nordic Statistics; Eurostat. Kuvaus: docs/pohjoismaat-taydennys.md.
       </p>
