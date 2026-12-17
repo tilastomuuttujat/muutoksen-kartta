@@ -221,3 +221,41 @@ Vapaa-aika-teeman käyrään. Työ-teeman käyrä ei siis muutu. Vapaa-aika-käy
   eläkeaika enemmän. Teemakäyrä on muiden teemojen tapaan arvottamaton keskiarvo, joten se voi jäädä
   lähelle nollaa, vaikka sarjoissa on suuria eroja. Sarjat on luettava paneelista erikseen.
 - Työ-teeman käyrä, ulkona-osuudet ja ryhmät eivät muuttuneet (testit).
+
+## Lisäys 17.12.2026: TTT:n visuaalisen version data peileihin 2 ja 3 (kirjattu ennen laskentaa)
+
+Käyttäjän pyynnöstä muutoksen-kartta päivitetään vastaamaan TTT-repon sivun
+`pohjoismainen-peili-3-visuaalinen.html` (commit 5eab10e) dataa. Työkirjaa (0f4f5b7a…) ja
+`src/data/peili2.json`-tiedostoa ei muuteta. Sivun sisäinen täydennysdata (`window.__KULT`,
+`window.__VAPAA`) poimitaan skriptillä `scripts/peili2/ttt-taydennys.py` tiedostoon
+`src/data/peili2-ttt.json`; lähdesivun sha256 kirjataan tiedostoon. Lukuja ei muokata.
+
+**A. Julkinen talous** toteutetaan ohjeen `docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md` kohtien 3–6
+mukaan (TTT-sivu tekee saman): `govdef_GDP` ja `cgovdef_GDP` käännetään (−1, positiivinen = alijäämä)
+heti latauksen jälkeen; Julkinen talous korvataan teemoilla Julkisen sektorin koko, Julkisen talouden
+tasapaino ja Julkiset menot tehtävittäin (COFOG 01–10). Hyväksymisarvot ohjeen kohdasta 8.
+
+**B. Uudet teemat** (TTT-sivun 73 sarjaa, teemat sivun järjestyksessä Turvallisuuden jälkeen ja ennen
+Vapaa-aikaa): Kulttuuri (24), Kansalaisyhteiskunta (V-Dem) (9), Väestönkehitys (6), Muuttoliike (1),
+Kaupungistuminen (2), Vientisuunnat (2), Palvelukauppa (2), Viennin volyymi ja vaihtosuhde (3),
+Tuottavuuden kasvu toimialoittain (12), Työtuntien kasvu toimialoittain (12). Sarjojen lähteet,
+lisenssit ja huomautukset siirretään sellaisinaan; "tarkistamatta"-lisenssit näkyvät sellaisinaan.
+
+Säännöt TTT-sivun mukaisesti:
+
+- Näkyvyys (≥ 15 yhteistä vuotta Suomi–Ruotsi–Tanska) ja rinnakkaiset kuten ennen.
+- Teemakäyrä: kuten ennen (vähintään puolet ja vähintään 2 sarjaa). Teemoissa Muuttoliike,
+  Kaupungistuminen ja Vientisuunnat riittää 1 sarja (vähintään puolet ja vähintään 1).
+- Ryhmittely ("Yhdessä liikkuvat"): mukana TTT-sarjat, joilla `erillis` = false. Sarjat, joilla
+  `erillis` = true (saman ilmiön toinen mittari tai osa jo mukana olevaa sarjaa), eivät ole ryhmittelyssä.
+  Vapaa-aika-täydennykset pysyvät ryhmittelyn ulkopuolella kuten 15.12. kirjattiin.
+- Ulkona-osuudet ja pitkät jaksot (peili 2) lasketaan edelleen vain työkirjan sarjoista. TTT-sarjat ovat
+  täydennyksiä: kartassa, teemakäyrissä, poikkeamissa ja paneelissa.
+
+**C. Kulttuurin ja urheilun merkkipaalut** (55, Suomi, TTT-sivun `__VAPAA.tap`) näytetään peili 3:n omalla
+kaistalla ja tapahtumalistassa omana ryhmänään lähdelinkkeineen. Ne ovat aikajanan taustamerkintöjä:
+eivät mukana perustasossa ("ikkunaan osuu keskimäärin …") eivätkä muussa laskennassa. Aikajanan
+(1850–2024) ulkopuoliset merkinnät jäävät pois (1849 ja 2025), joten näkyviin tulee 53.
+
+Mitä tämä muuttaa: ryhmittely (uusia jäseniä ja mahdollisesti uusia ryhmiä) sekä teemaluettelo.
+15.12. kirjatut teemakäyrät (paitsi Julkinen talous) ja ulkona-osuudet eivät muutu; testit tarkistavat.

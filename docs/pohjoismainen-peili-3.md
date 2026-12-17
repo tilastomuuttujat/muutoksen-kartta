@@ -70,3 +70,10 @@ koskaan valita tapahtumien perusteella.
 
 Peili 3 käyttää peili 2:n teemoja, joten uusi Vapaa-aika-teema (säännöt: docs/pohjoismainen-peili-2.md,
 lisäys 15.12.2026) näkyy myös täällä. Ryhmät ("Yhdessä liikkuvat") eivät muutu.
+
+## Lisäys 17.12.2026: TTT:n visuaalisen version data
+
+Peili 3 käyttää peili 2:n 17.12.2026 kirjattua lisäystä: julkisen talouden kolme teemaa (alijäämä
+positiivisena), kymmenen TTT-teemaa ja kulttuurin ja urheilun merkkipaalut omalla kaistallaan. Merkkipaalut
+ovat taustamerkintöjä, eivät tapahtumia perustason laskennassa. Teemaselitteet ohjeen
+`docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md` kohdan 5 mukaan. Säännöt: docs/pohjoismainen-peili-2.md.
