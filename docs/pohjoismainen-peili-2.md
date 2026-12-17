@@ -259,3 +259,21 @@ eivät mukana perustasossa ("ikkunaan osuu keskimäärin …") eivätkä muussa 
 
 Mitä tämä muuttaa: ryhmittely (uusia jäseniä ja mahdollisesti uusia ryhmiä) sekä teemaluettelo.
 15.12. kirjatut teemakäyrät (paitsi Julkinen talous) ja ulkona-osuudet eivät muutu; testit tarkistavat.
+
+### Tulos 17.12.2026: TTT:n visuaalisen version data (säännöt yllä muuttamatta)
+
+- Julkinen talous: ohjeen kohdan 8 kaikki tarkistusarvot täsmäävät (testi). Julkiset menot tehtävittäin
+  alkaa 1995; Ruotsi + Tanska 2010 −0,02, 2024 +0,12 (Norja mukana: +0,13 ja +0,17).
+- Muiden 15.12. kirjattujen teemojen käyrät eivät muuttuneet (vertailu päähaaraan, kaikki vuodet).
+- Ulkona-osuudet 2022 (Ruotsi + Tanska): Suomi 93 / 135 kuten ennen; ylä/ala 46/47 (ennen 45/48), koska
+  alijäämäsarjan kääntö vaihtaa sen puolta. Pitkät jaksot eivät muuttuneet.
+- Ryhmittely, Ruotsi + Tanska: 12 ryhmää (ennen 10), suurin 73 sarjaa (ennen 62), omat polut 20 (ennen 23);
+  ryhmittelyssä 171 sarjaa (144 työkirjasta, 27 TTT-täydennystä). Norja mukana: 11 ryhmää, suurin 82,
+  omat polut 16.
+- Uudet teemat, viimeisin arvo (Ruotsi + Tanska): Kulttuuri 2024 −0,16 (alkaa 1995), Kansalaisyhteiskunta
+  (V-Dem) 2024 −0,22 (1850), Väestönkehitys 2024 +0,09 (1901), Muuttoliike 2024 +1,00 (1901, yksi sarja),
+  Kaupungistuminen 2024 +0,45 (1950), Vientisuunnat 2014 +0,16 (1860), Palvelukauppa 2024 −0,96 (1970),
+  Viennin volyymi ja vaihtosuhde 2024 −0,55 (1980), Tuottavuuden kasvu toimialoittain 2024 −0,14 (2005),
+  Työtuntien kasvu toimialoittain 2024 −0,20 (2005). Kuten muissakin teemoissa, ylempänä tarkoittaa
+  suurempaa lukua, ei parempaa, ja samanaikaisuus ei ole vaikutusarvio.
+- Merkkipaaluja näkyy 53 (1849 ja 2025 aikajanan ulkopuolella).

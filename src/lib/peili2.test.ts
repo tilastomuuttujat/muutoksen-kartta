@@ -1,12 +1,17 @@
 import { expect, it } from "vitest";
+import raw from "@/data/peili2.json";
 import { arvo as gmd } from "./pohjoismaat-macro";
 import {
   ALKU,
+  LOPPU,
   KAYRASARJAT,
   LASKETTAVAT,
   LISATEEMA,
   NAKYVAT,
   POIS,
+  MERKKIPAALUT,
+  MIN1,
+  RYHMITELTAVAT,
   SARJAT,
   TEEMAT,
   arvo,
@@ -38,7 +43,7 @@ it("aineistossa on työkirjan 153 sarjaa ja arvot vastaavat aiempaa GMD-otetta",
   expect(SARJAT.filter((s) => !s.taydennys).length).toBe(153);
   expect(NAKYVAT.length + POIS.length).toBe(SARJAT.length);
   expect(LASKETTAVAT.length).toBe(NAKYVAT.filter((s) => !s.rinnakkainen && !s.taydennys).length);
-  expect(SARJAT.filter((s) => s.rinnakkainen).length).toBe(9);
+  expect(SARJAT.filter((s) => s.rinnakkainen && !s.taydennys).length).toBe(9);
   for (const y of [1920, 1994, 2024]) expect(arvo(sarja("unemp")!, "FIN", y)).toBe(gmd("FIN", "unemp", y));
   expect(arvo(sarja("unemp")!, "FIN", 1919)).toBeNull();
 });
@@ -108,11 +113,12 @@ it("dokumentin luvut (docs/pohjoismainen-peili-2.md, Tulokset 15.12.2026)", () =
   expect(erotNyt(SEDK, "SWE").length).toBe(38);
   expect(erotNyt(SEDK, "DNK").length).toBe(54);
   expect(erotNyt(SEDK)[0]!.r.s.id).toBe("rGDP_pc_USD");
+  // Ryhmät muuttuivat 17.12.2026, kun TTT-täydennykset tulivat ryhmittelyyn (tulos dokumentissa).
   const g = ryhmittely(SEDK);
-  expect(g.ryhmat.length).toBe(10);
-  expect(g.ryhmat[0]!.jasenet.length).toBe(62);
-  expect(g.yksin.length).toBe(23);
-  expect(g.ryhmat.reduce((n, r) => n + r.jasenet.length, 0) + g.yksin.length).toBe(LASKETTAVAT.length);
+  expect(g.ryhmat.length).toBe(12);
+  expect(g.ryhmat[0]!.jasenet.length).toBe(73);
+  expect(g.yksin.length).toBe(20);
+  expect(g.ryhmat.reduce((n, r) => n + r.jasenet.length, 0) + g.yksin.length).toBe(RYHMITELTAVAT.length);
 });
 it("kartan lohkot sisältävät jokaisen näkyvän sarjan kerran", () => {
   for (const j of ["teemat", "ryhmat"] as const) {
@@ -133,9 +139,10 @@ it("teeman käyrä on sarjojen skaalatun eron keskiarvo, kun vähintään puolet
   const ks = teemaKayrat(SEDK);
   expect(ks.length).toBeGreaterThan(5);
   for (const k of ks) {
-    expect(k.sarjat.length).toBeGreaterThanOrEqual(2);
+    const pienin = MIN1.has(k.id) ? 1 : 2;
+    expect(k.sarjat.length).toBeGreaterThanOrEqual(pienin);
     expect(k.sarjat.every((s) => (s.teema === k.id || LISATEEMA[s.id] === k.id) && KAYRASARJAT.includes(s))).toBe(true);
-    const min = Math.max(2, Math.ceil(k.sarjat.length / 2));
+    const min = Math.max(pienin, Math.ceil(k.sarjat.length / 2));
     const rivit = k.sarjat.map((s) => kayra(rivi(s, SEDK)));
     k.arvot.forEach((v, t) => {
       const ok = rivit.map((r) => r[t]).filter((x): x is number => x != null);
@@ -168,4 +175,79 @@ it("Vapaa-aika-täydennys: oma teema, pwt_avh lisäksi, ei osuuksissa eikä ryhm
   const k = teemaKayrat(SEDK).find((x) => x.id === "Vapaa-aika")!;
   expect(k.sarjat.map((s) => s.id).sort()).toEqual(["oecd_cp09", "oecd_eylme", "pwt_avh"]);
   expect(k.arvot.findIndex((v) => v !== null) + ALKU).toBe(1970);
+});
+
+const pyor = (k: { arvot: (number | null)[] }, v: number) => {
+  const x = k.arvot[v - ALKU];
+  return x == null ? null : Math.round(x * 100) / 100;
+};
+it("julkinen talous: alijäämä positiivisena ja kolme teemaa (ohjeen tarkistusarvot)", () => {
+  expect(TEEMAT).not.toContain("Julkinen talous");
+  const i = TEEMAT.indexOf("Julkisen sektorin koko");
+  expect(TEEMAT.slice(i, i + 3)).toEqual([
+    "Julkisen sektorin koko",
+    "Julkisen talouden tasapaino",
+    "Julkiset menot tehtävittäin",
+  ]);
+  for (const id of ["govdef_GDP", "cgovdef_GDP"]) {
+    const s = sarja(id)!;
+    const alkup = raw.sarjat.find((x) => x.id === id)!;
+    for (const [m, [v0, a]] of Object.entries(alkup.d) as [string, [number, (number | null)[]]][])
+      a.forEach((x, j) => expect(arvo(s, m as "FIN", v0 + j)).toBe(x == null ? null : x === 0 ? 0 : -x));
+    expect(s.nimi).toMatch(/alijäämä$|alijäämä \(pisin sarja\)$/);
+  }
+  expect(sarja("govdebt_GDP")!.teema).toBe("Julkisen talouden tasapaino");
+  expect(SARJAT.filter((s) => s.teema === "Julkiset menot tehtävittäin").map((s) => s.id).sort()).toEqual(
+    Array.from({ length: 10 }, (_, j) => `estat_cofog${String(j + 1).padStart(2, "0")}`),
+  );
+  expect(sarja("estat_cofog1001")!.teema).toBe("Hyvinvointi");
+  const kv = { 1882: 0, 1914: 1, 1950: 2, 1991: 3, 2010: 4, 2024: 5 } as const;
+  const odotus = {
+    "se-dk": {
+      "Julkisen sektorin koko": [0.12, 0.39, 0.95, -0.12, -0.29, 0.22],
+      "Julkisen talouden tasapaino": [null, 0.09, -0.24, -0.53, 0.2, 0.92],
+    },
+    "se-dk-no": {
+      "Julkisen sektorin koko": [0.17, 0.45, 0.99, 0.12, -0.18, 0.28],
+      "Julkisen talouden tasapaino": [null, 0.01, -0.23, -0.46, 0.62, 1],
+    },
+  } as const;
+  for (const v of ["se-dk", "se-dk-no"] as const)
+    for (const [teema, arvot] of Object.entries(odotus[v])) {
+      const k = teemaKayrat(maatOf(v)).find((x) => x.id === teema)!;
+      for (const [y, j] of Object.entries(kv)) expect(pyor(k, Number(y))).toBe(arvot[j]);
+    }
+  const d = rivi(sarja("govdef_GDP")!, SEDK).solut.at(-1)!;
+  expect([d.vuosi, Math.round(d.k * 100) / 100]).toEqual([2024, 0.85]);
+});
+
+it("TTT:n visuaalisen peilin täydennykset: teemat, säännöt ja merkkipaalut", () => {
+  const ttt = SARJAT.filter((s) => s.taydennys && !["oecd_cp09", "oecd_eylme"].includes(s.id));
+  expect(ttt.length).toBe(73);
+  const uudet = [
+    "Kulttuuri",
+    "Kansalaisyhteiskunta (V-Dem)",
+    "Väestönkehitys",
+    "Muuttoliike",
+    "Kaupungistuminen",
+    "Vientisuunnat",
+    "Palvelukauppa",
+    "Viennin volyymi ja vaihtosuhde",
+    "Tuottavuuden kasvu toimialoittain",
+    "Työtuntien kasvu toimialoittain",
+  ];
+  expect(TEEMAT.slice(TEEMAT.indexOf("Turvallisuus") + 1)).toEqual([...uudet, "Vapaa-aika"]);
+  expect([...MIN1].sort()).toEqual(["Kaupungistuminen", "Muuttoliike", "Vientisuunnat"]);
+  // ulkona-osuudet ja jaksot vain työkirjasta, ryhmissä ei-erilliset täydennykset
+  expect(ttt.every((s) => !LASKETTAVAT.includes(s))).toBe(true);
+  for (const s of NAKYVAT.filter((x) => x.taydennys && !x.rinnakkainen))
+    expect(RYHMITELTAVAT.includes(s)).toBe(!s.erillis);
+  expect(RYHMITELTAVAT.some((s) => s.id === "oecd_cp09")).toBe(false);
+  const ks = teemaKayrat(SEDK);
+  const mu = ks.find((k) => k.id === "Muuttoliike")!;
+  expect(mu.sarjat.map((s) => s.id)).toEqual(["muu_net_preferred_per_1000"]);
+  expect(mu.arvot.findIndex((v) => v !== null) + ALKU).toBe(1901);
+  expect(viimeisin(ks.find((k) => k.id === "Kansalaisyhteiskunta (V-Dem)")!.arvot)!.vuosi).toBe(2024);
+  expect(MERKKIPAALUT.length).toBe(53);
+  expect(MERKKIPAALUT.every((t) => t.v >= ALKU && t.v <= LOPPU && t.u.startsWith("https://"))).toBe(true);
 });

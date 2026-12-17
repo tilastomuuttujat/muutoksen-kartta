@@ -1,8 +1,9 @@
 // Pohjoismainen peili 3: peilien 1 ja 2 käyrät, tapahtumat ja tulkinta yhdellä näytöllä.
 // Säännöt: docs/pohjoismainen-peili-3.md; muu laskenta docs/pohjoismainen-peili-2.md.
 import type { Maa } from "./pohjoismaat-macro";
-import { ALKU, LOPPU, teemaKayrat, viimeisin, type Erokayra } from "./peili2";
+import { ALKU, LOPPU, MERKKIPAALUT, teemaKayrat, viimeisin, type Erokayra, type Merkkipaalu } from "./peili2";
 import {
+  IKKUNA,
   kaikkiMuutokset,
   lahella,
   perustaso,
@@ -101,6 +102,26 @@ export const KAIKKI_TAPAHTUMAT: Tapahtuma3[] = [...TAPAHTUMAT, ...PANKKIKRIISIT]
 export const lahella3 = (t: Tapahtuma3, vuosi: number) => lahella(t as Tapahtuma, vuosi);
 export const perustaso3 = (alku: number) =>
   perustaso(alku, LOPPU, KAIKKI_TAPAHTUMAT as Tapahtuma[]);
+
+/** Teemaselitteet (docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md, kohta 5). */
+export const SELITTEET: Readonly<Record<string, string>> = {
+  "Julkisen talouden tasapaino":
+    "Ylempänä: Suomessa enemmän alijäämää ja velkaa suhteessa BKT:hen kuin verrokeilla. Alijäämä on esitetty positiivisena (lähteen ylijäämäsarja käännetty). Velka on bruttovelkaa: julkisia varoja ei ole vähennetty.",
+  "Julkisen sektorin koko":
+    "Ylempänä: Suomessa suuremmat julkiset menot, tulot ja verotulot suhteessa BKT:hen. Suurempi ei tarkoita parempaa eikä huonompaa.",
+};
+export const NORJA_VAROITUS =
+  "Norjan julkinen talous on öljytulojen ja valtion rahaston takia poikkeuksellinen: suuri ylijäämä ja bruttovelka, jota vastaavat moninkertaiset varat. Vertailu Norjaan liioittelee Suomen eroa.";
+/** Selitteet käyrälle; Norjan varoitus tasapaino-teemaan, kun Norja on verrokkina. */
+export function selitteet(id: string, maat: Maa[]): string[] {
+  const out = SELITTEET[id] ? [SELITTEET[id]!] : [];
+  if (id === "Julkisen talouden tasapaino" && maat.includes("NOR")) out.push(NORJA_VAROITUS);
+  return out;
+}
+
+/** Kulttuurin ja urheilun merkkipaalut (TTT): taustamerkintöjä, eivät perustasossa. */
+export const MERKIT: Merkkipaalu[] = MERKKIPAALUT;
+export const merkkiLahella = (t: Merkkipaalu, vuosi: number, ikkuna = IKKUNA) => Math.abs(t.v - vuosi) <= ikkuna;
 
 /** Kaistan nimilappu: "Ahon hallitus" → "Ahon", "Paasion II hallitus" → "Paasion II" (genetiivi säilyy). */
 export const lyhytHallitus = (nimi: string) => nimi.replace(/ hallitus$/, "");

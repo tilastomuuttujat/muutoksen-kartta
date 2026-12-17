@@ -6,6 +6,7 @@ import type { Maa } from "@/lib/pohjoismaat-macro";
 import {
   ALKU,
   LASKETTAVAT,
+  RYHMITELTAVAT,
   LOPPU,
   NAKYVAT,
   SARJAT,
@@ -338,10 +339,11 @@ function Peili2Page() {
           Sarjahakemisto
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
-          Kaikki kartan {NAKYVAT.length} sarjaa tekstinä. {LASKETTAVAT.length} on mukana osuuksissa ja ryhmissä;{" "}
-          {NAKYVAT.filter((s) => s.rinnakkainen).length} rinnakkaista sarjaa (toisen sarjan osa tai lähes kopio) näkyy vain
-          kartassa. {NAKYVAT.filter((s) => s.taydennys).length} Vapaa-aika-teeman täydennystä on mukana kartassa ja
-          teemakäyrissä mutta ei osuuksissa eikä ryhmissä.
+          Kaikki kartan {NAKYVAT.length} sarjaa tekstinä. Työkirjan {LASKETTAVAT.length} sarjaa on mukana osuuksissa ja
+          ryhmissä; {NAKYVAT.filter((s) => s.rinnakkainen).length} rinnakkaista sarjaa (toisen sarjan osa tai lähes kopio)
+          näkyy vain kartassa. {NAKYVAT.filter((s) => s.taydennys && !s.rinnakkainen).length} täydennystä (TTT:n
+          visuaalinen peili ja Vapaa-aika) on mukana kartassa ja teemakäyrissä mutta ei osuuksissa;{" "}
+          {RYHMITELTAVAT.length - LASKETTAVAT.length} niistä on mukana ryhmissä.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {kartta.map((l) => (

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Maa } from "@/lib/pohjoismaat-macro";
 import { ALKU, LOPPU, erottuvimmat, ryhmaKayrat, tasoita, teemaKayrat, viimeisin, type Erokayra } from "@/lib/peili2";
 import { monotonePath } from "@/lib/curve";
+import { selitteet } from "@/lib/peili3";
 import { ALA, YLA, sg, useWidth } from "@/components/Peili2Kartta";
 import {
   HALLITUKSET,
@@ -409,6 +410,11 @@ export function Peili2Kayrat({
                         </span>
                         <span className="tabular-nums">{v === null ? "ei havaintoa" : sg(v, 2)}</span>
                       </div>
+                      {selitteet(k.id, maat).map((t) => (
+                        <p key={t} className="mt-1 text-xs text-muted-foreground">
+                          {t}
+                        </p>
+                      ))}
                       {m ? (
                         <p className="mt-1">
                           <span className="tabular-nums">

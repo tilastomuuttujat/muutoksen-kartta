@@ -2,6 +2,7 @@
 // Säännöt: docs/pohjoismainen-peili-2.md (muutokset sinne ensin). Aineisto: scripts/peili2/build.py.
 import raw from "@/data/peili2.json";
 import lisa from "@/data/peili2-vapaa-aika.json";
+import ttt from "@/data/peili2-ttt.json";
 import type { Maa } from "./pohjoismaat-macro";
 
 export const PEILI2_DOC = "docs/pohjoismainen-peili-2.md";
@@ -19,6 +20,8 @@ export type Sarja = {
   rinnakkainen: boolean;
   /** Työkirjan ulkopuolinen täydennys (Vapaa-aika): ei ulkona-osuuksissa, jaksoissa eikä ryhmittelyssä. */
   taydennys?: boolean;
+  /** Täydennys, joka ei ole ryhmittelyssä (saman ilmiön toinen mittari tai osa jo mukana olevaa sarjaa). */
+  erillis?: boolean;
   d: Record<string, [number, (number | null)[]]>;
 };
 type Aineisto = {
@@ -32,9 +35,61 @@ type Aineisto = {
 const DATA = raw as unknown as Aineisto;
 type Taydennys = { teema: string; lisaksi: Record<string, string>; sarjat: Sarja[] };
 const LISA = lisa as unknown as Taydennys;
-/** Työkirjan sarjat (tarkistussummalla lukittu) ja Vapaa-aika-täydennys teemajärjestyksessä. */
-const TEEMAT0 = [...DATA.teemat, LISA.teema];
-const SARJAT0 = [...DATA.sarjat, ...LISA.sarjat].sort((a, b) => TEEMAT0.indexOf(a.teema) - TEEMAT0.indexOf(b.teema));
+export type Merkkipaalu = { v: number; maa: string; laji: string; t: string; mk: string; u: string; sp: number };
+type TttData = {
+  lahde: { repo: string; tiedosto: string; commit: string; sha256: string };
+  teemat: string[];
+  min1: string[];
+  sarjat: Sarja[];
+  merkkipaalut: Merkkipaalu[];
+};
+const TTT = ttt as unknown as TttData;
+export const TTT_LAHDE = TTT.lahde;
+
+/** Julkinen talous (ohje docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md): ylijäämä alijäämäksi. */
+export const KAANNETYT: Readonly<Record<string, string>> = {
+  govdef_GDP: "Julkinen alijäämä (pisin sarja)",
+  cgovdef_GDP: "Valtion alijäämä",
+};
+export const JT_TEEMAT: Readonly<Record<string, string>> = {
+  govexp_GDP: "Julkisen sektorin koko",
+  govrev_GDP: "Julkisen sektorin koko",
+  govtax_GDP: "Julkisen sektorin koko",
+  cgovexp_GDP: "Julkisen sektorin koko",
+  cgovrev_GDP: "Julkisen sektorin koko",
+  cgovtax_GDP: "Julkisen sektorin koko",
+  govdef_GDP: "Julkisen talouden tasapaino",
+  govdebt_GDP: "Julkisen talouden tasapaino",
+  cgovdef_GDP: "Julkisen talouden tasapaino",
+  cgovdebt_GDP: "Julkisen talouden tasapaino",
+};
+const JT_UUDET = ["Julkisen sektorin koko", "Julkisen talouden tasapaino", "Julkiset menot tehtävittäin"];
+function julkinenTalous(s: Sarja): Sarja {
+  const teema = JT_TEEMAT[s.id] ?? (/^estat_cofog\d\d$/.test(s.id) ? JT_UUDET[2]! : s.teema);
+  const nimi = KAANNETYT[s.id];
+  if (!nimi) return teema === s.teema ? s : { ...s, teema };
+  const d: Sarja["d"] = {};
+  for (const [m, [v0, a]] of Object.entries(s.d)) d[m] = [v0, a.map((x) => (x == null ? null : x === 0 ? 0 : -x))];
+  return {
+    ...s,
+    teema,
+    nimi,
+    yksikko: "% BKT:sta, positiivinen = alijäämä, negatiivinen = ylijäämä",
+    huom: `${s.huom ? `${s.huom} ` : ""}Lähteen (GMD) ylijäämäsarja käännetty: positiivinen = alijäämä.`.trim(),
+    d,
+  };
+}
+const TYOKIRJA = DATA.sarjat.map(julkinenTalous);
+const TYOKIRJAN_TEEMAT = DATA.teemat.flatMap((t) =>
+  t === "Julkinen talous" ? JT_UUDET : t === "Julkiset menot tehtävittäin" ? [] : [t],
+);
+/** Työkirjan sarjat (tarkistussummalla lukittu), TTT-täydennykset ja Vapaa-aika teemajärjestyksessä. */
+const TEEMAT0 = [...TYOKIRJAN_TEEMAT, ...TTT.teemat, LISA.teema];
+const SARJAT0 = [
+  ...TYOKIRJA,
+  ...TTT.sarjat.map((s) => ({ ...s, taydennys: true })),
+  ...LISA.sarjat.map((s) => ({ ...s, erillis: true })),
+].sort((a, b) => TEEMAT0.indexOf(a.teema) - TEEMAT0.indexOf(b.teema));
 
 export const ALKU = DATA.ensimmainen;
 export const LOPPU = DATA.viimeinen;
@@ -139,14 +194,20 @@ const PERUS: Maa[] = ["FIN", "SWE", "DNK"];
 /** Sarjat, joilla on vähintään 15 yhteistä vuotta (Suomi, Ruotsi, Tanska). */
 export const NAKYVAT = SARJAT.filter((s) => rivi(s, PERUS).solut.length >= MIN_VUODET);
 export const POIS = SARJAT.filter((s) => !NAKYVAT.includes(s));
-/** Osuuksissa, jaksoissa ja ryhmissä mukana: näkyvät ilman rinnakkaisia sarjoja. */
+/** Osuuksissa ja jaksoissa mukana: työkirjan näkyvät sarjat ilman rinnakkaisia. */
 export const LASKETTAVAT = NAKYVAT.filter((s) => !s.rinnakkainen && !s.taydennys);
+/** Ryhmittelyssä mukana: laskettavat ja ne täydennykset, jotka eivät ole erillisiä. */
+export const RYHMITELTAVAT = NAKYVAT.filter((s) => !s.rinnakkainen && !s.erillis);
+/** Teemat, joiden käyrään riittää yksi sarja (TTT-sivun sääntö). */
+export const MIN1: ReadonlySet<string> = new Set(TTT.min1);
+/** Kulttuurin ja urheilun merkkipaalut (taustamerkintöjä, eivät laskennassa). */
+export const MERKKIPAALUT: Merkkipaalu[] = TTT.merkkipaalut.filter((t) => t.v >= DATA.ensimmainen && t.v <= DATA.viimeinen);
 /** Sarjat, jotka pysyvät omassa teemassaan mutta lasketaan lisäksi toisen teeman käyrään. */
 export const LISATEEMA: Readonly<Record<string, string>> = LISA.lisaksi;
 /** Teemakäyrissä mukana: laskettavat ja täydennykset. */
 export const KAYRASARJAT = NAKYVAT.filter((s) => !s.rinnakkainen);
-/** Työkirjan ulkopuoliset täydennyssarjat. */
-export const TAYDENNYKSET = NAKYVAT.filter((s) => s.taydennys);
+/** Täydennyssarjat, jotka eivät ole ryhmittelyssä. */
+export const TAYDENNYKSET = NAKYVAT.filter((s) => s.erillis && !s.rinnakkainen);
 
 export type Osuus = { vuosi: number; n: number; yla: number; ala: number };
 /** Kuinka moni laskettava sarja on vuosittain välin ylä- tai alapuolella. */
@@ -250,7 +311,7 @@ export function ryhmittely(maat: Maa[]): Ryhmittely {
   const key = maat.join();
   const old = ryhmaMuisti.get(key);
   if (old) return old;
-  const ks = LASKETTAVAT.map((s) => kayra(rivi(s, maat)));
+  const ks = RYHMITELTAVAT.map((s) => kayra(rivi(s, maat)));
   const rr = ks.map((a) => ks.map((b) => (a === b ? 1 : (korrelaatio(a, b) ?? 0))));
   const cs = klusteroi(rr.map((row) => row.map((r) => 1 - Math.abs(r))));
   const isot = cs.filter((c) => c.length >= MIN_RYHMA).sort((a, b) => b.length - a.length);
@@ -258,7 +319,7 @@ export function ryhmittely(maat: Maa[]): Ryhmittely {
     const paino = (i: number) => c.reduce((s, j) => s + Math.abs(rr[i]![j]!), 0);
     const mid = c.reduce((a, b) => (paino(b) > paino(a) ? b : a));
     const jasenet = c
-      .map((i): Jasen => ({ s: LASKETTAVAT[i]!, merkki: rr[i]![mid]! < 0 ? -1 : 1, r: rr[i]![mid]! }))
+      .map((i): Jasen => ({ s: RYHMITELTAVAT[i]!, merkki: rr[i]![mid]! < 0 ? -1 : 1, r: rr[i]![mid]! }))
       .sort((a, b) => Math.abs(b.r) - Math.abs(a.r));
     const merkki = new Map(c.map((i) => [i, rr[i]![mid]! < 0 ? -1 : 1]));
     const min = Math.ceil(c.length / 2);
@@ -272,14 +333,14 @@ export function ryhmittely(maat: Maa[]): Ryhmittely {
     return {
       id: String.fromCharCode(65 + n),
       jasenet,
-      keskeinen: LASKETTAVAT[mid]!,
+      keskeinen: RYHMITELTAVAT[mid]!,
       kayra: kayraR,
       teemat: [...tm].map(([teema, k]) => ({ teema, n: k })).sort((a, b) => b.n - a.n),
     };
   });
   const out = {
     ryhmat,
-    yksin: cs.filter((c) => c.length < MIN_RYHMA).flatMap((c) => c.map((i) => LASKETTAVAT[i]!)),
+    yksin: cs.filter((c) => c.length < MIN_RYHMA).flatMap((c) => c.map((i) => RYHMITELTAVAT[i]!)),
   };
   ryhmaMuisti.set(key, out);
   return out;
@@ -351,9 +412,10 @@ export function teemaKayrat(maat: Maa[]): Erokayra[] {
   const out: Erokayra[] = [];
   for (const teema of TEEMAT) {
     const sarjat = KAYRASARJAT.filter((s) => s.teema === teema || LISATEEMA[s.id] === teema);
-    if (sarjat.length < 2) continue;
+    const pienin = MIN1.has(teema) ? 1 : 2;
+    if (sarjat.length < pienin) continue;
     const ks = sarjat.map((s) => kayra(rivi(s, maat)));
-    const min = Math.max(2, Math.ceil(sarjat.length / 2));
+    const min = Math.max(pienin, Math.ceil(sarjat.length / 2));
     const arvot = VUODET.map((_, t) => {
       const ok = ks.map((k) => k[t]).filter((v): v is number => v != null);
       return ok.length >= min ? ok.reduce((a, b) => a + b, 0) / ok.length : null;

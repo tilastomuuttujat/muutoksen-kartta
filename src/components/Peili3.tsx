@@ -12,6 +12,7 @@ import {
   teemaKayrat,
   viimeisin,
   type Erokayra,
+  type Merkkipaalu,
 } from "@/lib/peili2";
 import {
   HALLITUKSET,
@@ -32,14 +33,17 @@ import {
 } from "@/lib/peili2-tapahtumat";
 import {
   KAIKKI_TAPAHTUMAT,
+  MERKIT,
   VERROKKI_NIMI,
   VERROKKI_VIIVA,
   erikseen,
   karki,
   lahella3,
   lyhytHallitus,
+  merkkiLahella,
   perustaso3,
   poikkeamat,
+  selitteet,
   type Tapahtuma3,
 } from "@/lib/peili3";
 import { monotonePath } from "@/lib/curve";
@@ -156,6 +160,7 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
   const huippu = karki(raaka);
   const hal = hallitus(vuosi);
   const lahi = KAIKKI_TAPAHTUMAT.filter((t) => t.loppu >= alku && lahella3(t, vuosi));
+  const lahiMerkit = MERKIT.filter((t) => t.v >= alku && merkkiLahella(t, vuosi));
   const pt = perustaso3(alku);
   const teemaNimet = moodi === "teemat" ? nak : [];
 
@@ -169,6 +174,7 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
   const KAISTA = 24;
   const kaistat = [
     ...KAISTAT.map((k) => ({ id: k.id as string, nimi: k.nimi, h: KAISTA })),
+    { id: "merkki", nimi: "Kulttuuri ja urheilu: merkkipaalut (Suomi, taustamerkintöjä)", h: KAISTA },
     { id: "jst", nimi: "Pankkikriisit (JST): Suomi, Ruotsi, Tanska, Norja", h: 40 },
     { id: "hallitus", nimi: "Hallitukset", h: 34 },
   ];
@@ -581,7 +587,11 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                     fontSize="10.5"
                     fill="var(--muted-foreground)"
                   >
-                    {kapea && k.id === "jst" ? "Pankkikriisit FI · SE · DK · NO" : k.nimi}
+                    {kapea && k.id === "jst"
+                      ? "Pankkikriisit FI · SE · DK · NO"
+                      : kapea && k.id === "merkki"
+                        ? "Kulttuuri ja urheilu"
+                        : k.nimi}
                   </text>
                 ))}
                 {piirto.map((t) => {
@@ -659,6 +669,39 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                       fill={fill}
                       opacity={on ? 1 : 0.45}
                     />
+                  );
+                })}
+                {MERKIT.filter((t) => t.v >= alku).map((t) => {
+                  const on = merkkiLahella(t, vuosi);
+                  const cx = x(t.v);
+                  const cy = kaistaY["merkki"]! + 17;
+                  const fill = on ? "var(--foreground)" : "var(--muted-foreground)";
+                  return t.sp ? (
+                    <path
+                      key={`m:${t.v}:${t.t}`}
+                      d={`M${cx},${cy - 4}l4,7h-8z`}
+                      fill={fill}
+                      opacity={on ? 1 : 0.45}
+                    >
+                      <title>
+                        {t.v} {t.t} ({t.laji})
+                      </title>
+                    </path>
+                  ) : (
+                    <circle
+                      key={`m:${t.v}:${t.t}`}
+                      cx={cx}
+                      cy={cy}
+                      r={2.6}
+                      fill="none"
+                      stroke={fill}
+                      strokeWidth={1.3}
+                      opacity={on ? 1 : 0.45}
+                    >
+                      <title>
+                        {t.v} {t.t} ({t.laji})
+                      </title>
+                    </circle>
                   );
                 })}
                 {HALLITUKSET.map((g, i) => {
@@ -782,6 +825,11 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                               {v == null ? "–" : sg(v, 2)}
                             </span>
                           </div>
+                          {selitteet(k.id, maat).map((t) => (
+                            <p key={t} className="mt-0.5 pl-6 text-xs text-muted-foreground">
+                              {t}
+                            </p>
+                          ))}
                           {erikseenOn && (
                             <p className="mt-0.5 pl-6 text-xs tabular-nums text-muted-foreground">
                               {parit
@@ -883,7 +931,25 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                     </div>
                   );
                 })}
-                {!lahi.length && (
+                {lahiMerkit.length > 0 && (
+                  <div className="mb-3">
+                    <h3 className="text-sm font-semibold">
+                      Kulttuuri ja urheilu: merkkipaalut{" "}
+                      <span className="font-normal text-muted-foreground">
+                        ({lahiMerkit.length})
+                      </span>
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      Taustamerkintöjä Suomen aikajanalle; eivät mukana tapahtumien laskennassa.
+                    </p>
+                    <ul>
+                      {lahiMerkit.map((t) => (
+                        <MerkkiRivi key={`${t.v}:${t.t}`} t={t} />
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {!lahi.length && !lahiMerkit.length && (
                   <p className="text-sm text-muted-foreground">Ei kirjattuja tapahtumia.</p>
                 )}
               </>
@@ -897,6 +963,13 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                   oman historian suurimpia eroja. Ylhäällä Suomen luvut ovat suurempia – ei
                   parempia.
                 </p>
+                {nakyvat
+                  .flatMap((k) => selitteet(k.id, maat).map((t) => ({ id: k.id, t })))
+                  .map(({ id, t }) => (
+                    <p key={id + t}>
+                      <strong>{id}:</strong> {t}
+                    </p>
+                  ))}
                 <p>
                   Teeman sisällä vastakkaisiin suuntiin poikkeavat sarjat kumoavat toisiaan: käyrä
                   lähellä nollaa ei tarkoita, ettei eroja ole. Yksittäiset sarjat näkyvät{" "}
@@ -915,7 +988,12 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                   OWID, OECD, Maailmanpankki, Eurostat, V-Dem, Maddison, Historical Criminal
                   Statistics). JST-sarjat ja pankkikriisit CC BY-NC-SA 4.0, V-Dem CC BY-SA 4.0.
                   Vapaa-aika-teeman täydennykset: OECD (eläkevuodet, vapaa-ajan kulutusosuus), CC BY
-                  4.0. Tapahtumat: Murrosmatriisin kartta, lakikartta, selitysatlas. Säännöt:
+                  4.0. Kulttuurin, kansalaisyhteiskunnan, väestönkehityksen, muuttoliikkeen,
+                  kaupungistumisen, ulkomaankaupan ja toimialojen teemat sekä kulttuurin ja urheilun
+                  merkkipaalut: TTT:n visuaalinen peili (mm. Nordic Statistics, Nordicom, V-Dem, HYDE,
+                  CEPII, Maailmanpankki, Eurostat); lisenssit sarjakohtaisesti, osa tarkistamatta.
+                  Julkisen talouden alijäämä on lähteen ylijäämäsarja käännettynä (positiivinen =
+                  alijäämä). Tapahtumat: Murrosmatriisin kartta, lakikartta, selitysatlas. Säännöt:
                   docs/pohjoismainen-peili-3.md ja docs/pohjoismainen-peili-2.md.{" "}
                   <Link to="/pohjoismainen-peili" className="underline underline-offset-4">
                     Peili 1
@@ -948,6 +1026,34 @@ const LAHDE: Record<Tapahtuma3["lahde"], string> = {
   selitysatlas: "Selitysatlas",
   jst: "Jordà–Schularick–Taylor Macrohistory Database R6 (CC BY-NC-SA 4.0)",
 };
+
+function MerkkiRivi({ t }: { t: Merkkipaalu }) {
+  return (
+    <li className="border-b last:border-0">
+      <details className="py-1.5 text-sm">
+        <summary className="grid cursor-pointer grid-cols-[3.6rem_minmax(0,1fr)] gap-x-2">
+          <span className="tabular-nums text-muted-foreground">{t.v}</span>
+          <span className="min-w-0">{t.t}</span>
+        </summary>
+        <div className="mt-1 pl-[4.1rem] text-xs text-muted-foreground">
+          <p className="uppercase tracking-wide">{t.laji}</p>
+          {t.mk && <p className="mt-1">{t.mk}</p>}
+          <p className="mt-1">
+            Lähde:{" "}
+            {t.u
+              .split(" ; ")
+              .filter((u) => u.startsWith("https://"))
+              .map((u, i) => (
+                <a key={u} href={u} target="_blank" rel="noreferrer" className="mr-2 underline underline-offset-4">
+                  {i ? `linkki ${i + 1}` : new URL(u).hostname.replace(/^www\./, "")}
+                </a>
+              ))}
+          </p>
+        </div>
+      </details>
+    </li>
+  );
+}
 
 function TapahtumaRivi({ t, vuosi, teemat }: { t: Tapahtuma3; vuosi: number; teemat: string[] }) {
   const yhteiset = t.teemat.filter((x) => teemat.includes(x));
