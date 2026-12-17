@@ -123,6 +123,22 @@ export function selitteet(id: string, maat: Maa[]): string[] {
 export const MERKIT: Merkkipaalu[] = MERKKIPAALUT;
 export const merkkiLahella = (t: Merkkipaalu, vuosi: number, ikkuna = IKKUNA) => Math.abs(t.v - vuosi) <= ikkuna;
 
+/** Alkaen-painikkeet. */
+export const JAKSOT = [1850, 1900, 1950, 1990];
+/** Käyrän ensimmäinen havaittu vuosi. */
+export const alkuvuosi = (a: (number | null)[]) => {
+  const i = a.findIndex((v) => v != null);
+  return i < 0 ? null : ALKU + i;
+};
+/** Vasemman luettelon käyrät: alkavat ennen seuraavan Alkaen-painikkeen vuotta (viimeisellä kaikki). */
+export function jaksonKayrat<K extends Pick<Erokayra, "arvot">>(ks: K[], alku: number): K[] {
+  const raja = JAKSOT.find((v) => v > alku) ?? Infinity;
+  return ks.filter((k) => {
+    const a = alkuvuosi(k.arvot);
+    return a !== null && a < raja;
+  });
+}
+
 /** Kaistan nimilappu: "Ahon hallitus" → "Ahon", "Paasion II hallitus" → "Paasion II" (genetiivi säilyy). */
 export const lyhytHallitus = (nimi: string) => nimi.replace(/ hallitus$/, "");
 

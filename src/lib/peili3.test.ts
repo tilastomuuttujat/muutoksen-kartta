@@ -10,6 +10,7 @@ import {
   perustaso3,
   poikkeamat,
 } from "./peili3";
+import { JAKSOT, alkuvuosi, jaksonKayrat } from "./peili3";
 
 // Säännöt: docs/pohjoismainen-peili-3.md.
 describe("peili 3: poikkeamapallot", () => {
@@ -57,4 +58,17 @@ describe("peili 3: tapahtumat ja verrokit", () => {
     expect(lyhytHallitus("Paasion II hallitus")).toBe("Paasion II");
     expect(lyhytHallitus("Ahon hallitus")).toBe("Ahon");
   });
+});
+
+it("Alkaen-suodatin: luettelossa käyrät, jotka alkavat ennen seuraavan painikkeen vuotta", () => {
+  const ks = teemaKayrat(["FIN", "SWE", "DNK"]);
+  const nimet = (a: number) => jaksonKayrat(ks, a).map((k) => k.id);
+  for (const [i, a] of JAKSOT.entries()) {
+    const raja = JAKSOT[i + 1] ?? Infinity;
+    for (const k of ks) expect(nimet(a).includes(k.id)).toBe(alkuvuosi(k.arvot)! < raja);
+  }
+  expect(nimet(1900)).toContain("Muuttoliike"); // alkaa 1901
+  expect(nimet(1850)).not.toContain("Muuttoliike");
+  expect(nimet(1950)).not.toContain("Kulttuuri"); // alkaa 1995
+  expect(nimet(1990)).toHaveLength(ks.length);
 });

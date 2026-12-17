@@ -77,3 +77,11 @@ Peili 3 käyttää peili 2:n 17.12.2026 kirjattua lisäystä: julkisen talouden 
 positiivisena), kymmenen TTT-teemaa ja kulttuurin ja urheilun merkkipaalut omalla kaistallaan. Merkkipaalut
 ovat taustamerkintöjä, eivät tapahtumia perustason laskennassa. Teemaselitteet ohjeen
 `docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md` kohdan 5 mukaan. Säännöt: docs/pohjoismainen-peili-2.md.
+
+## Lisäys 17.12.2026: Alkaen-painike suodattaa käyräluettelon
+
+Käyttäjän pyynnöstä vasemman reunan luettelossa näytetään vain käyrät, joiden ensimmäinen havaittu vuosi on
+ennen seuraavan Alkaen-painikkeen vuotta: 1850 → ennen 1900, 1900 → ennen 1950, 1950 → ennen 1990,
+1990 → kaikki. Alkuvuosi näkyy nimen vieressä. Oletusvalinta ("Erottuvimmat 4") ja otsikon "Kauimpana
+verrokeista nyt" lasketaan luettelon käyristä. Jo valittu käyrä, joka ei kuulu jaksoon, pysyy näkyvissä ja
+luettelossa, jotta sen voi poistaa. Laskentaan suodatin ei vaikuta.

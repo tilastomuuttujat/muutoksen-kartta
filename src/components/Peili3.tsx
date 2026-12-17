@@ -32,8 +32,11 @@ import {
   type Tapahtuma,
 } from "@/lib/peili2-tapahtumat";
 import {
+  JAKSOT,
   KAIKKI_TAPAHTUMAT,
   MERKIT,
+  alkuvuosi,
+  jaksonKayrat,
   VERROKKI_NIMI,
   VERROKKI_VIIVA,
   erikseen,
@@ -61,7 +64,6 @@ export type Tila = {
 
 const vari0 = (i: number) =>
   `oklch(${i % 2 ? 0.62 : 0.46} 0.15 ${Math.round((250 + i * 137.5) % 360)})`;
-const JAKSOT = [1850, 1900, 1950, 1990];
 const KRIISIMAAT: Maa[] = ["FIN", "SWE", "DNK", "NOR"];
 
 function useSize<T extends HTMLElement>() {
@@ -135,9 +137,12 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
   const parit = useMemo(() => (erikseenOn ? erikseen(verrokit) : []), [erikseenOn, maaAvain]);
   const nayta = (a: (number | null)[]) => (tasoitus ? tasoita(a) : a);
   const vari = (id: string) => vari0(raaka.findIndex((k) => k.id === id));
-  const nak = tila.valitut ?? erottuvimmat(raaka);
+  // Luettelossa käyrät, jotka alkavat ennen seuraavan Alkaen-painikkeen vuotta.
+  const ehdokkaat = jaksonKayrat(raaka, alku);
+  const nak = tila.valitut ?? erottuvimmat(ehdokkaat);
   const nakyvat = raaka.filter((k) => nak.includes(k.id));
-  const jarjestetty = [...raaka].sort(
+  const raja = JAKSOT.find((v) => v > alku);
+  const jarjestetty = [...ehdokkaat, ...nakyvat.filter((k) => !ehdokkaat.includes(k))].sort(
     (a, b) => Math.abs(viimeisin(b.arvot)?.v ?? 0) - Math.abs(viimeisin(a.arvot)?.v ?? 0),
   );
   const toggle = (id: string) =>
@@ -157,7 +162,7 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
   const [valilehti, setValilehti] = useState<"kayrat" | "tapahtumat" | "ohje">("kayrat");
   const [auki, setAuki] = useState<Partial<Record<string, boolean>>>({});
 
-  const huippu = karki(raaka);
+  const huippu = karki(ehdokkaat);
   const hal = hallitus(vuosi);
   const lahi = KAIKKI_TAPAHTUMAT.filter((t) => t.loppu >= alku && lahella3(t, vuosi));
   const lahiMerkit = MERKIT.filter((t) => t.v >= alku && merkkiLahella(t, vuosi));
@@ -302,7 +307,10 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
             </Nappi>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
-            Järjestys: suurin ero nyt ensin. Palkki = viimeisin ero (−1…+1).
+            {raja
+              ? `Käyrät, jotka alkavat ennen vuotta ${raja} (${ehdokkaat.length}/${raaka.length}). `
+              : ""}
+            Järjestys: suurin ero nyt ensin. Palkki = viimeisin ero (−1…+1); luku = alkuvuosi.
           </p>
           <ul className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
             {jarjestetty.map((k) => {
@@ -328,6 +336,9 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                       title={`${k.nimi}: ${k.sarjat.length} sarjaa`}
                     >
                       {k.nimi}
+                    </span>
+                    <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                      {alkuvuosi(k.arvot)}
                     </span>
                     <svg width={36} height={8} aria-hidden className="shrink-0">
                       <line x1={18} x2={18} y1={0} y2={8} stroke="var(--border)" />
