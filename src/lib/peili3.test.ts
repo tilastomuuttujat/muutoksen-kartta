@@ -10,7 +10,8 @@ import {
   perustaso3,
   poikkeamat,
 } from "./peili3";
-import { JAKSOT, alkuvuosi, jaksonKayrat } from "./peili3";
+import { JAKSOT, LAHENTYMINEN, alkuvuosi, etaisyys, jaksoKa, jaksonKayrat, lahentyminen } from "./peili3";
+import { kayra, rivi } from "./peili2";
 
 // Säännöt: docs/pohjoismainen-peili-3.md.
 describe("peili 3: poikkeamapallot", () => {
@@ -71,4 +72,38 @@ it("Alkaen-suodatin: luettelossa käyrät, jotka alkavat ennen seuraavan painikk
   expect(nimet(1850)).not.toContain("Muuttoliike");
   expect(nimet(1950)).not.toContain("Kulttuuri"); // alkaa 1995
   expect(nimet(1990)).toHaveLength(ks.length);
+});
+
+describe("lähentyminen", () => {
+  const maat = ["FIN", "SWE", "DNK"] as const;
+  const ks = teemaKayrat([...maat]);
+  it("etäisyys on sarjojen |k|-keskiarvo samalla kattavuussäännöllä kuin käyrä", () => {
+    for (const k of ks) {
+      const e = etaisyys(k, [...maat]);
+      const rivit = k.sarjat.map((s) => kayra(rivi(s, [...maat])));
+      e.forEach((v, t) => {
+        expect(v === null).toBe(k.arvot[t] === null);
+        if (v === null) return;
+        const ok = rivit.map((r) => r[t]).filter((x): x is number => x != null);
+        expect(v).toBeCloseTo(ok.reduce((a, b) => a + Math.abs(b), 0) / ok.length, 10);
+        expect(v).toBeGreaterThanOrEqual(Math.abs(k.arvot[t]!) - 1e-12);
+      });
+    }
+  });
+  it("jaksokeskiarvo vaatii kolme havaintoa viidestä vuodesta", () => {
+    const a = Array.from({ length: 10 }, (_, i) => (i < 7 ? null : i));
+    expect(jaksoKa(a, ALKU + 9)).toBeCloseTo(8, 10);
+    const b = Array.from({ length: 10 }, (_, i) => (i < 8 ? null : i));
+    expect(jaksoKa(b, ALKU + 9)).toBeNull();
+  });
+  it("luokitus rajalla 0,15 ja puolen vaihto", () => {
+    for (const k of ks) {
+      const l = lahentyminen(k, [...maat], 2024);
+      if (!l) continue;
+      expect(l.d).toBeCloseTo(l.nyt - l.ennen, 12);
+      expect(l.suunta).toBe(l.d <= -LAHENTYMINEN.raja ? "lahentynyt" : l.d >= LAHENTYMINEN.raja ? "erkaantunut" : "ennallaan");
+    }
+    const tas = ks.find((k) => k.id === "Julkisen talouden tasapaino")!;
+    expect(lahentyminen(tas, [...maat], 1900)).toBeNull();
+  });
 });

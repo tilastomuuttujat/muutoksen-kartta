@@ -111,3 +111,20 @@ Säännöt:
 Näyttö: peili 3:n paneeliin uusi välilehti "Lähentyminen" valitulle vuodelle: luettelon käyrät
 ryhmiteltyinä (erkaantunut, ennallaan, lähentynyt), etäisyys ennen ja nyt sekä pieni etäisyyskäyrä
 Alkaen-vuodesta. Tulokset kirjataan erikseen.
+
+### Tulos 18.12.2026: lähentyminen ja erkaantuminen (säännöt yllä muuttamatta)
+
+Vertailu 2000–2004 → 2020–2024, Ruotsi + Tanska (30 teemaa, 26 laskettavissa): etäisyys kasvoi 4,
+pieneni 3, pysyi ennallaan 19.
+
+- Kasvoi: Julkisen talouden tasapaino 0,33 → 0,80 (Suomi siirtyi verrokkien toiselle puolelle),
+  Kysyntä ja ulkomaankauppa 0,36 → 0,58, Muuttoliike 0,31 → 0,50 (puoli vaihtui), Väestö 0,35 → 0,51.
+- Pieneni: Vapaa-aika 0,68 → 0,45, Osaaminen 0,67 → 0,45, Tulonjako 0,79 → 0,59.
+- Norja mukana: kasvoi 6 (tasapaino 0,10 → 0,97, ulkomaankauppa, Väestö, Verotus, Muuttoliike,
+  Hyvinvointi), pieneni 5 (Viennin volyymi ja vaihtosuhde, Osaaminen, Palvelukauppa, Vapaa-aika,
+  Teknologia), ennallaan 15.
+- Aiemmat vuodet (Ruotsi + Tanska): 1970–1974 → 1986–1990 etäisyys kasvoi tasapainossa, vientisuunnissa ja
+  sektorin koossa, pieneni muuttoliikkeessä ja kaupungistumisessa; 1926–1930 → 1946–1950 kasvoi muun muassa
+  sektorin koossa ja hinnoissa, pieneni instituutioissa ja taloudessa.
+
+Luvut kuvaavat etäisyyttä, eivät suuntaa parempaan tai huonompaan, eivätkä syitä.

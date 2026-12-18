@@ -1,7 +1,19 @@
 // Pohjoismainen peili 3: peilien 1 ja 2 käyrät, tapahtumat ja tulkinta yhdellä näytöllä.
 // Säännöt: docs/pohjoismainen-peili-3.md; muu laskenta docs/pohjoismainen-peili-2.md.
 import type { Maa } from "./pohjoismaat-macro";
-import { ALKU, LOPPU, MERKKIPAALUT, teemaKayrat, viimeisin, type Erokayra, type Merkkipaalu } from "./peili2";
+import {
+  ALKU,
+  LOPPU,
+  MERKKIPAALUT,
+  MIN1,
+  VUODET,
+  kayra,
+  rivi,
+  teemaKayrat,
+  viimeisin,
+  type Erokayra,
+  type Merkkipaalu,
+} from "./peili2";
 import {
   IKKUNA,
   kaikkiMuutokset,
@@ -150,4 +162,59 @@ export function karki(ks: Erokayra[]): { k: Erokayra; vuosi: number; v: number }
     if (p && (!best || Math.abs(p.v) > Math.abs(best.v))) best = { k, ...p };
   }
   return best;
+}
+
+// --- Lähentyminen ja erkaantuminen (docs/pohjoismainen-peili-3.md, lisäys 18.12.2026)
+export const LAHENTYMINEN = { jakso: 5, vali: 20, minJakso: 3, raja: 0.15, puoli: 0.1 } as const;
+
+const etaisyysMuisti = new Map<string, (number | null)[]>();
+/** Etäisyys: sarjojen |k|-arvojen keskiarvo vuosittain, kun vähintään puolet (ja 2, min1-teemoissa 1) on havaittu. */
+export function etaisyys(k: Pick<Erokayra, "id" | "sarjat">, maat: Maa[]): (number | null)[] {
+  const key = `${k.id}|${k.sarjat.map((s) => s.id).join()}|${maat.join()}`;
+  const old = etaisyysMuisti.get(key);
+  if (old) return old;
+  const pienin = MIN1.has(k.id) ? 1 : 2;
+  const min = Math.max(pienin, Math.ceil(k.sarjat.length / 2));
+  const ks = k.sarjat.map((s) => kayra(rivi(s, maat)));
+  const out = VUODET.map((_, t) => {
+    const ok = ks.map((r) => r[t]).filter((v): v is number => v != null);
+    return ok.length >= min ? ok.reduce((a, b) => a + Math.abs(b), 0) / ok.length : null;
+  });
+  etaisyysMuisti.set(key, out);
+  return out;
+}
+
+/** Jakson keskiarvo vuosilta loppu−4…loppu; null, jos havaintoja on alle kolme. */
+export function jaksoKa(a: (number | null)[], loppu: number, eka = ALKU): number | null {
+  const xs: number[] = [];
+  for (let v = loppu - LAHENTYMINEN.jakso + 1; v <= loppu; v++) {
+    const x = a[v - eka];
+    if (x != null) xs.push(x);
+  }
+  return xs.length >= LAHENTYMINEN.minJakso ? xs.reduce((p, q) => p + q, 0) / xs.length : null;
+}
+
+export type Suunta = "erkaantunut" | "ennallaan" | "lahentynyt";
+export type Lahentyminen = {
+  k: Erokayra;
+  ennen: number;
+  nyt: number;
+  d: number;
+  suunta: Suunta;
+  /** Suomi siirtyi verrokkien toiselle puolelle (käyrän jaksokeskiarvot eri puolilla, |x| ≥ 0,1). */
+  puoliVaihtui: boolean;
+};
+/** Etäisyyden muutos 20 vuodessa (viiden vuoden jaksot); null, jos ei laskettavissa. */
+export function lahentyminen(k: Erokayra, maat: Maa[], vuosi: number): Lahentyminen | null {
+  const e = etaisyys(k, maat);
+  const nyt = jaksoKa(e, vuosi);
+  const ennen = jaksoKa(e, vuosi - LAHENTYMINEN.vali);
+  if (nyt === null || ennen === null) return null;
+  const d = nyt - ennen;
+  const suunta: Suunta = d <= -LAHENTYMINEN.raja ? "lahentynyt" : d >= LAHENTYMINEN.raja ? "erkaantunut" : "ennallaan";
+  const a = jaksoKa(k.arvot, vuosi - LAHENTYMINEN.vali);
+  const b = jaksoKa(k.arvot, vuosi);
+  const puoliVaihtui =
+    a !== null && b !== null && Math.sign(a) !== Math.sign(b) && Math.min(Math.abs(a), Math.abs(b)) >= LAHENTYMINEN.puoli;
+  return { k, ennen, nyt, d, suunta, puoliVaihtui };
 }

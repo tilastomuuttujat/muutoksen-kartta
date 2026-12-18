@@ -34,7 +34,10 @@ import {
 import {
   JAKSOT,
   KAIKKI_TAPAHTUMAT,
+  LAHENTYMINEN,
   MERKIT,
+  etaisyys,
+  lahentyminen,
   alkuvuosi,
   jaksonKayrat,
   VERROKKI_NIMI,
@@ -159,7 +162,7 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
   const vuosi = rajaa(tila.vuosi ?? oletus?.vuosi ?? vika);
   const setVuosi = (v: number) => aseta({ vuosi: rajaa(v) });
   const [hover, setHover] = useState<number | null>(null);
-  const [valilehti, setValilehti] = useState<"kayrat" | "tapahtumat" | "ohje">("kayrat");
+  const [valilehti, setValilehti] = useState<"kayrat" | "tapahtumat" | "lahentyminen" | "ohje">("kayrat");
   const [auki, setAuki] = useState<Partial<Record<string, boolean>>>({});
 
   const huippu = karki(ehdokkaat);
@@ -788,11 +791,12 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                 {hal ? hal.nimi : "ei hallitusta aineistossa"}
               </span>
             </div>
-            <div className="mt-2 flex gap-1" role="tablist">
+            <div className="mt-2 flex flex-wrap gap-0.5" role="tablist">
               {(
                 [
                   ["kayrat", "Käyrät"],
                   ["tapahtumat", `Tapahtumat ±${IKKUNA} v (${lahi.length})`],
+                  ["lahentyminen", "Lähentyminen"],
                   ["ohje", "Lue näin"],
                 ] as const
               ).map(([id, nimi]) => (
@@ -801,7 +805,7 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                   role="tab"
                   aria-selected={valilehti === id}
                   onClick={() => setValilehti(id)}
-                  className={`rounded-t-md border-b-2 px-2.5 py-1 text-sm ${valilehti === id ? "border-foreground font-semibold" : "border-transparent text-muted-foreground"}`}
+                  className={`rounded-t-md border-b-2 px-1.5 py-1 text-[13px] ${valilehti === id ? "border-foreground font-semibold" : "border-transparent text-muted-foreground"}`}
                 >
                   {nimi}
                 </button>
@@ -966,6 +970,10 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
               </>
             )}
 
+            {valilehti === "lahentyminen" && (
+              <Lahentyminen kayrat={jarjestetty} maat={maat} vuosi={vuosi} alku={alku} vari={vari} />
+            )}
+
             {valilehti === "ohje" && (
               <div className="space-y-2 text-sm">
                 <p>
@@ -1037,6 +1045,103 @@ const LAHDE: Record<Tapahtuma3["lahde"], string> = {
   selitysatlas: "Selitysatlas",
   jst: "Jordà–Schularick–Taylor Macrohistory Database R6 (CC BY-NC-SA 4.0)",
 };
+
+const SUUNNAT = [
+  ["erkaantunut", "Etäisyys kasvoi"],
+  ["ennallaan", "Ennallaan"],
+  ["lahentynyt", "Etäisyys pieneni"],
+] as const;
+
+function Lahentyminen({
+  kayrat,
+  maat,
+  vuosi,
+  alku,
+  vari,
+}: {
+  kayrat: Erokayra[];
+  maat: Maa[];
+  vuosi: number;
+  alku: number;
+  vari: (id: string) => string;
+}) {
+  const { vali, jakso, raja } = LAHENTYMINEN;
+  const rivit = kayrat.map((k) => ({ k, l: lahentyminen(k, maat, vuosi) }));
+  const ei = rivit.filter((r) => !r.l).map((r) => r.k.nimi);
+  const W = 84;
+  const H = 18;
+  const x = (v: number) => ((v - alku) / (LOPPU - alku)) * W;
+  return (
+    <div className="text-sm">
+      <p className="text-xs text-muted-foreground">
+        Suomen etäisyys verrokeista {vuosi - vali - jakso + 1}–{vuosi - vali} →{" "}
+        {vuosi - jakso + 1}–{vuosi}. Etäisyys on teeman sarjojen erojen itseisarvojen keskiarvo
+        (0 = verrokkien tasolla, 1 = sarjojen oma suurin ero); muutosraja ±{String(raja).replace(".", ",")}.
+        Lähentyminen ei ole parempi eikä huonompi kuin erkaantuminen.
+      </p>
+      {SUUNNAT.map(([suunta, otsikko]) => {
+        const lista = rivit
+          .filter((r) => r.l?.suunta === suunta)
+          .sort((a, b) => Math.abs(b.l!.d) - Math.abs(a.l!.d));
+        if (!lista.length) return null;
+        return (
+          <div key={suunta} className="mt-3">
+            <h3 className="text-sm font-semibold">
+              {otsikko} <span className="font-normal text-muted-foreground">({lista.length})</span>
+            </h3>
+            <ul>
+              {lista.map(({ k, l }) => {
+                const e = etaisyys(k, maat);
+                const osat: string[] = [];
+                let auki = false;
+                e.forEach((v, i) => {
+                  const vv = ALKU + i;
+                  if (v == null || vv < alku) {
+                    auki = false;
+                    return;
+                  }
+                  osat.push(`${auki ? "L" : "M"}${x(vv).toFixed(1)},${(H - 1 - v * (H - 2)).toFixed(1)}`);
+                  auki = true;
+                });
+                return (
+                  <li key={k.id} className="border-b py-1.5 last:border-0">
+                    <div className="flex items-center gap-2">
+                      <span className="h-1 w-3 shrink-0 rounded-full" style={{ background: vari(k.id) }} />
+                      <span className="min-w-0 flex-1 truncate" title={k.nimi}>
+                        {k.nimi}
+                      </span>
+                      <svg width={W} height={H} aria-hidden className="shrink-0">
+                        <rect x={x(vuosi - vali - jakso + 0.5)} width={x(alku + jakso) - x(alku)} y={0} height={H} fill="var(--border)" opacity={0.7} />
+                        <rect x={x(vuosi - jakso + 0.5)} width={x(alku + jakso) - x(alku)} y={0} height={H} fill="var(--border)" opacity={0.7} />
+                        <path d={osat.join("")} fill="none" stroke="var(--foreground)" strokeWidth={1} />
+                      </svg>
+                    </div>
+                    <p className="pl-5 text-xs tabular-nums text-muted-foreground">
+                      {l!.ennen.toFixed(2).replace(".", ",")} → {l!.nyt.toFixed(2).replace(".", ",")} (
+                      {sg(l!.d, 2)})
+                      {l!.puoliVaihtui && (
+                        <span className="ml-1 text-foreground">· Suomi siirtyi verrokkien toiselle puolelle</span>
+                      )}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+      {ei.length > 0 && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          Ei laskettavissa tälle vuodelle (liian vähän havaintoja): {ei.join(", ")}.
+        </p>
+      )}
+      <p className="mt-3 text-xs text-muted-foreground">
+        Pikkukuva: etäisyys {alku}–{LOPPU}, harmaat jaksot verrataan. Samanaikaisuus, ei
+        vaikutusarvio.
+      </p>
+    </div>
+  );
+}
 
 function MerkkiRivi({ t }: { t: Merkkipaalu }) {
   return (
