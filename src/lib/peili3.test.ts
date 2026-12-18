@@ -10,6 +10,8 @@ import {
   perustaso3,
   poikkeamat,
 } from "./peili3";
+import { NORJA, SELITTEET, selitteet } from "./peili3";
+import { TEEMAT } from "./peili2";
 import { JAKSOT, LAHENTYMINEN, alkuvuosi, etaisyys, jaksoKa, jaksonKayrat, lahentyminen } from "./peili3";
 import { kayra, rivi } from "./peili2";
 
@@ -106,4 +108,15 @@ describe("lähentyminen", () => {
     const tas = ks.find((k) => k.id === "Julkisen talouden tasapaino")!;
     expect(lahentyminen(tas, [...maat], 1900)).toBeNull();
   });
+});
+
+it("jokaisella teemalla on selite, Norjan varoitus vain Norjan kanssa", () => {
+  for (const t of TEEMAT) {
+    expect(SELITTEET[t], t).toBeTruthy();
+    expect(SELITTEET[t]!.startsWith("Ylempänä:"), t).toBe(true);
+    expect(selitteet(t, ["FIN", "SWE", "DNK"])).toEqual([SELITTEET[t]]);
+  }
+  expect(Object.keys(SELITTEET).filter((t) => !TEEMAT.includes(t))).toEqual([]);
+  for (const t of Object.keys(NORJA)) expect(selitteet(t, ["FIN", "SWE", "DNK", "NOR"])).toHaveLength(2);
+  expect(selitteet("Ryhmä A", ["FIN", "SWE", "DNK", "NOR"])).toEqual([]);
 });

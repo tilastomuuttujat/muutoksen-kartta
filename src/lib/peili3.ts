@@ -115,19 +115,84 @@ export const lahella3 = (t: Tapahtuma3, vuosi: number) => lahella(t as Tapahtuma
 export const perustaso3 = (alku: number) =>
   perustaso(alku, LOPPU, KAIKKI_TAPAHTUMAT as Tapahtuma[]);
 
-/** Teemaselitteet (docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md, kohta 5). */
+/** Teemaselitteet: mitä "ylempänä" tarkoittaa ja mitkä sarjat vetävät eri suuntiin. Eivät arvota.
+ *  Säännöt: docs/pohjoismainen-peili-3.md (lisäys 18.12.2026) ja docs/ohjeet/julkinen-talous-merkki-ja-teemajako.md. */
 export const SELITTEET: Readonly<Record<string, string>> = {
-  "Julkisen talouden tasapaino":
-    "Ylempänä: Suomessa enemmän alijäämää ja velkaa suhteessa BKT:hen kuin verrokeilla. Alijäämä on esitetty positiivisena (lähteen ylijäämäsarja käännetty). Velka on bruttovelkaa: julkisia varoja ei ole vähennetty.",
+  Talous:
+    "Ylempänä: Suomen BKT asukasta kohden ja työn tuottavuus ovat korkeammalla tasolla tai kasvavat nopeammin kuin verrokeilla (osa sarjoista vertaa tasoa, osa 10 vuoden kasvua). Kiinnikurominen näkyy kasvusarjoissa ylempänä, vaikka taso olisi alempana.",
+  Tuotanto:
+    "Ylempänä: suurempi osuus työllisistä tai arvonlisästä kyseisellä toimialalla. Osuudet summautuvat sataan, joten yhden alan suurempi osuus on toisen pienempi: käyrä lähellä nollaa voi kätkeä selvän rakenne-eron. Mukana myös investoinnit ja suorat sijoitukset suhteessa BKT:hen.",
+  Työ:
+    "Ylempänä: Suomessa suurempi työttömyys, työllisyys, työvoimaosuus, työtunnit, järjestäytymisaste tai nopeampi reaalipalkkojen kasvu. Työttömyys- ja työllisyyssarjat vetävät vastakkaisiin suuntiin, joten teeman sarjat on luettava erikseen.",
+  "Kysyntä ja ulkomaankauppa":
+    "Ylempänä: suurempi kulutuksen, investointien, viennin tai tuonnin osuus BKT:stä, suurempi vaihtotaseen ylijäämä tai nopeampi valuutan heikkeneminen dollariin ja nopeampi reaalisen valuuttakurssin vahvistuminen (10 vuoden muutos). Vienti ja tuonti liikkuvat usein yhdessä, vaihtotase niiden erotuksena.",
+  "Hinnat ja korot":
+    "Ylempänä: Suomessa nopeampi inflaatio, korkeammat korot tai nopeampi asuntojen reaalihintojen nousu (10 vuoden muutos). Yhteisen valuutan ja kiinteiden kurssien aikana korkoerot ovat pieniä.",
+  Rahoitus:
+    "Ylempänä: suurempi yksityinen ja kotitalouksien velka suhteessa BKT:hen tai suurempi lainojen suhde talletuksiin. Kertoo rahoituksen syvyydestä ja velkaantumisesta, ei sen hyvyydestä.",
   "Julkisen sektorin koko":
     "Ylempänä: Suomessa suuremmat julkiset menot, tulot ja verotulot suhteessa BKT:hen. Suurempi ei tarkoita parempaa eikä huonompaa.",
+  "Julkisen talouden tasapaino":
+    "Ylempänä: Suomessa enemmän alijäämää ja velkaa suhteessa BKT:hen kuin verrokeilla. Alijäämä on esitetty positiivisena (lähteen ylijäämäsarja käännetty). Velka on bruttovelkaa: julkisia varoja ei ole vähennetty.",
+  "Julkiset menot tehtävittäin":
+    "Ylempänä: Suomi käyttää tehtäviin (hallinto, puolustus, terveys, koulutus, sosiaaliturva ym.) suuremman osuuden BKT:stä. Menoluokat voivat poiketa eri suuntiin ja kumota toisiaan; suuret menot voivat kertoa laajoista palveluista, suuremmasta tarpeesta tai pienemmästä BKT:stä.",
+  Verotus:
+    "Ylempänä: suurempi kyseisen veron osuus julkisista tuloista tai BKT:stä. Teema kuvaa verorakennetta: jos yhtä veroa kerätään enemmän, toista kerätään usein vähemmän, joten sarjat kumoavat toisiaan.",
+  Tulonjako:
+    "Ylempänä: suurempi työn tulo-osuus, suuremmat ylimpien tulo- ja varallisuusosuudet, suurempi Gini-indeksi tai suurempi alimman puoliskon tulo-osuus. Alimman 50 %:n osuus ja työn tulo-osuus vetävät eri suuntaan kuin ylimpien osuudet ja Gini, joten käyrä ei kerro suoraan tasaisuudesta.",
+  Hyvinvointi:
+    "Ylempänä: Suomessa suuremmat sosiaali- ja terveysmenot suhteessa BKT:hen tai enemmän sairaalapaikkoja ja lääkäreitä asukasta kohden. Suuret menot voivat kertoa laajoista palveluista, suuremmasta tarpeesta (esim. ikärakenne, työttömyys) tai pienemmästä BKT:stä.",
+  Koulutus:
+    "Ylempänä: Suomessa enemmän koulutusvuosia, suurempi osallistumisaste eri koulutusasteilla tai suuremmat julkiset koulutusmenot suhteessa BKT:hen. Brutto-osallistumisaste voi ylittää 100 % (myös muun ikäiset opiskelijat).",
+  Osaaminen:
+    "Ylempänä: suuremmat T&K-menot suhteessa BKT:hen tai nopeampi patenttihakemusten kasvu (10 vuoden kasvu, ei määrä).",
+  Teknologia:
+    "Ylempänä: enemmän matkapuhelinliittymiä tai internetin käyttäjiä väestöön suhteutettuna. Ero näkyy lähinnä käyttöönoton aikana; kun käyttö yleistyy kaikkialla, erot kapenevat.",
+  Väestö:
+    "Ylempänä: Suomessa suurempi kyseisen ikäryhmän osuus, mediaani-ikä tai huoltosuhde, suurempi väkiluvun kasvu, syntyvyys, kuolleisuus, nettomuutto tai kaupunkiväestön osuus, pidempi elinajanodote tai suurempi lapsikuolleisuus. Sarjat kuvaavat eri ilmiöitä ja vetävät eri suuntiin, joten teeman sarjat on luettava erikseen.",
+  Energia:
+    "Ylempänä: suuremmat päästöt ja energiankulutus asukasta kohden, suurempi energiaintensiteetti tai suurempi fossiilisten, uusiutuvien, vesi- tai ydinvoiman osuus. Fossiilisten ja uusiutuvien osuudet vetävät vastakkaisiin suuntiin; kylmä ilmasto ja energiavaltainen teollisuus nostavat kulutusta.",
+  Instituutiot:
+    "Ylempänä: suuremmat V-Demin demokratia-, kansalaisyhteiskunta- ja vapausindeksit tai suurempi korruptioindeksi. Korruptioindeksissä suurempi luku tarkoittaa enemmän korruptiota, joten se vetää eri suuntaan kuin muut sarjat.",
+  Turvallisuus:
+    "Ylempänä: Suomessa enemmän henkirikoksia, vankeja tai poliisin tietoon tulleita pahoinpitelyjä asukasta kohden. Vankiluku kertoo myös rangaistuskäytännöistä ja tietoon tulleet rikokset ilmoitusalttiudesta.",
+  Kulttuuri:
+    "Ylempänä: enemmän kirjastoja, elokuvasaleja, museoita ja julkaisuja asukasta kohden, enemmän käyntejä, suurempi kotimaisten elokuvien tai julkisen radion osuus tai suuremmat julkiset kulttuurimenot. Määritelmät vaihtelevat maittain; ero voi kertoa myös tilastoinnista.",
+  "Kansalaisyhteiskunta (V-Dem)":
+    "Ylempänä: V-Demin asiantuntija-arvioissa Suomessa enemmän järjestö-, ilmaisu-, uskonnon- ja lehdistönvapautta ja vähemmän repressiota kuin verrokeilla. Kaikki maat ovat asteikon yläpäässä, joten pienetkin erot näkyvät käyrässä suurina.",
+  Väestönkehitys:
+    "Ylempänä: nopeampi väkiluvun kasvu, suurempi syntyvyys, kuolleisuus tai hedelmällisyys, pidempi elinajanodote tai suurempi 75 vuotta täyttäneiden osuus. Sarjat vetävät eri suuntiin (esim. kuolleisuus ja elinajanodote), joten ne on luettava erikseen.",
+  Muuttoliike:
+    "Ylempänä: suurempi nettomuutto (maahan muuttaneet miinus maasta muuttaneet) suhteessa väkilukuun. Alempana Suomesta muutettiin suhteessa enemmän pois tai sinne muutettiin vähemmän kuin verrokkeihin.",
+  Kaupungistuminen:
+    "Ylempänä: suurempi kaupunkiväestön osuus (HYDE) tai kaupungeissa asuvien osuus (DEGURBA). Määritelmät eroavat; ero kertoo asutusrakenteesta, ei paremmuudesta.",
+  Vientisuunnat:
+    "Ylempänä: suurempi tavaravienti Länsi- tai Itä-Eurooppaan suhteessa BKT:hen. Kertoo kauppasuhteiden suuntautumisesta; Suomen Itä-Euroopan sarja alkaa 1918, joten autonomian ajan Venäjän-kauppa ei näy.",
+  Palvelukauppa:
+    "Ylempänä: palveluiden osuus Suomen viennistä tai tuonnista on suurempi kuin verrokeilla, eli tavaroiden osuus on pienempi.",
+  "Viennin volyymi ja vaihtosuhde":
+    "Ylempänä: viennin tai tuonnin volyymi kasvoi kymmenen edellisen vuoden aikana nopeammin tai vaihtosuhde (vienti- ja tuontihintojen suhde) parani enemmän kuin verrokeilla. Kyse on muutoksesta, ei tasosta.",
+  "Tuottavuuden kasvu toimialoittain":
+    "Ylempänä: työn tuottavuus (arvonlisä tehtyä työtuntia kohden) kasvoi toimialalla kymmenen edellisen vuoden aikana nopeammin kuin verrokeilla. Kyse on kasvusta, ei tasosta; julkisten palvelujen tuottavuus mitataan pitkälti panosten kautta.",
+  "Työtuntien kasvu toimialoittain":
+    "Ylempänä: toimialalla tehdyt työtunnit kasvoivat kymmenen edellisen vuoden aikana nopeammin (tai vähenivät hitaammin) kuin verrokeilla. Kertoo rakennemuutoksen suunnasta, ei paremmuudesta.",
+  "Vapaa-aika":
+    "Ylempänä: enemmän vuosityötunteja työllistä kohden, pidempi odotettu aika eläkkeellä tai suurempi vapaa-ajan kulutuksen osuus. Työtunnit vetävät vastakkaiseen suuntaan kuin muut (enemmän työtä tarkoittaa vähemmän vapaa-aikaa), joten käyrä voi jäädä lähelle nollaa.",
 };
-export const NORJA_VAROITUS =
-  "Norjan julkinen talous on öljytulojen ja valtion rahaston takia poikkeuksellinen: suuri ylijäämä ja bruttovelka, jota vastaavat moninkertaiset varat. Vertailu Norjaan liioittelee Suomen eroa.";
-/** Selitteet käyrälle; Norjan varoitus tasapaino-teemaan, kun Norja on verrokkina. */
+/** Norjan varoitukset teemoihin, joissa öljytalous vääristää vertailua. */
+export const NORJA: Readonly<Record<string, string>> = {
+  "Julkisen talouden tasapaino":
+    "Norjan julkinen talous on öljytulojen ja valtion rahaston takia poikkeuksellinen: suuri ylijäämä ja bruttovelka, jota vastaavat moninkertaiset varat. Vertailu Norjaan liioittelee Suomen eroa.",
+  "Viennin volyymi ja vaihtosuhde":
+    "Norja verrokkina: öljyn ja kaasun hinnat heiluttavat Norjan vaihtosuhdetta poikkeuksellisen paljon, mikä siirtää verrokkitasoa öljyn hinnan mukana. Vertaa Ruotsi + Tanska -asetukseen.",
+  "Tuottavuuden kasvu toimialoittain":
+    "Norja verrokkina: teollisuus (B–E) sisältää öljyn ja kaasun tuotannon, jonka arvonlisä työtuntia kohden vaihtelee tuotantomäärien mukaan. Vertaa Ruotsi + Tanska -asetukseen.",
+};
+export const NORJA_VAROITUS = NORJA["Julkisen talouden tasapaino"]!;
+/** Selitteet käyrälle; Norjan varoitus, kun Norja on verrokkina ja teemassa on sellainen. */
 export function selitteet(id: string, maat: Maa[]): string[] {
   const out = SELITTEET[id] ? [SELITTEET[id]!] : [];
-  if (id === "Julkisen talouden tasapaino" && maat.includes("NOR")) out.push(NORJA_VAROITUS);
+  if (maat.includes("NOR") && NORJA[id]) out.push(NORJA[id]!);
   return out;
 }
 
