@@ -26,7 +26,7 @@ Sarja arvotetaan vain, jos **kaikki** täyttyvät:
 3. Suurempi (tai pienempi) arvo ei ole pelkkä panos (menot, resurssit), rakenne (osuudet, jotka summautuvat
    sataan) tai mittaustapa (tietoon tulleet rikokset).
 
-## 3. Ehdotetut arvotetut sarjat (21)
+## 3. Ehdotetut arvotetut sarjat (22)
 
 Suunta: + = suurempi on edullisempi, − = pienempi on edullisempi.
 
@@ -53,7 +53,7 @@ Suunta: + = suurempi on edullisempi, − = pienempi on edullisempi.
 | Instituutiot | `vdem_corr` poliittinen korruptio | − | V-Dem; YK |
 | Turvallisuus | `unodc_homicide` henkirikokset | − | YK |
 
-(V-Demin kolme demokratiaindeksiä on taulukossa yhdellä rivillä; sarjoja on yhteensä 21.)
+(V-Demin kolme demokratiaindeksiä on taulukossa yhdellä rivillä; sarjoja on yhteensä 22.)
 
 ## 4. Päätettävät kohdat (käyttäjän valinta)
 
