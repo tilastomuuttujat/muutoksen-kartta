@@ -85,3 +85,29 @@ ennen seuraavan Alkaen-painikkeen vuotta: 1850 → ennen 1900, 1900 → ennen 19
 1990 → kaikki. Alkuvuosi näkyy nimen vieressä. Oletusvalinta ("Erottuvimmat 4") ja otsikon "Kauimpana
 verrokeista nyt" lasketaan luettelon käyristä. Jo valittu käyrä, joka ei kuulu jaksoon, pysyy näkyvissä ja
 luettelossa, jotta sen voi poistaa. Laskentaan suodatin ei vaikuta.
+
+## Lisäys 18.12.2026: lähentyminen ja erkaantuminen (kirjattu ennen laskentaa)
+
+Kysymys: kasvaako vai pieneneekö Suomen etäisyys verrokeista teemoittain? Peilin käyrä ei vastaa tähän
+suoraan, koska teeman sisällä vastakkaisiin suuntiin poikkeavat sarjat kumoavat toisiaan.
+
+Säännöt:
+
+- **Etäisyys** E(t) on teeman (tai ryhmän) sarjojen skaalattujen erojen itseisarvojen keskiarvo,
+  |k| (0…1). Sarjat ja kattavuussääntö ovat samat kuin käyrässä: vähintään puolet sarjoista ja
+  vähintään 2 havaittu (min1-teemoissa 1). Rinnakkaiset sarjat eivät ole mukana. Vuosiarvot ilman tasoitusta.
+- **Muutos** valitulle vuodelle t: E:n keskiarvo vuosilta t−4…t miinus keskiarvo vuosilta t−24…t−20
+  (viiden vuoden jaksot 20 vuoden välein). Kummassakin jaksossa vähintään 3 havaittua vuotta, muuten
+  "ei laskettavissa".
+- **Luokitus:** muutos ≤ −0,15 = lähentynyt, ≥ +0,15 = erkaantunut, muuten ennallaan. Raja 0,15 on
+  noin kuudesosa asteikosta; sitä ei säädetä tulosten perusteella.
+- **Puoli vaihtui:** jos teemakäyrän (etumerkillisen) jaksokeskiarvot ovat eri puolilla nollaa ja
+  kumpikin on itseisarvoltaan vähintään 0,1, merkitään "Suomi siirtyi verrokkien toiselle puolelle".
+  Etäisyys voi tällöin pienentyä, vaikka Suomi vain ohittaa verrokit.
+- Lähentyminen ei ole parempi eikä huonompi kuin erkaantuminen. Luokat esitetään arvottamattomin
+  värein ja sanoin; samanaikaisuus ei ole vaikutusarvio.
+- Kaikkien teemojen yhteistä etäisyyttä ei lasketa (peili 3:ssa ei ole kokonaiskäyrää).
+
+Näyttö: peili 3:n paneeliin uusi välilehti "Lähentyminen" valitulle vuodelle: luettelon käyrät
+ryhmiteltyinä (erkaantunut, ennallaan, lähentynyt), etäisyys ennen ja nyt sekä pieni etäisyyskäyrä
+Alkaen-vuodesta. Tulokset kirjataan erikseen.
