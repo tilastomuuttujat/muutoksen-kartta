@@ -52,6 +52,14 @@ import {
   selitteet,
   type Tapahtuma3,
 } from "@/lib/peili3";
+import {
+  EI_ARVOTETA,
+  EI_ARVOTETA_MUU,
+  SUUNTA_LAUSE,
+  TULOS_TEKSTI,
+  linssi as linssiMerkinnat,
+  viitteet,
+} from "@/lib/suunta";
 import { monotonePath } from "@/lib/curve";
 import { ALA, YLA, sg } from "@/components/Peili2Kartta";
 
@@ -61,6 +69,7 @@ export type Tila = {
   alku: number;
   kayrat: "teemat" | "ryhmat";
   tasoitus: boolean;
+  linssi: boolean;
   valitut: string[] | null;
   vuosi: number | null;
 };
@@ -285,6 +294,13 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
             title="Viiden vuoden keskitetty keskiarvo (vain piirto)"
           >
             Tasoitus 5 v
+          </Nappi>
+          <Nappi
+            on={tila.linssi}
+            onClick={() => aseta({ linssi: !tila.linssi })}
+            title="Merkitsee sarjat, joiden suunnasta on laaja yksimielisyys (ei muuta käyriä)"
+          >
+            Suuntalinssi
           </Nappi>
         </div>
       </header>
@@ -821,6 +837,12 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                     Muutos: {vuosi - SIIVU}–{vuosi - 1} → {vuosi + 1}–{vuosi + SIIVU},
                     vuosittaisista arvoista.
                   </p>
+                  {tila.linssi && (
+                    <p className="mt-1 text-xs">
+                      <strong>Suuntalinssi:</strong> {SUUNTA_LAUSE} Käyriä ei arvoteta; merkinnät
+                      koskevat yksittäisiä sarjoja ja vertaavat verrokkien keskiarvoon.
+                    </p>
+                  )}
                   <ul>
                     {rivit.map(({ k, m, tav }, i) => {
                       const v = at(k.arvot, vuosi);
@@ -845,6 +867,9 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                               {t}
                             </p>
                           ))}
+                          {tila.linssi && (
+                            <LinssiRivit sarjat={k.sarjat} id={k.id} maat={maat} vuosi={vuosi} />
+                          )}
                           {erikseenOn && (
                             <p className="mt-0.5 pl-6 text-xs tabular-nums text-muted-foreground">
                               {parit
@@ -894,6 +919,16 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                                   <span className="tabular-nums">
                                     {a.d > 0 ? "↑" : "↓"} {sg(Math.abs(a.d), 2).replace("+", "")}
                                   </span>
+                                  {tila.linssi &&
+                                    linssiMerkinnat([a.s], maat, vuosi).map((x) => (
+                                      <span
+                                        key="l"
+                                        className={LINSSI_LUOKKA[x.tulos]}
+                                        title={`${TULOS_TEKSTI[x.tulos]} (${x.peruste})`}
+                                      >
+                                        {TULOS_TEKSTI[x.tulos].split(" ")[0]}
+                                      </span>
+                                    ))}
                                 </li>
                               ))}
                             </ul>
@@ -989,6 +1024,14 @@ export function Peili3({ tila, aseta }: { tila: Tila; aseta: (p: Partial<Tila>) 
                       <strong>{id}:</strong> {t}
                     </p>
                   ))}
+                <p>
+                  <strong>Suuntalinssi</strong> (painike yläpalkissa) merkitsee vain ne yksittäiset
+                  sarjat, joiden suunnasta on laaja yksimielisyys kansainvälisissä mittaristoissa
+                  (esimerkiksi työttömyys, elinajanodote, demokratia): ▲ Suomi edullisemmin tai ▼
+                  Suomi epäedullisemmin kuin verrokkien keskiarvo. Muut sarjat jäävät arvottamatta,
+                  ja syy kerrotaan. Julkiselle velalle ja alijäämälle näytetään EU:n viitearvot 60 % ja
+                  3 % BKT:sta. Linssi ei muuta käyriä eikä laske kokonaisarvosanaa. {SUUNTA_LAUSE}
+                </p>
                 <p>
                   Teeman sisällä vastakkaisiin suuntiin poikkeavat sarjat kumoavat toisiaan: käyrä
                   lähellä nollaa ei tarkoita, ettei eroja ole. Yksittäiset sarjat näkyvät{" "}
@@ -1139,6 +1182,59 @@ function Lahentyminen({
         Pikkukuva: etäisyys {alku}–{LOPPU}, harmaat jaksot verrataan. Samanaikaisuus, ei
         vaikutusarvio.
       </p>
+    </div>
+  );
+}
+
+const LINSSI_LUOKKA: Record<string, string> = {
+  edullisempi: "font-semibold",
+  epaedullisempi: "text-muted-foreground",
+  tasolla: "text-muted-foreground",
+  "ei havaintoa": "text-muted-foreground",
+};
+const prosentti = (x: number | null) =>
+  x == null ? "–" : x.toFixed(1).replace(".", ",").replace("-", "−");
+
+/** Suuntalinssi yhden käyrän kortissa: arvotetut sarjat tai syy, miksi ei arvoteta. */
+function LinssiRivit({
+  sarjat,
+  id,
+  maat,
+  vuosi,
+}: {
+  sarjat: Erokayra["sarjat"];
+  id: string;
+  maat: Maa[];
+  vuosi: number;
+}) {
+  const m = linssiMerkinnat(sarjat, maat, vuosi);
+  const v = viitteet(sarjat, maat, vuosi);
+  return (
+    <div className="mt-1 rounded border border-dashed px-2 py-1 text-xs" aria-label="Suuntalinssi">
+      {m.length ? (
+        <ul>
+          {m.map((x) => (
+            <li
+              key={x.s.id}
+              className="flex gap-2"
+              title={`${x.peruste}. Skaalattu ero ${x.k == null ? "–" : sg(x.k, 2)} (−1…+1).`}
+            >
+              <span className="min-w-0 flex-1 truncate">{x.s.nimi}</span>
+              <span className={`shrink-0 ${LINSSI_LUOKKA[x.tulos]}`}>{TULOS_TEKSTI[x.tulos]}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-muted-foreground">
+          Ei arvotettuja sarjoja: {EI_ARVOTETA[id] ?? EI_ARVOTETA_MUU}.
+        </p>
+      )}
+      {v.map((r) => (
+        <p key={r.id} className="tabular-nums text-muted-foreground">
+          EU:n viitearvo, {r.nimi} {r.viite} % BKT:sta ·{" "}
+          {r.arvot.map((a) => `${VERROKKI_NIMI[a.maa]} ${prosentti(a.arvo)}`).join(" · ")}
+        </p>
+      ))}
     </div>
   );
 }

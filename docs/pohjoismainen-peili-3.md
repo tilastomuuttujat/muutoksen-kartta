@@ -164,3 +164,11 @@ Toteutus:
   (rakenne, panos, arvokysymys, mittaustapa, hinnat ja rahoitus).
 - Laskentaan, käyriin, ryhmiin ja osuuksiin linssi ei vaikuta. Mitään yhteenlaskua ei tehdä.
 - Lukijalle näytetään: "Suunta perustuu kansainvälisiin mittaristoihin; se ei kerro syistä."
+
+### Tulos 18.12.2026: suuntalinssi toteutettu
+
+Luokitus on tiedostossa `src/lib/suunta.ts` (31 sarjaa, testi tarkistaa määrän, suunnat ja sen, että jokaisella
+teemalla on arvotettu sarja tai syy). Esimerkki, Ruotsi + Tanska, 2020: Työn kaikki kuusi arvotettua sarjaa
+▼; Kansalaisyhteiskunnassa 3 ▲, 4 ▼, 2 tasolla; EU:n viitearvoihin verrattuna Suomen alijäämä 5,5 (Ruotsi 3,2,
+Tanska −0,4) ja velka 75,3 (40,5 ja 45,2) % BKT:sta. Huomio: k on skaalattu sarjan omaan historiaan, joten
+lähes yhtä suuret indeksit (esimerkiksi V-Dem) voivat saada merkinnän; skaalattu ero näkyy työkaluvihjeessä.

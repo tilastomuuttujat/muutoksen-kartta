@@ -16,6 +16,7 @@ export const Route = createFileRoute("/pohjoismainen-peili-3")({
       alku: fallback(z.number(), 1950).default(1950),
       kayrat: fallback(z.coerce.string(), "teemat").default("teemat"),
       tasoitus: fallback(z.coerce.string(), "5").default("5"),
+      linssi: fallback(z.coerce.string(), "0").default("0"),
       valitut: fallback(z.coerce.string(), "").default(""),
       vuosi: fallback(z.number(), 0).default(0),
     }),
@@ -44,6 +45,7 @@ function Peili3Page() {
     alku: JAKSOT.includes(s.alku) ? s.alku : 1950,
     kayrat: s.kayrat === "ryhmat" ? "ryhmat" : "teemat",
     tasoitus: s.tasoitus !== "0",
+    linssi: s.linssi === "1",
     valitut: s.valitut === "" ? null : s.valitut === "-" ? [] : s.valitut.split("|"),
     vuosi: s.vuosi || null,
   };
@@ -59,6 +61,7 @@ function Peili3Page() {
         ...(p.alku !== undefined && { alku: p.alku }),
         ...(p.kayrat && { kayrat: p.kayrat }),
         ...(p.tasoitus !== undefined && { tasoitus: p.tasoitus ? "5" : "0" }),
+        ...(p.linssi !== undefined && { linssi: p.linssi ? "1" : "0" }),
         ...(p.valitut !== undefined && {
           valitut: p.valitut === null ? "" : p.valitut.length ? p.valitut.join("|") : "-",
         }),
