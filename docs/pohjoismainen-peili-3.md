@@ -128,3 +128,20 @@ pieneni 3, pysyi ennallaan 19.
   sektorin koossa ja hinnoissa, pieneni instituutioissa ja taloudessa.
 
 Luvut kuvaavat etäisyyttä, eivät suuntaa parempaan tai huonompaan, eivätkä syitä.
+
+## Lisäys 18.12.2026: teemaselitteet kaikille teemoille (kirjattu ennen toteutusta)
+
+Lukija ei näe käyrästä, mitä ero tarkoittaa. Jokaiselle teemalle kirjoitetaan selite, joka näkyy
+paneelissa käyrän alla ja Lue näin -osiossa, kun teema on valittuna. Säännöt:
+
+- Selite kertoo, mitä "ylempänä" tarkoittaa teeman sarjoissa (suurempi osuus, nopeampi kasvu jne.) ja
+  mitkä sarjat vetävät vastakkaisiin suuntiin, jolloin käyrä voi jäädä lähelle nollaa eroista huolimatta.
+- Selite ei arvota: se ei sano, onko ero myönteinen vai kielteinen. Kun sama ero voi tarkoittaa eri
+  asioita (esim. suuret terveysmenot: laajat palvelut tai suuri tarve), selite mainitsee molemmat.
+- Kasvusarjoissa (10 vuoden kasvu) selite kertoo, että vertailu koskee kasvua, ei tasoa.
+- Indeksit, joissa suurempi luku tarkoittaa vähemmän ilmiötä tai päinvastoin (esim. V-Demin
+  korruptioindeksi), mainitaan erikseen.
+- Norjan varoitus näytetään teemoissa, joissa öljytalous vääristää vertailua (julkisen talouden
+  tasapaino, viennin volyymi ja vaihtosuhde, tuottavuuden kasvu toimialoittain), kun Norja on verrokkina.
+- Yhdessä liikkuvat -ryhmille ei kirjoiteta selitettä (ryhmät muuttuvat verrokkien mukaan).
+- Testi varmistaa, että jokaisella teemalla on selite.
