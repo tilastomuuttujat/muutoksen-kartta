@@ -145,3 +145,22 @@ paneelissa käyrän alla ja Lue näin -osiossa, kun teema on valittuna. Säänn�
   tasapaino, viennin volyymi ja vaihtosuhde, tuottavuuden kasvu toimialoittain), kun Norja on verrokkina.
 - Yhdessä liikkuvat -ryhmille ei kirjoiteta selitettä (ryhmät muuttuvat verrokkien mukaan).
 - Testi varmistaa, että jokaisella teemalla on selite.
+
+## Lisäys 18.12.2026: suuntalinssi (käyttäjä hyväksyi, kirjattu ennen toteutusta)
+
+Käyttäjä hyväksyi ehdotuksen `docs/ohjeet/suuntalinssi-ehdotus.md` sellaisenaan, myös kohtien A–G
+ehdotukset. Arvotettuja sarjoja on 31: kohdan 3 taulukon 22 sekä Kansalaisyhteiskunta (V-Dem) -teeman
+9 sarjaa (+). Julkinen velka ja alijäämä eivät ole arvotettuja; niille näytetään EU:n viitearvot 60 % ja
+3 % BKT:sta (Suomen ja verrokkien arvo valittuna vuonna). Pitkää korkoa, päästöjä, uusiutuvaa energiaa,
+T&K-menoja, toimialojen tuottavuutta ja internetin käyttäjiä ei arvoteta. Peili 1 jää ennalleen.
+
+Toteutus:
+
+- Peili 3:n yläpalkkiin painike "Suuntalinssi" (oletuksena pois, tila osoitteessa `linssi=1`).
+- Kun linssi on päällä, jokaisen valitun käyrän kortissa näkyy sen arvotetut sarjat valittuna vuonna:
+  ▲ "Suomi edullisemmin" (skaalattu ero k ja suunta samanmerkkiset) tai ▼ "Suomi epäedullisemmin",
+  peruste työkaluvihjeessä. |k| < 0,05 = "verrokkien tasolla". Sarja ilman havaintoa vuonna = "ei havaintoa".
+- Jos käyrässä ei ole arvotettuja sarjoja, kortissa lukee "Ei arvotettuja sarjoja" ja teeman syy
+  (rakenne, panos, arvokysymys, mittaustapa, hinnat ja rahoitus).
+- Laskentaan, käyriin, ryhmiin ja osuuksiin linssi ei vaikuta. Mitään yhteenlaskua ei tehdä.
+- Lukijalle näytetään: "Suunta perustuu kansainvälisiin mittaristoihin; se ei kerro syistä."
