@@ -185,3 +185,52 @@ Toteutus tehdään ensin TTT:n peili 6:een (`pohjoismainen-peili-6-visuaalinen.h
   lähteen sivu tai luku ja lyhyt lainaus tähän dokumenttiin ennen julkaisua.
 - Ehdokas, jolle ei löydy kelpaavaa arviota, jätetään pois; poisjäänti ja syy kirjataan.
 - Ei yhteenlaskua, ei pisteitä, ei hallitusten järjestystä; neutraalit värit.
+
+### Luetut lähteet 19.12.2026 (sääntö 6)
+
+Luettu kokonaan tai arvion sisältävä luku:
+
+- **Honkapohja & Koskela (1999)**, *The economic crisis of the 1990s in Finland*, ETLA Keskusteluaiheita 683
+  (9.8.1999; Economic Policy -artikkelin työpaperiversio). Skannattu PDF luettu tekstintunnistuksella.
+  - s. 38: "Failure to reform regulatory schemes of the financial markets and the decision to leave tax system
+    unchanged in the process of financial deregulation were clear policy mistakes in Finland."
+  - s. 38: "the strong Markka policy was misguided at least twice." s. 25: "The fixed exchange rate was maintained
+    in spite of all indicators pointing towards a serious downturn."
+  - s. 28: "fiscal policy decision making during the depression was not consistently designed as counter-cyclical
+    smoothing policy" ja "the Finnish picture is not very clear-cut"; s. 38–39: sopeutus on jossain vaiheessa
+    välttämätön, ajoitus on vaikein kysymys.
+- **Jonung, L. (2009)**, luku 10 "Twelve lessons from the Nordic experience of financial liberalization" teoksessa
+  Jonung, Kiander & Vartia (toim.), *The Great Financial Crisis in Finland and Sweden*, Edward Elgar.
+  - s. 309–310 (lesson 2): kiinteää kurssia puolustettiin "at high costs to society"; "a recipe for disaster".
+  - s. 311 (lesson 4): "A more flexible exchange rate policy would probably have dampened the amplitude of the
+    Nordic boom–bust cycle." s. 311–312: laman finanssipolitiikasta "Two conflicting interpretations exist";
+    alaviite 19: "consensus is lacking concerning the role of fiscal policy during the Nordic crises".
+  - s. 312–313 (lesson 5): sääntelyn purun ja verotuksen järjestys oli myötäsyklinen; "A better sequencing would
+    have implied tax reforms at a very early stage". Vapauttaminen sinänsä "may be highly recommendable".
+  - Alaviite 12: kireän linjan pitkän aikavälin tulos (matala inflaatio) "turned out to be a successful one".
+- **Englund & Vihriälä (2003)**, *Financial crises in developed economies: the cases of Sweden and Finland*,
+  PTT työpapereita 63.
+  - s. 11: vakavaraisuussääntöjen uudistus "was too late to have an impact on bank behavior".
+  - s. 60: "with hindsight it seems obvious that both countries would have benefited from an earlier floating";
+    vapauttamisen nopeus "came as a surprise" (päätöshetken tieto erotettu).
+  - s. 61: "lax prudential regulation and supervision contributed both to the size and vulnerability of the
+    credit boom".
+  - Pankkituesta: kriisin laajuus tunnistettiin hitaasti (s. 33–34), mutta tukipäätöstä ei arvioida.
+- **Pekkarinen, Uusitalo & Pekkala (2006)**, IZA DP 2204 (julkaistu J. Public Economics 2009).
+  - Tiivistelmä ja s. 11: uudistus pienensi isän ja pojan tulojen korrelaatiota 7 prosenttiyksikköä (noin 20 %);
+    "policies that expand the access to academic secondary education may significantly enhance intergenerational
+    earnings mobility". Varaus s. 11: ylimmässä tuloviidenneksessä mahdollinen kielteinen vaikutus, suuret keskivirheet.
+
+Luokitus säännön 3 mukaan:
+
+| Päätös | Luokka | Riippumattomat lähteet |
+|---|---|---|
+| Rahoitusmarkkinoiden vapauttaminen ilman valvonnan ja verotuksen sopeuttamista 1983–1988 | kielteinen | Honkapohja & Koskela; Jonung; Englund & Vihriälä |
+| Vakaan markan politiikka ja kiinteän kurssin puolustus 1989–1992 | kielteinen | Honkapohja & Koskela; Jonung; Englund & Vihriälä |
+| Laman finanssipolitiikka 1991–1993 | kiistanalainen | Jonung (kaksi koulukuntaa); Honkapohja & Koskela (ei selvä) |
+| Peruskoulu-uudistus 1972–1977 | yksi arvio (myönteinen, tuloliikkuvuus) | Pekkarinen, Uusitalo & Pekkala |
+
+Odottavat (ei julkaista): pankkituki 1991–1996 (luetut lähteet eivät arvioi tukipäätöstä; Kianderin 2001
+teos doria.fi:ssä ei latautunut), julkisen talouden sopeutus 2011–2015 (arviointineuvoston raportti doria.fi:ssä
+ei latautunut), sote-uudistusyritykset (VTV:n PDF palautti 403). Pois: Olkiluoto 3 (päätöksestä ei löytynyt
+kelpaavaa arviota; löydetyt lähteet koskevat rakentamisen toteutusta).
