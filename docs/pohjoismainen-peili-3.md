@@ -284,3 +284,29 @@ Luokitus säännön 3 mukaan (lisäykset edelliseen taulukkoon):
 | Laman finanssipolitiikka 1991–1993 | kiistanalainen (ennallaan) | lisätään Kiander (kielteinen kanta); Jonungin mukaan tulkintoja on kaksi |
 
 Odottaa edelleen: sote-uudistusyritykset (VTV:n tarkastuskertomus 1/2024 puuttuu).
+
+### Luettu lähde 19.12.2026: VTV:n tarkastuskertomus 1/2024 (sääntö 6)
+
+Käyttäjä antoi linkin lausuntotiedostoon (sama kuin aiemmin toimitettu, ei kelpaa). Samasta kansiosta ladattiin
+varsinainen kertomus: https://vtv.fi/wp-content/uploads/2025/08/VTV-Tarkastus-1-2024-Vaalikaudet-ylittavien-hankkeiden-ja-uudistusten-valmistelu.pdf
+
+- **Valtiontalouden tarkastusvirasto (2024)**, *Vaalikaudet ylittävien hankkeiden ja uudistusten valmistelu*,
+  tuloksellisuustarkastuskertomus 1/2024. Luettu kannanotot (s. 4–7), luvut 1–2.1 (s. 10–14), 3.1 (s. 23–27) ja liite (s. 46).
+  - Rajaus (s. 10 ja 46): "tarkastuksessa ei ole arvioitu esimerkiksi tarkastuksen kohteena olleen uudistuksen
+    tarpeellisuutta tai onnistumista." Arvio koskee vain valmistelua.
+  - s. 6: sosiaali- ja terveydenhuollon uudistus, "jonka valmistelu epäonnistui aiemmilla hallituskausilla".
+  - s. 13: "pääministeri Sipilän hallituskauden aikana sote-uudistus laajeni, ja uudistuksen tavoitteet sekä sitä
+    koskevat linjaukset muuttuivat hallituskauden aikana useasti, mikä vaikutti lainvalmistelun etenemiseen."
+    Yleinen kannanotto s. 4: tavoitteiden muuttaminen valmistelun aikana "heikentää valmistelun onnistumisen edellytyksiä".
+  - s. 24: Sipilän kaudella asetettiin 39 ryhmää; valmistelijat kokivat valmistelun yliorganisoiduksi (haastattelutieto).
+  - Marinin kausi (s. 5, 13, 27): tavoitteen yksinkertaisuus ja pysyvyys edistivät valmistelua; yhden vaalikauden
+    aikataulu johti kiireeseen, ja valmistelua on jatkettava kauden jälkeen.
+
+Luokitus säännön 3 mukaan:
+
+| Päätös | Luokka | Riippumattomat lähteet |
+|---|---|---|
+| Sote- ja maakuntauudistuksen valmistelu 2015–2019 (Sipilän hallitus) | yksi arvio (kielteinen; koskee vain valmistelua: tavoitteiden ja linjausten muuttuminen, laajeneminen) | Valtiontalouden tarkastusvirasto |
+
+Uudistuksen sisältöä tai tarpeellisuutta ei luokitella, koska lähde rajaa ne pois. Ehdokas 8 (2005–2019) rajataan
+vuosiin 2015–2019, joista kelpaava arvio on; aiempia yrityksiä (Kataisen ja Stubbin kaudet) lähde ei arvioi.
