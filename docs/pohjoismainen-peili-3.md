@@ -172,3 +172,16 @@ teemalla on arvotettu sarja tai syy). Esimerkki, Ruotsi + Tanska, 2020: Työn ka
 ▼; Kansalaisyhteiskunnassa 3 ▲, 4 ▼, 2 tasolla; EU:n viitearvoihin verrattuna Suomen alijäämä 5,5 (Ruotsi 3,2,
 Tanska −0,4) ja velka 75,3 (40,5 ja 45,2) % BKT:sta. Huomio: k on skaalattu sarjan omaan historiaan, joten
 lähes yhtä suuret indeksit (esimerkiksi V-Dem) voivat saada merkinnän; skaalattu ero näkyy työkaluvihjeessä.
+
+## Lisäys 19.12.2026: tutkimusarviot päätöksistä (käyttäjä hyväksyi, kirjattu ennen sisällön keräämistä)
+
+Käyttäjä hyväksyi ehdotuksen `docs/ohjeet/tutkimusarviot-ehdotus.md` sellaisenaan: säännöt 1–7, kahdeksan
+ehdokaspäätöstä ja kohdan C ehdotuksen (kielteinen/myönteinen vaatii kaksi toisistaan riippumatonta lähdettä).
+Toteutus tehdään ensin TTT:n peili 6:een (`pohjoismainen-peili-6-visuaalinen.html`).
+
+- Peili ei arvioi päätöksiä; se näyttää julkaistun tutkimuksen arvion lähteineen. Lukijalle aina:
+  "Arvio on lähteiden, ei peilin. Samanaikaisuus käyrien kanssa ei ole vaikutusarvio."
+- Merkintä julkaistaan vasta, kun arvion sisältävä teksti on luettu (sääntö 6). Lukemisesta kirjataan
+  lähteen sivu tai luku ja lyhyt lainaus tähän dokumenttiin ennen julkaisua.
+- Ehdokas, jolle ei löydy kelpaavaa arviota, jätetään pois; poisjäänti ja syy kirjataan.
+- Ei yhteenlaskua, ei pisteitä, ei hallitusten järjestystä; neutraalit värit.
