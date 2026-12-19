@@ -234,3 +234,53 @@ Odottavat (ei julkaista): pankkituki 1991–1996 (luetut lähteet eivät arvioi 
 teos doria.fi:ssä ei latautunut), julkisen talouden sopeutus 2011–2015 (arviointineuvoston raportti doria.fi:ssä
 ei latautunut), sote-uudistusyritykset (VTV:n PDF palautti 403). Pois: Olkiluoto 3 (päätöksestä ei löytynyt
 kelpaavaa arviota; löydetyt lähteet koskevat rakentamisen toteutusta).
+
+### Luetut lähteet 19.12.2026, käyttäjän toimittamat PDF:t (sääntö 6)
+
+Käyttäjä toimitti viisi PDF-tiedostoa, joita ei saatu ladattua palvelimilta. Tiedostoja ei tallenneta repoon.
+
+- **Kiander, J. (2001)**, *Laman opetukset. Suomen 1990-luvun kriisin syyt ja seuraukset*, VATT-julkaisuja 27:5.
+  Luettu luku 4 (Pankkikriisi, s. 40–48) ja luku 11 (Laman opetukset, s. 131–134).
+  - s. 43 (pankkituki): "Pankkien kaatumisen estämiselle ei kuitenkaan ollut todellista vaihtoehtoa." Luottolaman
+    välttämisessä tuki ei "varsinaisesti" epäonnistunut: "Tässä mielessä luottolamalta vältyttiin."
+  - s. 44 (varaus): "Tuki suuntautui pankeille eikä se auttanut ahdinkoon joutuneita velallisia." Säästöpankkien
+    siirtyminen valtiolle saattoi luoda kannustimia ajaa heikot velalliset nurin; osuuspankit selvisivät
+    "mitä todennäköisimmin paremmin tuloksin". Kysymykseen edullisemmasta vaihtoehdosta "ei tietenkään ole hyvää vastausta".
+  - s. 132 (jälkikäteen nimetyt virheet): "säästöpankkilainsäädännön liberalisointia 1980-luvun alussa,
+    pankkivalvonnan heikkoja valtuuksia, luottomarkkinoiden vapauttamista säätelystä samalla kun talletuspuolen
+    säätelyä jatkettiin, vakaan markan linjan viemistä liian pitkälle" (s. 132–133).
+  - s. 133: "talouskasvua jarruttavaa ja työllisyyttä heikentävää finanssipolitiikkaa lamavuosina"; "Työttömyyttä
+    lisänneellä kireällä raha- ja finanssipolitiikalla ei myöskään saavutettu juuri mitään myönteisiä tuloksia."
+  - Kiander erottaa päätöshetken tiedon: virheet nimetään "jälkikäteen" (s. 132).
+- **Vihriälä, V. (1997)**, *Banks and the Finnish Credit Cycle 1986–1995*, Bank of Finland Studies E:7.
+  Luettu luku 1.4.3 (pankkikriisi, s. 37–40), luku 4.4 (s. 163–166) ja luku 5 (Concluding Remarks, s. 167–171).
+  - s. 169: "Undoubtedly, a policy of no bank support at all would have led to a collapse of the banking system."
+    Tuen määrää, kohdentamista ja ehtoja tutkimus ei kirjoittajan mukaan pysty arvioimaan.
+  - s. 169, alaviite 1: "to a degree at least, capital support worked as intended"; s. 164: "bank support helped
+    substantially in preventing the collapse of bank capital."
+  - s. 169–170 (varaus): tuki vahvisti odotuksen velkojien kattavasta suojasta, mikä vaikeuttaa moraalikadon
+    hillitsemistä jatkossa; "bank owners should not be rewarded for risk taking by ill-conceived bank support policies" (s. 170).
+- **Talouspolitiikan arviointineuvosto (2015)**, *Raportti 2014*. Luettu tiivistelmä (s. 6–9) ja luku 2.3–2.4 (s. 42–55).
+  - s. 7: "finanssipolitiikan kiristys vuodelle 2015 on kuitenkin suhdannetilanteeseen nähden huomattavan suuri";
+    neuvosto ei suosita lisäkiristämistä, koska se "todennäköisesti johtaisi työttömyyden kasvuun".
+  - s. 54: kiristyksellä on "negatiivinen vaikutus kotimaiseen kysyntään ja työllisyyteen"; neuvosto suosittaa
+    kiristysten sijaan uskottavaa ohjelmaa vuosille 2017–2018. Varaus: "Finanssipolitiikan kiristystarve on
+    huomattavan suuri"; ajoitus on "hyvin vaikeaa". Kiristyksestä noin puolet päätettiin 2012 ja puolet keväällä 2014 (s. 7).
+  - Neuvosto ei arvioi vuosien 2011–2014 toimia erikseen; arvio koskee vuoden 2015 kiristyksen mitoitusta suhdanteeseen nähden.
+- **Vastaus kirjalliseen kysymykseen KKV 189/2018 vp** (valtiovarainministeri): ei kelpaa (sääntö 1). Vastaus on
+  hallituksen, joka on arvioitavan päätöksen osapuoli, ei riippumaton arvio.
+- **VTV:n kertomusluonnoksesta annetut lausunnot 1/2024** (ministeriöiden lausunnot): ei kelpaa (sääntö 1).
+  Lausunnot ovat tarkastettavien ministeriöiden vastineita, eivät VTV:n omaa arviota. Varsinainen tarkastuskertomus
+  1/2024 puuttuu edelleen.
+
+Luokitus säännön 3 mukaan (lisäykset edelliseen taulukkoon):
+
+| Päätös | Luokka | Riippumattomat lähteet |
+|---|---|---|
+| Pankkijärjestelmän kaatumisen estäminen pankkituella 1991–1993 | myönteinen (koskee vain kaatumisen estämistä; määrä, kohdentaminen ja ehdot eivät ole arvioitu) | Kiander; Vihriälä |
+| Finanssipolitiikan kiristys vuodelle 2015 (päätetty 2012 ja 2014) | yksi arvio (kielteinen: mitoitus suhdanteeseen nähden) | Talouspolitiikan arviointineuvosto |
+| Rahoitusmarkkinoiden vapauttaminen 1983–1988 | kielteinen (ennallaan) | lisätään Kiander |
+| Vakaan markan politiikka 1989–1992 | kielteinen (ennallaan) | lisätään Kiander |
+| Laman finanssipolitiikka 1991–1993 | kiistanalainen (ennallaan) | lisätään Kiander (kielteinen kanta); Jonungin mukaan tulkintoja on kaksi |
+
+Odottaa edelleen: sote-uudistusyritykset (VTV:n tarkastuskertomus 1/2024 puuttuu).
